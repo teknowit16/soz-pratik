@@ -132,7 +132,11 @@ void main() {
 
   Future<void> tap(WidgetTester tester, String label) async {
     final control = find.text(label);
+    if (control.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(control, 150);
+    }
     await tester.ensureVisible(control);
+    await tester.pumpAndSettle();
     await tester.tap(control);
     await tester.pumpAndSettle();
   }
@@ -199,6 +203,7 @@ void main() {
       expect(session.exerciseTitle, 'Okuma alıştırması');
       expect(store.deletedDrafts, [session.audio!.fileName]);
       await tap(tester, 'Kaydı ve sonucu sil');
+      expect(find.text('Bu oturum silinsin mi?'), findsOneWidget);
       await tap(tester, 'Sil');
       expect(await repository.list(), isEmpty);
       expect(store.deleted, [session.audio!.fileName]);
