@@ -454,8 +454,9 @@ class _ChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (message.speaker == ChatSpeaker.notice)
+    if (message.speaker == ChatSpeaker.notice) {
       return _Notice(text: message.text);
+    }
     final isUser = message.speaker == ChatSpeaker.user;
     final label = isUser ? 'Sen' : partner;
     final color = isUser ? Colors.white : SozColors.ink;
