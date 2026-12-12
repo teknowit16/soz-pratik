@@ -41,6 +41,7 @@ class AssessmentController extends Notifier<AssessmentState> {
   Timer? _timer;
   final _stopwatch = Stopwatch();
   String? _draftFile;
+  String? _retainedDraftFile;
   bool _disposed = false;
   Future<void>? _inFlight;
   SessionRecord? _pendingSave;
@@ -90,7 +91,7 @@ class AssessmentController extends Notifier<AssessmentState> {
       if (_disposed) return;
       final name = _draftFile = _store.newFileName();
       pendingFileCreated = true;
-      final path = await _store.createPath(name);
+      final path = await _store.createPath(name, draft: true);
       if (_disposed) return;
       await _capture.start(path);
       if (_disposed) return;
@@ -141,7 +142,7 @@ class AssessmentController extends Notifier<AssessmentState> {
     try {
       final stopped = await _capture.stop();
       if (!stopped) throw const FormatException('Kayıt tamamlanmadı.');
-      final audio = await _store.inspect(_draftFile!);
+      final audio = await _store.inspect(_draftFile!, draft: true);
       _ready(audio: audio);
     } catch (_) {
       await _abortCapture();
@@ -213,9 +214,9 @@ class AssessmentController extends Notifier<AssessmentState> {
           previous != null && previous.report.isExample == !consented
           ? previous
           : null;
-      final SessionRecord record;
+      final SessionRecord result;
       if (pending != null) {
-        record = pending;
+        result = pending;
       } else {
         final StutterAnalysisService service;
         if (consented) {
@@ -234,18 +235,43 @@ class AssessmentController extends Notifier<AssessmentState> {
         }
         final report = await service.analyze(audio);
         if (_disposed) return null;
-        record = _pendingSave = SessionRecord(
+        result = _pendingSave = SessionRecord(
           id: audio?.fileName ?? _store.newFileName(),
           createdAt: DateTime.now(),
           report: report,
-          audio: audio,
           exerciseTitle: exerciseTitle,
         );
       }
+      RecordedAudio? retained;
+      if (audio != null && ref.read(localAudioAllowedProvider)) {
+        _retainedDraftFile = audio.fileName;
+        retained = await _store.retain(audio);
+        if (_disposed) return null;
+        if (!ref.read(localAudioAllowedProvider)) retained = null;
+      }
+      if (retained == null) await _discardRetainedDraft();
+      if (_disposed) return null;
+      final record = SessionRecord(
+        id: result.id,
+        createdAt: result.createdAt,
+        report: result.report,
+        exerciseTitle: result.exerciseTitle,
+        audio: retained,
+      );
       await repository.save(record);
-      _pendingSave = null;
-      _draftFile = null;
-      _ready();
+      _retainedDraftFile = null;
+      try {
+        await _discardFile();
+        _ready();
+      } catch (_) {
+        // The result is committed. A cache file may still need deletion;
+        // keep its name so the next action or route disposal can retry.
+        _pendingSave = null;
+        _ready(
+          audio: audio,
+          error: 'Geçici ses kaydı silinemedi. Kaydı silmeyi yeniden dene.',
+        );
+      }
       return record;
     } on AnalysisFailure catch (failure) {
       _ready(audio: audio, error: failure.message);
@@ -278,12 +304,21 @@ class AssessmentController extends Notifier<AssessmentState> {
   }
 
   Future<void> _discardFile() async {
+    await _discardRetainedDraft();
     final fileName = _draftFile;
     if (fileName != null) {
-      await _store.delete(fileName);
+      await _store.delete(fileName, draft: true);
       _draftFile = null;
     }
     _pendingSave = null;
+  }
+
+  Future<void> _discardRetainedDraft() async {
+    final previous = _retainedDraftFile;
+    if (previous != null) {
+      await _store.delete(previous);
+      _retainedDraftFile = null;
+    }
   }
 
   Future<void> _abortCapture() async {

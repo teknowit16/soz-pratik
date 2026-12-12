@@ -51,13 +51,13 @@ final class SessionRecord {
 }
 
 class SessionRepository {
-  SessionRepository({
+  factory SessionRepository({
     required Future<String?> Function(String) read,
     required Future<void> Function(String, String) write,
     required AudioStore audioStore,
-  }) : _read = read,
-       _write = write,
-       _audioStore = audioStore;
+  }) => SessionRepository._(read, write, audioStore);
+
+  SessionRepository._(this._read, this._write, this._audioStore);
 
   static const _key = 'speech_assessment_sessions_v1';
   final Future<String?> Function(String) _read;

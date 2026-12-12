@@ -37,17 +37,28 @@ class _Capture implements AudioCapture {
 class _Store extends AudioStore {
   _Store() : super(() => throw UnsupportedError('No real audio files'));
 
+  final deletedDrafts = <String>[];
   final deleted = <String>[];
 
   @override
-  Future<String> createPath(String fileName) async => fileName;
+  Future<String> createPath(String fileName, {bool draft = false}) async =>
+      fileName;
 
   @override
-  Future<RecordedAudio> inspect(String fileName) async =>
-      RecordedAudio(fileName: fileName, duration: const Duration(seconds: 2));
+  Future<RecordedAudio> inspect(String fileName, {bool draft = false}) async =>
+      RecordedAudio(
+        fileName: fileName,
+        duration: const Duration(seconds: 2),
+        isDraft: draft,
+      );
 
   @override
-  Future<void> delete(String fileName) async => deleted.add(fileName);
+  Future<RecordedAudio> retain(RecordedAudio audio) async =>
+      RecordedAudio(fileName: audio.fileName, duration: audio.duration);
+
+  @override
+  Future<void> delete(String fileName, {bool draft = false}) async =>
+      (draft ? deletedDrafts : deleted).add(fileName);
 }
 
 void main() {
@@ -83,6 +94,7 @@ void main() {
     String? exerciseTitle,
     bool configured = false,
     bool allowed = false,
+    bool allowRetention = false,
   }) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -93,6 +105,7 @@ void main() {
           audioStoreProvider.overrideWithValue(store),
           audioCaptureFactoryProvider.overrideWithValue(() => capture),
           speechAnalysisAllowedProvider.overrideWithValue(allowed),
+          localAudioAllowedProvider.overrideWithValue(allowRetention),
           analysisConfigProvider.overrideWith((_) async {
             return configured
                 ? AnalysisConfig.fromAsset(
@@ -158,14 +171,18 @@ void main() {
     await tap(tester, 'Kaydı durdur');
     expect(find.text('Ses örneğini dinle'), findsOneWidget);
     await tap(tester, 'Kaydı sil');
-    expect(store.deleted, hasLength(1));
+    expect(store.deletedDrafts, hasLength(1));
     expect(completions, 0);
   });
 
   testWidgets(
     'failed save preserves preview and successful session can be deleted',
     (tester) async {
-      await load(tester, exerciseTitle: 'Okuma alıştırması');
+      await load(
+        tester,
+        exerciseTitle: 'Okuma alıştırması',
+        allowRetention: true,
+      );
       expect(find.text('Kayıt olmadan devam et'), findsNothing);
       await tap(tester, 'Kayda başla');
       await tap(tester, 'Kaydı durdur');
@@ -174,11 +191,13 @@ void main() {
       expect(find.textContaining('Sonuç kaydedilemedi.'), findsOneWidget);
       expect(completions, 0);
       expect(store.deleted, isEmpty);
+      expect(store.deletedDrafts, isEmpty);
 
       await tap(tester, 'Örnek sonucu gör');
       expect(completions, 1);
       final session = (await repository.list()).single;
       expect(session.exerciseTitle, 'Okuma alıştırması');
+      expect(store.deletedDrafts, [session.audio!.fileName]);
       await tap(tester, 'Kaydı ve sonucu sil');
       await tap(tester, 'Sil');
       expect(await repository.list(), isEmpty);
@@ -204,4 +223,19 @@ void main() {
       );
     },
   );
+
+  testWidgets('without retention consent only the report is kept', (
+    tester,
+  ) async {
+    await load(tester, configured: true);
+    await tap(tester, 'Kayda başla');
+    await tap(tester, 'Kaydı durdur');
+    expect(find.text('Gerçek analizi seç'), findsNothing);
+    expect(find.textContaining('önizlemedeki ses geçicidir'), findsOneWidget);
+    await tap(tester, 'Örnek sonucu gör');
+    expect((await repository.list()).single.audio, isNull);
+    expect(store.deletedDrafts, hasLength(1));
+    expect(store.deleted, isEmpty);
+    expect(clientCreations, 0);
+  });
 }

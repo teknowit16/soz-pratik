@@ -6,14 +6,14 @@ class AssessmentLayout extends StatelessWidget {
     super.key,
     required this.title,
     required this.step,
-    required this.children,
+    required this.sections,
     required this.actions,
     this.busy = false,
   });
 
   final String title;
   final int? step;
-  final List<Widget> children;
+  final List<Widget> sections;
   final List<Widget> actions;
   final bool busy;
 
@@ -96,7 +96,7 @@ class AssessmentLayout extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                 ],
-                ...children,
+                ...sections,
               ],
             ),
           ),

@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:soz_pratik/features/audio/audio.dart';
 
+import 'analysis_report.dart';
+
 final analysisConfigProvider = FutureProvider<AnalysisConfig>((ref) async {
   try {
     return AnalysisConfig.fromAsset(

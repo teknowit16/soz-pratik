@@ -69,7 +69,8 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
             content: Text(
               'Yalnız bu kayıt, analiz için ${endpoint.host} sunucusuna '
               'HTTPS üzerinden gönderilir. Örnek sonuç için ses gönderilmez. '
-              'Söz kaydı ve sonucu cihazında saklar; istediğinde silebilirsin.',
+              'Sonuç cihazında saklanır. Kaydın kalıcı olarak saklanması, '
+              'ayrı ses saklama iznine bağlıdır.',
             ),
             actions: [
               TextButton(
@@ -118,6 +119,7 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
         .analyzeEndpoint;
     final canAnalyze =
         endpoint != null && ref.watch(speechAnalysisAllowedProvider);
+    final canRetain = ref.watch(localAudioAllowedProvider);
     final isBaseline = widget.exerciseTitle == null;
     final audio = state.audio;
     final isRecording = state.phase == AssessmentPhase.recording;
@@ -126,17 +128,17 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
       title: widget.exerciseTitle ?? 'Başlangıç değerlendirmesi',
       step: isBaseline ? 3 : null,
       busy: state.isBusy,
-      children: [
+      sections: [
         if (state.isBusy) ...[
           const AssessmentHeading(
             label: 'BİR AN BEKLE',
             title: 'İşlem sürüyor',
             description: 'Mikrofon ya da sonuç hazırlanıyor.',
           ),
-          const Semantics(
+          Semantics(
             liveRegion: true,
             label: 'İşlem sürüyor',
-            child: LinearProgressIndicator(),
+            child: const LinearProgressIndicator(),
           ),
         ] else if (isRecording) ...[
           const AssessmentHeading(
@@ -173,9 +175,14 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
           AssessmentNote(
             icon: Icons.info_outline,
             title: 'Kayıt ve gizlilik',
-            message: canAnalyze
-                ? 'Gerçek analiz isteğe bağlıdır. Bu kayda özel onay vermedikçe ses cihazından çıkmaz.'
-                : 'Ses örneği cihazında kalır. Örnek sonuçta konuşman analiz edilmez.',
+            message: [
+              canAnalyze
+                  ? 'Bu kayda özel onay vermedikçe ses cihazından çıkmaz.'
+                  : 'Ses cihazından çıkmaz; örnek sonuç konuşmanı analiz etmez.',
+              canRetain
+                  ? 'Sonucu açtığında kayıt cihazında saklanır.'
+                  : 'Saklama izni kapalı; önizlemedeki ses geçicidir.',
+            ].join(' '),
           ),
         ] else ...[
           AssessmentHeading(

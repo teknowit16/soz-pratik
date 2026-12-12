@@ -67,7 +67,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
       title: record.exerciseTitle ?? 'Başlangıç değerlendirmesi',
       step: record.exerciseTitle == null ? 4 : null,
       busy: _deleting,
-      children: [
+      sections: [
         AssessmentHeading(
           label: report.isExample ? 'ÖRNEK GERİ BİLDİRİM' : 'KONUŞMA PRATİĞİ',
           title: report.isExample ? 'Örnek sonuç' : 'Analiz sonucu',

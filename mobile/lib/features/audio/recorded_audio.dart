@@ -13,11 +13,18 @@ const _fileDurationLimit = Duration(seconds: 31);
 const maxRecordingBytes = sampleRate * 2 * 31 + 4096;
 
 final audioStoreProvider = Provider<AudioStore>((ref) {
-  return AudioStore(getApplicationSupportDirectory);
+  return AudioStore(
+    getApplicationSupportDirectory,
+    draftDirectory: getTemporaryDirectory,
+  );
 });
 
 final class RecordedAudio {
-  RecordedAudio({required this.fileName, required this.duration}) {
+  RecordedAudio({
+    required this.fileName,
+    required this.duration,
+    this.isDraft = false,
+  }) {
     if (!isValidName(fileName) ||
         duration <= Duration.zero ||
         duration > _fileDurationLimit) {
@@ -32,6 +39,7 @@ final class RecordedAudio {
 
   final String fileName;
   final Duration duration;
+  final bool isDraft;
 
   Map<String, Object> toJson() => {
     'fileName': fileName,
@@ -45,39 +53,52 @@ final class RecordedAudio {
 }
 
 class AudioStore {
-  const AudioStore(this._documentsDirectory);
+  const AudioStore(this._supportDirectory, {this.draftDirectory});
 
-  final Future<Directory> Function() _documentsDirectory;
+  final Future<Directory> Function() _supportDirectory;
+  final Future<Directory> Function()? draftDirectory;
 
   String newFileName() {
     final random = Random.secure();
     return '${List.generate(16, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()}.wav';
   }
 
-  Future<String> createPath(String fileName) async {
-    final file = await _file(fileName);
+  Future<String> createPath(String fileName, {bool draft = false}) async {
+    final file = await _file(fileName, draft: draft);
     await file.parent.create(recursive: true);
     return file.path;
   }
 
   Future<String> playbackPath(RecordedAudio audio) async =>
-      (await _existingFile(audio.fileName)).path;
+      (await _existingFile(audio.fileName, draft: audio.isDraft)).path;
 
-  Future<RecordedAudio> inspect(String fileName) async {
-    final bytes = await _boundedRead(fileName);
-    return RecordedAudio(fileName: fileName, duration: _wavDuration(bytes));
+  Future<RecordedAudio> inspect(String fileName, {bool draft = false}) async {
+    final bytes = await _boundedRead(fileName, draft: draft);
+    return RecordedAudio(
+      fileName: fileName,
+      duration: _wavDuration(bytes),
+      isDraft: draft,
+    );
   }
 
   Future<Uint8List> readForAnalysis(RecordedAudio audio) async {
-    final bytes = await _boundedRead(audio.fileName);
+    final bytes = await _boundedRead(audio.fileName, draft: audio.isDraft);
     if (_wavDuration(bytes) != audio.duration) {
       throw const FormatException('Ses kaydı değişmiş.');
     }
     return bytes;
   }
 
-  Future<void> delete(String fileName) async {
-    final file = await _file(fileName);
+  Future<RecordedAudio> retain(RecordedAudio audio) async {
+    if (!audio.isDraft) return audio;
+    final bytes = await readForAnalysis(audio);
+    final destination = File(await createPath(audio.fileName));
+    await destination.writeAsBytes(bytes, flush: true);
+    return RecordedAudio(fileName: audio.fileName, duration: audio.duration);
+  }
+
+  Future<void> delete(String fileName, {bool draft = false}) async {
+    final file = await _file(fileName, draft: draft);
     try {
       await file.delete();
     } on FileSystemException {
@@ -88,16 +109,24 @@ class AudioStore {
     }
   }
 
-  Future<File> _file(String fileName) async {
+  Future<File> _file(String fileName, {required bool draft}) async {
     if (!RecordedAudio.isValidName(fileName)) {
       throw const FormatException('Geçersiz kayıt adı.');
     }
-    final documents = await _documentsDirectory();
-    return File(path.join(documents.path, 'soz-recordings', fileName));
+    final directory = await (draft
+        ? draftDirectory ?? _supportDirectory
+        : _supportDirectory)();
+    return File(
+      path.join(
+        directory.path,
+        draft ? 'soz-drafts' : 'soz-recordings',
+        fileName,
+      ),
+    );
   }
 
-  Future<File> _existingFile(String fileName) async {
-    final file = await _file(fileName);
+  Future<File> _existingFile(String fileName, {required bool draft}) async {
+    final file = await _file(fileName, draft: draft);
     if (await FileSystemEntity.type(file.path, followLinks: false) !=
         FileSystemEntityType.file) {
       throw const FormatException('Ses kaydı bulunamadı.');
@@ -105,8 +134,8 @@ class AudioStore {
     return file;
   }
 
-  Future<Uint8List> _boundedRead(String fileName) async {
-    final file = await _existingFile(fileName);
+  Future<Uint8List> _boundedRead(String fileName, {required bool draft}) async {
+    final file = await _existingFile(fileName, draft: draft);
     final handle = await file.open();
     try {
       if (await handle.length() > maxRecordingBytes) {
