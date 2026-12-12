@@ -126,8 +126,9 @@ class _ExerciseSummary extends StatelessWidget {
                   ExerciseHeader(
                     title: 'Egzersiz özeti',
                     onClose: () {
-                      if (!saving)
+                      if (!saving) {
                         Navigator.of(context).pop(ExerciseExit.finished);
+                      }
                     },
                   ),
                   const SizedBox(height: 23),

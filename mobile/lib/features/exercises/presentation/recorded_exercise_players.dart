@@ -76,14 +76,18 @@ class _RecordedExercisePlayerState extends State<_RecordedExercisePlayer> {
   Future<void> _record() async {
     if (_isOpening) return;
     setState(() => _isOpening = true);
-    final completed = await Navigator.of(context).push<bool>(
+    var completed = false;
+    await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (recorderContext) => RecorderScreen(
           exerciseTitle: widget.exercise.title,
           onCompleted: () {
+            completed = true;
+            // Some recorders report completion with their result route on top.
+            // In that case, leave the result visible until the user returns.
             if (recorderContext.mounted &&
                 ModalRoute.isCurrentOf(recorderContext) == true) {
-              Navigator.of(recorderContext).pop(true);
+              Navigator.of(recorderContext).pop();
             }
           },
         ),
@@ -91,7 +95,7 @@ class _RecordedExercisePlayerState extends State<_RecordedExercisePlayer> {
     );
     if (!mounted) return;
     setState(() => _isOpening = false);
-    if (completed == true) widget.onCompleted();
+    if (completed) widget.onCompleted();
   }
 
   @override

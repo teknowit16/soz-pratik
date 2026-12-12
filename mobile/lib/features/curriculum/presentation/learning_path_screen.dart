@@ -57,7 +57,7 @@ class LearningPathScreen extends ConsumerWidget {
       contents = const Center(child: CircularProgressIndicator());
     }
 
-    return ColoredBox(
+    return Material(
       color: SozColors.paper,
       child: SafeArea(
         bottom: false,

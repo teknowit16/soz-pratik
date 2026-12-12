@@ -28,7 +28,13 @@ class _LessonDetailScreenState extends ConsumerState<LessonDetailScreen> {
     if (_playerOpen) return;
     setState(() => _playerOpen = true);
     final lesson = widget.lesson;
-    final next = sequence.nextAfter(lesson.id)?.lesson;
+    final candidate = sequence.nextAfter(lesson.id)?.lesson;
+    final completed =
+        ref.read(progressProvider).value?.completedLessonIds ?? {};
+    final afterCompletion = sequence.statuses({...completed, lesson.id});
+    final next = afterCompletion[candidate?.id] == LessonStatus.locked
+        ? null
+        : candidate;
     final outcome = await Navigator.of(context).push<ExerciseExit>(
       MaterialPageRoute(
         builder: (_) => ExercisePlayerScreen(
@@ -192,10 +198,12 @@ class _LessonDetailScreenState extends ConsumerState<LessonDetailScreen> {
                 child: isLoadError
                     ? OutlinedButton(
                         onPressed: () {
-                          if (curriculum.hasError)
+                          if (curriculum.hasError) {
                             ref.invalidate(curriculumProvider);
-                          if (progress.hasError)
+                          }
+                          if (progress.hasError) {
                             ref.invalidate(progressProvider);
+                          }
                         },
                         child: const Text('Yeniden dene'),
                       )

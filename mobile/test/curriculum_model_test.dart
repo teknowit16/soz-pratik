@@ -1,12 +1,20 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soz_pratik/features/curriculum/curriculum.dart';
 import 'package:soz_pratik/features/curriculum/data/curriculum_repository.dart';
+import 'package:soz_pratik/features/exercises/application/breathing_player_notifier.dart';
 import 'package:soz_pratik/features/exercises/domain/breathing_cycle.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final repository = CurriculumRepository(rootBundle);
+  const breathing = BreathingParameters(
+    inhaleSeconds: 4,
+    holdSeconds: 4,
+    exhaleSeconds: 4,
+    rounds: 3,
+  );
 
   test('asset provides the curriculum and each typed exercise', () async {
     final tracks = await repository.load();
@@ -86,14 +94,7 @@ void main() {
   );
 
   test('4–4–4 breathing follows three full consecutive rounds', () {
-    const cycle = BreathingCycle(
-      BreathingParameters(
-        inhaleSeconds: 4,
-        holdSeconds: 4,
-        exhaleSeconds: 4,
-        rounds: 3,
-      ),
-    );
+    const cycle = BreathingCycle(breathing);
 
     expect(cycle.duration, const Duration(seconds: 36));
     final start = cycle.frameAt(Duration.zero);
@@ -107,4 +108,40 @@ void main() {
     expect(cycle.frameAt(const Duration(seconds: 24)).round, 3);
     expect(cycle.frameAt(const Duration(milliseconds: 35999)).secondsLeft, 1);
   });
+
+  test(
+    'breathing Notifier freezes time and completes at the end of round 3',
+    () {
+      final container = ProviderContainer.test();
+      final session = breathingPlayerProvider((
+        parameters: breathing,
+        identity: Object(),
+      ));
+      final notifier = container.read(session.notifier);
+
+      notifier.advance(const Duration(seconds: 5));
+      notifier.pause();
+      notifier.advance(const Duration(minutes: 2));
+      var state = container.read(session);
+      expect(state.phase, BreathingPlayerPhase.paused);
+      expect(state.elapsed, const Duration(seconds: 5));
+      expect(state.frame.phase, BreathPhase.hold);
+
+      notifier.resume();
+      notifier.advance(const Duration(seconds: 19));
+      state = container.read(session);
+      expect(state.phase, BreathingPlayerPhase.playing);
+      expect(state.frame.round, 3);
+      expect(state.frame.phase, BreathPhase.inhale);
+
+      notifier.advance(const Duration(seconds: 15));
+      notifier.resume();
+      notifier.pause();
+      state = container.read(session);
+      expect(state.phase, BreathingPlayerPhase.completed);
+      expect(state.elapsed, const Duration(seconds: 36));
+      expect(state.frame.round, 3);
+      expect(state.frame.phase, BreathPhase.exhale);
+    },
+  );
 }

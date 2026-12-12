@@ -117,8 +117,9 @@ class _FakeProgressNotifier extends ProgressNotifier {
     required String title,
     required int minutes,
   }) async {
-    if (++_attempts == 1 && failFirstWrite)
+    if (++_attempts == 1 && failFirstWrite) {
       throw StateError('Test write failure');
+    }
     writes.add(
       PracticeEntry(
         lessonId: lessonId,
