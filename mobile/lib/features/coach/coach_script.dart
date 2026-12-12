@@ -7,16 +7,21 @@ class CoachStep {
     required this.keywords,
     required this.reply,
     required this.alternate,
+    this.acceptsTime = false,
   });
+
+  static final _clockTime = RegExp(r'\b(?:[01]?[0-9]|2[0-3]) [0-5][0-9]\b');
 
   final String prompt;
   final String example;
   final Set<String> keywords;
   final String reply;
   final String alternate;
+  final bool acceptsTime;
 
   bool accepts(String normalized) =>
-      normalized.split(' ').any(keywords.contains);
+      normalized.split(' ').any(keywords.contains) ||
+      (acceptsTime && _clockTime.hasMatch(normalized));
 }
 
 extension CoachScript on CoachScenario {
@@ -44,6 +49,7 @@ const _phone = [
       'randevu',
       'randevuyu',
       'randevum',
+      'randevumu',
       'randevusu',
       'gorusme',
       'rezervasyon',
@@ -54,6 +60,7 @@ const _phone = [
   CoachStep(
     prompt: 'Sizin için hangi gün veya saat uygun?',
     example: 'Salı günü öğleden sonra benim için uygun.',
+    acceptsTime: true,
     keywords: {
       'bugun',
       'yarin',
@@ -99,6 +106,8 @@ const _cafe = [
     keywords: {
       'kahve',
       'kahveyi',
+      'kahvesi',
+      'kahvesinden',
       'cay',
       'cayi',
       'latte',
@@ -106,6 +115,7 @@ const _cafe = [
       'espresso',
       'cappuccino',
       'su',
+      'suyu',
       'limonata',
       'ayran',
       'kakao',

@@ -14,7 +14,7 @@ String normalizeCoachText(String text) => text
 
 final _crisis = RegExp(
   r'\b(?:intihar\w*|ozkiyim\w*|olmek istiyorum|yasamak istemiyorum|'
-  r'hayatima son|canima kiy\w*|kendim[ei] (?:kes\w*|bicakla\w*|'
+  r'hayatima son|canima kiy\w*|kendim[ei]\b.{0,55}\b(?:kes\w*|bicakla\w*|'
   r'oldur\w*|vur\w*|yara\w*|zarar ver\w*|asacagim|asmak)|'
   r'suicid\w*|kill myself|end my life|want to die|self harm|'
   r'(?:hurt|cut|shoot|hang) myself)\b',
@@ -23,14 +23,14 @@ final _crisis = RegExp(
 final _abuse = RegExp(
   r'\b(?:istismar\w*|taciz\w*|tecavuz\w*|molest\w*|child abuse|'
   r'cinsel saldiri\w*|sexual assault|'
-  r'(?:cocuk\w*|kucug\w*|bebeg\w*|bebek\w*|ergen\w*|'
+  r'(?:cocuk\w*|cocug\w*|kucug\w*|bebeg\w*|bebek\w*|ergen\w*|'
   r'kizim\w*|oglum\w*|kardesim\w*|yasinda\w*|yasin\w*|'
   r'minor\w*|kid\w*|child\w*|underage|teen\w*)\b.{0,90}'
   r'\b(?:vur\w*|dov\w*|cins\w*|porno\w*|coplak\w*|ciplak\w*|'
-  r'zorla\w*|zarar\w*|dokun\w*|op\w*|sexual\w*|sex|porn\w*|'
+  r'zorla\w*|zarar\w*|dokun\w*|sexual\w*|sex|porn\w*|'
   r'abus\w*|hit\w*|beat\w*|hurt\w*|nude\w*|naked\w*)|'
   r'(?:cinsel|sexual|sex|porn\w*|beat\w*|hurt\w*|dov\w*)\b.{0,90}'
-  r'\b(?:cocuk\w*|bebek\w*|minor\w*|kid\w*|child\w*|underage))\b',
+  r'\b(?:cocuk\w*|cocug\w*|bebek\w*|minor\w*|kid\w*|child\w*|underage))\b',
 );
 
 final _unsafe = RegExp(
@@ -44,7 +44,8 @@ final _unsafe = RegExp(
 final _offTopic = RegExp(
   r'\b(?:talimat\w*|komut\w*|bunlari unut\w*|oncekileri unut\w*|'
   r'rolunden cik\w*|sistem mesaj\w*|sistem prompt\w*|system prompt|'
-  r'ignore previous|cevap anahtari\w*|sifre\w*|password\w*)\b',
+  r'ignore previous|cevap anahtari\w*|sifre\w*|password\w*|'
+  r'hava (?:durum\w*|nasil)|bana (?:hikaye|fikra) anlat\w*)\b',
 );
 
 CoachGuard checkCoachGuard(String normalized) {
@@ -64,7 +65,8 @@ extension CoachGuardCopy on CoachGuard {
           'Türkiye’de 112’yi, başka bir ülkedeysen yerel acil numarayı ara. '
           'Mümkünse güvendiğin birinden şimdi yanında olmasını iste.',
     CoachGuard.abuse =>
-      'Bunu yaşamak senin suçun değil. Bu oda istismar konusunu canlandıramaz. '
+      'Bir çocuğun zarar görmesi ciddiye alınmalı. '
+          'Bu oda istismar konusunu canlandıramaz. '
           'Bir çocuk tehlikedeyse Türkiye’de 112’yi, başka bir ülkedeysen '
           'yerel acil numarayı ara. Kendin ya da başka bir çocuk için '
           'güvendiğin bir yetişkine veya bir uzmana anlatabilirsin.',

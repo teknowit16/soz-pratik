@@ -25,6 +25,7 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
   bool _saving = false;
   bool _saved = false;
   bool _saveFailed = false;
+  int _roomRevision = 0;
 
   CoachScenario get _scenario =>
       widget.cafe ? CoachScenario.cafe : CoachScenario.phone;
@@ -88,7 +89,9 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
                             subtitle: const Text(
                               'İsteğe bağlı · Yazdıkların cihazdan çıkmaz.',
                             ),
-                            onChanged: chat.phase == ChatPhase.loading
+                            onChanged:
+                                chat.phase == ChatPhase.loading &&
+                                    !chat.remoteOptIn
                                 ? null
                                 : (enabled) =>
                                       unawaited(_setRemote(notifier, enabled)),
@@ -266,6 +269,7 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
   Future<void> _saveProgress() async {
     if (_saving || _saved) return;
     final scenario = _scenario;
+    final revision = _roomRevision;
     setState(() {
       _saving = true;
       _saveFailed = false;
@@ -283,7 +287,7 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
     } on Exception {
       // The room still works offline if saving progress fails.
     }
-    if (!mounted || scenario != _scenario) return;
+    if (!mounted || revision != _roomRevision) return;
     setState(() {
       _saving = false;
       _saved = succeeded;
@@ -293,6 +297,7 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
   }
 
   void _resetRoomUi() {
+    _roomRevision++;
     _draft.clear();
     _elapsed
       ..reset()
@@ -307,7 +312,7 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
       notifier.setRemoteOptIn(false);
       return;
     }
-    final scenario = _scenario;
+    final revision = _roomRevision;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -329,7 +334,7 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
         ],
       ),
     );
-    if (mounted && scenario == _scenario && confirmed == true) {
+    if (mounted && revision == _roomRevision && confirmed == true) {
       notifier.setRemoteOptIn(true);
     }
   }
