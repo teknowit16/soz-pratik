@@ -524,9 +524,9 @@ class _Typing extends StatelessWidget {
   const _Typing();
 
   @override
-  Widget build(BuildContext context) => const Semantics(
+  Widget build(BuildContext context) => Semantics(
     liveRegion: true,
-    child: Padding(
+    child: const Padding(
       padding: EdgeInsets.all(8),
       child: Wrap(
         spacing: 10,
