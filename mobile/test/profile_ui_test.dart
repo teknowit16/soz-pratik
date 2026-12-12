@@ -84,6 +84,7 @@ void main() {
 
     final analysis = find.byKey(const ValueKey('privacy-analysis'));
     await tester.ensureVisible(analysis);
+    await tester.pumpAndSettle();
     await tester.tap(analysis);
     await tester.pumpAndSettle();
     expect(container.read(speechAnalysisAllowedProvider), isFalse);
