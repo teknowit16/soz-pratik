@@ -135,11 +135,11 @@ void main() {
     'deadline includes a stalled response body and aborts the request',
     () async {
       final stream = StreamController<List<int>>();
-      var aborted = false;
+      final aborted = Completer<void>();
       final client = _Client((request) async {
         unawaited(
           (request as http.AbortableRequest).abortTrigger!.then((_) {
-            aborted = true;
+            aborted.complete();
             unawaited(stream.close());
           }),
         );
@@ -162,7 +162,7 @@ void main() {
           ),
         ),
       );
-      expect(aborted, isTrue);
+      await aborted.future.timeout(const Duration(seconds: 1));
       expect(client.closed, isTrue);
     },
   );

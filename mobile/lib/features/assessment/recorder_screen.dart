@@ -129,6 +129,23 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
       step: isBaseline ? 3 : null,
       busy: state.isBusy,
       sections: [
+        if (state.error case final error?) ...[
+          AssessmentNote(
+            icon: Icons.error_outline,
+            title: 'İşlem tamamlanamadı',
+            message: error,
+            isError: true,
+          ),
+          if (state.settingsRequired)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: _controller.openSettings,
+                child: const Text('Uygulama ayarlarını aç'),
+              ),
+            ),
+          const SizedBox(height: 16),
+        ],
         if (state.isBusy) ...[
           const AssessmentHeading(
             label: 'BİR AN BEKLE',
@@ -202,23 +219,6 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
                 : 'İzin yalnızca kayıt başlatırken istenir. Ses cihazında kalır; örnek sonuç konuşmanı analiz etmez.',
           ),
         ],
-        if (state.error case final error?) ...[
-          const SizedBox(height: 16),
-          AssessmentNote(
-            icon: Icons.error_outline,
-            title: 'İşlem tamamlanamadı',
-            message: error,
-            isError: true,
-          ),
-        ],
-        if (state.settingsRequired)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: _controller.openSettings,
-              child: const Text('Uygulama ayarlarını aç'),
-            ),
-          ),
       ],
       actions: [
         if (isRecording)

@@ -63,7 +63,7 @@ class SessionRepository {
   final Future<String?> Function(String) _read;
   final Future<void> Function(String, String) _write;
   final AudioStore _audioStore;
-  Future<void> _pending = Future<void>.value();
+  Future<void>? _pending;
 
   /// Newest saved results first; includes sessions without an audio sample.
   Future<List<SessionRecord>> list() => _serialize(_load);
@@ -113,7 +113,7 @@ class SessionRepository {
 
   // Serialize read/modify/write so simultaneous routes cannot lose a result.
   Future<T> _serialize<T>(Future<T> Function() action) {
-    final result = _pending.then((_) => action());
+    final result = _pending?.then((_) => action()) ?? Future.sync(action);
     _pending = result.then<void>((_) {}, onError: (Object _, StackTrace _) {});
     return result;
   }
