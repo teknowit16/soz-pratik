@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
-
-import '../../curriculum/domain/exercise_model.dart';
+import 'package:soz_pratik/features/curriculum/curriculum_catalog.dart';
 
 extension ExerciseTypePresentation on ExerciseType {
   IconData get icon => switch (this) {

@@ -1,4 +1,4 @@
-import '../../curriculum/domain/exercise_model.dart';
+import 'package:soz_pratik/features/curriculum/curriculum_catalog.dart';
 
 enum BreathPhase { inhale, hold, exhale }
 

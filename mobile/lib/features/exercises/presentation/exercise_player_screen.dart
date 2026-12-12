@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/curriculum/curriculum_catalog.dart';
 
-import '../../curriculum/domain/exercise_model.dart';
 import 'breathing_exercise_player.dart';
 import 'exercise_widgets.dart';
 import 'recorded_exercise_players.dart';

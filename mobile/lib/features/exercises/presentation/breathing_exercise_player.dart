@@ -4,8 +4,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/curriculum/curriculum_catalog.dart';
 
-import '../../curriculum/domain/exercise_model.dart';
 import '../application/breathing_player_notifier.dart';
 import '../domain/breathing_cycle.dart';
 import 'exercise_widgets.dart';

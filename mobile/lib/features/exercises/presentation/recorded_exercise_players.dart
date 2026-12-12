@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/features/assessment/assessment.dart';
+import 'package:soz_pratik/features/curriculum/curriculum_catalog.dart';
 
-import '../../curriculum/domain/exercise_model.dart';
 import 'breathing_exercise_player.dart' show ExerciseFooter;
 import 'exercise_widgets.dart';
 

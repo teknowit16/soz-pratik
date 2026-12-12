@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:soz_pratik/features/curriculum/curriculum_catalog.dart';
 
-import '../../curriculum/domain/exercise_model.dart';
 import '../domain/breathing_cycle.dart';
 
 typedef BreathingSessionKey = ({

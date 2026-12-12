@@ -1,10 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/curriculum/curriculum_catalog.dart';
 
-import '../../curriculum/application/curriculum_provider.dart';
-import '../../curriculum/domain/curriculum_models.dart';
-import '../../curriculum/domain/exercise_model.dart';
 import 'exercise_player_screen.dart';
 import 'exercise_widgets.dart';
 
