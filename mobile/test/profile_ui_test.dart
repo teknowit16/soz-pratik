@@ -62,18 +62,15 @@ void main() {
   testWidgets('profile validates name and can revoke just speech analysis', (
     tester,
   ) async {
-    final repository = _MemoryProfileRepository();
+    final repository = _MemoryProfileRepository(
+      ageGroup: AgeGroup.adult,
+      allowLocalAudio: true,
+      allowSpeechAnalysis: true,
+    );
     final container = await _pump(
       tester,
       repository,
       const Scaffold(body: ProfileSettingsScreen()),
-      setUp: (state) => state.completeOnboarding(
-        ageGroup: AgeGroup.adult,
-        goal: PracticeGoal.work,
-        acceptLocalProfile: true,
-        allowLocalAudio: true,
-        allowSpeechAnalysis: true,
-      ),
     );
 
     final save = find.text('Adı kaydet');
@@ -102,16 +99,11 @@ void main() {
   testWidgets('minor sees disabled controls and can use written practices', (
     tester,
   ) async {
-    final repository = _MemoryProfileRepository();
+    final repository = _MemoryProfileRepository(ageGroup: AgeGroup.minor);
     await _pump(
       tester,
       repository,
       const Scaffold(body: ProfileSettingsScreen()),
-      setUp: (state) => state.completeOnboarding(
-        ageGroup: AgeGroup.minor,
-        goal: PracticeGoal.daily,
-        acceptLocalProfile: true,
-      ),
     );
 
     expect(
@@ -128,9 +120,8 @@ void main() {
 Future<ProviderContainer> _pump(
   WidgetTester tester,
   ProfileRepository repository,
-  Widget home, {
-  Future<void> Function(ProfileState)? setUp,
-}) async {
+  Widget home,
+) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = const Size(390, 844);
   addTearDown(tester.view.resetDevicePixelRatio);
@@ -138,11 +129,6 @@ Future<ProviderContainer> _pump(
   final container = ProviderContainer.test(
     overrides: [profileRepositoryProvider.overrideWithValue(repository)],
   );
-  if (setUp != null) {
-    await tester.runAsync(
-      () => setUp(container.read(profileStateProvider.notifier)),
-    );
-  }
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
@@ -154,7 +140,30 @@ Future<ProviderContainer> _pump(
 }
 
 class _MemoryProfileRepository implements ProfileRepository {
-  UserModel user = UserModel(id: 'test-guest');
+  _MemoryProfileRepository({
+    AgeGroup? ageGroup,
+    bool allowLocalAudio = false,
+    bool allowSpeechAnalysis = false,
+  }) : user = UserModel(
+         id: 'test-guest',
+         ageGroup: ageGroup,
+         goal: ageGroup == null ? null : PracticeGoal.daily,
+         consent: PrivacyConsent([
+           if (ageGroup != null)
+             for (final (kind, accepted) in [
+               (ConsentKind.localProfile, true),
+               (ConsentKind.localAudio, allowLocalAudio),
+               (ConsentKind.speechAnalysis, allowSpeechAnalysis),
+             ])
+               ConsentDecision(
+                 kind: kind,
+                 accepted: accepted,
+                 recordedAt: DateTime.utc(2026),
+               ),
+         ]),
+       );
+
+  UserModel user;
 
   @override
   Future<UserModel> loadOrCreateGuest() async => user;

@@ -157,46 +157,64 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
       ),
     };
 
-    return ListView(
-      key: ValueKey(_step),
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StepIndicator(step: _step, count: _stepCount),
-        const SizedBox(height: 24),
-        Text(title, style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 10),
-        Text(description, style: const TextStyle(color: SozColors.muted)),
-        const SizedBox(height: 24),
-        switch (_step) {
-          0 => _ageChoices(),
-          1 => _goalChoices(),
-          _ => _privacyChoices(context),
-        },
-        if (_saveError case final error?) ...[
-          const SizedBox(height: 12),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              error,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
+        Expanded(
+          child: ListView(
+            key: ValueKey(_step),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
+            children: [
+              _StepIndicator(step: _step, count: _stepCount),
+              const SizedBox(height: 24),
+              Text(title, style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 10),
+              Text(description, style: const TextStyle(color: SozColors.muted)),
+              const SizedBox(height: 24),
+              switch (_step) {
+                0 => _ageChoices(),
+                1 => _goalChoices(),
+                _ => _privacyChoices(context),
+              },
+            ],
           ),
-        ],
-        const SizedBox(height: 24),
-        FilledButton(
-          key: const ValueKey('onboarding-continue'),
-          onPressed: !_canContinue || _saving ? null : _continue,
-          child: _saving
-              ? const SizedBox.square(
-                  dimension: 18,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    semanticsLabel: 'Kaydediliyor',
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_saveError case final error?) ...[
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    error,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
-                )
-              : Text(
-                  _step == _stepCount - 1 ? 'Misafir olarak başla' : 'Devam et',
                 ),
+                const SizedBox(height: 12),
+              ],
+              FilledButton(
+                key: const ValueKey('onboarding-continue'),
+                onPressed: !_canContinue || _saving ? null : _continue,
+                child: _saving
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          semanticsLabel: 'Kaydediliyor',
+                        ),
+                      )
+                    : Text(
+                        _step == _stepCount - 1
+                            ? 'Misafir olarak başla'
+                            : 'Devam et',
+                      ),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -257,12 +275,13 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
           label: const Text('KVKK ve gizlilik metnini oku'),
         ),
       ),
-      DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border.all(color: SozColors.line),
+      Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          color: Colors.white,
+          side: const BorderSide(color: SozColors.line),
         ),
+        clipBehavior: Clip.antiAlias,
         child: CheckboxListTile(
           key: const ValueKey('onboarding-local-profile-consent'),
           title: const Text(

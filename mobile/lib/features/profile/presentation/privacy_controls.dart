@@ -30,11 +30,11 @@ class PrivacyControls extends StatelessWidget {
         ),
         const SizedBox(height: 12),
       ],
-      Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
+      Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: SozColors.line),
+          side: const BorderSide(color: SozColors.line),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
