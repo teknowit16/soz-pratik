@@ -34,6 +34,7 @@ void main() {
       find.byType(TextField),
       'Merhaba, randevu almak için arıyorum.',
     );
+    await tester.pump();
     await tester.tap(find.byTooltip('Gönder'));
     await tester.pump();
     expect(find.text('Yanıt hazırlanıyor…'), findsOneWidget);
