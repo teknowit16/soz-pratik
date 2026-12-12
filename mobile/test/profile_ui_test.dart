@@ -116,6 +116,40 @@ void main() {
     expect(tester.widget<SwitchListTile>(analysis).onChanged, isNull);
     expect(tester.widget<SwitchListTile>(audio).onChanged, isNull);
   });
+
+  testWidgets('profile withdrawal asks before clearing profile', (
+    tester,
+  ) async {
+    final repository = _MemoryProfileRepository(ageGroup: AgeGroup.adult);
+    await _pump(
+      tester,
+      repository,
+      const Scaffold(body: ProfileSettingsScreen()),
+    );
+    final withdrawal = find.text('Profil onayını geri al');
+    await tester.scrollUntilVisible(withdrawal, 220);
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<SwitchListTile>(
+            find.byKey(const ValueKey('privacy-usage-logs')),
+          )
+          .onChanged,
+      isNull,
+    );
+    await tester.tap(withdrawal);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Mevcut ses kayıtların kalır'), findsOneWidget);
+    await tester.tap(find.text('Vazgeç'));
+    await tester.pumpAndSettle();
+    expect(repository.user.onboardingCompleted, isTrue);
+    await tester.tap(withdrawal);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Onayı geri al'));
+    await tester.pumpAndSettle();
+    expect(repository.user.onboardingCompleted, isFalse);
+    expect(repository.user.id, 'test-guest');
+  });
 }
 
 Future<ProviderContainer> _pump(

@@ -134,6 +134,37 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
     );
   }
 
+  Future<void> _confirmWithdrawal() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Profil onayı geri alınsın mı?'),
+        content: const Text(
+          'Adın, yaş grubun ve pratik hedefin silinir; ses saklama ve analiz '
+          'izinlerin kapanır. Hesapsız pratik yapmaya devam edebilirsin. '
+          'Mevcut ses kayıtların kalır; bunları Ses kayıtları bölümünden '
+          'ayrıca silebilirsin.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Vazgeç'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Onayı geri al'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await _save(
+      (state) => state.withdrawProfileConsent(),
+      success: 'Profil onayı geri alındı.',
+      failure: 'Profil onayı geri alınamadı. Yeniden deneyebilirsin.',
+    );
+  }
+
   Future<void> _save(
     Future<void> Function(ProfileState) update, {
     required String success,
@@ -231,6 +262,11 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
                 success: 'Konuşma analizi tercihin güncellendi.',
                 failure: 'Konuşma analizi tercihin güncellenemedi.',
               ),
+      ),
+      const SizedBox(height: 12),
+      OutlinedButton(
+        onPressed: _saving ? null : _confirmWithdrawal,
+        child: const Text('Profil onayını geri al'),
       ),
       if (_message case final message?) ...[
         const SizedBox(height: 12),

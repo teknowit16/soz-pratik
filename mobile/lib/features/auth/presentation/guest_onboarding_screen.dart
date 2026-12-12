@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 
+import 'onboarding_notifier.dart';
+
 class GuestOnboardingScreen extends ConsumerStatefulWidget {
   const GuestOnboardingScreen({super.key, required this.onDone});
 
@@ -14,38 +16,27 @@ class GuestOnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
-  static const _stepCount = 3;
-  int _step = 0;
-  AgeGroup? _ageGroup;
-  PracticeGoal? _goal;
-  bool _acceptLocalProfile = false;
-  bool _allowLocalAudio = false;
-  bool _allowSpeechAnalysis = false;
   bool _saving = false;
   String? _saveError;
 
-  bool get _canContinue => switch (_step) {
-    0 => _ageGroup != null,
-    1 => _goal != null,
-    _ => _acceptLocalProfile,
-  };
+  OnboardingNotifier get _notifier =>
+      ref.read(onboardingDraftProvider.notifier);
 
-  void _back() {
+  void _back(OnboardingStep step) {
     if (_saving) return;
-    if (_step == 0) {
+    if (step == OnboardingStep.age) {
       Navigator.of(context).maybePop();
     } else {
-      setState(() {
-        _step--;
-        _saveError = null;
-      });
+      _notifier.back();
+      if (_saveError != null) setState(() => _saveError = null);
     }
   }
 
   Future<void> _continue() async {
-    if (!_canContinue || _saving) return;
-    if (_step < _stepCount - 1) {
-      setState(() => _step++);
+    final draft = ref.read(onboardingDraftProvider);
+    if (!draft.canContinue || _saving) return;
+    if (draft.step != OnboardingStep.privacy) {
+      _notifier.advance();
       return;
     }
 
@@ -54,15 +45,7 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
       _saveError = null;
     });
     try {
-      await ref
-          .read(profileStateProvider.notifier)
-          .completeOnboarding(
-            ageGroup: _ageGroup!,
-            goal: _goal!,
-            acceptLocalProfile: _acceptLocalProfile,
-            allowLocalAudio: _allowLocalAudio,
-            allowSpeechAnalysis: _allowSpeechAnalysis,
-          );
+      await _notifier.save();
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -81,11 +64,14 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(profileStateProvider);
-    final canGoBack = _step > 0 || Navigator.of(context).canPop();
+    final draft = profile.hasValue ? ref.watch(onboardingDraftProvider) : null;
+    final step = draft?.step ?? OnboardingStep.age;
+    final canGoBack =
+        step != OnboardingStep.age || Navigator.of(context).canPop();
     return PopScope(
-      canPop: _step == 0 && !_saving,
+      canPop: step == OnboardingStep.age && !_saving,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _step > 0) _back();
+        if (!didPop && step != OnboardingStep.age) _back(step);
       },
       child: Scaffold(
         backgroundColor: SozColors.paper,
@@ -94,11 +80,15 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
           leading: canGoBack
               ? IconButton(
                   tooltip: 'Geri',
-                  onPressed: _saving ? null : _back,
+                  onPressed: _saving ? null : () => _back(step),
                   icon: const Icon(Icons.arrow_back_rounded),
                 )
               : null,
-          title: const Text('Misafir kurulumu'),
+          title: Text(
+            profile.asData?.value.onboardingCompleted ?? false
+                ? 'Başlangıç tercihleri'
+                : 'Misafir kurulumu',
+          ),
         ),
         body: SafeArea(
           top: false,
@@ -125,12 +115,8 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
                     ],
                   ),
                 ),
-                data: (user) => user.onboardingCompleted && !_saving
-                    ? FilledButton(
-                        onPressed: widget.onDone,
-                        child: const Text('Pratiğe dön'),
-                      )
-                    : _buildStep(context),
+                data: (user) =>
+                    _buildStep(context, draft!, user.onboardingCompleted),
               ),
             ),
           ),
@@ -139,18 +125,23 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
     );
   }
 
-  Widget _buildStep(BuildContext context) {
-    final (title, description) = switch (_step) {
-      0 => (
+  Widget _buildStep(
+    BuildContext context,
+    OnboardingDraft draft,
+    bool isEditing,
+  ) {
+    final step = draft.step;
+    final (title, description) = switch (step) {
+      OnboardingStep.age => (
         'Kendi hızında başla.',
         'Hesap açmana gerek yok. Sana uygun pratikleri göstermek için yalnızca '
             'yaş grubunu seç.',
       ),
-      1 => (
+      OnboardingStep.goal => (
         'Neyi prova etmek istersin?',
         'Günlük hayatından bir konuşma durumu seç. Bu seçim ilk pratiğine yön verir.',
       ),
-      _ => (
+      OnboardingStep.privacy => (
         'Verilerin, senin kararın.',
         'Misafir profili cihazında saklanır. Sesle ilgili tercihler birbirinden '
             'ayrıdır ve tamamen isteğe bağlıdır.',
@@ -162,19 +153,22 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
       children: [
         Expanded(
           child: ListView(
-            key: ValueKey(_step),
+            key: ValueKey(step),
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
             children: [
-              _StepIndicator(step: _step, count: _stepCount),
+              _StepIndicator(
+                step: step.index,
+                count: OnboardingStep.values.length,
+              ),
               const SizedBox(height: 24),
               Text(title, style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 10),
               Text(description, style: const TextStyle(color: SozColors.muted)),
               const SizedBox(height: 24),
-              switch (_step) {
-                0 => _ageChoices(),
-                1 => _goalChoices(),
-                _ => _privacyChoices(context),
+              switch (step) {
+                OnboardingStep.age => _ageChoices(draft),
+                OnboardingStep.goal => _goalChoices(draft),
+                OnboardingStep.privacy => _privacyChoices(context, draft),
               },
             ],
           ),
@@ -198,7 +192,7 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
               ],
               FilledButton(
                 key: const ValueKey('onboarding-continue'),
-                onPressed: !_canContinue || _saving ? null : _continue,
+                onPressed: !draft.canContinue || _saving ? null : _continue,
                 child: _saving
                     ? const SizedBox.square(
                         dimension: 18,
@@ -208,8 +202,10 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
                         ),
                       )
                     : Text(
-                        _step == _stepCount - 1
-                            ? 'Misafir olarak başla'
+                        step == OnboardingStep.privacy
+                            ? (isEditing
+                                  ? 'Tercihleri kaydet'
+                                  : 'Misafir olarak başla')
                             : 'Devam et',
                       ),
               ),
@@ -220,21 +216,15 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
     );
   }
 
-  Widget _ageChoices() => RadioGroup<AgeGroup>(
-    groupValue: _ageGroup,
-    onChanged: (value) => setState(() {
-      _ageGroup = value;
-      if (value != AgeGroup.adult) {
-        _allowLocalAudio = false;
-        _allowSpeechAnalysis = false;
-      }
-    }),
+  Widget _ageChoices(OnboardingDraft draft) => RadioGroup<AgeGroup>(
+    groupValue: draft.ageGroup,
+    onChanged: _notifier.selectAge,
     child: Column(
       children: [
         for (final age in AgeGroup.values)
           _Choice(
             value: age,
-            selected: _ageGroup == age,
+            selected: draft.ageGroup == age,
             title: age.label,
             description: age == AgeGroup.minor
                 ? 'Yaşına uygun yazılı pratikler'
@@ -244,15 +234,15 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
     ),
   );
 
-  Widget _goalChoices() => RadioGroup<PracticeGoal>(
-    groupValue: _goal,
-    onChanged: (value) => setState(() => _goal = value),
+  Widget _goalChoices(OnboardingDraft draft) => RadioGroup<PracticeGoal>(
+    groupValue: draft.goal,
+    onChanged: _notifier.selectGoal,
     child: Column(
       children: [
         for (final goal in PracticeGoal.values)
           _Choice(
             value: goal,
-            selected: _goal == goal,
+            selected: draft.goal == goal,
             title: goal.label,
             description: switch (goal) {
               PracticeGoal.phone => 'Aramak veya gelen çağrıyı yanıtlamak',
@@ -264,7 +254,7 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
     ),
   );
 
-  Widget _privacyChoices(BuildContext context) => Column(
+  Widget _privacyChoices(BuildContext context, OnboardingDraft draft) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Align(
@@ -291,10 +281,8 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
             'Kurulumu tamamlamak için gerekli. Ses izinlerini kapsamaz.',
           ),
           controlAffinity: ListTileControlAffinity.leading,
-          value: _acceptLocalProfile,
-          onChanged: _saving
-              ? null
-              : (value) => setState(() => _acceptLocalProfile = value ?? false),
+          value: draft.acceptLocalProfile,
+          onChanged: _saving ? null : _notifier.setProfileConsent,
         ),
       ),
       const SizedBox(height: 20),
@@ -304,15 +292,11 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
       ),
       const SizedBox(height: 8),
       PrivacyControls(
-        isAdult: _ageGroup == AgeGroup.adult,
-        localAudioAllowed: _allowLocalAudio,
-        speechAnalysisAllowed: _allowSpeechAnalysis,
-        onLocalAudioChanged: _saving
-            ? null
-            : (value) => setState(() => _allowLocalAudio = value),
-        onSpeechAnalysisChanged: _saving
-            ? null
-            : (value) => setState(() => _allowSpeechAnalysis = value),
+        isAdult: draft.ageGroup == AgeGroup.adult,
+        localAudioAllowed: draft.allowLocalAudio,
+        speechAnalysisAllowed: draft.allowSpeechAnalysis,
+        onLocalAudioChanged: _saving ? null : _notifier.setLocalAudio,
+        onSpeechAnalysisChanged: _saving ? null : _notifier.setSpeechAnalysis,
       ),
     ],
   );

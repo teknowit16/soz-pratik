@@ -43,39 +43,61 @@ final class ProfileState extends AsyncNotifier<UserModel> {
     required AgeGroup ageGroup,
     required PracticeGoal goal,
     required bool acceptLocalProfile,
-    bool allowLocalAudio = false,
-    bool allowSpeechAnalysis = false,
+    bool? allowLocalAudio,
+    bool? allowSpeechAnalysis,
   }) async {
     if (!acceptLocalProfile) {
       throw ArgumentError('Cihazdaki profil işlemesine onay gerekli.');
     }
 
     await _update((current) {
-      if (current.onboardingCompleted) return current;
+      final isAdult = ageGroup == AgeGroup.adult;
       final now = DateTime.now().toUtc();
+      final decisions = [
+        for (final (kind, accepted) in [
+          (ConsentKind.localProfile, true),
+          (
+            ConsentKind.localAudio,
+            isAdult && (allowLocalAudio ?? current.localAudioAllowed),
+          ),
+          (
+            ConsentKind.speechAnalysis,
+            isAdult && (allowSpeechAnalysis ?? current.speechAnalysisAllowed),
+          ),
+        ])
+          if (!current.onboardingCompleted ||
+              current.consent.allows(kind) != accepted)
+            ConsentDecision(kind: kind, accepted: accepted, recordedAt: now),
+      ];
+      if (decisions.isEmpty &&
+          current.ageGroup == ageGroup &&
+          current.goal == goal) {
+        return current;
+      }
       return current.copyWith(
         ageGroup: ageGroup,
         goal: goal,
-        consent: current.consent.record([
-          ConsentDecision(
-            kind: ConsentKind.localProfile,
-            accepted: true,
-            recordedAt: now,
-          ),
-          ConsentDecision(
-            kind: ConsentKind.localAudio,
-            accepted: ageGroup == AgeGroup.adult && allowLocalAudio,
-            recordedAt: now,
-          ),
-          ConsentDecision(
-            kind: ConsentKind.speechAnalysis,
-            accepted: ageGroup == AgeGroup.adult && allowSpeechAnalysis,
-            recordedAt: now,
-          ),
-        ]),
+        consent: current.consent.record(decisions),
       );
     });
   }
+
+  Future<void> withdrawProfileConsent() => _update((current) {
+    if (current.ageGroup == null &&
+        current.goal == null &&
+        current.displayName == null &&
+        !current.consent.allows(ConsentKind.localProfile)) {
+      return current;
+    }
+    final now = DateTime.now().toUtc();
+    return UserModel(
+      id: current.id,
+      consent: PrivacyConsent([
+        for (final kind in ConsentKind.values)
+          ConsentDecision(kind: kind, accepted: false, recordedAt: now),
+      ]),
+    );
+  });
 
   Future<void> updateName(String input) async {
     final validation = validateDisplayName(input);

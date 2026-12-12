@@ -18,6 +18,7 @@ void main() {
     expect(first.read(speechAnalysisAllowedProvider), isFalse);
     expect(first.read(adultProfileProvider), isFalse);
     final user = await first.read(profileStateProvider.future);
+    await first.pump();
     expect(user.id, matches(r'^guest-[a-f0-9]{32}$'));
     expect(first.read(guestSessionProvider).asData?.value, user.id);
     expect(user.onboardingCompleted, isFalse);
@@ -29,6 +30,86 @@ void main() {
     addTearDown(restarted.dispose);
     expect((await restarted.read(profileStateProvider.future)).id, user.id);
     expect(restarted.read(localAudioAllowedProvider), isFalse);
+  });
+
+  test(
+    'draft prefills preferences and discards unsaved edits on disposal',
+    () async {
+      final repository = _MemoryProfileRepository();
+      final container = ProviderContainer.test(
+        overrides: [profileRepositoryProvider.overrideWithValue(repository)],
+      );
+      final profile = container.read(profileStateProvider.notifier);
+      await profile.completeOnboarding(
+        ageGroup: AgeGroup.adult,
+        goal: PracticeGoal.work,
+        acceptLocalProfile: true,
+        allowLocalAudio: true,
+        allowSpeechAnalysis: true,
+      );
+
+      final subscription = container.listen(onboardingDraftProvider, (_, _) {});
+      final draft = container.read(onboardingDraftProvider.notifier);
+      expect(subscription.read().goal, PracticeGoal.work);
+      expect(subscription.read().allowLocalAudio, isTrue);
+      draft.selectAge(AgeGroup.minor);
+      draft.selectAge(AgeGroup.adult);
+      expect(subscription.read().allowLocalAudio, isTrue);
+      draft.selectGoal(PracticeGoal.phone);
+      draft.setSpeechAnalysis(false);
+      expect(repository.user.goal, PracticeGoal.work);
+      expect(repository.user.speechAnalysisAllowed, isTrue);
+      subscription.close();
+      await container.pump();
+
+      final reopened = container.listen(onboardingDraftProvider, (_, _) {});
+      addTearDown(reopened.close);
+      expect(reopened.read().goal, PracticeGoal.work);
+      expect(reopened.read().allowSpeechAnalysis, isTrue);
+      final reopenedDraft = container.read(onboardingDraftProvider.notifier);
+      reopenedDraft.advance();
+      reopenedDraft.selectGoal(PracticeGoal.phone);
+      reopenedDraft.advance();
+      await reopenedDraft.save();
+      expect(repository.user.goal, PracticeGoal.phone);
+      expect(repository.user.speechAnalysisAllowed, isTrue);
+      expect(repository.user.localAudioAllowed, isTrue);
+      expect(repository.user.consent.decisions, hasLength(3));
+    },
+  );
+
+  test('profile withdrawal clears optional data but keeps guest ID', () async {
+    final repository = _MemoryProfileRepository();
+    final container = ProviderContainer.test(
+      overrides: [profileRepositoryProvider.overrideWithValue(repository)],
+    );
+    final id = await container.read(authRepositoryProvider).signInAnonymously();
+    final state = container.read(profileStateProvider.notifier);
+    await state.completeOnboarding(
+      ageGroup: AgeGroup.adult,
+      goal: PracticeGoal.work,
+      acceptLocalProfile: true,
+      allowLocalAudio: true,
+      allowSpeechAnalysis: true,
+    );
+    await state.updateName('Deniz');
+    await state.withdrawProfileConsent();
+    expect(
+      await container.read(authRepositoryProvider).signInAnonymously(),
+      id,
+    );
+    expect(repository.user.id, id);
+    expect(repository.user.displayName, isNull);
+    expect(repository.user.ageGroup, isNull);
+    expect(repository.user.goal, isNull);
+    expect(repository.user.onboardingCompleted, isFalse);
+    expect(container.read(adultProfileProvider), isFalse);
+    expect(container.read(localAudioAllowedProvider), isFalse);
+    expect(container.read(speechAnalysisAllowedProvider), isFalse);
+    expect(
+      repository.user.consent.decisions.map((decision) => decision.accepted),
+      everyElement(isFalse),
+    );
   });
 
   test(

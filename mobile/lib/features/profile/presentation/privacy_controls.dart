@@ -68,6 +68,16 @@ class PrivacyControls extends StatelessWidget {
               value: false,
               onChanged: null,
             ),
+            const Divider(height: 1, color: SozColors.line),
+            const SwitchListTile(
+              key: ValueKey('privacy-usage-logs'),
+              title: Text('Kullanım günlükleri'),
+              subtitle: Text(
+                'Bu sürüm kullanım günlüğü veya analitik toplamaz.',
+              ),
+              value: false,
+              onChanged: null,
+            ),
           ],
         ),
       ),
@@ -146,9 +156,11 @@ class _PrivacyNoticeContents extends StatelessWidget {
       const _PolicySection(
         title: 'Kararlarını değiştirme',
         description:
-            'İsteğe bağlı izinleri Ayarlar’dan değiştirebilirsin. İzin '
-            'kararlarının ne zaman değiştiği yalnızca cihazında kaydedilir; '
-            'bunlar üçüncü taraf analiz servislerine gönderilmez.',
+            'İzinleri ve profil onayını Ayarlar’dan geri alabilirsin. '
+            'Profil onayını geri aldığında adın, yaş grubun ve hedefin silinir; '
+            'mevcut ses kayıtlarını Ses kayıtları bölümünden ayrıca silebilirsin. '
+            'İzin kararları yalnızca cihazında kaydedilir. Bu sürüm kullanım '
+            'günlüğü veya analitik toplamaz.',
       ),
       const SizedBox(height: 8),
       FilledButton(
