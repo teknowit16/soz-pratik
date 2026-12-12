@@ -1,0 +1,164 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/auth/auth.dart';
+import 'package:soz_pratik/features/profile/profile.dart';
+
+void main() {
+  testWidgets('guest can finish without optional permissions', (tester) async {
+    final repository = _MemoryProfileRepository();
+    var finished = false;
+    await _pump(
+      tester,
+      repository,
+      GuestOnboardingScreen(onDone: () => finished = true),
+    );
+
+    expect(find.byType(TextFormField), findsNothing);
+    final continueButton = find.byKey(const ValueKey('onboarding-continue'));
+    expect(tester.widget<FilledButton>(continueButton).onPressed, isNull);
+    await tester.tap(find.text('18 yaş ve üzeri'));
+    await tester.pumpAndSettle();
+    await tester.tap(continueButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Günlük sohbet'));
+    await tester.pumpAndSettle();
+    await tester.tap(continueButton);
+    await tester.pumpAndSettle();
+    expect(find.text('Verilerin, senin kararın.'), findsOneWidget);
+
+    final policy = find.text('KVKK ve gizlilik metnini oku');
+    await tester.tap(policy);
+    await tester.pumpAndSettle();
+    expect(find.text('KVKK ve gizlilik'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Kapat'),
+      180,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Kapat'));
+    await tester.pumpAndSettle();
+
+    final analysis = find.byKey(const ValueKey('privacy-analysis'));
+    final localAudio = find.byKey(const ValueKey('privacy-local-audio'));
+    expect(tester.widget<SwitchListTile>(analysis).value, isFalse);
+    expect(tester.widget<SwitchListTile>(localAudio).value, isFalse);
+    expect(tester.widget<FilledButton>(continueButton).onPressed, isNull);
+
+    await tester.tap(
+      find.byKey(const ValueKey('onboarding-local-profile-consent')),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(continueButton);
+    await tester.tap(continueButton);
+    await tester.pumpAndSettle();
+    expect(finished, isTrue);
+    expect(repository.user.onboardingCompleted, isTrue);
+    expect(repository.user.speechAnalysisAllowed, isFalse);
+    expect(repository.user.localAudioAllowed, isFalse);
+  });
+
+  testWidgets('profile validates name and can revoke just speech analysis', (
+    tester,
+  ) async {
+    final repository = _MemoryProfileRepository();
+    final container = await _pump(
+      tester,
+      repository,
+      const Scaffold(body: ProfileSettingsScreen()),
+      setUp: (state) => state.completeOnboarding(
+        ageGroup: AgeGroup.adult,
+        goal: PracticeGoal.work,
+        acceptLocalProfile: true,
+        allowLocalAudio: true,
+        allowSpeechAnalysis: true,
+      ),
+    );
+
+    final save = find.text('Adı kaydet');
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(find.text('Bir ad ya da takma ad yaz.'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('profile-name')), 'Ada');
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(repository.user.displayName, 'Ada');
+
+    final analysis = find.byKey(const ValueKey('privacy-analysis'));
+    await tester.ensureVisible(analysis);
+    await tester.tap(analysis);
+    await tester.pumpAndSettle();
+    expect(container.read(speechAnalysisAllowedProvider), isFalse);
+    expect(container.read(localAudioAllowedProvider), isTrue);
+    expect(
+      tester
+          .widget<SwitchListTile>(find.byKey(const ValueKey('privacy-cloud')))
+          .onChanged,
+      isNull,
+    );
+  });
+
+  testWidgets('minor sees disabled controls and can use written practices', (
+    tester,
+  ) async {
+    final repository = _MemoryProfileRepository();
+    await _pump(
+      tester,
+      repository,
+      const Scaffold(body: ProfileSettingsScreen()),
+      setUp: (state) => state.completeOnboarding(
+        ageGroup: AgeGroup.minor,
+        goal: PracticeGoal.daily,
+        acceptLocalProfile: true,
+      ),
+    );
+
+    expect(
+      find.textContaining('Yazılı provaları kullanabilirsin.'),
+      findsOneWidget,
+    );
+    final analysis = find.byKey(const ValueKey('privacy-analysis'));
+    final audio = find.byKey(const ValueKey('privacy-local-audio'));
+    expect(tester.widget<SwitchListTile>(analysis).onChanged, isNull);
+    expect(tester.widget<SwitchListTile>(audio).onChanged, isNull);
+  });
+}
+
+Future<ProviderContainer> _pump(
+  WidgetTester tester,
+  ProfileRepository repository,
+  Widget home, {
+  Future<void> Function(ProfileState)? setUp,
+}) async {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(390, 844);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  addTearDown(tester.view.resetPhysicalSize);
+  final container = ProviderContainer.test(
+    overrides: [profileRepositoryProvider.overrideWithValue(repository)],
+  );
+  if (setUp != null) {
+    await tester.runAsync(
+      () => setUp(container.read(profileStateProvider.notifier)),
+    );
+  }
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(theme: sozTheme(), home: home),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}
+
+class _MemoryProfileRepository implements ProfileRepository {
+  UserModel user = UserModel(id: 'test-guest');
+
+  @override
+  Future<UserModel> loadOrCreateGuest() async => user;
+
+  @override
+  Future<void> save(UserModel user) async => this.user = user;
+}
