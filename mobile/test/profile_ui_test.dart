@@ -59,6 +59,36 @@ void main() {
     expect(repository.user.localAudioAllowed, isFalse);
   });
 
+  testWidgets('completed onboarding opens for editing with saved permissions', (
+    tester,
+  ) async {
+    final repository = _MemoryProfileRepository(
+      ageGroup: AgeGroup.adult,
+      allowLocalAudio: true,
+    );
+    var saved = false;
+    await _pump(
+      tester,
+      repository,
+      GuestOnboardingScreen(onDone: () => saved = true),
+    );
+    expect(find.text('Başlangıç tercihleri'), findsOneWidget);
+    final next = find.byKey(const ValueKey('onboarding-continue'));
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Telefon görüşmesi'));
+    await tester.pumpAndSettle();
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(find.text('Tercihleri kaydet'), findsOneWidget);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(saved, isTrue);
+    expect(repository.user.goal, PracticeGoal.phone);
+    expect(repository.user.localAudioAllowed, isTrue);
+    expect(repository.user.speechAnalysisAllowed, isFalse);
+  });
+
   testWidgets('profile validates name and can revoke just speech analysis', (
     tester,
   ) async {
@@ -127,7 +157,11 @@ void main() {
       const Scaffold(body: ProfileSettingsScreen()),
     );
     final withdrawal = find.text('Profil onayını geri al');
-    await tester.scrollUntilVisible(withdrawal, 220);
+    await tester.scrollUntilVisible(
+      withdrawal,
+      220,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     expect(
       tester

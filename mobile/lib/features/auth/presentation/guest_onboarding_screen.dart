@@ -287,7 +287,7 @@ class _GuestOnboardingScreenState extends ConsumerState<GuestOnboardingScreen> {
       ),
       const SizedBox(height: 20),
       Text(
-        'İsteğe bağlı ses izinleri',
+        'İsteğe bağlı izinler',
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 8),
