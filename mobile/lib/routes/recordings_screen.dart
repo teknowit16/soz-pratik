@@ -10,9 +10,16 @@ final _recordingsProvider = FutureProvider.autoDispose<List<SessionRecord>>(
 class RecordingsScreen extends ConsumerWidget {
   const RecordingsScreen({super.key});
 
-  Future<void> _record(BuildContext context, WidgetRef ref) async {
-    await Navigator.of(context)
-        .push<void>(MaterialPageRoute(builder: (_) => const RecorderScreen()));
+  Future<void> _record(
+    BuildContext context,
+    WidgetRef ref, {
+    String? exerciseTitle,
+  }) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => RecorderScreen(exerciseTitle: exerciseTitle),
+      ),
+    );
     if (context.mounted) ref.invalidate(_recordingsProvider);
   }
 
@@ -69,7 +76,11 @@ class RecordingsScreen extends ConsumerWidget {
                         );
                     if (!context.mounted) return;
                     if (result == AssessmentResultAction.repeat) {
-                      await _record(context, ref);
+                      await _record(
+                        context,
+                        ref,
+                        exerciseTitle: item.exerciseTitle,
+                      );
                     } else {
                       ref.invalidate(_recordingsProvider);
                     }

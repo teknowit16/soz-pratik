@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.sozpratik.soz_pratik"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android 14 compiles against API 37.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
