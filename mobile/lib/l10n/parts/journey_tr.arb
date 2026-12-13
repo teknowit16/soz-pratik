@@ -1,0 +1,220 @@
+{
+  "journeyMapLabel": "Galaksi haritası",
+  "@journeyMapLabel": {"description": "Accessibility label for the scrollable planet map on the journey tab."},
+  "journeyLoading": "Galaksi haritan hazırlanıyor…",
+  "@journeyLoading": {"description": "Shown while the journey content and progress load."},
+  "journeyErrorTitle": "Harita yüklenemedi",
+  "@journeyErrorTitle": {"description": "Headline when the journey map cannot be loaded."},
+  "journeyErrorBody": "Yolculuk içeriği okunurken bir sorun oldu. Yeniden denemek çoğu zaman işe yarar.",
+  "@journeyErrorBody": {"description": "Body text when the journey map cannot be loaded."},
+  "journeyEmptyTitle": "Henüz gezegen yok",
+  "@journeyEmptyTitle": {"description": "Headline when the curriculum contains no levels."},
+  "journeyEmptyBody": "Yolculuk içeriği şu an boş görünüyor. Uygulamayı güncelleyip yeniden dene.",
+  "@journeyEmptyBody": {"description": "Body text when the curriculum contains no levels."},
+
+  "journeyGalaxyPlanets": "{count} gezegen",
+  "@journeyGalaxyPlanets": {
+    "description": "Number of planets (levels) in a galaxy, shown on the galaxy banner.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "journeyGalaxyProgress": "{done}/{total}",
+  "@journeyGalaxyProgress": {
+    "description": "Compact completed/total planets inside the galaxy progress ring.",
+    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "journeyGalaxyProgressSemantics": "{total} gezegenden {done} tanesi tamamlandı",
+  "@journeyGalaxyProgressSemantics": {
+    "description": "Screen-reader text for the galaxy progress ring.",
+    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "journeyGalaxyGoal": "Hedef",
+  "@journeyGalaxyGoal": {"description": "Label before the learning goal on a galaxy banner."},
+  "journeyGalaxyLocked": "Seviye {number} tamamlanınca açılır",
+  "@journeyGalaxyLocked": {
+    "description": "Shown on a locked galaxy banner; number is the level that unlocks it.",
+    "placeholders": {"number": {"type": "int"}}
+  },
+  "journeyGalaxyCompleted": "Galaksi tamamlandı",
+  "@journeyGalaxyCompleted": {"description": "Badge on a galaxy banner once all its levels are completed."},
+
+  "journeyBubbleStart": "Başla",
+  "@journeyBubbleStart": {"description": "Speech bubble above the planet the learner should start next."},
+  "journeyBubbleContinue": "Devam",
+  "@journeyBubbleContinue": {"description": "Speech bubble above a planet the learner has started but not finished."},
+  "journeyMarkerHere": "Buradasın",
+  "@journeyMarkerHere": {"description": "Tooltip/accessibility text for the rocket marker on the current planet."},
+  "journeyLevelSemantics": "Seviye {number}, {title}, {status}",
+  "@journeyLevelSemantics": {
+    "description": "Screen-reader label for a planet on the map, e.g. 'Level 3, Relaxed body, completed, 2 of 3 stars'.",
+    "placeholders": {
+      "number": {"type": "int"},
+      "title": {"type": "String"},
+      "status": {"type": "String"}
+    }
+  },
+  "journeyStatusLocked": "kilitli",
+  "@journeyStatusLocked": {"description": "Level status for screen readers: not yet unlocked."},
+  "journeyStatusAvailable": "başlamaya hazır",
+  "@journeyStatusAvailable": {"description": "Level status for screen readers: unlocked and not started."},
+  "journeyStatusInProgress": "devam ediyor, {total} egzersizden {done} tanesi tamamlandı",
+  "@journeyStatusInProgress": {
+    "description": "Level status for screen readers: started but not finished.",
+    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "journeyStatusCompleted": "tamamlandı, {max} yıldızdan {stars} tanesi kazanıldı",
+  "@journeyStatusCompleted": {
+    "description": "Level status for screen readers: finished, with stars earned out of the maximum.",
+    "placeholders": {"stars": {"type": "int"}, "max": {"type": "int"}}
+  },
+  "journeyJumpToCurrent": "Kaldığın yere git",
+  "@journeyJumpToCurrent": {"description": "Floating button that scrolls the map back to the current planet."},
+  "journeyFinishPending": "Son durak: tüm gezegenleri tamamla",
+  "@journeyFinishPending": {"description": "Finish-line marker at the end of the map before the journey is complete."},
+  "journeyFinishDone": "Yolculuğu tamamladın!",
+  "@journeyFinishDone": {"description": "Finish-line marker at the end of the map once every level is completed."},
+
+  "journeyHeaderStreak": "{count} günlük seri",
+  "@journeyHeaderStreak": {
+    "description": "Consecutive practice days, used as tooltip and screen-reader text for the flame.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "journeyHeaderStreakLabel": "Seri",
+  "@journeyHeaderStreakLabel": {"description": "Short caption under the streak count on wide screens."},
+  "journeyHeaderXp": "{count} XP",
+  "@journeyHeaderXp": {
+    "description": "Total experience points in the journey header.",
+    "placeholders": {"count": {"type": "int", "format": "decimalPattern"}}
+  },
+  "journeyHeaderXpSemantics": "Toplam {count} XP",
+  "@journeyHeaderXpSemantics": {
+    "description": "Screen-reader text for total experience points.",
+    "placeholders": {"count": {"type": "int", "format": "decimalPattern"}}
+  },
+  "journeyHeaderXpLabel": "Toplam",
+  "@journeyHeaderXpLabel": {"description": "Short caption under the XP total on wide screens."},
+  "journeyHeaderWeek": "{minutes}/{target} dk",
+  "@journeyHeaderWeek": {
+    "description": "Minutes practised this week out of the weekly goal, next to the goal ring.",
+    "placeholders": {"minutes": {"type": "int"}, "target": {"type": "int"}}
+  },
+  "journeyHeaderWeekSemantics": "Haftalık hedef: {target} dakikanın {minutes} dakikası tamamlandı",
+  "@journeyHeaderWeekSemantics": {
+    "description": "Screen-reader text for the weekly goal ring.",
+    "placeholders": {"minutes": {"type": "int"}, "target": {"type": "int"}}
+  },
+  "journeyHeaderWeekLabel": "Bu hafta",
+  "@journeyHeaderWeekLabel": {"description": "Short caption under the weekly minutes on wide screens."},
+
+  "journeySheetExercises": "Egzersizler",
+  "@journeySheetExercises": {"description": "Section title above the exercise list in the level sheet."},
+  "journeySheetProgress": "{done}/{total} tamamlandı",
+  "@journeySheetProgress": {
+    "description": "Exercises completed in this level, next to the exercise list title.",
+    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "journeySheetStartLevel": "Seviyeye başla",
+  "@journeySheetStartLevel": {"description": "Primary button in the level sheet when no exercise has been done yet."},
+  "journeySheetStartNext": "Sıradaki egzersize başla",
+  "@journeySheetStartNext": {"description": "Primary button in the level sheet when some exercises are done."},
+  "journeySheetReplay": "Seviyeyi yeniden oyna",
+  "@journeySheetReplay": {"description": "Primary button in the level sheet for a completed level."},
+  "journeySheetNextUp": "Sıradaki: {title}",
+  "@journeySheetNextUp": {
+    "description": "Names the exercise the primary button will open.",
+    "placeholders": {"title": {"type": "String"}}
+  },
+  "journeySheetReplayHint": "Seviyeyi baştan sona her tekrarlayışın bir yıldız daha kazandırır (en fazla {max}).",
+  "@journeySheetReplayHint": {
+    "description": "Explains how replays earn stars, shown for completed levels below the maximum.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "journeySheetAllStars": "Tüm yıldızları topladın. Tekrar etmek becerilerini taze tutar.",
+  "@journeySheetAllStars": {"description": "Shown in the level sheet once a level has the maximum stars."},
+  "journeySheetDoneCount": "{count} kez",
+  "@journeySheetDoneCount": {
+    "description": "How many times an exercise has been completed, under its check mark.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "journeySheetLockedTitle": "Bu gezegen henüz kilitli",
+  "@journeySheetLockedTitle": {"description": "Level sheet headline for a locked level."},
+  "journeySheetLockedBody": "Seviye {number} tamamlanınca burası açılır. Seviyeler sırayla açılır, böylece her beceri bir öncekinin üzerine kurulur.",
+  "@journeySheetLockedBody": {
+    "description": "Explains why a level is locked; number is the level to finish first.",
+    "placeholders": {"number": {"type": "int"}}
+  },
+  "journeyExerciseSemantics": "{title}, {kind}, {minutes} dakika, {xp} XP, {status}",
+  "@journeyExerciseSemantics": {
+    "description": "Screen-reader label for an exercise row in the level sheet.",
+    "placeholders": {
+      "title": {"type": "String"},
+      "kind": {"type": "String"},
+      "minutes": {"type": "int"},
+      "xp": {"type": "int"},
+      "status": {"type": "String"}
+    }
+  },
+  "journeyExerciseDone": "{count} kez tamamlandı",
+  "@journeyExerciseDone": {
+    "description": "Exercise status for screen readers: completed this many times.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "journeyExerciseTodo": "henüz yapılmadı",
+  "@journeyExerciseTodo": {"description": "Exercise status for screen readers: not completed yet."},
+
+  "journeyKindLearn": "Bilgi",
+  "@journeyKindLearn": {"description": "Exercise type: short information cards with a quiz."},
+  "journeyKindSelfRating": "Öz değerlendirme",
+  "@journeyKindSelfRating": {"description": "Exercise type: 0–8 stuttering severity self-rating."},
+  "journeyKindBreathing": "Nefes",
+  "@journeyKindBreathing": {"description": "Exercise type: paced breathing."},
+  "journeyKindGuided": "Rehberli çalışma",
+  "@journeyKindGuided": {"description": "Exercise type: timed, narrated steps such as relaxation."},
+  "journeyKindOnset": "Ses başlangıcı",
+  "@journeyKindOnset": {"description": "Exercise type: easy onset and light contact with microphone feedback."},
+  "journeyKindPacing": "Tempo",
+  "@journeyKindPacing": {"description": "Exercise type: syllable-paced speech."},
+  "journeyKindPhrasing": "Duraklama",
+  "@journeyKindPhrasing": {"description": "Exercise type: reading with planned pauses."},
+  "journeyKindReading": "Sesli okuma",
+  "@journeyKindReading": {"description": "Exercise type: reading aloud with optional recording."},
+  "journeyKindPicture": "Resim anlatma",
+  "@journeyKindPicture": {"description": "Exercise type: describing a picture aloud."},
+  "journeyKindVideo": "Video model",
+  "@journeyKindVideo": {"description": "Exercise type: animated technique demonstration to watch and try."},
+  "journeyKindTechnique": "Teknik",
+  "@journeyKindTechnique": {"description": "Exercise type: step-by-step speech technique practice."},
+  "journeyKindLadder": "Korku merdiveni",
+  "@journeyKindLadder": {"description": "Exercise type: desensitisation ladder rated 0–100."},
+  "journeyKindThoughtRecord": "Düşünce kaydı",
+  "@journeyKindThoughtRecord": {"description": "Exercise type: CBT thought record."},
+  "journeyKindRoleplay": "Rol oyunu",
+  "@journeyKindRoleplay": {"description": "Exercise type: conversation rehearsal with the AI coach."},
+
+  "journeyCelebrateComplete": "Gezegen tamamlandı!",
+  "@journeyCelebrateComplete": {"description": "Celebration headline when a level is completed for the first time."},
+  "journeyCelebrateNewStar": "Yeni bir yıldız kazandın!",
+  "@journeyCelebrateNewStar": {"description": "Celebration headline when a replay earns another star."},
+  "journeyCelebrateAllStars": "Üç yıldızın hepsi senin!",
+  "@journeyCelebrateAllStars": {"description": "Celebration headline when a level reaches the maximum stars."},
+  "journeyCelebrateXp": "+{count} XP",
+  "@journeyCelebrateXp": {
+    "description": "Experience points gained by the run that finished the level.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "journeyCelebrateStars": "{max} yıldızdan {stars} tanesi",
+  "@journeyCelebrateStars": {
+    "description": "Screen-reader text for the stars shown in the celebration.",
+    "placeholders": {"stars": {"type": "int"}, "max": {"type": "int"}}
+  },
+  "journeyCelebrateUnlockedPlanet": "Yeni gezegen açıldı",
+  "@journeyCelebrateUnlockedPlanet": {"description": "Caption above the next level that the completion unlocked."},
+  "journeyCelebrateUnlockedGalaxy": "Yeni galaksi açıldı: {title}",
+  "@journeyCelebrateUnlockedGalaxy": {
+    "description": "Caption when the completion opened the next galaxy.",
+    "placeholders": {"title": {"type": "String"}}
+  },
+  "journeyCelebrateJourneyDone": "Yolculuğun tamamını bitirdin! Becerilerini taze tutmak için istediğin gezegene geri dönebilirsin.",
+  "@journeyCelebrateJourneyDone": {"description": "Celebration text after the final level of the journey."},
+  "journeyCelebrateFlyNext": "Sıradaki gezegene uç",
+  "@journeyCelebrateFlyNext": {"description": "Celebration button that closes it and scrolls to the unlocked planet."}
+}
