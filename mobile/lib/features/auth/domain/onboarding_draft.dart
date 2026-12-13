@@ -57,8 +57,7 @@ final class OnboardingDraft {
       ageGroup != null &&
       goal != null &&
       acceptLocalProfile &&
-      (weeklyTarget == null ||
-          PracticeProgress.targets.contains(weeklyTarget));
+      (weeklyTarget == null || PracticeProgress.targets.contains(weeklyTarget));
 
   /// Moves forward when the current step is satisfied; unchanged otherwise.
   OnboardingDraft advance() => !canContinue || isLastStep

@@ -73,7 +73,11 @@ class OnboardingIllustration extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: Icon(icon, color: Colors.white, size: planet * 0.42),
+                      child: Icon(
+                        icon,
+                        color: Colors.white,
+                        size: planet * 0.42,
+                      ),
                     ),
                   ),
                   Positioned(
@@ -149,7 +153,5 @@ class _OrbitPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_OrbitPainter old) =>
-      old.progress != progress ||
-      old.palette != palette ||
-      old.orbit != orbit;
+      old.progress != progress || old.palette != palette || old.orbit != orbit;
 }
