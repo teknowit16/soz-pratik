@@ -6,6 +6,7 @@ import 'package:soz_pratik/features/coach/application/coach_data_eraser.dart';
 import 'package:soz_pratik/features/coach/application/coach_code_controller.dart';
 import 'package:soz_pratik/features/coach/application/coach_insight_controller.dart';
 import 'package:soz_pratik/features/coach/application/coach_providers.dart';
+import 'package:soz_pratik/features/intake/application/intake_controller.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
@@ -33,7 +34,8 @@ final localDataEraserProvider = Provider<LocalDataEraser>((ref) {
         ..invalidate(appLanguageProvider)
         ..invalidate(coachConsentProvider)
         ..invalidate(coachInsightsProvider)
-        ..invalidate(coachCodeProvider);
+        ..invalidate(coachCodeProvider)
+        ..invalidate(intakeSnapshotProvider);
     },
   );
 });

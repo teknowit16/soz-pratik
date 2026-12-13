@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
+import 'package:soz_pratik/features/intake/application/intake_launch.dart';
+import 'package:soz_pratik/features/intake/presentation/intake_screen.dart';
 import 'package:soz_pratik/features/coach/coach.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/practice/practice.dart';
@@ -29,6 +31,21 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> {
   ShellTab _tab = ShellTab.journey;
   final _visited = <ShellTab>{ShellTab.journey};
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (!ref.read(intakeLaunchPendingProvider)) return;
+      ref.read(intakeLaunchPendingProvider.notifier).consume();
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const IntakeScreen(initialView: IntakeView.flow),
+        ),
+      );
+    });
+  }
 
   void _select(ShellTab tab) => setState(() {
     _tab = tab;

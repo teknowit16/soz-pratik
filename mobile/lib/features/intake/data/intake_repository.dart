@@ -154,8 +154,5 @@ List<IntakeResult>? _results(Object? json) {
   if (json is! Map || json['version'] != 1) return const [];
   final items = json['items'];
   if (items is! List) return const [];
-  return [
-    for (final item in items)
-      if (IntakeResult.tryParse(item) case final result?) result,
-  ];
+  return [for (final item in items) ?IntakeResult.tryParse(item)];
 }

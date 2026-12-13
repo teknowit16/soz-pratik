@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/core/ui/ui.dart';
+import 'package:soz_pratik/features/intake/presentation/intake_reminder.dart';
 
 import '../application/journey_providers.dart';
 import '../domain/journey_models.dart';
@@ -50,6 +51,12 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
       progress: progress.of(level),
     );
     if (exercise == null || !mounted) return;
+    final opened = await openIntakeIfReminderAccepts(
+      context,
+      ref,
+      IntakeReminderTrigger.exercise,
+    );
+    if (opened || !mounted) return;
     await _runExercise(progress, exercise, level);
   }
 

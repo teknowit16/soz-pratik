@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
+import 'package:soz_pratik/features/coach/domain/learner_profile.dart';
 import 'package:soz_pratik/features/intake/application/intake_controller.dart';
 import 'package:soz_pratik/features/intake/data/intake_documents.dart';
 import 'package:soz_pratik/features/intake/data/intake_repository.dart';
@@ -94,7 +95,9 @@ void main() {
       expect(finished.profile?.severity, 4);
       expect(finished.profile?.locale, 'tr');
 
-      final stored = jsonDecode((await database.read(intakeCoachProfileKey))!);
+      final storedRaw = (await database.read(intakeCoachProfileKey))!;
+      expect(LearnerProfile.tryParse(storedRaw), isNotNull);
+      final stored = jsonDecode(storedRaw);
       expect((stored as Map).keys.toList(), [
         'version',
         'updatedAt',

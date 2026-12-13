@@ -1,3 +1,5 @@
+import 'package:soz_pratik/features/coach/domain/learner_profile.dart';
+
 import 'intake_ids.dart';
 import 'intake_safety.dart';
 import 'intake_scores.dart';
@@ -60,19 +62,20 @@ final class IntakeCoachProfile {
         summary: summary == null ? this.summary : cleanIntakeSummary(summary),
       );
 
-  Map<String, Object?> toJson() => {
-    'version': 1,
-    'updatedAt': updatedAt.toUtc().toIso8601String(),
-    'locale': locale,
-    'severity': severity,
-    'situations': [for (final item in situations) item.name],
-    'avoidance': avoidance?.name,
-    'anxiety': anxiety?.name,
-    'goals': [for (final item in goals) item.name],
-    'techniques': [for (final item in techniques) item.name],
-    'flags': [for (final item in flags) item.name],
-    'summary': summary,
-  };
+  /// The document the coach reads. [LearnerProfile.toJson] is the writer
+  /// contract: every key, no extras, and a timestamp with seconds.
+  Map<String, Object?> toJson() => LearnerProfile(
+    updatedAt: updatedAt,
+    locale: locale,
+    severity: severity,
+    situations: [for (final item in situations) item.name],
+    avoidance: avoidance?.name,
+    anxiety: anxiety?.name,
+    goals: [for (final item in goals) item.name],
+    techniques: [for (final item in techniques) item.name],
+    flags: [for (final item in flags) item.name],
+    summary: summary,
+  ).toJson();
 
   /// Null when the document is not version 1 or a required field is unusable.
   /// Unknown list entries are dropped. An out-of-range severity rejects the

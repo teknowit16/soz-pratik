@@ -97,10 +97,9 @@ final class IntakeScores {
     final avoidance = _band(avoidanceMean);
 
     final feelingParts = <int>[
-      if (answers.feelings[FeelingItem.anxiety] case final score?) score,
-      if (answers.feelings[FeelingItem.negativeEvaluation] case final score?)
-        score,
-      if (answers.feelings[FeelingItem.shame] case final score?) score,
+      ?answers.feelings[FeelingItem.anxiety],
+      ?answers.feelings[FeelingItem.negativeEvaluation],
+      ?answers.feelings[FeelingItem.shame],
       // High self-efficacy lowers the index.
       if (answers.feelings[FeelingItem.selfEfficacy] case final score?)
         3 - score,

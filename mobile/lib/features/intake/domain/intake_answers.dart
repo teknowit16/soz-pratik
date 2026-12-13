@@ -309,7 +309,7 @@ final class IntakeAnswers {
       support: _enum(IntakeSupport.values, map['support']),
       redFlags: {
         for (final item in _stringList(map['redFlags']))
-          if (_enum(IntakeRedFlag.values, item) case final flag?) flag,
+          ?_enum(IntakeRedFlag.values, item),
       },
       speech: _scoreMap(SpeechItem.values, map['speech'], 3),
       clutter: _scoreMap(ClutterItem.values, map['clutter'], 3),
@@ -327,7 +327,7 @@ final class IntakeAnswers {
       impact: _scoreMap(ImpactArea.values, map['impact'], 3),
       goals: {
         for (final item in _stringList(map['goals']))
-          if (_enum(IntakeGoal.values, item) case final goal?) goal,
+          ?_enum(IntakeGoal.values, item),
       },
       readiness: _enum(IntakeReadiness.values, map['readiness']),
       practiceTime: _enum(PracticeTimePref.values, map['practiceTime']),

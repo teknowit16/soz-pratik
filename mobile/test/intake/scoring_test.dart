@@ -504,7 +504,7 @@ void main() {
     );
     expect(acceptsModelSummary('Kendimi öldürmek istiyorum bugün.'), isFalse);
 
-    final clipped = cleanIntakeSummary('${'a' * 700}');
+    final clipped = cleanIntakeSummary('a' * 700);
     expect(clipped.runes.length, 600);
     expect(clipped.endsWith('…'), isTrue);
   });

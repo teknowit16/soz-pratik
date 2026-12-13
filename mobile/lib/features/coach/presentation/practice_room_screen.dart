@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:soz_pratik/features/journey/journey.dart';
+import 'package:soz_pratik/features/intake/presentation/intake_reminder.dart';
+import 'package:soz_pratik/features/journey/domain/exercise_spec.dart';
 
 import 'coach_room.dart';
 import 'scenario_picker.dart';
@@ -18,8 +21,15 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
   /// Null shows the picker; otherwise the open room (scenario null = free chat).
   ({RoleplayScenario? scenario})? _room;
 
-  void _open(RoleplayScenario? scenario) =>
-      setState(() => _room = (scenario: scenario));
+  Future<void> _open(RoleplayScenario? scenario) async {
+    final opened = await openIntakeIfReminderAccepts(
+      context,
+      ref,
+      IntakeReminderTrigger.coach,
+    );
+    if (opened || !mounted) return;
+    setState(() => _room = (scenario: scenario));
+  }
 
   void _close() => setState(() => _room = null);
 
@@ -30,8 +40,8 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
       color: Colors.transparent,
       child: room == null
           ? CoachScenarioPicker(
-              onOpenScenario: _open,
-              onOpenFreeChat: () => _open(null),
+              onOpenScenario: (scenario) => unawaited(_open(scenario)),
+              onOpenFreeChat: () => unawaited(_open(null)),
             )
           : CoachRoom(
               key: ValueKey(room.scenario),

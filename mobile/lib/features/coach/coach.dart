@@ -12,6 +12,7 @@ export 'data/coach_repository.dart';
 export 'data/http_coach_repository.dart';
 export 'data/coach_voice_repository.dart';
 export 'domain/coach_models.dart';
+export 'domain/learner_profile.dart';
 export 'domain/coach_safety.dart';
 export 'domain/coach_scenarios.dart';
 export 'application/coach_code_controller.dart';

@@ -1307,6 +1307,1024 @@
   "@commonNotTherapy": {
     "description": "Medical disclaimer shown on educational and settings screens."
   },
+  "intakeTitle": "Tanıma testleri",
+  "@intakeTitle": {
+    "description": "Title of the optional intake assessment."
+  },
+  "intakeHomeBody": "Konuşmanın senin için nerede kolay, nerede zor olduğunu birlikte görelim. Bu bir tanı değildir; pratik planını sana göre kurmak için kısa bir bakıştır.",
+  "@intakeHomeBody": {
+    "description": "Home explanation under the intake title."
+  },
+  "intakeHomeDuration": "Yaklaşık 12–18 dakika. Her bölümü atlayabilirsin ve kaldığın yer kaydedilir.",
+  "@intakeHomeDuration": {
+    "description": "How long the intake takes and that it can be skipped."
+  },
+  "intakeDisclaimer": "Bu sonuç bir tanı, tedavi veya ilaç önerisi değildir. Yetişkinlikte başlayan, ani değişen ya da nörolojik bir olaydan sonra gelen kekemelik için bir doktora veya nöroloğa görün.",
+  "@intakeDisclaimer": {
+    "description": "Standing disclaimer that the intake is not a diagnosis."
+  },
+  "intakeStart": "Şimdi başla",
+  "@intakeStart": {
+    "description": "Starts a new intake."
+  },
+  "intakeResume": "Kaldığın yerden devam et",
+  "@intakeResume": {
+    "description": "Resumes a saved intake draft."
+  },
+  "intakeViewResults": "Sonuçları gör",
+  "@intakeViewResults": {
+    "description": "Opens the latest intake results."
+  },
+  "intakeRetake": "Yeniden yap",
+  "@intakeRetake": {
+    "description": "Starts another intake after one is finished."
+  },
+  "intakeDiscardDraft": "Taslağı sil",
+  "@intakeDiscardDraft": {
+    "description": "Discards an unfinished intake."
+  },
+  "intakeSettingsTitle": "Tanıma testleri",
+  "@intakeSettingsTitle": {
+    "description": "Settings row title for the intake."
+  },
+  "intakeSettingsBody": "Başla, devam et veya sonuçlarına bak.",
+  "@intakeSettingsBody": {
+    "description": "Settings row subtitle for the intake."
+  },
+  "intakeProgressTitle": "Profilin",
+  "@intakeProgressTitle": {
+    "description": "Progress card title for the latest intake."
+  },
+  "intakeProgressEmpty": "Henüz bir tanıma testin yok. İstersen ayarlardan başlayabilirsin.",
+  "@intakeProgressEmpty": {
+    "description": "Progress card when no intake is stored."
+  },
+  "intakeProgressSeverity": "Tipik hafta: {score}/8",
+  "@intakeProgressSeverity": {
+    "description": "Camperdown rating on the progress card.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "intakeTrendFirst": "Bu ilk puanın. Sonraki testte kıyaslarız.",
+  "@intakeTrendFirst": {
+    "description": "Trend copy when only one rated intake exists."
+  },
+  "intakeTrendEasier": "Bir önceki teste göre tipik haftan daha hafif.",
+  "@intakeTrendEasier": {
+    "description": "Trend copy when severity fell."
+  },
+  "intakeTrendSame": "Tipik haftan bir önceki testle aynı.",
+  "@intakeTrendSame": {
+    "description": "Trend copy when severity did not change."
+  },
+  "intakeTrendHarder": "Bir önceki teste göre tipik haftan daha zor.",
+  "@intakeTrendHarder": {
+    "description": "Trend copy when severity rose."
+  },
+  "intakeTrendUnrated": "Bu testte şiddet puanı yok.",
+  "@intakeTrendUnrated": {
+    "description": "Trend copy when the latest intake has no severity."
+  },
+  "intakeOnboardingTitle": "Seni daha iyi tanıyalım",
+  "@intakeOnboardingTitle": {
+    "description": "Optional last onboarding step title."
+  },
+  "intakeOnboardingBody": "İstersen kısa bir tanıma testi yapalım. Konuşmanın nerede zorlandığını görür, pratik planını ona göre kurarız. Bu bir tanı değildir. Şimdi başlamazsan istediğin zaman Ayarlar’dan açabilirsin.",
+  "@intakeOnboardingBody": {
+    "description": "Optional last onboarding step body."
+  },
+  "intakeOnboardingStart": "Şimdi başla",
+  "@intakeOnboardingStart": {
+    "description": "Onboarding button that saves and opens the intake."
+  },
+  "intakeOnboardingLater": "Sonra",
+  "@intakeOnboardingLater": {
+    "description": "Onboarding button that saves without opening the intake."
+  },
+  "intakeReminderTitle": "Önce seni tanıyalım mı?",
+  "@intakeReminderTitle": {
+    "description": "Reminder dialog title before practice or coach."
+  },
+  "intakeReminderBody": "Tanıma testi, pratik ve koç sahnesini sana göre ayarlar. Yaklaşık 12–18 dakika sürer ve bir tanı değildir. Şimdi yapmak zorunda değilsin.",
+  "@intakeReminderBody": {
+    "description": "Reminder dialog body."
+  },
+  "intakeReminderNow": "Şimdi yap",
+  "@intakeReminderNow": {
+    "description": "Reminder button that opens the intake."
+  },
+  "intakeReminderLater": "Sonra",
+  "@intakeReminderLater": {
+    "description": "Reminder button that hides the dialog until the app restarts."
+  },
+  "intakeModuleStep": "{current} / {total}",
+  "@intakeModuleStep": {
+    "description": "Module position, for example 2 / 8.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "intakeModuleBackgroundTitle": "Öykü",
+  "@intakeModuleBackgroundTitle": {
+    "description": "Background module title."
+  },
+  "intakeModuleBackgroundBody": "Kekemeliğin ne zaman başladığını, daha önce destek alıp almadığını ve şu an yanında kim olduğunu soruyoruz.",
+  "@intakeModuleBackgroundBody": {
+    "description": "Background module introduction."
+  },
+  "intakeModuleSpeechTitle": "Konuşma davranışları",
+  "@intakeModuleSpeechTitle": {
+    "description": "Speech self-report module title."
+  },
+  "intakeModuleSpeechBody": "Son haftalarda konuşmanda neleri fark ettiğini işaretle. Bilmediğin maddeyi boş bırakabilirsin.",
+  "@intakeModuleSpeechBody": {
+    "description": "Speech module introduction."
+  },
+  "intakeModuleSeverityTitle": "Şiddet ve değişkenlik",
+  "@intakeModuleSeverityTitle": {
+    "description": "Camperdown and situations module title."
+  },
+  "intakeModuleSeverityBody": "0 hiç kekemelik olmadığı, 8 aşırı şiddetli olduğu bir cetvel. Tipik, en iyi ve en zor haftanı işaretle.",
+  "@intakeModuleSeverityBody": {
+    "description": "Severity module introduction."
+  },
+  "intakeModuleAvoidanceTitle": "Kaçınma ve güvence",
+  "@intakeModuleAvoidanceTitle": {
+    "description": "Avoidance module title."
+  },
+  "intakeModuleAvoidanceBody": "Konuşmayı kolaylaştırmak için kullandığın yollar. Sık kullanman bir başarısızlık değildir.",
+  "@intakeModuleAvoidanceBody": {
+    "description": "Avoidance module introduction."
+  },
+  "intakeModuleFeelingsTitle": "Duygular ve düşünceler",
+  "@intakeModuleFeelingsTitle": {
+    "description": "Feelings module title."
+  },
+  "intakeModuleFeelingsBody": "Konuşmayla ilgili duygular ve iki kısa tarama soru çifti. Bunlar tanı koymaz; nasıl hissettiğini anlamamıza yardım eder.",
+  "@intakeModuleFeelingsBody": {
+    "description": "Feelings module introduction."
+  },
+  "intakeModuleImpactTitle": "Yaşam, hedefler, hazırlık",
+  "@intakeModuleImpactTitle": {
+    "description": "Impact module title."
+  },
+  "intakeModuleImpactBody": "Konuşmanın yaşamındaki yerini, neyi değiştirmek istediğini ve ne kadar hazır hissettiğini soruyoruz.",
+  "@intakeModuleImpactBody": {
+    "description": "Impact module introduction."
+  },
+  "intakeModuleSampleTitle": "Konuşma örneği",
+  "@intakeModuleSampleTitle": {
+    "description": "Optional speech sample module title."
+  },
+  "intakeModuleSampleBody": "İstersen kısa bir okuma ve bir dakikalık serbest konuşma kaydı al. Kayıt cihazında kalır; izin vermeden gönderilmez.",
+  "@intakeModuleSampleBody": {
+    "description": "Speech sample module introduction."
+  },
+  "intakeModuleFollowupTitle": "Ek sorular",
+  "@intakeModuleFollowupTitle": {
+    "description": "AI follow-up module title."
+  },
+  "intakeModuleFollowupBody": "Cevaplarına göre üç kısa soru. İstersen boş bırakıp bitirebilirsin.",
+  "@intakeModuleFollowupBody": {
+    "description": "Follow-up module introduction."
+  },
+  "intakeOnsetLabel": "Kekemelik ne zaman başladı?",
+  "@intakeOnsetLabel": {
+    "description": "Onset question."
+  },
+  "intakeOnsetChildhood": "Çocuklukta",
+  "@intakeOnsetChildhood": {
+    "description": "Onset answer."
+  },
+  "intakeOnsetAdolescence": "Ergenlikte",
+  "@intakeOnsetAdolescence": {
+    "description": "Onset answer."
+  },
+  "intakeOnsetAdulthood": "Yetişkinlikte",
+  "@intakeOnsetAdulthood": {
+    "description": "Onset answer."
+  },
+  "intakeOnsetUnsure": "Emin değilim",
+  "@intakeOnsetUnsure": {
+    "description": "Onset answer."
+  },
+  "intakeFamilyLabel": "Ailende kekemelik var mı?",
+  "@intakeFamilyLabel": {
+    "description": "Family history question."
+  },
+  "intakeFamilyYes": "Evet",
+  "@intakeFamilyYes": {
+    "description": "Family history yes."
+  },
+  "intakeFamilyNo": "Hayır",
+  "@intakeFamilyNo": {
+    "description": "Family history no."
+  },
+  "intakeFamilyUnsure": "Bilmiyorum",
+  "@intakeFamilyUnsure": {
+    "description": "Family history unsure."
+  },
+  "intakeTherapyLabel": "Dil ve konuşma terapisi aldın mı?",
+  "@intakeTherapyLabel": {
+    "description": "Therapy history question."
+  },
+  "intakeTherapyNone": "Hayır",
+  "@intakeTherapyNone": {
+    "description": "No therapy."
+  },
+  "intakeTherapyPast": "Eskiden aldım",
+  "@intakeTherapyPast": {
+    "description": "Past therapy."
+  },
+  "intakeTherapyCurrent": "Şu anda alıyorum",
+  "@intakeTherapyCurrent": {
+    "description": "Current therapy."
+  },
+  "intakeSlpLabel": "Şu anda bir dil ve konuşma terapistiyle çalışıyor musun?",
+  "@intakeSlpLabel": {
+    "description": "Current therapist question."
+  },
+  "intakeYes": "Evet",
+  "@intakeYes": {
+    "description": "Generic yes."
+  },
+  "intakeNo": "Hayır",
+  "@intakeNo": {
+    "description": "Generic no."
+  },
+  "intakeLanguagesLabel": "Hangi dillerde konuşuyorsun?",
+  "@intakeLanguagesLabel": {
+    "description": "Languages question. More than one may be selected."
+  },
+  "intakeLanguageTr": "Türkçe",
+  "@intakeLanguageTr": {
+    "description": "Language option."
+  },
+  "intakeLanguageEn": "İngilizce",
+  "@intakeLanguageEn": {
+    "description": "Language option."
+  },
+  "intakeLanguageOther": "Başka bir dil",
+  "@intakeLanguageOther": {
+    "description": "Language option."
+  },
+  "intakeSupportLabel": "Şu anda en çok kimden destek alıyorsun?",
+  "@intakeSupportLabel": {
+    "description": "Current support question."
+  },
+  "intakeSupportNone": "Kimse",
+  "@intakeSupportNone": {
+    "description": "No current support."
+  },
+  "intakeSupportFamily": "Aile veya arkadaşlar",
+  "@intakeSupportFamily": {
+    "description": "Support from family or friends."
+  },
+  "intakeSupportSlp": "Terapistim",
+  "@intakeSupportSlp": {
+    "description": "Support from a therapist."
+  },
+  "intakeSupportSelfHelp": "Kendi kendine yardım grubu",
+  "@intakeSupportSelfHelp": {
+    "description": "Support from a group."
+  },
+  "intakeSupportOther": "Başka",
+  "@intakeSupportOther": {
+    "description": "Other support."
+  },
+  "intakeRedFlagsLabel": "Bunlardan biri seni anlatıyor mu?",
+  "@intakeRedFlagsLabel": {
+    "description": "Red-flag checklist label. Multiple may be selected."
+  },
+  "intakeRedFlagAdult": "Kekemelik yetişkinlikte başladı",
+  "@intakeRedFlagAdult": {
+    "description": "Red flag."
+  },
+  "intakeRedFlagNeurological": "İnme, kafa travması veya nörolojik bir hastalıktan sonra başladı",
+  "@intakeRedFlagNeurological": {
+    "description": "Red flag."
+  },
+  "intakeRedFlagMedication": "Bir ilaç değişikliğinden sonra başladı veya değişti",
+  "@intakeRedFlagMedication": {
+    "description": "Red flag."
+  },
+  "intakeRedFlagSudden": "Son zamanlarda birden değişti",
+  "@intakeRedFlagSudden": {
+    "description": "Red flag for a recent sudden change."
+  },
+  "intakeReferralTitle": "Bir hekime danışmak iyi olur",
+  "@intakeReferralTitle": {
+    "description": "Gentle referral headline."
+  },
+  "intakeReferralBody": "Yetişkinlikte başlayan, ani değişen veya nörolojik bir olaydan sonra gelen konuşma farkı için bir doktora veya nöroloğa görünmeni öneririz. Bu bir acil alarm değildir. Pratiğe yine de devam edebilirsin.",
+  "@intakeReferralBody": {
+    "description": "Gentle referral body."
+  },
+  "intakeSpeechPrompt": "Son haftalarda bunu ne kadar yaşadın?",
+  "@intakeSpeechPrompt": {
+    "description": "Likert prompt for speech items."
+  },
+  "intakeSpeechRepetitions": "Ses veya hece tekrarları",
+  "@intakeSpeechRepetitions": {
+    "description": "Speech behaviour."
+  },
+  "intakeSpeechProlongations": "Uzatmalar",
+  "@intakeSpeechProlongations": {
+    "description": "Speech behaviour."
+  },
+  "intakeSpeechBlocks": "Takılmalar, sesin çıkmaması",
+  "@intakeSpeechBlocks": {
+    "description": "Speech behaviour."
+  },
+  "intakeSpeechTension": "Yüz, çene veya boyunda gerginlik",
+  "@intakeSpeechTension": {
+    "description": "Speech behaviour."
+  },
+  "intakeSpeechSecondary": "Göz kırpma, baş hareketi gibi ek davranışlar",
+  "@intakeSpeechSecondary": {
+    "description": "Secondary behaviours."
+  },
+  "intakeClutterTitle": "Hız ve anlaşılırlık",
+  "@intakeClutterTitle": {
+    "description": "Cluttering signs section title."
+  },
+  "intakeClutterRate": "Konuşmam çok hızlı veya düzensiz olur",
+  "@intakeClutterRate": {
+    "description": "Cluttering sign."
+  },
+  "intakeClutterCollapsing": "Heceleri yutar veya kelimeleri birbirine karıştırırım",
+  "@intakeClutterCollapsing": {
+    "description": "Cluttering sign."
+  },
+  "intakeClutterUnderstanding": "İnsanlar ne dediğimi anlamadığını söyler",
+  "@intakeClutterUnderstanding": {
+    "description": "Cluttering sign."
+  },
+  "intakeClutterAwareness": "Hızlandığımı ben fark etmem, başkası söyler",
+  "@intakeClutterAwareness": {
+    "description": "Cluttering sign about low awareness."
+  },
+  "intakeFrequency0": "Hiç",
+  "@intakeFrequency0": {
+    "description": "Frequency 0 of 3."
+  },
+  "intakeFrequency1": "Bazen",
+  "@intakeFrequency1": {
+    "description": "Frequency 1 of 3."
+  },
+  "intakeFrequency2": "Sık sık",
+  "@intakeFrequency2": {
+    "description": "Frequency 2 of 3."
+  },
+  "intakeFrequency3": "Neredeyse her zaman",
+  "@intakeFrequency3": {
+    "description": "Frequency 3 of 3."
+  },
+  "intakeCamperdownHelp": "0 hiç kekemelik yok. 8 aşırı şiddetli.",
+  "@intakeCamperdownHelp": {
+    "description": "Endpoints of the 0–8 severity scale."
+  },
+  "intakeSeverityTypical": "Tipik bir hafta",
+  "@intakeSeverityTypical": {
+    "description": "Camperdown typical week."
+  },
+  "intakeSeverityBest": "En iyi haftan",
+  "@intakeSeverityBest": {
+    "description": "Camperdown best week."
+  },
+  "intakeSeverityWorst": "En zor haftan",
+  "@intakeSeverityWorst": {
+    "description": "Camperdown worst week."
+  },
+  "intakeSituationsLabel": "Bu durumlarda kekemelik seni ne kadar zorlar? 0 hiç, 8 çok.",
+  "@intakeSituationsLabel": {
+    "description": "Situational rating prompt."
+  },
+  "intakeSituationPhone": "Telefon",
+  "@intakeSituationPhone": {
+    "description": "Situation."
+  },
+  "intakeSituationOwnName": "Kendi adını söylemek",
+  "@intakeSituationOwnName": {
+    "description": "Situation."
+  },
+  "intakeSituationIntroductions": "Tanışmak",
+  "@intakeSituationIntroductions": {
+    "description": "Situation."
+  },
+  "intakeSituationOrdering": "Sipariş vermek",
+  "@intakeSituationOrdering": {
+    "description": "Situation."
+  },
+  "intakeSituationShopping": "Alışveriş",
+  "@intakeSituationShopping": {
+    "description": "Situation."
+  },
+  "intakeSituationMeetings": "Toplantılar",
+  "@intakeSituationMeetings": {
+    "description": "Situation."
+  },
+  "intakeSituationPresentations": "Sunumlar",
+  "@intakeSituationPresentations": {
+    "description": "Situation."
+  },
+  "intakeSituationInterviews": "İş görüşmeleri",
+  "@intakeSituationInterviews": {
+    "description": "Situation."
+  },
+  "intakeSituationStrangers": "Tanımadığın kişiler",
+  "@intakeSituationStrangers": {
+    "description": "Situation."
+  },
+  "intakeSituationAuthority": "Yetkili biriyle konuşmak",
+  "@intakeSituationAuthority": {
+    "description": "Situation."
+  },
+  "intakeSituationFamily": "Aile",
+  "@intakeSituationFamily": {
+    "description": "Situation."
+  },
+  "intakeSituationFriends": "Arkadaşlar",
+  "@intakeSituationFriends": {
+    "description": "Situation."
+  },
+  "intakeSituationSchool": "Okul veya ders",
+  "@intakeSituationSchool": {
+    "description": "Situation."
+  },
+  "intakeSituationReading": "Sesli okuma",
+  "@intakeSituationReading": {
+    "description": "Situation."
+  },
+  "intakeAvoidanceSubstitution": "Zor kelimenin yerine başka kelime koyarım",
+  "@intakeAvoidanceSubstitution": {
+    "description": "Avoidance item."
+  },
+  "intakeAvoidanceCircumlocution": "Dolaylı anlatırım, asıl kelimeyi söylemem",
+  "@intakeAvoidanceCircumlocution": {
+    "description": "Avoidance item."
+  },
+  "intakeAvoidanceSituations": "Bazı ortamları baştan hiç seçmem",
+  "@intakeAvoidanceSituations": {
+    "description": "Avoidance item."
+  },
+  "intakeAvoidancePretending": "Takıldığımda düşünüyormuş gibi yaparım",
+  "@intakeAvoidancePretending": {
+    "description": "Avoidance item."
+  },
+  "intakeAvoidanceLettingOthers": "Konuşmayı başkasına bırakırım",
+  "@intakeAvoidanceLettingOthers": {
+    "description": "Avoidance item."
+  },
+  "intakeFeelingAnxiety": "Konuşmadan önce veya konuşurken kaygı",
+  "@intakeFeelingAnxiety": {
+    "description": "Feeling item."
+  },
+  "intakeFeelingEvaluation": "Kötü değerlendirilme korkusu",
+  "@intakeFeelingEvaluation": {
+    "description": "Feeling item."
+  },
+  "intakeFeelingShame": "Utanç",
+  "@intakeFeelingShame": {
+    "description": "Feeling item."
+  },
+  "intakeFeelingEfficacy": "Zor bir anda konuşmayı sürdürebilirim",
+  "@intakeFeelingEfficacy": {
+    "description": "Self-efficacy item. Higher means more confidence."
+  },
+  "intakeIntensity0": "Hiç",
+  "@intakeIntensity0": {
+    "description": "Feeling intensity 0."
+  },
+  "intakeIntensity1": "Biraz",
+  "@intakeIntensity1": {
+    "description": "Feeling intensity 1."
+  },
+  "intakeIntensity2": "Epey",
+  "@intakeIntensity2": {
+    "description": "Feeling intensity 2."
+  },
+  "intakeIntensity3": "Çok",
+  "@intakeIntensity3": {
+    "description": "Feeling intensity 3."
+  },
+  "intakePhqTitle": "Son iki hafta",
+  "@intakePhqTitle": {
+    "description": "PHQ-2 section title."
+  },
+  "intakePhqInterest": "Bir şeyleri yapmaya ilgi veya keyif duymamak",
+  "@intakePhqInterest": {
+    "description": "PHQ-2 interest item."
+  },
+  "intakePhqMood": "Kendini çökkün, depresif veya umutsuz hissetmek",
+  "@intakePhqMood": {
+    "description": "PHQ-2 mood item."
+  },
+  "intakeGadTitle": "Kaygı taraması",
+  "@intakeGadTitle": {
+    "description": "GAD-2 section title."
+  },
+  "intakeGadNervous": "Sinirli, kaygılı veya gerilmiş hissetmek",
+  "@intakeGadNervous": {
+    "description": "GAD-2 nervous item."
+  },
+  "intakeGadControl": "Kaygıyı durduramamak veya kontrol edememek",
+  "@intakeGadControl": {
+    "description": "GAD-2 control item."
+  },
+  "intakeDays0": "Hiç",
+  "@intakeDays0": {
+    "description": "PHQ/GAD frequency 0."
+  },
+  "intakeDays1": "Birkaç gün",
+  "@intakeDays1": {
+    "description": "PHQ/GAD frequency 1."
+  },
+  "intakeDays2": "Günlerin yarısından çoğu",
+  "@intakeDays2": {
+    "description": "PHQ/GAD frequency 2."
+  },
+  "intakeDays3": "Neredeyse her gün",
+  "@intakeDays3": {
+    "description": "PHQ/GAD frequency 3."
+  },
+  "intakeWellbeingNote": "Bu iki kısa tarama tanı koymaz. Yüksek bir puan, bir uzmanla konuşmanın faydalı olabileceğini gösterir.",
+  "@intakeWellbeingNote": {
+    "description": "Non-diagnostic note under PHQ-2 and GAD-2."
+  },
+  "intakeNoteLabel": "Eklemek istediğin bir şey var mı?",
+  "@intakeNoteLabel": {
+    "description": "Optional free-text label."
+  },
+  "intakeNoteHint": "İstersen boş bırak.",
+  "@intakeNoteHint": {
+    "description": "Hint for the optional note."
+  },
+  "intakeCrisisTitle": "Şimdi destek almak önemli",
+  "@intakeCrisisTitle": {
+    "description": "Crisis resources headline."
+  },
+  "intakeCrisisBody": "Yazdıkların zor bir ana işaret ediyor. Türkiye'deysen 112'yi ara. Başka bir ülkedeysen yerel acil yardım numarasını kullan. Burada tanı koymuyoruz ve bu metin bir uzmanın yerini tutmaz.",
+  "@intakeCrisisBody": {
+    "description": "Crisis resources, including 112 in Türkiye."
+  },
+  "intakeImpactWork": "İş veya meslek",
+  "@intakeImpactWork": {
+    "description": "Life area."
+  },
+  "intakeImpactSchool": "Okul veya öğrenim",
+  "@intakeImpactSchool": {
+    "description": "Life area."
+  },
+  "intakeImpactSocial": "Sosyal hayat",
+  "@intakeImpactSocial": {
+    "description": "Life area."
+  },
+  "intakeImpactRelationship": "Yakın ilişkiler",
+  "@intakeImpactRelationship": {
+    "description": "Life area."
+  },
+  "intakeGoalsLabel": "Bu dönemde neye yaklaşmak istersin?",
+  "@intakeGoalsLabel": {
+    "description": "Goals question. Up to four are kept."
+  },
+  "intakeGoalPhone": "Telefon konuşmaları",
+  "@intakeGoalPhone": {
+    "description": "Goal."
+  },
+  "intakeGoalWork": "İş yerinde konuşmak",
+  "@intakeGoalWork": {
+    "description": "Goal."
+  },
+  "intakeGoalSocial": "Sosyal sohbet",
+  "@intakeGoalSocial": {
+    "description": "Goal."
+  },
+  "intakeGoalOrdering": "Sipariş vermek",
+  "@intakeGoalOrdering": {
+    "description": "Goal."
+  },
+  "intakeGoalPresentations": "Sunum yapmak",
+  "@intakeGoalPresentations": {
+    "description": "Goal."
+  },
+  "intakeGoalInterviews": "Görüşmeler",
+  "@intakeGoalInterviews": {
+    "description": "Goal."
+  },
+  "intakeGoalReading": "Sesli okuma",
+  "@intakeGoalReading": {
+    "description": "Goal."
+  },
+  "intakeGoalConfidence": "Konuşurken daha emin hissetmek",
+  "@intakeGoalConfidence": {
+    "description": "Goal."
+  },
+  "intakeGoalLessAvoidance": "Daha az kaçınmak",
+  "@intakeGoalLessAvoidance": {
+    "description": "Goal."
+  },
+  "intakeGoalLessTension": "Daha az gerginlikle konuşmak",
+  "@intakeGoalLessTension": {
+    "description": "Goal."
+  },
+  "intakeReadinessLabel": "Değişime ne kadar yakınsın?",
+  "@intakeReadinessLabel": {
+    "description": "Readiness question."
+  },
+  "intakeReadinessPre": "Şu an bir değişiklik düşünmüyorum",
+  "@intakeReadinessPre": {
+    "description": "Precontemplation."
+  },
+  "intakeReadinessContemplation": "Düşünüyorum, henüz başlamadım",
+  "@intakeReadinessContemplation": {
+    "description": "Contemplation."
+  },
+  "intakeReadinessPreparation": "Başlamaya hazırlanıyorum",
+  "@intakeReadinessPreparation": {
+    "description": "Preparation."
+  },
+  "intakeReadinessAction": "Şimdiden pratik yapıyorum",
+  "@intakeReadinessAction": {
+    "description": "Action."
+  },
+  "intakeReadinessMaintenance": "Alışkanlığı sürdürüyorum",
+  "@intakeReadinessMaintenance": {
+    "description": "Maintenance."
+  },
+  "intakeTimeLabel": "Pratiği ne zaman yapmak istersin?",
+  "@intakeTimeLabel": {
+    "description": "Preferred practice time."
+  },
+  "intakeTimeMorning": "Sabah",
+  "@intakeTimeMorning": {
+    "description": "Practice time."
+  },
+  "intakeTimeAfternoon": "Öğleden sonra",
+  "@intakeTimeAfternoon": {
+    "description": "Practice time."
+  },
+  "intakeTimeEvening": "Akşam",
+  "@intakeTimeEvening": {
+    "description": "Practice time."
+  },
+  "intakeTimeFlexible": "Fark etmez",
+  "@intakeTimeFlexible": {
+    "description": "Practice time."
+  },
+  "intakeSampleMinor": "Konuşma kaydı yalnızca 18 yaş ve üstü profillerde, ses izniyle açılır. Bu bölümü atlayabilirsin.",
+  "@intakeSampleMinor": {
+    "description": "Shown when the profile cannot record."
+  },
+  "intakeSampleConsent": "Kaydı yazıya dökmek, sesin cihazdan çıkması demektir. Göndermeden önce izin isteriz. Sunucu sesi saklamaz.",
+  "@intakeSampleConsent": {
+    "description": "Consent note before transcription."
+  },
+  "intakeReadingTitle": "Okuma parçası",
+  "@intakeReadingTitle": {
+    "description": "Reading passage heading."
+  },
+  "intakeReadingPassage": "Sabah kahvesini mutfak penceresinin önünde içmeyi severdi. Dışarıda çocuklar okula giderken gülüyor, bir satıcı elma kasasını tezgâha çekiyordu. O gün öğleden sonra küçük bir toplantısı vardı. Notlarını sade tutmuştu: selam, adını söylemek, üç kısa cümle ve bir soru. Yolda komşusuyla havadan sudan konuştu. Marketin kasasında sırası gelince bir ekmek ve bir su istedi. Akşam annesini aradı. Telefonun öbür ucundaki ses tanıdıktı, yine de ilk cümleyi biraz yavaş kurdu. Konuşmak bir sınav değildi. Her cümle, bir sonrakine yer açan küçük bir adımdı. Yarın aynı mutfak penceresinden başlayacaktı, çünkü pratik ancak tekrar edince yerine oturuyordu. Akşamüstü kısa bir yürüyüş yaptı ve markette gördüğü komşusuna günün nasıl geçtiğini sordu. Cevabı beklerken acele etmedi.",
+  "@intakeReadingPassage": {
+    "description": "Original reading passage of about 120 words. Not a published passage."
+  },
+  "intakeSpontaneousTitle": "Serbest konuşma",
+  "@intakeSpontaneousTitle": {
+    "description": "Spontaneous prompt heading."
+  },
+  "intakeSpontaneousPrompt": "Son haftanda seni gerçekten uğraştıran bir konuşmayı anlat. Nerede olduğunu, kiminle konuştuğunu ve o anda ne istediğini söyle. Doğru cevap yok. Yaklaşık bir dakika yeter.",
+  "@intakeSpontaneousPrompt": {
+    "description": "60-second spontaneous speech prompt."
+  },
+  "intakeTranscribe": "Yazıya dök",
+  "@intakeTranscribe": {
+    "description": "Button that sends a take for speech-to-text."
+  },
+  "intakeTranscribeWorking": "Yazıya dökülüyor…",
+  "@intakeTranscribeWorking": {
+    "description": "Shown while transcription is in progress."
+  },
+  "intakeTranscribeFailed": "Yazıya dökülemedi. Kendin 0–8 arası puan verebilirsin.",
+  "@intakeTranscribeFailed": {
+    "description": "Shown when transcription fails."
+  },
+  "intakeRateResult": "Yaklaşık {rate} hece/dk. Bu bir akıcılık puanı değildir; duraklamalar da süreye dahildir.",
+  "@intakeRateResult": {
+    "description": "Syllable rate after transcription.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "intakeRateEmpty": "Hız için önce bir kayıt yazıya dökülmeli.",
+  "@intakeRateEmpty": {
+    "description": "Shown when no rate is available."
+  },
+  "intakeSelfRateLabel": "Bu örnekte kendini nasıl değerlendirirsin?",
+  "@intakeSelfRateLabel": {
+    "description": "Self-rating after the sample."
+  },
+  "intakeFollowupIntro": "Bu sorular tanı sormaz. Kısa cevap yeter.",
+  "@intakeFollowupIntro": {
+    "description": "Intro above AI follow-up questions."
+  },
+  "intakeFollowupLoad": "Soruları getir",
+  "@intakeFollowupLoad": {
+    "description": "Button that requests follow-up questions."
+  },
+  "intakeFollowupMissing": "Sorular şu an gelmedi. Yerel sonuçların yine de kaydedilir.",
+  "@intakeFollowupMissing": {
+    "description": "Shown when follow-up generation fails."
+  },
+  "intakeFollowupHint": "İstersen boş bırak.",
+  "@intakeFollowupHint": {
+    "description": "Hint under a follow-up answer."
+  },
+  "intakeFollowupCrisis": "Bu metin bir destek anına işaret ediyor. Sorular modele gönderilmedi.",
+  "@intakeFollowupCrisis": {
+    "description": "Shown when crisis text blocks the model call."
+  },
+  "intakeResultsTitle": "Sonuçların",
+  "@intakeResultsTitle": {
+    "description": "Results screen title."
+  },
+  "intakeLocalTitle": "Yerel puanlar",
+  "@intakeLocalTitle": {
+    "description": "Heading for the deterministic scores."
+  },
+  "intakeAiTitle": "Yorum",
+  "@intakeAiTitle": {
+    "description": "Heading for the model narrative."
+  },
+  "intakeAiMissing": "Yorum gelmedi. Puanların duruyor. İstersen yeniden dene. Uydurma bir metin göstermiyoruz.",
+  "@intakeAiMissing": {
+    "description": "Shown when the model narrative is missing."
+  },
+  "intakeAiRetry": "Yorumu yeniden dene",
+  "@intakeAiRetry": {
+    "description": "Retries analysis without discarding local scores."
+  },
+  "intakeDomainSpeech": "Konuşma davranışları",
+  "@intakeDomainSpeech": {
+    "description": "Domain bar label."
+  },
+  "intakeDomainClutter": "Hız ve anlaşılırlık",
+  "@intakeDomainClutter": {
+    "description": "Domain bar label."
+  },
+  "intakeDomainAvoidance": "Kaçınma",
+  "@intakeDomainAvoidance": {
+    "description": "Domain bar label."
+  },
+  "intakeDomainAnxiety": "Kaygı ve duygular",
+  "@intakeDomainAnxiety": {
+    "description": "Domain bar label."
+  },
+  "intakeDomainImpact": "Yaşamdaki yer",
+  "@intakeDomainImpact": {
+    "description": "Domain bar label."
+  },
+  "intakeBandLow": "Düşük",
+  "@intakeBandLow": {
+    "description": "Band label."
+  },
+  "intakeBandModerate": "Orta",
+  "@intakeBandModerate": {
+    "description": "Band label."
+  },
+  "intakeBandHigh": "Yüksek",
+  "@intakeBandHigh": {
+    "description": "Band label."
+  },
+  "intakeBandUnknown": "Puan yok",
+  "@intakeBandUnknown": {
+    "description": "Shown when a domain was skipped."
+  },
+  "intakeSeverityLine": "Tipik hafta {score}/8",
+  "@intakeSeverityLine": {
+    "description": "Severity line on results.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "intakeSeverityMissing": "Şiddet puanı yok. İstersen testi yeniden yaparken ekleyebilirsin.",
+  "@intakeSeverityMissing": {
+    "description": "Shown when severity was skipped."
+  },
+  "intakeVariabilityLine": "En zor ve en iyi hafta arasındaki fark: {score}",
+  "@intakeVariabilityLine": {
+    "description": "Variability line.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "intakePrioritiesTitle": "Öncelikler",
+  "@intakePrioritiesTitle": {
+    "description": "Priorities heading."
+  },
+  "intakePriorityReferral": "Önce bir hekim görüşü",
+  "@intakePriorityReferral": {
+    "description": "Priority."
+  },
+  "intakePriorityRate": "Hız ve anlaşılırlık",
+  "@intakePriorityRate": {
+    "description": "Priority."
+  },
+  "intakePriorityRestructuring": "Konuşmayı yeniden kurmak",
+  "@intakePriorityRestructuring": {
+    "description": "Priority."
+  },
+  "intakePriorityAvoidance": "Kaçınmayı azaltmak",
+  "@intakePriorityAvoidance": {
+    "description": "Priority."
+  },
+  "intakePriorityFeelings": "Kaygı ve duygular",
+  "@intakePriorityFeelings": {
+    "description": "Priority."
+  },
+  "intakePrioritySupport": "Bir destek ağı",
+  "@intakePrioritySupport": {
+    "description": "Priority."
+  },
+  "intakePriorityFoundations": "Temel pratik",
+  "@intakePriorityFoundations": {
+    "description": "Priority when nothing else stands out."
+  },
+  "intakeTechniquesTitle": "Teknik odağı",
+  "@intakeTechniquesTitle": {
+    "description": "Techniques heading."
+  },
+  "intakeTechniqueEasyOnset": "Yumuşak başlangıç",
+  "@intakeTechniqueEasyOnset": {
+    "description": "Technique."
+  },
+  "intakeTechniqueLightContact": "Hafif temas",
+  "@intakeTechniqueLightContact": {
+    "description": "Technique."
+  },
+  "intakeTechniqueContinuousVoicing": "Sürekli seslendirme",
+  "@intakeTechniqueContinuousVoicing": {
+    "description": "Technique."
+  },
+  "intakeTechniqueProlongedSpeech": "Uzatmalı konuşma",
+  "@intakeTechniqueProlongedSpeech": {
+    "description": "Technique."
+  },
+  "intakeTechniquePausing": "Duraklama",
+  "@intakeTechniquePausing": {
+    "description": "Technique."
+  },
+  "intakeTechniqueRateControl": "Hız kontrolü",
+  "@intakeTechniqueRateControl": {
+    "description": "Technique."
+  },
+  "intakeTechniqueCancellation": "İptal",
+  "@intakeTechniqueCancellation": {
+    "description": "Technique."
+  },
+  "intakeTechniquePullOut": "Çıkış",
+  "@intakeTechniquePullOut": {
+    "description": "Technique."
+  },
+  "intakeTechniquePreparatorySet": "Hazırlık",
+  "@intakeTechniquePreparatorySet": {
+    "description": "Technique."
+  },
+  "intakeTechniqueVoluntaryStuttering": "İstemli kekemelik",
+  "@intakeTechniqueVoluntaryStuttering": {
+    "description": "Technique."
+  },
+  "intakeTechniqueDesensitization": "Duyarsızlaştırma",
+  "@intakeTechniqueDesensitization": {
+    "description": "Technique."
+  },
+  "intakeTechniqueSelfDisclosure": "Kendini açma",
+  "@intakeTechniqueSelfDisclosure": {
+    "description": "Technique."
+  },
+  "intakeTechniqueCognitiveRestructuring": "Düşünceyi yeniden çerçeveleme",
+  "@intakeTechniqueCognitiveRestructuring": {
+    "description": "Technique."
+  },
+  "intakeFlagsTitle": "Dikkat bayrakları",
+  "@intakeFlagsTitle": {
+    "description": "Flags heading."
+  },
+  "intakeFlagAdultOnset": "Yetişkin başlangıcı",
+  "@intakeFlagAdultOnset": {
+    "description": "Flag."
+  },
+  "intakeFlagNeurological": "Nörolojik olay",
+  "@intakeFlagNeurological": {
+    "description": "Flag."
+  },
+  "intakeFlagMedication": "İlaç değişikliği",
+  "@intakeFlagMedication": {
+    "description": "Flag."
+  },
+  "intakeFlagCluttering": "Hız ve anlaşılırlık işaretleri",
+  "@intakeFlagCluttering": {
+    "description": "Flag."
+  },
+  "intakeFlagDistress": "Yüksek zorlanma",
+  "@intakeFlagDistress": {
+    "description": "Flag."
+  },
+  "intakeFlagSupport": "Şu an düzenli destek yok",
+  "@intakeFlagSupport": {
+    "description": "Flag."
+  },
+  "intakeOpenLevel": "{level}. seviyeyi aç",
+  "@intakeOpenLevel": {
+    "description": "Opens the recommended level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "intakeOpenCoach": "Koç sahnesini aç",
+  "@intakeOpenCoach": {
+    "description": "Opens a coach scenario from the results."
+  },
+  "intakeLevelMissing": "Bu seviye bu sürümde henüz yok.",
+  "@intakeLevelMissing": {
+    "description": "Snackbar when a recommended level is absent."
+  },
+  "intakeWeeklyLine": "Önerilen haftalık hedef: {minutes} dakika",
+  "@intakeWeeklyLine": {
+    "description": "Weekly target suggestion.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "intakeSummaryRated": "Tanıma testin kaydedildi. Tipik haftan {score}/8. {level}. seviyeden başlamanı ve haftada {minutes} dakika ayırmanı öneriyoruz.",
+  "@intakeSummaryRated": {
+    "description": "Local summary when severity is known. No free text.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "intakeSummaryUnrated": "Tanıma testin kaydedildi. Şiddet puanı yok. {level}. seviyeden başlamanı ve haftada {minutes} dakika ayırmanı öneriyoruz.",
+  "@intakeSummaryUnrated": {
+    "description": "Local summary when severity was skipped.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "intakeSummaryReferral": "Bir doktor veya nörolog görüşü de iyi olur.",
+  "@intakeSummaryReferral": {
+    "description": "Fixed clause appended when a referral flag is set."
+  },
+  "intakeSummaryDistress": "Zorlanıyorsan Türkiye'de 112'yi, başka yerde yerel acil numarayı ara.",
+  "@intakeSummaryDistress": {
+    "description": "Fixed clause appended when distress is high."
+  },
+  "intakeLoading": "Tanıma testin yükleniyor…",
+  "@intakeLoading": {
+    "description": "Loading state."
+  },
+  "intakeLoadError": "Kayıt açılamadı.",
+  "@intakeLoadError": {
+    "description": "Error state when storage fails."
+  },
+  "intakePercent": "%{value}",
+  "@intakePercent": {
+    "description": "Percent label on a domain bar.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "journeyMapLabel": "Galaksi haritası",
   "@journeyMapLabel": {
     "description": "Accessibility label for the scrollable planet map on the journey tab."

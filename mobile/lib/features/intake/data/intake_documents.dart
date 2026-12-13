@@ -69,7 +69,7 @@ final class IntakeDraft {
 
   IntakeDraft edited(IntakeAnswers answers, DateTime now) => copyWith(
     answers: answers,
-    skipped: {...this.skipped}..remove(module),
+    skipped: {...skipped}..remove(module),
     updatedAt: now.toUtc(),
   );
 

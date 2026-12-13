@@ -90,9 +90,11 @@ void main() {
         await _next(tester);
 
         expect(find.text(l10n.onboardingTargetTitle), findsOneWidget);
-        expect(find.text(l10n.onboardingFinishAction), findsOneWidget);
         expect(find.text(l10n.progressTargetRecommended), findsOneWidget);
         await _tapKey(tester, 'weekly-target-90');
+        await _next(tester);
+        expect(find.text(l10n.intakeOnboardingTitle), findsOneWidget);
+        expect(find.text(l10n.intakeOnboardingLater), findsOneWidget);
         await _next(tester);
 
         expect(done, isTrue);
@@ -162,6 +164,7 @@ void main() {
         await _tapKey(tester, 'onboarding-local-profile-consent');
         await _next(tester);
         await _next(tester);
+        await _next(tester);
 
         expect(profile.user.onboardingCompleted, isTrue);
         expect(profile.user.ageGroup, AgeGroup.minor);
@@ -188,6 +191,7 @@ void main() {
         await _tapKey(tester, 'onboarding-goal-daily');
         await _next(tester);
         await _tapKey(tester, 'onboarding-local-profile-consent');
+        await _next(tester);
         await _next(tester);
 
         profile.failNextSave = true;
@@ -241,8 +245,9 @@ void main() {
     await _reveal(tester, consent);
     expect(tester.widget<CheckboxListTile>(consent).value, isTrue);
     await _next(tester);
-    expect(find.text('Tercihleri kaydet'), findsOneWidget);
     await _tapKey(tester, 'weekly-target-30');
+    await _next(tester);
+    expect(find.text('Tercihleri kaydet'), findsOneWidget);
     await _next(tester);
     expect(done, isTrue);
     expect(profile.user.goal, PracticeGoal.phone);
@@ -290,6 +295,7 @@ void main() {
       await _tapKey(tester, 'onboarding-goal-daily');
       await _next(tester);
       await _tapKey(tester, 'onboarding-local-profile-consent');
+      await _next(tester);
       await _next(tester);
       await _next(tester);
       expect(find.text('child-home'), findsOneWidget);

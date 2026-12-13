@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/intake/application/intake_launch.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
@@ -41,12 +42,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (_saveFailed) setState(() => _saveFailed = false);
   }
 
-  Future<void> _continue() async {
+  Future<void> _continue() => _save(openIntake: false);
+
+  Future<void> _startIntake() => _save(openIntake: true);
+
+  Future<void> _save({required bool openIntake}) async {
     final draft = ref.read(onboardingDraftProvider);
     if (!draft.canContinue || _saving) return;
     if (!draft.isLastStep) {
       _notifier.advance();
       return;
+    }
+    if (openIntake) {
+      ref.read(intakeLaunchPendingProvider.notifier).request();
+    } else {
+      ref.read(intakeLaunchPendingProvider.notifier).consume();
     }
     setState(() {
       _saving = true;
@@ -113,6 +123,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         key: ValueKey(draft.step),
                         draft: draft,
                         saving: _saving,
+                        onStartIntake: _startIntake,
                       ),
                     ),
                   ),
@@ -124,10 +135,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     onContinue: _continue,
                     label: switch (draft.step) {
                       OnboardingStep.welcome => l10n.onboardingWelcomeAction,
-                      OnboardingStep.target =>
+                      OnboardingStep.intake =>
                         editing
                             ? l10n.onboardingSaveAction
-                            : l10n.onboardingFinishAction,
+                            : l10n.intakeOnboardingLater,
                       _ => l10n.commonContinue,
                     },
                   ),
@@ -315,10 +326,16 @@ class _BottomBar extends StatelessWidget {
 }
 
 class _StepPage extends ConsumerWidget {
-  const _StepPage({super.key, required this.draft, required this.saving});
+  const _StepPage({
+    super.key,
+    required this.draft,
+    required this.saving,
+    required this.onStartIntake,
+  });
 
   final OnboardingDraft draft;
   final bool saving;
+  final VoidCallback onStartIntake;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -363,6 +380,12 @@ class _StepPage extends ConsumerWidget {
         PlanetPalette.orange,
         Icons.timer_rounded,
       ),
+      OnboardingStep.intake => (
+        l10n.intakeOnboardingTitle,
+        l10n.intakeOnboardingBody,
+        PlanetPalette.pink,
+        Icons.favorite_rounded,
+      ),
     };
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -392,6 +415,14 @@ class _StepPage extends ConsumerWidget {
             draft: draft,
             notifier: notifier,
             saving: saving,
+          ),
+          OnboardingStep.intake => FilledButton(
+            key: const ValueKey('onboarding-intake-start'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: saving ? null : onStartIntake,
+            child: Text(l10n.intakeOnboardingStart),
           ),
         },
       ],

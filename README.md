@@ -12,6 +12,7 @@ Uygulamanın kendisi [`mobile/`](mobile/README.md) altındaki Flutter projesidir
 - **Egzersiz türleri:** Bilgi kartları ve kısa sorular, öz değerlendirme, nefes, rehberli çalışma, hece temposu, öbekleme, animasyonlu konuşmacı modeli ("video model"), kaçınma merdiveni, düşünce kaydı, ses başlangıcı geri bildirimi, sesli okuma, teknik kayıtları, rol canlandırma ve resim anlatma.
 - **Koç:** On senaryo ve serbest sohbet. İlk mesajdan önce açık onay istenir. Onay yoksa koç cihazdaki hazır yanıtlarla çalışır. Kriz ifadelerinde model çağrılmaz ve 112 bilgisi gösterilir.
 - **İlerleme ve ayarlar:** Seri, XP, haftalık hedef (30–105 dk), Camperdown puan eğilimi, kaynakça, dil seçimi ve tüm yerel verileri silme.
+- **Tanıma testleri:** İsteğe bağlı, yaklaşık 12–18 dakikalık bir ön görüşme. Tanı koymaz ve tedavi önermez. Yerel puanlar her zaman kaydedilir; yapay zekâ anlatısı ancak model yanıt verirse eklenir.
 
 ## Yerelde çalıştır
 

@@ -6,6 +6,8 @@ import 'package:soz_pratik/core/ui/ui.dart';
 import 'package:soz_pratik/features/coach/application/coach_code_controller.dart';
 import 'package:soz_pratik/features/coach/presentation/coach_code_dialog.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
+import 'package:soz_pratik/features/intake/application/intake_launch.dart';
+import 'package:soz_pratik/features/intake/presentation/intake_screen.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/routes/recordings_screen.dart';
@@ -86,6 +88,14 @@ class SettingsScreen extends ConsumerWidget {
           title: l10n.settingsRedoTitle,
           subtitle: l10n.settingsRedoBody,
           onTap: () => _open(context, const _RedoOnboarding()),
+        ),
+        SettingsNavTile(
+          key: const ValueKey('settings-intake'),
+          icon: Icons.spa_rounded,
+          color: SozPalette.mint,
+          title: l10n.intakeSettingsTitle,
+          subtitle: l10n.intakeSettingsBody,
+          onTap: () => _open(context, const IntakeScreen()),
         ),
         SettingsNavTile(
           key: const ValueKey('settings-sources'),
@@ -269,7 +279,10 @@ class _CoachCodeCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.coachCodeTitle, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            l10n.coachCodeTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           SizedBox(height: tokens.space2),
           Text(saved == null ? l10n.coachCodeBody : l10n.coachCodeSaved),
           SizedBox(height: tokens.space3),
@@ -299,10 +312,27 @@ class _ProfilePage extends ConsumerWidget {
   );
 }
 
-class _RedoOnboarding extends StatelessWidget {
+class _RedoOnboarding extends ConsumerWidget {
   const _RedoOnboarding();
 
   @override
-  Widget build(BuildContext context) =>
-      OnboardingScreen(onDone: () => Navigator.of(context).pop());
+  Widget build(BuildContext context, WidgetRef ref) {
+    return OnboardingScreen(
+      onDone: () {
+        final navigator = Navigator.of(context);
+        final start = ref.read(intakeLaunchPendingProvider);
+        if (start) {
+          ref.read(intakeLaunchPendingProvider.notifier).consume();
+        }
+        navigator.pop();
+        if (start) {
+          navigator.push(
+            MaterialPageRoute<void>(
+              builder: (_) => const IntakeScreen(initialView: IntakeView.flow),
+            ),
+          );
+        }
+      },
+    );
+  }
 }

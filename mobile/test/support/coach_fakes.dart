@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/features/audio/audio.dart';
+import 'package:soz_pratik/features/intake/application/intake_launch.dart';
 import 'package:soz_pratik/features/coach/coach.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
@@ -171,6 +172,9 @@ Future<void> pumpCoach(
     ProviderScope(
       key: UniqueKey(),
       overrides: [
+        intakeReminderSnoozeProvider.overrideWith(
+          () => IntakeReminderSnooze(initiallySnoozed: true),
+        ),
         takeStoreProvider.overrideWithValue(MemoryTakeStore()),
         draftTakeStoreProvider.overrideWithValue(MemoryTakeStore()),
         ...overrides,

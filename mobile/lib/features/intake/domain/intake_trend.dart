@@ -1,5 +1,3 @@
-import 'intake_scores.dart';
-
 /// How the latest Camperdown rating compares with the previous rated test.
 /// A lower number is an easier week.
 enum IntakeTrend { empty, unrated, first, easier, same, harder }

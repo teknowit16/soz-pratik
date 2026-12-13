@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/core/ui/ui.dart';
-import 'package:soz_pratik/features/journey/journey.dart';
+import 'package:soz_pratik/features/journey/domain/exercise_spec.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
 import '../application/chat_controller.dart';

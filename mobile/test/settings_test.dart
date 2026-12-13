@@ -136,6 +136,7 @@ void main() {
           'settings-profile',
           'settings-recordings',
           'settings-redo',
+          'settings-intake',
           'settings-sources',
           'settings-safety',
         ]) {
