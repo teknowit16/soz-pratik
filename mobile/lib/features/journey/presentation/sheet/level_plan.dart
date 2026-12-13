@@ -12,8 +12,10 @@ final class LevelPlan {
   /// The exercise the button opens.
   final JourneyExercise exercise;
 
-  /// The first exercise not completed yet, else the first one. Returns `null`
-  /// when the level has no exercises or is locked.
+  /// The first exercise not completed yet. Once every exercise is done, the
+  /// least-repeated one (the first on ties), because a star needs the whole
+  /// level replayed and always reopening the first exercise would never earn
+  /// it. Returns `null` when the level has no exercises or is locked.
   static LevelPlan? of(LevelProgress progress, Map<String, int> counts) {
     final exercises = progress.level.exercises;
     if (exercises.isEmpty || progress.status == LevelStatus.locked) return null;
@@ -25,7 +27,13 @@ final class LevelPlan {
       }
     }
     if (next == null) {
-      return LevelPlan(action: LevelAction.replay, exercise: exercises.first);
+      var least = exercises.first;
+      for (final exercise in exercises) {
+        if ((counts[exercise.id] ?? 0) < (counts[least.id] ?? 0)) {
+          least = exercise;
+        }
+      }
+      return LevelPlan(action: LevelAction.replay, exercise: least);
     }
     final started = exercises.any((e) => (counts[e.id] ?? 0) > 0);
     return LevelPlan(

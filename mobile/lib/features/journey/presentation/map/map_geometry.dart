@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'dart:ui' show Offset;
+import 'dart:ui' show Offset, Rect;
 
 import 'package:flutter/foundation.dart';
 
@@ -115,8 +115,9 @@ final class GalaxySectionLayout {
       Offset(_node.width / 2, _node.planetTop + _node.planetRadius);
 
   /// `levelCount + 1` dotted segments: entry → planet 0, planet i → i+1, and
-  /// last planet → exit. Dots inside a planet's halo are left out so the
-  /// trail visibly docks at each planet.
+  /// last planet → exit. Dots inside a planet's halo or under a planet's star
+  /// row and title are left out, so the trail docks at each planet and never
+  /// runs through text.
   List<List<Offset>> trail({double spacing = 14}) {
     if (levelCount == 0) return const [];
     final entry = Offset(geometry.width / 2, 0);
@@ -131,16 +132,28 @@ final class GalaxySectionLayout {
       for (var i = 0; i < stops.length - 1; i++)
         [
           for (final dot in dotsAlongCurve(stops[i], stops[i + 1], spacing))
-            if (_clearOfPlanets(dot, clearance)) dot,
+            if (_clearOfNodes(dot, clearance)) dot,
         ],
     ];
   }
 
-  bool _clearOfPlanets(Offset dot, double clearance) {
+  bool _clearOfNodes(Offset dot, double clearance) {
     for (var i = 0; i < levelCount; i++) {
       if ((dot - planetCenter(i)).distance < clearance) return false;
+      if (labelRect(i).inflate(4).contains(dot)) return false;
     }
     return true;
+  }
+
+  /// Area under the planet taken by its stars and title.
+  Rect labelRect(int index) {
+    final origin = nodeOrigin(index);
+    return Rect.fromLTWH(
+      origin.dx,
+      origin.dy + _node.planetTop + _node.planetSize,
+      _node.width,
+      _node.starsHeight + _node.labelHeight,
+    );
   }
 }
 

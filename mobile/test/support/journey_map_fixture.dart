@@ -14,6 +14,7 @@ const _styles = PlanetStyle.values;
 JourneyCatalog mapFixtureCatalog({
   List<int> galaxies = const [3, 2],
   int exercisesPerLevel = 2,
+  String Function(int number)? title,
 }) {
   var number = 1;
   final files = <String, String>{'sources.json': jsonEncode(fixtureSources)};
@@ -26,7 +27,7 @@ JourneyCatalog mapFixtureCatalog({
       levels.add({
         'id': 'lv$number',
         'number': number,
-        'title': t('Level $number'),
+        'title': t(title?.call(number) ?? 'Level $number'),
         'summary': t('Summary $number'),
         'planet': {
           'palette': _palettes[(index + i) % _palettes.length],

@@ -41,9 +41,11 @@ void main() {
       final regular = NodeMetrics.forText(scaledFontSize: 13);
       final scaled = NodeMetrics.forText(scaledFontSize: 13 * 1.3);
       expect(scaled.labelHeight, greaterThan(regular.labelHeight));
+      expect(scaled.bubbleZone, greaterThanOrEqualTo(regular.bubbleZone));
       expect(
         scaled.rowHeight - regular.rowHeight,
-        scaled.labelHeight - regular.labelHeight,
+        (scaled.labelHeight - regular.labelHeight) +
+            (scaled.bubbleZone - regular.bubbleZone),
       );
       expect(regular.labelHeight, greaterThanOrEqualTo(13 * 1.25 * 2));
     });
@@ -107,6 +109,7 @@ void main() {
               (dot - section.planetCenter(i)).distance,
               greaterThanOrEqualTo(geometry.node.planetRadius),
             );
+            expect(section.labelRect(i).contains(dot), isFalse);
           }
         }
       }
