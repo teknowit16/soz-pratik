@@ -1,0 +1,699 @@
+{
+  "id": "modification-planets",
+  "number": 4,
+  "palette": "coral",
+  "title": {"tr": "Değişim Gezegenleri", "en": "Modification Planets"},
+  "subtitle": {"tr": "Takılmaya yaklaş, daha kolay kekele", "en": "Move toward the stutter, stutter more easily"},
+  "goal": {
+    "tr": "Kekemelik anını tanı, ona korkmadan yaklaş ve gerginliği azaltan teknikleri öğren: iptal, bloktan sıyrılma ve hazırlık.",
+    "en": "Get to know your moments of stuttering, approach them without fear and learn the tension-reducing techniques: cancellation, pull-out and preparatory set."
+  },
+  "levels": [
+    {
+      "id": "l16",
+      "number": 16,
+      "title": {"tr": "Takılmayı yakından tanı", "en": "Meet your stutter"},
+      "summary": {
+        "tr": "Takıldığında tam olarak ne yaptığını gör: çekirdek ve ikincil davranışlar, gerginliğin yeri.",
+        "en": "See exactly what you do when you stutter: core and secondary behaviours, and where the tension sits."
+      },
+      "planet": {"palette": "coral", "style": "lava"},
+      "exercises": [
+        {
+          "id": "l16-core-and-secondary",
+          "kind": "learn",
+          "title": {"tr": "Buzdağının görünen kısmı", "en": "The visible part of the iceberg"},
+          "goal": {
+            "tr": "Değiştirmek istediğin şeyi önce adlandırabilmelisin; tanıma, değişimin ilk adımıdır.",
+            "en": "You can only change what you can name; identification is the first step of change."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku ve kendi konuşmanda hangilerini tanıdığını düşün.", "en": "Read the cards and think about which ones you recognise in your own speech."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["asha-fluency", "sfa-self-therapy", "vanriper-review", "nhs-desensitisation"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Çekirdek davranışlar", "en": "Core behaviours"},
+                "body": {
+                  "tr": "Çekirdek davranışlar kekemeliğin kendisidir: ses ya da hece tekrarı (ka-ka-kapı), uzatma (sssu) ve sesin hiç çıkmadığı blok. Bunlar planlı değildir; sen onları seçmezsin, onlar \"olur\".",
+                  "en": "Core behaviours are the stutter itself: repeating a sound or syllable (ca-ca-car), prolonging a sound (ssssun) and blocks where no sound comes out. They are not planned; you do not choose them, they happen."
+                }
+              },
+              {
+                "title": {"tr": "İkincil davranışlar", "en": "Secondary behaviours"},
+                "body": {
+                  "tr": "Takılmadan kurtulmak için zamanla öğrenilen hareketlerdir: göz kırpma, başı sallama, ayakla vurma, bakışı kaçırma, \"şey\" gibi dolgu sözcükler, sözcüğü değiştirme. Kısa süreli rahatlama sağlarlar, ama çoğu zaman gerginliği ve çabayı artırırlar.",
+                  "en": "These are habits learned to escape a stutter: blinking, head jerks, foot tapping, looking away, filler words like \"um\", swapping words. They bring brief relief but usually add tension and effort."
+                }
+              },
+              {
+                "title": {"tr": "Buzdağı", "en": "The iceberg"},
+                "body": {
+                  "tr": "Görünen kısım tekrar, uzatma ve bloktur. Suyun altında ise kaçınma, olumsuz düşünceler, utanç ve sıkıntı vardır. Bu gizli kısım, kekemeliğin sürmesinde rol oynar; bu yüzden terapide ikisi birlikte ele alınır.",
+                  "en": "The visible part is repetitions, prolongations and blocks. Under the surface sit avoidance, negative thoughts, embarrassment and frustration. These hidden features help maintain the stutter, which is why therapy works on both."
+                }
+              },
+              {
+                "title": {"tr": "Önce tanı, sonra değiştir", "en": "Identify first, then change"},
+                "body": {
+                  "tr": "Van Riper'ın yaklaşımı dört adımda ilerler: tanıma, duyarsızlaşma, değiştirme, pekiştirme. Takıldığın an dudağın, çenen, dilin ve boğazın ne yaptığını bilmeden o anı değiştirmek zordur. Bu seviye yalnızca gözlem içindir; yargılamak yok.",
+                  "en": "Van Riper's approach moves in four steps: identification, desensitisation, modification, stabilisation. It is hard to change a moment of stuttering if you do not know what your lips, jaw, tongue and throat are doing. This level is only about observing; no judging."
+                }
+              },
+              {
+                "title": {"tr": "Bir terapistle çalış", "en": "Work with a therapist"},
+                "body": {
+                  "tr": "Bu galaksideki iptal, bloktan sıyrılma ve hazırlık teknikleri geleneksel kekemelik değiştirme yöntemleridir. En iyi, bir dil ve konuşma terapistinin rehberliğinde öğrenilir; çünkü bazı dinleyicilerin bu tekniklere farklı tepki verebildiği ve her teknik herkese uymadığı bilinir. söz. tedavi değil, pratik alanıdır.",
+                  "en": "The cancellation, pull-out and preparatory-set techniques in this galaxy are traditional stuttering-modification methods. They are best learned with a speech-language therapist, because listeners can react to them differently and no technique suits everyone. söz. is a practice space, not treatment."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Aşağıdakilerden hangisi ikincil davranıştır?", "en": "Which of these is a secondary behaviour?"},
+                "options": [
+                  {"tr": "Bir sesi tekrarlamak (ka-ka-kapı)", "en": "Repeating a sound (ca-ca-car)"},
+                  {"tr": "Takılırken göz kırpmak ya da başı sallamak", "en": "Blinking or jerking the head while stuck"},
+                  {"tr": "Sesin hiç çıkmadığı blok", "en": "A block where no sound comes out"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Tekrar, uzatma ve blok çekirdek davranıştır. Göz kırpma gibi hareketler takılmadan kurtulmak için öğrenilmiş ikincil davranışlardır.",
+                  "en": "Repetitions, prolongations and blocks are core behaviours. Movements like blinking are secondary behaviours learned to escape a stutter."
+                }
+              },
+              {
+                "question": {"tr": "Teknikleri değiştirmeden önce neden yakından gözlemliyoruz?", "en": "Why do we observe closely before changing anything?"},
+                "options": [
+                  {"tr": "Takılmayı tamamen bastırmak için", "en": "To suppress the stutter completely"},
+                  {"tr": "Ne yaptığını bilirsen onu daha kolay değiştirebilirsin", "en": "If you know what you do, you can change it more easily"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Amaç bastırmak değil; gerginliğin ve çabanın tam olarak nerede olduğunu görmektir.",
+                  "en": "The aim is not to suppress; it is to see exactly where the tension and struggle are."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l16-video-identification",
+          "kind": "video",
+          "title": {"tr": "İzle: takılma anını incelemek", "en": "Watch: studying a moment of stuttering"},
+          "goal": {
+            "tr": "Takılma anını durdurup merakla incelemek, korkuyu azaltır ve neyi değiştireceğini gösterir.",
+            "en": "Pausing and studying a stutter with curiosity reduces fear and shows you what to change."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Modelin bir takılmayı nasıl durdurup incelediğini izle.", "en": "Watch how the model stops and studies a moment of stuttering."},
+            {"tr": "Sonra aynı adımları kendi sesinle dene.", "en": "Then try the same steps with your own voice."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "nhs-desensitisation"],
+          "params": {
+            "technique": "identification",
+            "segments": [
+              {"caption": {"tr": "Aynaya bak, omuzlar serbest", "en": "Face the mirror, shoulders loose"}, "action": "look", "ms": 2500},
+              {"caption": {"tr": "Bir sözcüğü her zamanki gibi söyle", "en": "Say a word the way you usually do"}, "action": "speak", "ms": 2200},
+              {"caption": {"tr": "Takılma geldi", "en": "The stutter arrives"}, "action": "tense", "ms": 2200},
+              {"caption": {"tr": "Dur ve olduğun yerde kal", "en": "Stop and stay where you are"}, "action": "freeze", "ms": 3000},
+              {"caption": {"tr": "Gerginlik nerede? Dudak, çene, dil, boğaz", "en": "Where is the tension? Lips, jaw, tongue, throat"}, "action": "look", "ms": 4000},
+              {"caption": {"tr": "Bırak: çene gevşesin", "en": "Let go: soften the jaw"}, "action": "release", "ms": 2800},
+              {"caption": {"tr": "Aynı sözcüğü yavaş ve hafif söyle", "en": "Say the same word slowly and lightly"}, "action": "stretch", "ms": 3200},
+              {"caption": {"tr": "Gördüğünü aklında tut", "en": "Keep what you noticed in mind"}, "action": "smile", "ms": 2000}
+            ],
+            "tryItems": [
+              {"tr": "kapı", "en": "coffee"},
+              {"tr": "telefon", "en": "ticket"},
+              {"tr": "Benim adım ...", "en": "My name is ..."}
+            ]
+          }
+        },
+        {
+          "id": "l16-mirror-practice",
+          "kind": "technique",
+          "title": {"tr": "Ayna çalışması", "en": "Mirror practice"},
+          "goal": {
+            "tr": "Takılırken yüzünde ve ağzında olanı görmek, gerginliğin yerini ve alışkanlıklarını ortaya çıkarır.",
+            "en": "Seeing what your face and mouth do during a stutter reveals where the tension and habits are."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Yüzünü rahatça görebileceğin bir aynanın karşısına geç.", "en": "Sit in front of a mirror where you can see your face comfortably."},
+            {"tr": "Gerçek bir takılma gelmezse, bilerek ve hafifçe takıl; aynı noktaları yine görebilirsin.", "en": "If no real stutter comes, stutter on purpose and lightly; you can still see the same points."},
+            {"tr": "Kaydı dinlemek istersen kaydı aç; zorunlu değil.", "en": "Turn recording on if you want to listen back; it is optional."},
+            {"tr": "Bulduklarını kısa bir cümleyle not et.", "en": "Note what you find in one short sentence."}
+          ],
+          "sources": ["sfa-self-therapy", "asimeren-home", "asha-fluency"],
+          "caution": {
+            "tr": "Aynada kendini izlemek zorlayıcı olabilir. Rahatsız olursan ara ver; gözlem yargılamak için değil, öğrenmek içindir.",
+            "en": "Watching yourself in the mirror can feel hard. Take a break if it is too much; observing is for learning, not for judging."
+          },
+          "params": {
+            "steps": [
+              {"tr": "Rahat otur, omuzlarını bırak ve aynadaki gözlerine bak.", "en": "Sit comfortably, drop your shoulders and look at your own eyes in the mirror."},
+              {"tr": "Listedeki bir sözcüğü her zamanki gibi söyle. Gerekirse bilerek takıl.", "en": "Say a word from the list the way you usually do. Stutter on purpose if needed."},
+              {"tr": "Takıldığın yerde dur ve o pozisyonda kal (dondur).", "en": "Stop where you are stuck and stay in that position (freeze)."},
+              {"tr": "Dudak, çene, dil, boğaz, göz ve alnına tek tek bak: nerede sıkışma var?", "en": "Check lips, jaw, tongue, throat, eyes and forehead one by one: where is it tight?"},
+              {"tr": "Takılmayı bu kez çok yavaş çekimde tekrarla ve aradaki farkı hisset.", "en": "Repeat the stutter in very slow motion and feel the difference."},
+              {"tr": "Aynı sesi gerginliksiz, hafif temasla söyle ve farkı karşılaştır.", "en": "Say the same sound with light contact and no tension, and compare."},
+              {"tr": "Bulduğunu tek cümleyle yaz: \"Takılırken en çok ...\"", "en": "Write what you found in one sentence: \"When I stutter I mostly ...\""}
+            ],
+            "items": [
+              {"tr": "kahve", "en": "coffee"},
+              {"tr": "pazartesi", "en": "Monday"},
+              {"tr": "telefon", "en": "telephone"},
+              {"tr": "Benim adım ...", "en": "My name is ..."},
+              {"tr": "Bir bilet alabilir miyim?", "en": "Could I have a ticket?"},
+              {"tr": "Yarın saat üçte buluşalım.", "en": "Let's meet tomorrow at three."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l16-freeze-and-feel",
+          "kind": "guided",
+          "title": {"tr": "Dondur ve hisset", "en": "Freeze and feel"},
+          "goal": {
+            "tr": "Gerginliği bilerek artırıp bırakmak, bedeninin takılırken nasıl sıkıştığını ve nasıl gevşediğini öğretir.",
+            "en": "Deliberately raising and releasing tension teaches you how your body tightens in a stutter and how it can let go."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Rahat otur ve adımları sırayla izle.", "en": "Sit comfortably and follow the steps in order."},
+            {"tr": "Gerginliği hafif tut; acı ya da zorlanma olmamalı.", "en": "Keep the tension light; there should be no pain or strain."}
+          ],
+          "sources": ["sfa-self-therapy", "nhs-desensitisation", "asha-fluency"],
+          "caution": {
+            "tr": "Baş dönmesi, ağrı ya da belirgin sıkıntı hissedersen egzersizi bırak. Dudak ve çeneyi asla zorla sıkma.",
+            "en": "Stop if you feel dizzy, in pain or very distressed. Never clench the lips or jaw hard."
+          },
+          "params": {
+            "steps": [
+              {"text": {"tr": "Omuzlarını bırak, çeneni hafifçe aç. Üç yavaş nefes al.", "en": "Drop your shoulders and let your jaw open slightly. Take three slow breaths."}, "seconds": 15},
+              {"text": {"tr": "Rahatça \"ma\" sesini uzatarak söyle ve sesin nerede titreştiğini hisset.", "en": "Say a long, gentle \"mmm-aa\" and feel where the sound vibrates."}, "seconds": 20},
+              {"text": {"tr": "Dudaklarını hafifçe birleştir ve üç saniye bilerek tut: hafif bir blok gibi. Gerginliğin yerini fark et.", "en": "Lightly press your lips together for three seconds, like a mild block. Notice where the tension sits."}, "seconds": 15},
+              {"text": {"tr": "Bırak: dudaklar gevşesin, çene aşağı düşsün, dil alt tarafta yatsın.", "en": "Release: let the lips soften, the jaw drop and the tongue lie loose."}, "seconds": 15},
+              {"text": {"tr": "Aynı sesi bu kez çok hafif temasla söyle ve farkı karşılaştır.", "en": "Say the same sound again with very light contact and compare."}, "seconds": 20},
+              {"text": {"tr": "Alın, göz çevresi, çene, boğaz, omuz ve ellerini sırayla tara: hangisi en çok sıkışıyor?", "en": "Scan forehead, eyes, jaw, throat, shoulders and hands in turn: which tightens most?"}, "seconds": 30},
+              {"text": {"tr": "Nefes ver ve bugün öğrendiğin tek şeyi kendine söyle.", "en": "Breathe out and tell yourself the one thing you learned today."}, "seconds": 10}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l17",
+      "number": 17,
+      "title": {"tr": "Gönüllü kekeleme", "en": "Voluntary stuttering"},
+      "summary": {
+        "tr": "Korkmadığın sözcüklerde bilerek, kolay ve rahat kekelemeyi dene; kekemelikle ilişkini yeniden kur.",
+        "en": "Stutter on purpose, easily and calmly, on words you do not fear, and change your relationship with the stutter."
+      },
+      "planet": {"palette": "coral", "style": "ringed"},
+      "exercises": [
+        {
+          "id": "l17-video-voluntary",
+          "kind": "video",
+          "title": {"tr": "İzle: kolay, gönüllü kekeleme", "en": "Watch: easy, voluntary stuttering"},
+          "goal": {
+            "tr": "Kekelemeyi bilerek yaptığında kontrol sendedir; bu, \"takılırsam ne olur?\" korkusunu azaltır.",
+            "en": "When you stutter on purpose you are in control, which softens the fear of \"what if I stutter?\""
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Modelin korkmadığı sözcüklerde nasıl rahat tekrar ve uzatma yaptığını izle.", "en": "Watch how the model uses relaxed repetitions and prolongations on words it does not fear."},
+            {"tr": "Sonra aynı hafiflikle dene; zorlama yok.", "en": "Then try it with the same lightness; no forcing."}
+          ],
+          "sources": ["stamma-self-help", "sfa-advice", "nhs-desensitisation"],
+          "params": {
+            "technique": "voluntaryStuttering",
+            "segments": [
+              {"caption": {"tr": "Gülümse, karşındakine bak", "en": "Smile and look at your listener"}, "action": "smile", "ms": 2000},
+              {"caption": {"tr": "Rahat bir nefes", "en": "One relaxed breath"}, "action": "inhale", "ms": 1800},
+              {"caption": {"tr": "Kolay tekrar: ka-ka-kahve", "en": "Easy repetition: co-co-coffee"}, "action": "repeat", "ms": 2800},
+              {"caption": {"tr": "Gerginlik yok, sözcük tamam", "en": "No tension, word finished"}, "action": "release", "ms": 2200},
+              {"caption": {"tr": "Kısa uzatma: mmmerhaba", "en": "Short prolongation: mmmorning"}, "action": "stretch", "ms": 3000},
+              {"caption": {"tr": "Bakışı koru", "en": "Keep eye contact"}, "action": "look", "ms": 2000},
+              {"caption": {"tr": "Cümleye devam et", "en": "Carry on with the sentence"}, "action": "speak", "ms": 2600}
+            ],
+            "tryItems": [
+              {"tr": "kahve", "en": "coffee"},
+              {"tr": "merhaba", "en": "morning"},
+              {"tr": "bugün hava güzel", "en": "nice weather today"}
+            ]
+          }
+        },
+        {
+          "id": "l17-voluntary-alone",
+          "kind": "technique",
+          "title": {"tr": "Yalnızken gönüllü kekeleme", "en": "Voluntary stuttering when alone"},
+          "goal": {
+            "tr": "Kekelemeyi seçmek, onu kendi kalıbından farklı, kolay ve kontrollü yapmayı öğretir.",
+            "en": "Choosing to stutter teaches you to do it in an easy, controlled way that differs from your usual pattern."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Yalnızken, korkmadığın sözcüklerle başla.", "en": "Start when alone, with words you do not fear."},
+            {"tr": "Kendi kekemelik biçimini taklit etme; farklı, hafif bir tekrar ya da uzatma seç.", "en": "Do not copy your own stutter; pick a different, light repetition or prolongation."},
+            {"tr": "Her cümleden önce ve sonra sıkıntını 0–10 arasında düşün.", "en": "Before and after each sentence, think of your discomfort from 0 to 10."}
+          ],
+          "sources": ["stamma-self-help", "sfa-advice", "sfa-self-therapy", "nhs-desensitisation"],
+          "caution": {
+            "tr": "Gönüllü kekeleme tamamen sana ait kalmalı: kontrolden çıkıp gerçek bir bloğa dönüşüyorsa dur, nefes ver ve cümleyi sakince yeniden söyle.",
+            "en": "Voluntary stuttering must stay fully yours: if it slips into a real block, stop, breathe out and say the sentence again calmly."
+          },
+          "params": {
+            "steps": [
+              {"tr": "Korkmadığın bir sözcük seç (örneğin \"bugün\", \"kitap\").", "en": "Pick a word you do not fear (for example \"today\", \"book\")."},
+              {"tr": "İlk sesi iki ya da üç kez kolayca tekrarla: \"bu-bu-bugün\". Çene gevşek kalsın.", "en": "Repeat the first sound two or three times easily: \"to-to-today\". Keep the jaw loose."},
+              {"tr": "Ya da ilk sesi kısa ve yumuşak uzat: \"mmmasa\".", "en": "Or prolong the first sound briefly and softly: \"mmmorning\"."},
+              {"tr": "Sözcüğü bitir ve cümleye akıcı biçimde devam et.", "en": "Finish the word and carry on with the sentence."},
+              {"tr": "Ayna varsa göz temasını koru; yoksa kendi gözlerine bakıyormuş gibi düşün.", "en": "Keep eye contact in the mirror if you have one; otherwise imagine looking at someone."},
+              {"tr": "Gerginlik arttıysa omuzları bırak, nefes ver ve daha hafif tekrar et.", "en": "If tension rose, drop your shoulders, breathe out and repeat more lightly."}
+            ],
+            "items": [
+              {"tr": "Bugün hava çok güzel.", "en": "The weather is lovely today."},
+              {"tr": "Kitabı masanın üstüne bıraktım.", "en": "I left the book on the table."},
+              {"tr": "Akşam arkadaşlarla yemeğe gidiyoruz.", "en": "We're going out for dinner with friends tonight."},
+              {"tr": "Sabah çay içmeyi severim.", "en": "I like having tea in the morning."},
+              {"tr": "Hafta sonu için güzel bir planım var.", "en": "I have a nice plan for the weekend."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l17-voluntary-reading",
+          "kind": "reading",
+          "title": {"tr": "Okurken gönüllü kekeleme", "en": "Voluntary stuttering while reading"},
+          "goal": {
+            "tr": "Okuma, kekelemeyi bilerek yerleştirmek için güvenli bir sahnedir; metin seni yönlendirir.",
+            "en": "Reading is a safe stage for placing voluntary stutters; the text guides you."
+          },
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Metni sesli oku ve yaklaşık her on sözcükten birinde, korkmadığın bir sözcükte kolayca kekele.", "en": "Read aloud and, about once every ten words, stutter easily on a word you do not fear."},
+            {"tr": "Gerçek bir takılma gelirse onu da gözlemle; yargılama.", "en": "If a real stutter comes, just observe it; do not judge."},
+            {"tr": "Sonda kaydı dinle ve gönüllü kekelemelerinin ne kadar kontrollü olduğunu fark et.", "en": "Listen back and notice how controlled your voluntary stutters sounded."}
+          ],
+          "sources": ["stamma-self-help", "sfa-advice", "sfa-self-therapy"],
+          "params": {
+            "text": {
+              "tr": "Hafta sonu arkadaşlarımla kısa bir yürüyüşe çıktık. Sabah hava biraz serindi ama güneş açınca kazaklarımızı çıkardık. Yolda küçük bir kafeye uğrayıp çay içtik. Sonra nehir kenarında oturduk ve bir saat boyunca hiç acele etmeden sohbet ettik. Eve dönerken yarın için yeni bir buluşma planladık.",
+              "en": "At the weekend I went for a short walk with friends. The morning was a little cool but we took off our jackets once the sun came out. On the way we stopped at a small café for tea. Then we sat by the river and chatted for an hour without any rush. On the way home we planned another meeting for tomorrow."
+            },
+            "record": true,
+            "focus": {
+              "tr": "Korkmadığın sözcüklerde kolay, bilerek tekrar ya da uzatma yap.",
+              "en": "Use easy, deliberate repetitions or prolongations on words you do not fear."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l18",
+      "number": 18,
+      "title": {"tr": "İptal", "en": "Cancellation"},
+      "summary": {
+        "tr": "Takıldıktan sonra duraklayıp gerginliği bırak ve sözcüğü daha kolay söyle.",
+        "en": "After a stutter, pause, release the tension and say the word again more easily."
+      },
+      "planet": {"palette": "coral", "style": "crystal"},
+      "exercises": [
+        {
+          "id": "l18-video-cancellation",
+          "kind": "video",
+          "title": {"tr": "İzle: iptal", "en": "Watch: cancellation"},
+          "goal": {
+            "tr": "İptal, takılmayı zorlayarak aşmak yerine bitirip duraklayarak yeniden denemektir.",
+            "en": "Cancellation replaces pushing through a block with finishing, pausing and trying again."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Altı adımı sırayla izle: bitir, duraklat, bırak, planla, tekrar söyle, devam et.", "en": "Watch the six steps in order: finish, pause, release, plan, say again, continue."},
+            {"tr": "Sonra aynı sırayı kendi sesinle dene.", "en": "Then try the same sequence with your own voice."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "nhs-desensitisation"],
+          "params": {
+            "technique": "cancellation",
+            "segments": [
+              {"caption": {"tr": "Sözcükte takıldı", "en": "Stuck on a word"}, "action": "tense", "ms": 2200},
+              {"caption": {"tr": "1. Sözcüğü bitir, kaçma", "en": "1. Finish the word, do not escape"}, "action": "speak", "ms": 2400},
+              {"caption": {"tr": "2. Dur: iki saniye sakin duraklama", "en": "2. Stop: a calm two-second pause"}, "action": "pause", "ms": 3000},
+              {"caption": {"tr": "3. Gerginliği bırak: çene, dil, boğaz", "en": "3. Release the tension: jaw, tongue, throat"}, "action": "release", "ms": 3000},
+              {"caption": {"tr": "4. Sözcüğü sessizce, yavaşça dudaklarınla dene", "en": "4. Mouth the word silently and slowly"}, "action": "slide", "ms": 3500},
+              {"caption": {"tr": "5. Sözcüğü hafif ve yavaş söyle", "en": "5. Say it lightly and slowly"}, "action": "softStart", "ms": 3000},
+              {"caption": {"tr": "6. Cümleye devam et", "en": "6. Carry on with the sentence"}, "action": "speak", "ms": 2400}
+            ],
+            "tryItems": [
+              {"tr": "Bir kahve alabilir miyim?", "en": "Could I have a coffee?"},
+              {"tr": "Pazartesi günü randevum var.", "en": "I have an appointment on Monday."}
+            ]
+          }
+        },
+        {
+          "id": "l18-cancellation",
+          "kind": "technique",
+          "title": {"tr": "İptal çalışması", "en": "Cancellation practice"},
+          "goal": {
+            "tr": "Takılmayı bitirip duraklamak, \"zorla geçme\" alışkanlığını \"yavaş ve kontrollü deneme\"ye çevirir.",
+            "en": "Finishing and pausing after a stutter turns \"push through\" into \"try again slowly and in control\"."
+          },
+          "minutes": 6,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Cümleyi söyle; gerçek bir takılma gelirse iptali uygula.", "en": "Say the sentence; if a real stutter comes, apply cancellation."},
+            {"tr": "Takılma gelmezse, cümlenin ilk önemli sözcüğünde bilerek hafifçe takıl ve onu iptal et.", "en": "If none comes, stutter lightly on the first key word of the sentence on purpose and cancel it."},
+            {"tr": "Duraklama yaklaşık iki saniye sürsün; acele etme.", "en": "Pause for about two seconds; do not rush."},
+            {"tr": "Kayıtta duraklamanın ve ikinci denemenin nasıl duyulduğuna dikkat et.", "en": "In the recording, notice how the pause and the second try sound."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "nhs-desensitisation", "vanriper-review"],
+          "caution": {
+            "tr": "İptal terapistle öğrenilirse en iyisidir. Gerçek hayatta her takılmayı iptal etmek zorunda değilsin; bazı dinleyiciler bu yöntemi yadırgayabilir.",
+            "en": "Cancellation is best learned with a therapist. In real life you do not have to cancel every stutter; some listeners find it unusual."
+          },
+          "params": {
+            "steps": [
+              {"tr": "Sözcüğü sonuna kadar söyle. Vazgeçme, başka sözcüğe kaçma.", "en": "Finish the word. Do not give up or swap in another word."},
+              {"tr": "Dur ve yaklaşık iki saniye sakin bir duraklama yap.", "en": "Stop and take a calm pause of about two seconds."},
+              {"tr": "Çene, dil, dudak ve boğazdaki gerginliği bırak; nefesin normale dönsün.", "en": "Release the tension in jaw, tongue, lips and throat; let your breathing settle."},
+              {"tr": "Düşün: neresi sıkıştı? Sözcüğü dudaklarınla sessizce, yavaş ve gevşek dene.", "en": "Think: where did it tighten? Mouth the word silently, slowly and loosely."},
+              {"tr": "Sözcüğü yavaş, hafif temasla ve sesi akıtarak yeniden söyle.", "en": "Say the word again slowly, with light contact and your voice flowing."},
+              {"tr": "Cümlenin geri kalanını doğal bir hızda sürdür.", "en": "Continue the rest of the sentence at a natural pace."}
+            ],
+            "items": [
+              {"tr": "Pazartesi günü randevum var.", "en": "I have an appointment on Monday."},
+              {"tr": "Bir kahve alabilir miyim?", "en": "Could I have a coffee?"},
+              {"tr": "Telefon numaramı vereyim.", "en": "Let me give you my telephone number."},
+              {"tr": "Teşekkür ederim, çok yardımcı oldunuz.", "en": "Thank you, you were very helpful."},
+              {"tr": "Bilet kaç lira?", "en": "How much is the ticket?"},
+              {"tr": "Doktor beni saat üçe yazdı.", "en": "The doctor booked me for three o'clock."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l18-picture-market",
+          "kind": "picture",
+          "title": {"tr": "Pazar yeri", "en": "The market"},
+          "goal": {
+            "tr": "Serbest konuşurken kaçınmadan anlatmak ve takılma olursa iptali denemek, tekniği gerçek konuşmaya taşır.",
+            "en": "Describing freely without avoiding words, and trying cancellation if you stutter, carries the technique into real speech."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resmi birkaç saniye incele, sonra yüksek sesle anlat.", "en": "Look at the picture for a few seconds, then describe it aloud."},
+            {"tr": "Zor gelen bir sözcüğü başka bir sözcükle değiştirme; söylemek istediğini söyle.", "en": "Do not swap a hard word for an easier one; say what you want to say."},
+            {"tr": "Takılırsan iptali dene: bitir, duraklat, bırak, yeniden söyle.", "en": "If you stutter, try cancellation: finish, pause, release, say it again."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "kekemeler-duyarsizlasma"],
+          "params": {
+            "image": "assets/images/scenes/city-market.webp",
+            "alt": {
+              "tr": "Çizgili tentelerin altında meyve, sebze, baharat ve çiçek tezgâhları olan kalabalık bir açık hava pazarı: sepetli satıcılar, balonlu bir çocuk ve yanındaki ebeveyni, gitar çalan bir sokak müzisyeni ve bir köpek.",
+              "en": "A busy outdoor market under striped awnings with stalls of fruit, vegetables, spices and flowers: vendors with baskets, a child with a balloon and a parent, a street musician with a guitar and a dog."
+            },
+            "prompts": [
+              {"tr": "Pazarda neler olduğunu anlat. Kimler var, ne yapıyorlar?", "en": "Tell me what is happening at the market. Who is there and what are they doing?"},
+              {"tr": "Bu pazardan ne almak isterdin? Satıcıya nasıl sorardın?", "en": "What would you like to buy here? How would you ask the vendor?"},
+              {"tr": "Resimdeki seslerin ve kokuların nasıl olduğunu hayal edip anlat.", "en": "Imagine and describe the sounds and smells in the picture."},
+              {"tr": "Buradan sonra gün nasıl devam eder? Bir sonraki bir saati anlat.", "en": "How does the day go on from here? Describe the next hour."}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "l19",
+      "number": 19,
+      "title": {"tr": "Bloktan sıyrılma", "en": "Pull-out"},
+      "summary": {
+        "tr": "Takılmanın ortasında zorlamayı bırak, sesi yavaşlat ve bloktan yavaşça sıyrıl.",
+        "en": "In the middle of a stutter, stop forcing, slow the sound down and ease out of the block."
+      },
+      "planet": {"palette": "coral", "style": "gas"},
+      "exercises": [
+        {
+          "id": "l19-video-pull-out",
+          "kind": "video",
+          "title": {"tr": "İzle: bloktan sıyrılma", "en": "Watch: pull-out"},
+          "goal": {
+            "tr": "Sıyrılma, takılırken zorlamak yerine bloğu yavaşlatıp gevşeterek ilerlemektir.",
+            "en": "A pull-out means slowing down and softening the block instead of forcing through it."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Modelin takılmanın içindeyken nasıl durup gevşediğini izle.", "en": "Watch how the model stops and softens while still inside the stutter."},
+            {"tr": "Sonra aynı adımları bilerek yaptığın hafif bir takılmada dene.", "en": "Then try the steps on a light stutter you make on purpose."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "vanriper-review"],
+          "params": {
+            "technique": "pullOut",
+            "segments": [
+              {"caption": {"tr": "Sözcüğe başla", "en": "Start the word"}, "action": "speak", "ms": 1800},
+              {"caption": {"tr": "Takıldı: gerginlik başladı", "en": "Stuck: tension begins"}, "action": "tense", "ms": 2200},
+              {"caption": {"tr": "Zorlamayı bırak, olduğun yerde kal", "en": "Stop forcing, stay where you are"}, "action": "freeze", "ms": 2800},
+              {"caption": {"tr": "Gerginliği azalt: çene, dudak, boğaz", "en": "Ease the tension: jaw, lips, throat"}, "action": "release", "ms": 3000},
+              {"caption": {"tr": "Sesi yavaşlat, düzgün uzat", "en": "Slow the sound into a smooth stretch"}, "action": "stretch", "ms": 3200},
+              {"caption": {"tr": "Yavaşça bir sonraki sese kay", "en": "Slide slowly into the next sound"}, "action": "slide", "ms": 3200},
+              {"caption": {"tr": "Sözcük bitti, cümleye devam", "en": "Word done, carry on"}, "action": "speak", "ms": 2400}
+            ],
+            "tryItems": [
+              {"tr": "pencere", "en": "window"},
+              {"tr": "doktor", "en": "doctor"},
+              {"tr": "telefon", "en": "telephone"}
+            ]
+          }
+        },
+        {
+          "id": "l19-pull-out",
+          "kind": "technique",
+          "title": {"tr": "Bloktan sıyrılma çalışması", "en": "Pull-out practice"},
+          "goal": {
+            "tr": "Takılmanın ortasında kontrolü geri almak, \"sıkışıp kaldım\" hissini azaltır.",
+            "en": "Regaining control in the middle of a stutter lessens the feeling of being trapped."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Sözcüğü söylemeye başla. Gerçek bir takılma gelirse sıyrılmayı uygula.", "en": "Begin the word. If a real stutter comes, apply the pull-out."},
+            {"tr": "Gelmezse, ilk sesi hafifçe bilerek sıkıştır ve oradan sıyrıl.", "en": "If none comes, lightly tighten the first sound on purpose and pull out of it."},
+            {"tr": "Sıyrılma işe yaramazsa sözcüğü bitir ve iptale dön; ikisi birbirini tamamlar.", "en": "If the pull-out does not work, finish the word and fall back on cancellation; they complement each other."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "vanriper-review"],
+          "caution": {
+            "tr": "Bloktan sıyrılma çaba ve zaman ister; ilk denemelerde zor gelmesi normaldir. Bir terapistle çalışmak süreci çok kolaylaştırır.",
+            "en": "Pull-out takes effort and time; it is normal for it to feel hard at first. Working with a therapist makes it much easier."
+          },
+          "params": {
+            "steps": [
+              {"tr": "Takıldığını fark et. Ne zorla ne de vazgeç; durumu sadece tanı.", "en": "Notice you are stuck. Do not force and do not bail out; just recognise it."},
+              {"tr": "Olduğun pozisyonda kal ve zorlamayı tamamen bırak.", "en": "Stay in that position and stop forcing altogether."},
+              {"tr": "Gerginliği azalt: çene gevşesin, dudaklar hafiflesin, boğaz serbest olsun.", "en": "Ease the tension: loosen the jaw, lighten the lips and free the throat."},
+              {"tr": "Blok ya da tekrarı yavaşlat; sesi düzgün bir uzatmaya çevir.", "en": "Slow the block or repetition and turn the sound into a smooth stretch."},
+              {"tr": "Yavaşça bir sonraki sese kay ve sesi akıt.", "en": "Slide slowly into the next sound and keep your voice flowing."},
+              {"tr": "Sözcüğü bitir ve cümleye doğal biçimde devam et.", "en": "Finish the word and continue the sentence naturally."}
+            ],
+            "items": [
+              {"tr": "pencere", "en": "window"},
+              {"tr": "telefon", "en": "telephone"},
+              {"tr": "doktor", "en": "doctor"},
+              {"tr": "kapı", "en": "door"},
+              {"tr": "teşekkürler", "en": "thanks"},
+              {"tr": "tren", "en": "train"}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l19-pull-out-sentences",
+          "kind": "technique",
+          "title": {"tr": "Cümlelerde sıyrılma", "en": "Pull-out in sentences"},
+          "goal": {
+            "tr": "Sıyrılmayı tek sözcükten cümleye taşıyınca konuşma akışı bozulmadan teknik oturur.",
+            "en": "Taking pull-out from single words to sentences lets the technique settle without breaking the flow of speech."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Cümleyi baştan sona söyle; sana en zor gelen sözcükte sıyrılma uygula.", "en": "Say each sentence from start to finish; use pull-out on the word that is hardest for you."},
+            {"tr": "Sıyrıldıktan sonra cümleyi acele etmeden bitir.", "en": "After pulling out, finish the sentence without rushing."},
+            {"tr": "Gerçek bir takılma gelmezse, o sözcükte hafifçe bilerek takıl.", "en": "If no real stutter comes, stutter lightly on that word on purpose."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency"],
+          "params": {
+            "steps": [
+              {"tr": "Cümleyi sakin bir tempoda başlat.", "en": "Start the sentence at a calm pace."},
+              {"tr": "O sözcükte takılırsan dur, zorlamayı bırak.", "en": "If you stick on that word, stop forcing."},
+              {"tr": "Gerginliği bırak ve sesi yavaş bir uzatmaya çevir.", "en": "Release the tension and turn the sound into a slow stretch."},
+              {"tr": "Yavaşça kay ve sözcüğü bitir; sonra cümleye devam et.", "en": "Slide out slowly, finish the word, then continue the sentence."}
+            ],
+            "items": [
+              {"tr": "Yarın sabah doktora gideceğim.", "en": "Tomorrow morning I'm going to the doctor."},
+              {"tr": "Bana pazartesi için bir saat verebilir misiniz?", "en": "Could you give me a time for Monday?"},
+              {"tr": "Telefonumu evde unutmuşum.", "en": "I left my phone at home."},
+              {"tr": "Akşam tren saat yedide kalkıyor.", "en": "The train leaves at seven in the evening."},
+              {"tr": "Kapıyı açar mısın lütfen?", "en": "Could you open the door, please?"},
+              {"tr": "Pazar yerinden biraz meyve alalım.", "en": "Let's get some fruit from the market."}
+            ],
+            "record": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "l20",
+      "number": 20,
+      "title": {"tr": "Hazırlık", "en": "Preparatory set"},
+      "summary": {
+        "tr": "Korktuğun sözcükten önce kısa bir duraklama yap, gevşe ve sözcüğü hafif temasla söyle.",
+        "en": "Before a feared word, take a short pause, relax and say the word with light contact."
+      },
+      "planet": {"palette": "coral", "style": "ocean"},
+      "exercises": [
+        {
+          "id": "l20-video-preparatory-set",
+          "kind": "video",
+          "title": {"tr": "İzle: hazırlık", "en": "Watch: preparatory set"},
+          "goal": {
+            "tr": "Hazırlık, takılmayı beklerken çabalamak yerine sözcüğe önceden gevşek bir şekil vermektir.",
+            "en": "A preparatory set gives the word a relaxed shape in advance instead of bracing for a stutter."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Modelin zor sözcükten önce duraklayıp nasıl hazırlandığını izle.", "en": "Watch how the model pauses and prepares before a difficult word."},
+            {"tr": "Duraklama bir erteleme hilesi değil, hazırlık içindir.", "en": "The pause is for preparing, not a postponement trick."}
+          ],
+          "sources": ["sfa-self-therapy", "vanriper-review", "asha-fluency"],
+          "params": {
+            "technique": "preparatorySet",
+            "segments": [
+              {"caption": {"tr": "Cümlenin ilerisinde zor sözcüğü fark et", "en": "Spot the hard word coming up"}, "action": "look", "ms": 2400},
+              {"caption": {"tr": "Sözcükten hemen önce kısa duraklama", "en": "A short pause just before the word"}, "action": "pause", "ms": 2200},
+              {"caption": {"tr": "Gerginliği bırak: çene, dil, boğaz", "en": "Release tension: jaw, tongue, throat"}, "action": "release", "ms": 2800},
+              {"caption": {"tr": "Sözcüğü sessizce, hafif temasla dene", "en": "Rehearse the word silently with light contact"}, "action": "lightTouch", "ms": 3000},
+              {"caption": {"tr": "Nefes ver, sesi yumuşakça başlat", "en": "Breathe out and start the voice softly"}, "action": "softStart", "ms": 2600},
+              {"caption": {"tr": "Sözcüğü yavaş, kaygan geç", "en": "Glide through the word slowly"}, "action": "slide", "ms": 3000},
+              {"caption": {"tr": "Cümleye doğal akışla devam et", "en": "Continue the sentence naturally"}, "action": "speak", "ms": 2400}
+            ],
+            "tryItems": [
+              {"tr": "Benim adım ...", "en": "My name is ..."},
+              {"tr": "Bir bilet alabilir miyim?", "en": "Could I have a ticket?"},
+              {"tr": "Yarın toplantıya katılacağım.", "en": "I will join the meeting tomorrow."}
+            ]
+          }
+        },
+        {
+          "id": "l20-feared-words",
+          "kind": "technique",
+          "title": {"tr": "Zor sözcüklere hazırlan", "en": "Preparing for hard words"},
+          "goal": {
+            "tr": "Zor sözcüğü kaçınmadan, önceden gevşeyerek söylemek, kaçınmanın yerine bir seçenek sunar.",
+            "en": "Saying a hard word by relaxing ahead of time offers an alternative to avoiding it."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Cümleyi oku, zor olabilecek sözcüğü önceden bul.", "en": "Read the sentence and find the word that may be hard before you reach it."},
+            {"tr": "Sözcükten hemen önce kısa duraklayıp hazırlan.", "en": "Pause briefly right before that word and prepare."},
+            {"tr": "Sözcüğü değiştirme: önemli olan söylemek istediğini söylemek.", "en": "Do not swap the word; the point is to say what you want to say."},
+            {"tr": "Kendi zor sözcüklerini de ekleyip dene.", "en": "Add your own hard words and try those too."}
+          ],
+          "sources": ["sfa-self-therapy", "vanriper-review", "asha-fluency"],
+          "params": {
+            "steps": [
+              {"tr": "Zor olabilecek sözcüğü önceden fark et.", "en": "Spot the word that may be hard before you reach it."},
+              {"tr": "Sözcükten hemen önce kısa bir duraklama yap (yaklaşık bir saniye).", "en": "Take a short pause (about one second) right before it."},
+              {"tr": "Çene, dil ve boğazı gevşet; omuzlar serbest.", "en": "Relax jaw, tongue and throat; keep your shoulders loose."},
+              {"tr": "Sözcüğü sessizce, yavaş ve hafif temasla dudaklarında dene.", "en": "Rehearse the word silently, slowly and with light contact."},
+              {"tr": "Sesi yumuşakça başlat ve ilk sesi hafifçe uzat; sözcüğü akıtarak söyle.", "en": "Start the voice softly, lightly lengthen the first sound and let the word flow."},
+              {"tr": "Cümleye doğal bir tempoda devam et.", "en": "Continue the sentence at a natural pace."}
+            ],
+            "items": [
+              {"tr": "Benim adım ... (kendi adını söyle).", "en": "My name is ... (say your own name)."},
+              {"tr": "Pazartesi günü saat on ikide buluşalım.", "en": "Let's meet at twelve on Monday."},
+              {"tr": "Bana telefon numaranı verir misin?", "en": "Could you give me your phone number?"},
+              {"tr": "Kapıdan girince sağa dönün.", "en": "Turn right when you come through the door."},
+              {"tr": "Bir bilet alabilir miyim lütfen?", "en": "Could I have a ticket, please?"},
+              {"tr": "Toplantı saat ikide başlayacak.", "en": "The meeting starts at two."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l20-picture-station",
+          "kind": "picture",
+          "title": {"tr": "Tren garı", "en": "The train station"},
+          "goal": {
+            "tr": "Hazırlığı serbest konuşmada, bir sonraki zor sözcüğü önceden görerek kullanmayı dene.",
+            "en": "Try the preparatory set in free speech by spotting the next hard word ahead."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resmi incele, sonra yüksek sesle anlat.", "en": "Study the picture, then describe it aloud."},
+            {"tr": "Zor bir sözcük yaklaştığını hissedersen kısa duraklayıp hazırlan.", "en": "When you sense a hard word coming, pause briefly and prepare."},
+            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu geri bildirim olarak yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+          ],
+          "sources": ["sfa-self-therapy", "vanriper-review", "camperdown-guide"],
+          "params": {
+            "image": "assets/images/scenes/train-station.webp",
+            "alt": {
+              "tr": "Peronda duran modern bir tren: bir kondüktör valizli yaşlı bir adama yardım ediyor, bir çift veda ederek el sallıyor, elinde kahveyle koşan bir adam, sırt çantalı yolcular, bir kalkış panosu ve büyük bir saat.",
+              "en": "A modern train at a platform: a conductor helps an older man with a suitcase, a couple waves goodbye, a man runs with a coffee, travellers carry backpacks, and there is a departure board and a big clock."
+            },
+            "prompts": [
+              {"tr": "Gardaki herkesi ve ne yaptıklarını anlat.", "en": "Describe everyone at the station and what they are doing."},
+              {"tr": "Koşan adam trene yetişir mi? Hikâyesini anlat.", "en": "Will the running man catch the train? Tell his story."},
+              {"tr": "Sen bu garda bir bilet almak isteseydin ne söylerdin?", "en": "If you wanted to buy a ticket at this station, what would you say?"},
+              {"tr": "Veda eden çiftin nereye gittiğini ve neden gittiğini hayal et.", "en": "Imagine where the couple saying goodbye is going and why."}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": true
+          }
+        },
+        {
+          "id": "l20-rating",
+          "kind": "selfRating",
+          "title": {"tr": "Galaksi puanı", "en": "Galaxy rating"},
+          "goal": {
+            "tr": "Değişim galaksisinin sonunda konuşmanı yeniden puanlamak, ilerlemeni başlangıçla karşılaştırmanı sağlar.",
+            "en": "Rating your speech again at the end of this galaxy lets you compare your progress with your starting point."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 kekemelik yok, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 8 means extremely severe."},
+            {"tr": "Bu hafta gündelik konuşmanı düşün ve dürüstçe bir puan seç; amaç mükemmellik değil, gözlem.", "en": "Think about your everyday speech this week and choose an honest score; the aim is observation, not perfection."}
+          ],
+          "sources": ["camperdown-guide", "sfa-self-therapy"],
+          "params": {
+            "prompt": {
+              "tr": "Bu galaksiyi bitirirken, gündelik konuşmanı 0–8 arasında kaç puanlarsın?",
+              "en": "As you finish this galaxy, how would you rate your everyday speech from 0 to 8?"
+            },
+            "record": false
+          }
+        }
+      ]
+    }
+  ]
+}
