@@ -205,7 +205,9 @@ class VoiceHarness {
     this.profile = TestProfile.adultWithAudio,
     TakeStore? store,
     TakeStore? drafts,
-  }) : store = store ?? MemoryTakeStore(),
+    SessionRepository? sessionRepository,
+  }) : _sessionRepository = sessionRepository,
+       store = store ?? MemoryTakeStore(),
        drafts = drafts ?? MemoryTakeStore() {
     profiles = FakeProfileRepository(testUser(profile));
   }
@@ -218,7 +220,9 @@ class VoiceHarness {
   final focus = AudioFocus();
   final players = <FakeTakePlayer>[];
   late final FakeProfileRepository profiles;
-  late final SessionRepository sessions = memorySessionRepository(store);
+  final SessionRepository? _sessionRepository;
+  late final SessionRepository sessions =
+      _sessionRepository ?? memorySessionRepository(store);
   late ProviderContainer container;
 
   FakeTakePlayer get player => players.last;
@@ -237,6 +241,15 @@ class VoiceHarness {
     profileRepositoryProvider.overrideWithValue(profiles),
     sessionRepositoryProvider.overrideWithValue(sessions),
   ];
+
+  /// Replaces the whole screen while keeping the provider scope alive, as
+  /// navigating away does in the real app, so auto-disposed providers go.
+  Future<void> leave(WidgetTester tester) async {
+    await tester.pumpWidget(
+      UncontrolledProviderScope(container: container, child: const SizedBox()),
+    );
+    await settle(tester);
+  }
 
   /// Pumps [child] in a themed app at [size] (logical pixels) and [locale].
   Future<void> pump(
