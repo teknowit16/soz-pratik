@@ -102,10 +102,12 @@ class SettingsScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              Wrap(
+                spacing: tokens.space3,
+                runSpacing: tokens.space1,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(l10n.commonAppName, style: text.headlineSmall),
-                  SizedBox(width: tokens.space3),
                   SozPill(
                     label: l10n.settingsAboutVersion(appVersion),
                     color: SozPalette.violetDark,
@@ -170,30 +172,26 @@ class _LanguageCard extends ConsumerWidget {
             ],
           ),
           SizedBox(height: tokens.space3),
-          SegmentedButton<AppLanguage>(
+          Wrap(
             key: const ValueKey('settings-language'),
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: AppLanguage.system,
-                label: Text(
-                  l10n.commonLanguageSystem,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
+            spacing: tokens.space2,
+            runSpacing: tokens.space2,
+            children: [
+              for (final (value, label) in [
+                (AppLanguage.system, l10n.commonLanguageSystem),
+                (AppLanguage.tr, l10n.commonLanguageTurkish),
+                (AppLanguage.en, l10n.commonLanguageEnglish),
+              ])
+                ChoiceChip(
+                  key: ValueKey('settings-language-${value.name}'),
+                  label: Text(label),
+                  selected: language == value,
+                  showCheckmark: false,
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  onSelected: (_) =>
+                      ref.read(appLanguageProvider.notifier).select(value),
                 ),
-              ),
-              ButtonSegment(
-                value: AppLanguage.tr,
-                label: Text(l10n.commonLanguageTurkish),
-              ),
-              ButtonSegment(
-                value: AppLanguage.en,
-                label: Text(l10n.commonLanguageEnglish),
-              ),
             ],
-            selected: {language},
-            onSelectionChanged: (selection) =>
-                ref.read(appLanguageProvider.notifier).select(selection.single),
           ),
           SizedBox(height: tokens.space2),
           Text(
