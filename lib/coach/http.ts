@@ -1,3 +1,4 @@
+import { paidAccess } from "./access";
 import type { GrokFailure } from "./grok";
 import { grokConfigFromEnv, readLimited } from "./grok";
 import { CappedRateLimiter, COACH_RATE_LIMIT, type RateLimiter } from "./rate-limit";
@@ -59,6 +60,21 @@ export function clientKey(headers: Headers): string {
   return "unknown";
 }
 
+/** Shuts a paid route until the practice code is configured and presented. */
+export function refuseUnauthenticatedAi(
+  headers: Headers,
+  env: Record<string, string | undefined>,
+): Response | null {
+  switch (paidAccess(headers, env)) {
+    case "locked":
+      return error(503, "coach_locked");
+    case "required":
+      return error(401, "coach_code_required");
+    default:
+      return null;
+  }
+}
+
 function isJson(headers: Headers): boolean {
   const type = headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
   return type === "application/json";
@@ -74,6 +90,8 @@ export async function handleCoachRequest(
   if (!limit.allowed) {
     return error(429, "rate_limited", { "Retry-After": String(limit.retryAfterSeconds) });
   }
+  const refused = refuseUnauthenticatedAi(request.headers, deps.env);
+  if (refused) return refused;
 
   if (!isJson(request.headers)) return error(415, "unsupported_media_type");
 

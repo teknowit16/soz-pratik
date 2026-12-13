@@ -111,5 +111,7 @@ export type CoachErrorCode =
   | "invalid_request"
   | "rate_limited"
   | "ai_unavailable"
+  | "coach_locked"
+  | "coach_code_required"
   | "no_speech"
   | "internal";

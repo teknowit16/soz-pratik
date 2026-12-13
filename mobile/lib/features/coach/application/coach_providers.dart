@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 
+import 'coach_code_controller.dart';
 import '../data/coach_consent_repository.dart';
 import '../data/coach_endpoint.dart';
 import '../data/coach_repository.dart';
@@ -60,7 +61,10 @@ final coachLocalizationsLoaderProvider = Provider<CoachLocalizationsLoader>(
 final coachRepositoryProvider = FutureProvider<CoachRepository>((ref) async {
   final endpoint = await ref.watch(coachEndpointProvider.future);
   if (endpoint == null) throw const CoachUnavailableException();
-  return HttpCoachRepository(endpoint: endpoint);
+  return HttpCoachRepository(
+    endpoint: endpoint,
+    readAccessCode: () => ref.read(coachCodeProvider.notifier).current(),
+  );
 });
 
 /// Decides per request whether a message may leave the device.
@@ -92,7 +96,10 @@ final coachVoiceRepositoryProvider = FutureProvider<CoachVoiceRepository>((
 ) async {
   final endpoint = await ref.watch(coachEndpointProvider.future);
   if (endpoint == null) throw const CoachUnavailableException();
-  return HttpCoachVoiceRepository(coachEndpoint: endpoint);
+  return HttpCoachVoiceRepository(
+    coachEndpoint: endpoint,
+    readAccessCode: () => ref.read(coachCodeProvider.notifier).current(),
+  );
 });
 
 /// Whether this build can reach the coach server at all (voice needs it).

@@ -1,0 +1,37 @@
+import 'dart:convert';
+
+import '../domain/coach_models.dart';
+
+/// Reads a small JSON error body and maps the paid-route codes.
+///
+/// Returns null when the status is not one of these coach failures, so the
+/// caller keeps its own handling for rate limits and success.
+Future<CoachException?> coachExceptionForStatus(
+  int status,
+  Stream<List<int>> body,
+) async {
+  final code = await _errorCode(body);
+  if (status == 401 || code == 'coach_code_required') {
+    return const CoachCodeRequiredException();
+  }
+  if (code == 'coach_locked') return const CoachLockedException();
+  if (status == 503 || code == 'ai_unavailable') {
+    return const CoachUnavailableException();
+  }
+  return null;
+}
+
+Future<String?> _errorCode(Stream<List<int>> body) async {
+  final bytes = <int>[];
+  await for (final chunk in body) {
+    bytes.addAll(chunk);
+    if (bytes.length > 240) break;
+  }
+  try {
+    final decoded = jsonDecode(utf8.decode(bytes));
+    final error = decoded is Map<String, dynamic> ? decoded['error'] : null;
+    return error is String ? error : null;
+  } on FormatException {
+    return null;
+  }
+}

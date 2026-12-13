@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { grokConfigFromEnv } from "./grok";
-import { clientKey, error, isCrossSite, json } from "./http";
+import { clientKey, error, isCrossSite, json, refuseUnauthenticatedAi } from "./http";
 import { CappedRateLimiter, type RateLimiter } from "./rate-limit";
 import { LOCALES, type Locale } from "./scenarios";
 import { codePointLength } from "./text";
@@ -37,11 +37,14 @@ export interface VoiceHttpDeps {
   log?: (message: string) => void;
 }
 
-/** Generous enough for a few turns per minute, far below what abuse needs. */
+/**
+ * Kept for tests. The live routes share [coachRateLimiter] with chat so
+ * speech cannot be called as a separate free service.
+ */
 export const VOICE_RATE_LIMIT = {
-  limit: 40,
+  limit: 10,
   windowMs: 60_000,
-  burst: 10,
+  burst: 3,
   burstWindowMs: 10_000,
   maxClients: 10_000,
 } as const;
@@ -146,6 +149,8 @@ export async function handleTranscribeRequest(
   if (!limit.allowed) {
     return error(429, "rate_limited", { "Retry-After": String(limit.retryAfterSeconds) });
   }
+  const refused = refuseUnauthenticatedAi(request.headers, deps.env);
+  if (refused) return refused;
   const type = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
   if (type !== "multipart/form-data") return error(415, "unsupported_media_type");
 
@@ -250,6 +255,8 @@ export async function handleSpeakRequest(
   if (!limit.allowed) {
     return error(429, "rate_limited", { "Retry-After": String(limit.retryAfterSeconds) });
   }
+  const refused = refuseUnauthenticatedAi(request.headers, deps.env);
+  if (refused) return refused;
   const type = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
   if (type !== "application/json") return error(415, "unsupported_media_type");
   const declared = Number(request.headers.get("content-length") ?? "0");

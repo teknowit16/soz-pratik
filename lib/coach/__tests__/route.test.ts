@@ -7,8 +7,12 @@ import { jsonResponse, noSleep, responsesBody } from "./fixtures";
 
 function deps(overrides: Partial<CoachHttpDeps> = {}): CoachHttpDeps {
   let now = 0;
+  const env = {
+    COACH_ACCESS_CODE: "practice-code",
+    ...(overrides.env ?? { XAI_API_KEY: "test-key" }),
+  };
+  if (!Object.hasOwn(env, "COACH_ACCESS_CODE")) env.COACH_ACCESS_CODE = "practice-code";
   return {
-    env: { XAI_API_KEY: "test-key" },
     fetch: async () => jsonResponse(responsesBody("Sıcak mı olsun?")),
     rateLimiter: new SlidingWindowRateLimiter({
       limit: 20,
@@ -20,6 +24,7 @@ function deps(overrides: Partial<CoachHttpDeps> = {}): CoachHttpDeps {
     }),
     sleep: noSleep,
     ...overrides,
+    env,
   };
 }
 
@@ -33,7 +38,12 @@ const roleplayBody = {
 function post(body: unknown, headers: Record<string, string> = {}, raw?: string) {
   return new Request("https://soz.test/api/coach", {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "https://soz.test", ...headers },
+    headers: {
+      "content-type": "application/json",
+      origin: "https://soz.test",
+      "x-coach-code": "practice-code",
+      ...headers,
+    },
     body: raw ?? JSON.stringify(body),
   });
 }

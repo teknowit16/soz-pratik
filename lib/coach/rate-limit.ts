@@ -15,9 +15,9 @@ export type RateLimitDecision =
   | { allowed: false; retryAfterSeconds: number };
 
 export const COACH_RATE_LIMIT: Omit<RateLimitOptions, "now"> = {
-  limit: 20,
+  limit: 10,
   windowMs: 60_000,
-  burst: 6,
+  burst: 3,
   burstWindowMs: 10_000,
   maxClients: 10_000,
 };
@@ -27,10 +27,15 @@ export interface RateLimiter {
 }
 
 /** Ceiling on all clients together, so spoofed or rotating client keys cannot raise the AI spend. */
+/**
+ * Shared by chat, transcription and speech. One client stops at
+ * [COACH_RATE_LIMIT] (10) before this ceiling (30), so one visitor cannot
+ * spend the key at the old ~300/minute pace or lock everyone else out.
+ */
 export const GLOBAL_RATE_LIMIT: Omit<RateLimitOptions, "now"> = {
-  limit: 150,
+  limit: 30,
   windowMs: 60_000,
-  burst: 40,
+  burst: 8,
   burstWindowMs: 10_000,
   maxClients: 1,
 };

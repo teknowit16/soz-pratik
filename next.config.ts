@@ -32,14 +32,6 @@ const nextConfig: NextConfig = {
   headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      {
-        source: "/soz-pratik.apk",
-        headers: [
-          { key: "Content-Type", value: "application/vnd.android.package-archive" },
-          { key: "Content-Disposition", value: 'attachment; filename="soz-pratik.apk"' },
-          ...revalidate,
-        ],
-      },
       { source: "/app", headers: revalidate },
       { source: "/app/index.html", headers: revalidate },
       { source: "/app/flutter_bootstrap.js", headers: revalidate },

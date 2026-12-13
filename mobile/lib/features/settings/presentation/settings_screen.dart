@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/core/ui/ui.dart';
+import 'package:soz_pratik/features/coach/application/coach_code_controller.dart';
+import 'package:soz_pratik/features/coach/presentation/coach_code_dialog.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
@@ -48,9 +50,11 @@ class SettingsScreen extends ConsumerWidget {
           style: text.bodyLarge?.copyWith(color: SozPalette.muted),
         ),
         SizedBox(height: tokens.space5),
+        const _LanguageCard(),
+        SizedBox(height: tokens.space3),
         const _ShareCard(),
         SizedBox(height: tokens.space3),
-        const _LanguageCard(),
+        const _CoachCodeCard(),
         SizedBox(height: tokens.space3),
         const WeeklyTargetTile(),
         SizedBox(height: tokens.space3),
@@ -245,6 +249,34 @@ class _ShareCard extends ConsumerWidget {
               }
             },
             child: Text(l10n.settingsShareAction),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CoachCodeCard extends ConsumerWidget {
+  const _CoachCodeCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final saved = ref.watch(coachCodeProvider).asData?.value;
+    return SozCard(
+      key: const ValueKey('settings-coach-code'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.coachCodeTitle, style: Theme.of(context).textTheme.titleLarge),
+          SizedBox(height: tokens.space2),
+          Text(saved == null ? l10n.coachCodeBody : l10n.coachCodeSaved),
+          SizedBox(height: tokens.space3),
+          FilledButton(
+            key: const ValueKey('settings-coach-code-open'),
+            onPressed: () => showCoachCodeDialog(context, ref),
+            child: Text(l10n.coachCodeAction),
           ),
         ],
       ),

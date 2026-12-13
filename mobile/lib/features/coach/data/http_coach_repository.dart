@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../domain/coach_models.dart';
+import 'coach_http_error.dart';
 import 'coach_repository.dart';
 import 'native_origin.dart';
 
@@ -13,12 +14,17 @@ class HttpCoachRepository implements CoachRepository {
   HttpCoachRepository({
     required this.endpoint,
     http.Client Function()? createClient,
+    this.readAccessCode,
     this.timeout = const Duration(seconds: 30),
   }) : _createClient = createClient ?? http.Client.new;
 
   final Uri endpoint;
   final Duration timeout;
   final http.Client Function() _createClient;
+
+  /// Reads the practice code for each request. Null in tests that talk to a
+  /// stand-in server.
+  final Future<String?> Function()? readAccessCode;
 
   static const _defaultRetryAfter = Duration(seconds: 30);
   static const _maxRetryAfter = Duration(minutes: 5);
@@ -57,6 +63,7 @@ class HttpCoachRepository implements CoachRepository {
       ..headers['Accept'] = 'application/json'
       ..bodyBytes = body;
     stampNativeOrigin(outgoing.headers, endpoint);
+    await _stampAccessCode(outgoing.headers);
     final response = await client.send(outgoing);
 
     if (response.statusCode == 429) {
@@ -65,12 +72,12 @@ class HttpCoachRepository implements CoachRepository {
         _retryAfter(response.headers['retry-after']),
       );
     }
-    if (response.statusCode == 503) {
-      await response.stream.drain<void>();
-      throw const CoachUnavailableException();
-    }
     if (response.statusCode != 200) {
-      await response.stream.drain<void>();
+      final failure = await coachExceptionForStatus(
+        response.statusCode,
+        response.stream,
+      );
+      if (failure != null) throw failure;
       throw response.statusCode >= 500
           ? CoachNetworkException('HTTP ${response.statusCode}')
           : CoachInvalidException('HTTP ${response.statusCode}');
@@ -97,6 +104,11 @@ class HttpCoachRepository implements CoachRepository {
       bytes.addAll(chunk);
     }
     return parseReply(utf8.decode(bytes), request.mode);
+  }
+
+  Future<void> _stampAccessCode(Map<String, String> headers) async {
+    final code = await readAccessCode?.call();
+    if (code != null && code.isNotEmpty) headers['X-Coach-Code'] = code;
   }
 
   static Duration _retryAfter(String? header) {

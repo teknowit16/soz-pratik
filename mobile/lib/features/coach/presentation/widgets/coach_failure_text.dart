@@ -13,6 +13,8 @@ extension CoachFailureText on AppLocalizations {
     CoachInvalidException() => coachErrorInvalid,
     CoachUnavailableException() => coachErrorUnavailable,
     CoachConsentRequiredException() => coachErrorConsentRequired,
+    CoachCodeRequiredException() => coachCodeRequired,
+    CoachLockedException() => coachCodeLocked,
     CoachNoSpeechException() => coachVoiceNoSpeech,
   };
 }

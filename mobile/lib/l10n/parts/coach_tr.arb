@@ -769,5 +769,41 @@
   "coachVoiceNoSpeech": "Seni duyamadım. Mikrofona biraz daha yaklaşıp tekrar dene.",
   "@coachVoiceNoSpeech": {
     "description": "Shown when no speech could be recognised in the recording."
+  },
+  "coachCodeTitle": "Pratik kodu",
+  "@coachCodeTitle": {
+    "description": "Title of the practice-code dialog and settings card."
+  },
+  "coachCodeBody": "Koç, sesi yazıya çevirme ve sesli yanıt ücretli bir hizmettir. Bunları kullanmak için sana verilen pratik kodunu gir. Kod bu cihazda kalır ve xAI anahtarı değildir.",
+  "@coachCodeBody": {
+    "description": "Explains why a practice code is required before paid AI routes run."
+  },
+  "coachCodeHint": "Pratik kodu",
+  "@coachCodeHint": {
+    "description": "Label of the practice-code field."
+  },
+  "coachCodeSave": "Kaydet",
+  "@coachCodeSave": {
+    "description": "Button that stores the practice code on the device."
+  },
+  "coachCodeSaved": "Pratik kodu bu cihazda kayıtlı. İstediğin zaman değiştirebilirsin.",
+  "@coachCodeSaved": {
+    "description": "Settings note shown once a practice code is stored."
+  },
+  "coachCodeTooShort": "Kod en az 8 karakter olmalı.",
+  "@coachCodeTooShort": {
+    "description": "Validation message when the practice code is too short or too long."
+  },
+  "coachCodeAction": "Pratik kodunu gir",
+  "@coachCodeAction": {
+    "description": "Button that opens the practice-code dialog."
+  },
+  "coachCodeRequired": "Koçun cevap vermesi için pratik kodu gerekir. Kodu girip tekrar dene.",
+  "@coachCodeRequired": {
+    "description": "Shown when the paid coach refused the request for lack of a practice code."
+  },
+  "coachCodeLocked": "Pratik kodu sunucuda henüz tanımlı değil. Kod eklenmeden koç ücretli hizmeti çağırmaz.",
+  "@coachCodeLocked": {
+    "description": "Shown when the server has no practice code configured."
   }
 }

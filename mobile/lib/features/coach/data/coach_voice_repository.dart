@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import '../domain/coach_models.dart';
+import 'coach_http_error.dart';
 import 'native_origin.dart';
 
 /// Speech to text and text to speech through the söz. server, which forwards
@@ -28,6 +29,7 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
   HttpCoachVoiceRepository({
     required Uri coachEndpoint,
     http.Client Function()? createClient,
+    this.readAccessCode,
     this.timeout = const Duration(seconds: 45),
   }) : _transcribe = _child(coachEndpoint, 'transcribe'),
        _speak = _child(coachEndpoint, 'speak'),
@@ -37,8 +39,14 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
   final Uri _speak;
   final Duration timeout;
   final http.Client Function() _createClient;
+  final Future<String?> Function()? readAccessCode;
 
   static const _defaultRetryAfter = Duration(seconds: 30);
+
+  Future<void> _stampAccessCode(Map<String, String> headers) async {
+    final code = await readAccessCode?.call();
+    if (code != null && code.isNotEmpty) headers['X-Coach-Code'] = code;
+  }
 
   static Uri _child(Uri coachEndpoint, String name) {
     final base = coachEndpoint.path.endsWith('/')
@@ -59,6 +67,7 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
         http.MultipartFile.fromBytes('audio', wav, filename: 'speech.wav'),
       );
     stampNativeOrigin(request.headers, _transcribe);
+    await _stampAccessCode(request.headers);
     final bytes = await _run(request, maxBytes: 64 * 1024);
     final Object? json;
     try {
@@ -87,6 +96,7 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
         jsonEncode({'text': clipped, 'locale': locale}),
       );
     stampNativeOrigin(request.headers, _speak);
+    await _stampAccessCode(request.headers);
     final bytes = await _run(
       request,
       maxBytes: CoachVoiceLimits.maxSpeechAudioBytes,
@@ -137,9 +147,12 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
             : Duration(seconds: seconds.clamp(1, 300)),
       );
     }
-    if (status == 503) {
-      await response.stream.drain<void>();
-      throw const CoachUnavailableException();
+    if (status == 503 || status == 401) {
+      final failure = await coachExceptionForStatus(status, response.stream);
+      throw failure ??
+          (status == 503
+              ? const CoachUnavailableException()
+              : CoachInvalidException('HTTP $status'));
     }
     if (status == 422) {
       await response.stream.drain<void>();

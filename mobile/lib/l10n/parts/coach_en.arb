@@ -169,5 +169,14 @@
   "coachVoiceMicUnsupported": "This browser cannot use the microphone. A secure (https) connection and microphone permission are required.",
   "coachVoiceMicFailed": "Recording could not start. Check your microphone and try again.",
   "coachVoiceTooShort": "That recording was too short. Press the button and speak a little longer.",
-  "coachVoiceNoSpeech": "I could not hear you. Move a little closer to the microphone and try again."
+  "coachVoiceNoSpeech": "I could not hear you. Move a little closer to the microphone and try again.",
+  "coachCodeTitle": "Practice code",
+  "coachCodeBody": "The coach, speech-to-text and spoken replies are a paid service. Enter the practice code you were given to use them. The code stays on this device and is not the xAI key.",
+  "coachCodeHint": "Practice code",
+  "coachCodeSave": "Save",
+  "coachCodeSaved": "A practice code is saved on this device. You can change it whenever you want.",
+  "coachCodeTooShort": "The code needs at least 8 characters.",
+  "coachCodeAction": "Enter the practice code",
+  "coachCodeRequired": "The coach needs the practice code before it can reply. Enter it and try again.",
+  "coachCodeLocked": "No practice code is set on the server yet. Until one is added, the coach will not call the paid service."
 }

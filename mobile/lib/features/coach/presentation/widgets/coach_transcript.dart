@@ -21,6 +21,7 @@ class CoachTranscript extends StatefulWidget {
     required this.style,
     required this.onRetry,
     required this.onAllowAi,
+    required this.onEnterCode,
     this.voiceConfig,
     this.leading = const [],
     this.trailing = const [],
@@ -33,6 +34,9 @@ class CoachTranscript extends StatefulWidget {
 
   /// Opens the AI consent sheet and retries; offered when AI was not allowed.
   final VoidCallback onAllowAi;
+
+  /// Opens the practice-code dialog and retries.
+  final VoidCallback onEnterCode;
 
   /// When set, partner replies get a button that reads them aloud.
   final ChatConfig? voiceConfig;
@@ -118,7 +122,9 @@ class _CoachTranscriptState extends State<CoachTranscript> {
             message: l10n.coachFailureMessage(state.failure!),
             onRetry: widget.onRetry,
             consentRequired: state.failure is CoachConsentRequiredException,
+            codeRequired: state.failure is CoachCodeRequiredException,
             onAllowAi: widget.onAllowAi,
+            onEnterCode: widget.onEnterCode,
           ),
         ...widget.trailing,
       ],
@@ -131,13 +137,17 @@ class _FailureBanner extends StatelessWidget {
     required this.message,
     required this.onRetry,
     required this.consentRequired,
+    required this.codeRequired,
     required this.onAllowAi,
+    required this.onEnterCode,
   });
 
   final String message;
   final VoidCallback onRetry;
   final bool consentRequired;
+  final bool codeRequired;
   final VoidCallback onAllowAi;
+  final VoidCallback onEnterCode;
 
   @override
   Widget build(BuildContext context) {
@@ -174,6 +184,12 @@ class _FailureBanner extends StatelessWidget {
                       onPressed: onAllowAi,
                       icon: const Icon(Icons.auto_awesome_rounded),
                       label: Text(l10n.coachConsentAllow),
+                    )
+                  else if (codeRequired)
+                    FilledButton.icon(
+                      onPressed: onEnterCode,
+                      icon: const Icon(Icons.key_rounded),
+                      label: Text(l10n.coachCodeAction),
                     )
                   else
                     FilledButton.icon(

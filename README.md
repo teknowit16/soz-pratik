@@ -50,11 +50,12 @@ Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Kek
 | `POST /api/coach/transcribe` | Çok parçalı `audio` (WAV, en fazla 8 MB) ve `locale` alır; xAI konuşmadan yazıya servisiyle (`/v1/stt`) `{"text": "..."}` döner. Konuşma bulunamazsa `422 no_speech`. |
 | `POST /api/coach/speak` | `{"text", "locale"}` alır (en fazla 1200 karakter); xAI yazıdan sese servisiyle (`/v1/tts`) MP3 döner. |
 
-Tüm uç noktalar zod ile doğrulanır, başka bir siteden gelen istekleri (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) reddeder. Başlık hiç yoksa istek yalnızca gerçek bir `Origin` ile kabul edilir (telefon uygulaması bunu gönderir; `null` ya da boş değer reddedilir). ve istemci başına hız sınırı uygular; istemci, ara sunucunun eklediği son `X-Forwarded-For` adresiyle tanınır. Ayrıca tüm istemciler için ortak bir tavan (dakikada 150 istek) vardır, böylece anahtar kotası herkese açık yayında bile sınırlı kalır. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
+Tüm uç noktalar zod ile doğrulanır, başka bir siteden gelen istekleri (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) reddeder. Başlık hiç yoksa istek yalnızca gerçek bir `Origin` ile kabul edilir (telefon uygulaması bunu gönderir; `null` ya da boş değer reddedilir). İstemci, ara sunucunun eklediği son `X-Forwarded-For` adresiyle tanınır. Sohbet, yazıya çevirme ve seslendirme aynı kotayı paylaşır: bir kişi dakikada en fazla 10 istek, herkes birlikte en fazla 30. Bir kişi kotanın tamamını dolduramaz. `/api/coach/status` yoktur; anahtarın tanımlı olup olmadığı dışarıya söylenmez. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
 
 | Değişken | Açıklama |
 | --- | --- |
-| `XAI_API_KEY` | Gizli, yalnızca sunucuda. Üç uç nokta da bunu kullanır; tanımlı değilse hepsi `503` döner. |
+| `XAI_API_KEY` | Gizli, yalnızca sunucuda. Üç uç nokta da bunu kullanır. | 
+| `COACH_ACCESS_CODE` | En az 8 karakterlik pratik kodu. Tanımlı değilse ücretli uçlar modeli hiç çağırmaz (`503 coach_locked`). İstek `X-Coach-Code` başlığıyla kodu getirmezse `401` döner. |
 | `XAI_MODEL` | İsteğe bağlı, sohbet modeli; varsayılan `grok-4.7`. |
 | `XAI_STT_MODEL` | İsteğe bağlı, varsayılan `grok-voice-transcribe-2.0`. |
 | `XAI_TTS_VOICE` | İsteğe bağlı, koçun sesi; varsayılan `ara`. |

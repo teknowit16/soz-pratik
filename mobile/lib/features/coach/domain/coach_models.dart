@@ -164,6 +164,22 @@ final class CoachConsentRequiredException extends CoachException {
   String toString() => 'CoachConsentRequiredException()';
 }
 
+/// The paid coach is shut until the learner presents the practice code.
+final class CoachCodeRequiredException extends CoachException {
+  const CoachCodeRequiredException();
+
+  @override
+  String toString() => 'CoachCodeRequiredException()';
+}
+
+/// The server has no practice code, so it will not call the paid model.
+final class CoachLockedException extends CoachException {
+  const CoachLockedException();
+
+  @override
+  String toString() => 'CoachLockedException()';
+}
+
 /// A voice message contained no recognisable speech.
 final class CoachNoSpeechException extends CoachException {
   const CoachNoSpeechException();

@@ -23,7 +23,12 @@ function limiter(limit = 50) {
 }
 
 function deps(overrides: Partial<VoiceHttpDeps> = {}): VoiceHttpDeps {
-  return { env: { XAI_API_KEY: "secret-key" }, rateLimiter: limiter(), ...overrides };
+  const env = {
+    COACH_ACCESS_CODE: "practice-code",
+    ...(overrides.env ?? { XAI_API_KEY: "secret-key" }),
+  };
+  if (!Object.hasOwn(env, "COACH_ACCESS_CODE")) env.COACH_ACCESS_CODE = "practice-code";
+  return { rateLimiter: limiter(), ...overrides, env };
 }
 
 function wav(bytes = 4_000): Uint8Array {
@@ -48,14 +53,19 @@ function transcribeRequest(
   return new Request("https://soz.test/api/coach/transcribe", {
     method: "POST",
     body: form,
-    headers: { origin: "https://soz.test", ...headers },
+    headers: { origin: "https://soz.test", "x-coach-code": "practice-code", ...headers },
   });
 }
 
 function speakRequest(body: unknown, headers: Record<string, string> = {}, raw?: string): Request {
   return new Request("https://soz.test/api/coach/speak", {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "https://soz.test", ...headers },
+    headers: {
+      "content-type": "application/json",
+      origin: "https://soz.test",
+      "x-coach-code": "practice-code",
+      ...headers,
+    },
     body: raw ?? JSON.stringify(body),
   });
 }
@@ -161,7 +171,11 @@ describe("handleTranscribeRequest", () => {
   it("rejects non-multipart bodies, cross-site calls and rate-limit overflow", async () => {
     const json = new Request("https://soz.test/api/coach/transcribe", {
       method: "POST",
-      headers: { "content-type": "application/json", origin: "https://soz.test" },
+      headers: {
+        "content-type": "application/json",
+        origin: "https://soz.test",
+        "x-coach-code": "practice-code",
+      },
       body: "{}",
     });
     expect((await handleTranscribeRequest(json, deps())).status).toBe(415);

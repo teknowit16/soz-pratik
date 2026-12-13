@@ -129,8 +129,9 @@ void main() {
         await _pumpSettings(tester, locale);
         expect(find.text(l10n.settingsTitle), findsOneWidget);
         for (final key in [
-          'settings-share',
           'settings-language',
+          'settings-share',
+          'settings-coach-code',
           'weekly-target-tile',
           'settings-profile',
           'settings-recordings',
@@ -145,10 +146,13 @@ void main() {
           );
           expect(_key(key), findsOneWidget, reason: key);
         }
-        expect(
-          find.text(l10n.settingsAboutVersion(appVersion)),
-          findsOneWidget,
+        final version = find.text(l10n.settingsAboutVersion(appVersion));
+        await tester.scrollUntilVisible(
+          version,
+          200,
+          scrollable: find.byType(Scrollable).first,
         );
+        expect(version, findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 
