@@ -119,6 +119,1026 @@ abstract class AppLocalizations {
   /// **'Ayarlar'**
   String get appTabSettings;
 
+  /// Name of the "cafe" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kafede sipariş'**
+  String get coachScenarioCafeTitle;
+
+  /// One-line description of the "cafe" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçecek ve atıştırmalık sipariş et, ödemeni yap.'**
+  String get coachScenarioCafeBlurb;
+
+  /// Name of the AI partner role in the "cafe" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Barista'**
+  String get coachScenarioCafePartner;
+
+  /// Scripted first line spoken by the partner in the "cafe" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba, hoş geldiniz! Ne alırdınız?'**
+  String get coachScenarioCafeOpening;
+
+  /// Practice goal for the "cafe" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir içecek ve bir atıştırmalık sipariş et'**
+  String get coachScenarioCafeGoal;
+
+  /// On-device scripted partner replies for "cafe", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tabii, hemen hazırlıyorum. Sıcak mı olsun, soğuk mu? Boyu küçük, orta ya da büyük olarak seçebilirsiniz; hangisini istersiniz?\nHarika seçim. Bugün taze kurabiyemiz ve havuçlu kekimiz var; yanına bir şey ister misiniz?\nNot aldım. Burada mı içeceksiniz, yoksa paket mi yapalım?\nTamamdır, toplam 145 lira. Kartla mı ödemek istersiniz, nakit mi?\nSiparişiniz birazdan hazır olacak. Bu arada, kahvenizi genelde nasıl içersiniz?'**
+  String get coachOfflineCafe;
+
+  /// Name of the "phone" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonla randevu'**
+  String get coachScenarioPhoneTitle;
+
+  /// One-line description of the "phone" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kliniği ara ve uygun bir gün ile saat belirle.'**
+  String get coachScenarioPhoneBlurb;
+
+  /// Name of the AI partner role in the "phone" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Resepsiyonist'**
+  String get coachScenarioPhonePartner;
+
+  /// Scripted first line spoken by the partner in the "phone" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alo, iyi günler! Size nasıl yardımcı olabilirim?'**
+  String get coachScenarioPhoneOpening;
+
+  /// Practice goal for the "phone" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Randevu al ve gün ile saati netleştir'**
+  String get coachScenarioPhoneGoal;
+
+  /// On-device scripted partner replies for "phone", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tabii, yardımcı olayım. Randevuyu hangi bölüm ya da hangi doktor için almak istersiniz?\nBakıyorum hemen. Bu hafta perşembe 10.30 ya da cuma 15.00 boş görünüyor; hangisi size daha uygun?\nRandevunuzu not ettim. Randevudan bir gün önce size kısa mesajla hatırlatma gönderelim mi?\nHer şey hazır. Gelmeden önce sormak istediğiniz başka bir şey var mı?'**
+  String get coachOfflinePhone;
+
+  /// Name of the "interview" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş görüşmesi'**
+  String get coachScenarioInterviewTitle;
+
+  /// One-line description of the "interview" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini tanıt ve deneyimlerini anlat.'**
+  String get coachScenarioInterviewBlurb;
+
+  /// Name of the AI partner role in the "interview" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'İK uzmanı'**
+  String get coachScenarioInterviewPartner;
+
+  /// Scripted first line spoken by the partner in the "interview" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba, hoş geldiniz. Görüşmeye başlayalım mı?'**
+  String get coachScenarioInterviewOpening;
+
+  /// Practice goal for the "interview" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Deneyimini ve motivasyonunu anlat'**
+  String get coachScenarioInterviewGoal;
+
+  /// On-device scripted partner replies for "interview", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşekkürler, tanıştığımıza memnun oldum. Biraz kendinizden ve şu anki işinizden bahseder misiniz?\nİlginç. Bu pozisyona başvurmanızın en önemli nedeni nedir?\nAnlıyorum. Zorlandığınız bir iş durumunu ve onu nasıl çözdüğünüzü anlatabilir misiniz?\nGüzel bir örnek. Bir ekipte genelde nasıl bir rol üstlenirsiniz?\nSon olarak, sizin bize sormak istediğiniz bir şey var mı?'**
+  String get coachOfflineInterview;
+
+  /// Name of the "introduction" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini tanıtma'**
+  String get coachScenarioIntroductionTitle;
+
+  /// One-line description of the "introduction" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir iş arkadaşıyla tanış.'**
+  String get coachScenarioIntroductionBlurb;
+
+  /// Name of the AI partner role in the "introduction" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni iş arkadaşı'**
+  String get coachScenarioIntroductionPartner;
+
+  /// Scripted first line spoken by the partner in the "introduction" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba! Ben Deniz, bugün aramıza yeni katıldım. Sen kimsin?'**
+  String get coachScenarioIntroductionOpening;
+
+  /// Practice goal for the "introduction" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini tanıt ve karşındakini tanı'**
+  String get coachScenarioIntroductionGoal;
+
+  /// On-device scripted partner replies for "introduction", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Memnun oldum! Ben Deniz, pazarlama ekibindeyim. Sen hangi ekiptesin?\nNe güzel. Buraya başlamadan önce neler yapıyordun?\nKulağa ilginç geliyor. İş dışında en çok neyle vakit geçirmeyi seversin?\nHarika! Öğle arasında birlikte kahve içmeye ne dersin?'**
+  String get coachOfflineIntroduction;
+
+  /// Name of the "directions" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol tarifi sorma'**
+  String get coachScenarioDirectionsTitle;
+
+  /// One-line description of the "directions" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoldan geçen birinden adres sor.'**
+  String get coachScenarioDirectionsBlurb;
+
+  /// Name of the AI partner role in the "directions" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoldan geçen'**
+  String get coachScenarioDirectionsPartner;
+
+  /// Scripted first line spoken by the partner in the "directions" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba! Bir şey mi arıyorsunuz?'**
+  String get coachScenarioDirectionsOpening;
+
+  /// Practice goal for the "directions" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gitmek istediğin yeri sor ve tarifi anla'**
+  String get coachScenarioDirectionsGoal;
+
+  /// On-device scripted partner replies for "directions", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tabii, yardımcı olayım. Tam olarak nereye gitmek istiyorsunuz?\nOrası buraya yaklaşık on dakika. Yürüyerek mi gideceksiniz, yoksa otobüse mi bineceksiniz?\nO zaman bu caddeden düz gidin ve ikinci ışıktan sağa dönün. Sonrasını da tarif etmemi ister misiniz?\nKöşede büyük bir eczane göreceksiniz; gideceğiniz yer hemen yanında. Aradığınız başka bir yer var mı?'**
+  String get coachOfflineDirections;
+
+  /// Name of the "presentation" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunum sonrası sorular'**
+  String get coachScenarioPresentationTitle;
+
+  /// One-line description of the "presentation" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir sunumdan sonra dinleyicilerin sorularını yanıtla.'**
+  String get coachScenarioPresentationBlurb;
+
+  /// Name of the AI partner role in the "presentation" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinleyici'**
+  String get coachScenarioPresentationPartner;
+
+  /// Scripted first line spoken by the partner in the "presentation" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunum için teşekkürler! Birkaç sorum olacak, olur mu?'**
+  String get coachScenarioPresentationOpening;
+
+  /// Practice goal for the "presentation" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruları sakin ve net yanıtla'**
+  String get coachScenarioPresentationGoal;
+
+  /// On-device scripted partner replies for "presentation", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşekkürler, çok net bir giriş oldu. Bu konuyu seçmenizin nedeni neydi?\nBahsettiğiniz ikinci noktayı biraz daha açabilir misiniz?\nBunun günlük hayatta nasıl işlediğine dair bir örnek verebilir misiniz?\nÇok faydalı oldu. Dinleyicilerin sunumunuzdan tek bir şeyi hatırlamasını isteseydiniz, bu ne olurdu?'**
+  String get coachOfflinePresentation;
+
+  /// Name of the "doctor" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doktor muayenesi'**
+  String get coachScenarioDoctorTitle;
+
+  /// One-line description of the "doctor" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikâyetini anlat ve doktorun sorularını yanıtla.'**
+  String get coachScenarioDoctorBlurb;
+
+  /// Name of the AI partner role in the "doctor" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doktor'**
+  String get coachScenarioDoctorPartner;
+
+  /// Scripted first line spoken by the partner in the "doctor" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba, buyurun oturun. Sizi dinliyorum, şikâyetiniz nedir?'**
+  String get coachScenarioDoctorOpening;
+
+  /// Practice goal for the "doctor" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikâyetini anlat ve soruları yanıtla'**
+  String get coachScenarioDoctorGoal;
+
+  /// On-device scripted partner replies for "doctor", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş olsun. Bu şikâyet ne zamandır devam ediyor?\nAnladım. Gün içinde en çok ne zaman hissediyorsunuz, sabah mı akşam mı?\nPeki, bu durum günlük işlerinizi ya da uykunuzu etkiliyor mu?\nNot aldım. Muayeneden önce bana sormak istediğiniz başka bir şey var mı?'**
+  String get coachOfflineDoctor;
+
+  /// Name of the "smallTalk" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet'**
+  String get coachScenarioSmallTalkTitle;
+
+  /// One-line description of the "smallTalk" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta sonu, hobiler ve filmler hakkında rahat bir sohbet.'**
+  String get coachScenarioSmallTalkBlurb;
+
+  /// Name of the AI partner role in the "smallTalk" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıdık'**
+  String get coachScenarioSmallTalkPartner;
+
+  /// Scripted first line spoken by the partner in the "smallTalk" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Selam! Uzun zaman oldu, nasılsın?'**
+  String get coachScenarioSmallTalkOpening;
+
+  /// Practice goal for the "smallTalk" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbeti birkaç tur sürdür'**
+  String get coachScenarioSmallTalkGoal;
+
+  /// On-device scripted partner replies for "smallTalk", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne güzel! Bu hafta sonu ne yapmayı planlıyorsun?\nKulağa keyifli geliyor. En son izlediğin ya da okuduğun güzel şey neydi?\nBunu not edeyim! Hiç gitmediğin ama görmeyi çok istediğin bir yer var mı?\nHarika bir seçim. Oraya gitsen ilk ne yapardın?'**
+  String get coachOfflineSmallTalk;
+
+  /// Name of the "shopping" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışveriş'**
+  String get coachScenarioShoppingTitle;
+
+  /// One-line description of the "shopping" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağazada ürün sor, beden ve renk seç.'**
+  String get coachScenarioShoppingBlurb;
+
+  /// Name of the AI partner role in the "shopping" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satış danışmanı'**
+  String get coachScenarioShoppingPartner;
+
+  /// Scripted first line spoken by the partner in the "shopping" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldiniz! Yardımcı olabilir miyim?'**
+  String get coachScenarioShoppingOpening;
+
+  /// Practice goal for the "shopping" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aradığın ürünü sor ve karar ver'**
+  String get coachScenarioShoppingGoal;
+
+  /// On-device scripted partner replies for "shopping", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldiniz! Bugün ne arıyorsunuz, kendiniz için mi yoksa hediye mi?\nAnladım. Hangi renkleri ya da tarzı daha çok seversiniz?\nŞu rafta size uyabilecek birkaç model var. Hangi bedeni denemek istersiniz?\nKabinler hemen şurada. Denedikten sonra nasıl olduğunu bana söyler misiniz?'**
+  String get coachOfflineShopping;
+
+  /// Name of the "complaint" practice scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikâyet etme'**
+  String get coachScenarioComplaintTitle;
+
+  /// One-line description of the "complaint" scenario on its card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kusurlu bir ürün için nazikçe değişim ya da iade iste.'**
+  String get coachScenarioComplaintBlurb;
+
+  /// Name of the AI partner role in the "complaint" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müşteri temsilcisi'**
+  String get coachScenarioComplaintPartner;
+
+  /// Scripted first line spoken by the partner in the "complaint" scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba, müşteri hizmetleri. Size nasıl yardımcı olabilirim?'**
+  String get coachScenarioComplaintOpening;
+
+  /// Practice goal for the "complaint" scenario, also sent to the coach as context.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorunu açıkla ve değişim ya da iade iste'**
+  String get coachScenarioComplaintGoal;
+
+  /// On-device scripted partner replies for "complaint", one per line; each ends with a question. Used without AI consent or offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşadığınız sorun için üzgünüm, hemen bakalım. Ürünü ne zaman aldınız ve sorun tam olarak ne?\nAnlıyorum, bu gerçekten can sıkıcı. Sorun ilk ne zaman ortaya çıktı?\nBilgiler için teşekkürler. Ürünün değiştirilmesini mi yoksa para iadesini mi tercih edersiniz?\nTalebinizi kaydettim, en kısa sürede dönüş yapacağız. Sizin için yapabileceğim başka bir şey var mı?'**
+  String get coachOfflineComplaint;
+
+  /// On-device scripted replies for free chat, one per line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu duymak güzel. Biraz daha anlatır mısın, nasıl başladı?\nİlginç bir bakış açısı. Sence bunun en keyifli yanı ne?\nAnlıyorum. Bugün seni gülümseten küçük bir şey oldu mu?\nGüzel. Bu hafta kendine ayıracağın bir zaman olacak mı, o zaman ne yapmak istersin?'**
+  String get coachOfflineFreeChat;
+
+  /// On-device scripted open questions about a picture, one per line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sahnedeki insanlar birbirine ne söylüyor olabilir? Aralarında geçen bir konuşmayı uydurup anlatır mısın?\nBu andan hemen önce neler olmuş olabilir? Hikâyeyi baştan anlat.\nBu sahnenin içinde olsaydın ne yapardın ve neler hissederdin?\nResimdeki birini seç: Kim olabilir ve bugün nasıl bir gün geçiriyor?\nBu sahneden bir saat sonra neler değişmiş olur? Ayrıntılarıyla anlat.\nBu yer sana kendi hayatından hangi anıyı hatırlatıyor? Biraz anlatır mısın?'**
+  String get coachOfflineSceneQuestions;
+
+  /// Partner line shown above freshly generated picture questions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Resim için üç yeni soru hazırladım. Birini seç ve yanıtını sesli anlat.'**
+  String get coachOfflineSceneLead;
+
+  /// Title of the Coach tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma koçu'**
+  String get coachTabTitle;
+
+  /// Subtitle under the Coach tab title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek konuşmalara yapay zekâ destekli bir partnerle hazırlan. Acele yok, sen hazır olunca yaz.'**
+  String get coachTabSubtitle;
+
+  /// Section header above the scenario cards.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir senaryo seç'**
+  String get coachPickScenario;
+
+  /// Title of the open conversation card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest sohbet'**
+  String get coachFreeChatTitle;
+
+  /// Description of the free chat card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün, hobilerin ya da aklına gelen herhangi bir hafif konu hakkında konuş.'**
+  String get coachFreeChatBlurb;
+
+  /// Name of the partner in free chat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç'**
+  String get coachFreeChatPartner;
+
+  /// Scripted first line of free chat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba! Bugün nasıl geçiyor? İstediğin bir şeyden bahsedebilirsin.'**
+  String get coachFreeChatOpening;
+
+  /// Difficulty chip for easy scenarios.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kolay'**
+  String get coachDifficultyEasy;
+
+  /// Difficulty chip for medium scenarios.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get coachDifficultyMedium;
+
+  /// Difficulty chip for hard scenarios.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor'**
+  String get coachDifficultyHard;
+
+  /// Accessibility label for a difficulty chip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorluk: {level}'**
+  String coachDifficultyLabel(String level);
+
+  /// Label stating that partner replies are written by AI.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ tarafından üretildi'**
+  String get coachAiLabel;
+
+  /// Badge for a reply written by the Grok model.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grok'**
+  String get coachSourceGrok;
+
+  /// Badge for a reply from the built-in demo responder on the server.
+  ///
+  /// In tr, this message translates to:
+  /// **'Demo'**
+  String get coachSourceDemo;
+
+  /// Badge for a scripted reply generated on the device.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır yanıt'**
+  String get coachSourceOffline;
+
+  /// Title of the status card when the user allowed AI replies.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ açık'**
+  String get coachAiStatusOnTitle;
+
+  /// Body of the status card when AI is on.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazdıkların yanıt üretmek için söz. sunucusuna ve xAI Grok\'a gönderilir.'**
+  String get coachAiStatusOnBody;
+
+  /// Title of the status card when AI is off.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır yanıtlarla pratik'**
+  String get coachAiStatusOffTitle;
+
+  /// Body of the status card when AI is off.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiçbir şey cihazından çıkmıyor. İstersen yapay zekâ yanıtlarını açabilirsin.'**
+  String get coachAiStatusOffBody;
+
+  /// Title of the status card before the user decided.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ partneri'**
+  String get coachAiStatusUndecidedTitle;
+
+  /// Body of the status card before the user decided.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk mesajından önce nasıl çalıştığını anlatıp iznini soracağız.'**
+  String get coachAiStatusUndecidedBody;
+
+  /// Button that opens the AI consent sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ ayarları'**
+  String get coachAiManage;
+
+  /// Tooltip of the back button in the chat room.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryolara dön'**
+  String get coachBack;
+
+  /// Tooltip of the overflow menu in the chat room.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazla'**
+  String get coachMenu;
+
+  /// Speaker label for the user.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get coachYou;
+
+  /// Accessibility label of a user message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen: {text}'**
+  String coachBubbleYouSays(String text);
+
+  /// Accessibility label of a partner message.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {text}'**
+  String coachBubblePartnerSays(String name, String text);
+
+  /// Typing indicator text.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} yazıyor…'**
+  String coachPartnerTyping(String name);
+
+  /// Label of the message text field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtın'**
+  String get coachInputLabel;
+
+  /// Hint inside the message text field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazmadan önce yüksek sesle söyle…'**
+  String get coachInputHint;
+
+  /// Tooltip of the send button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get coachSend;
+
+  /// Character counter of the message field.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count}/{max}'**
+  String coachCharCount(int count, int max);
+
+  /// Tip shown before the first reply.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu: yanıtını önce sesli söyle, sonra yaz. Asıl pratik konuşmak.'**
+  String get coachSpeakAloudTip;
+
+  /// Chip showing the technique the user is practising.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak: {focus}'**
+  String coachFocusChipLabel(String focus);
+
+  /// Chip text when no technique focus is chosen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak seç'**
+  String get coachFocusChipNone;
+
+  /// Title of the technique focus picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi tekniğe odaklanmak istersin?'**
+  String get coachFocusPickerTitle;
+
+  /// Option to practise without a technique focus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak yok'**
+  String get coachFocusNone;
+
+  /// Technique focus option.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk sözcüklerde yumuşak başlangıç'**
+  String get coachFocusEasyOnset;
+
+  /// Technique focus option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yavaş ve rahat tempo'**
+  String get coachFocusSlowPace;
+
+  /// Technique focus option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cümleler arasında duraklama'**
+  String get coachFocusPausing;
+
+  /// Technique focus option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif temas'**
+  String get coachFocusLightContact;
+
+  /// Menu item that restarts the conversation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayı temizle'**
+  String get coachClear;
+
+  /// Title of the clear confirmation dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma temizlensin mi?'**
+  String get coachClearTitle;
+
+  /// Body of the clear confirmation dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlar silinir ve konuşma baştan başlar.'**
+  String get coachClearBody;
+
+  /// Menu item that ends and saves the session.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumu bitir'**
+  String get coachFinishSession;
+
+  /// Title of the finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum bitsin mi?'**
+  String get coachFinishTitle;
+
+  /// Body of the finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pratik süren ilerlemene kaydedilir.'**
+  String get coachFinishBody;
+
+  /// Confirm button of the finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet ve bitir'**
+  String get coachFinishSave;
+
+  /// Discard button of the finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydetmeden çık'**
+  String get coachFinishDiscard;
+
+  /// Button that keeps the session open.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get coachKeepGoing;
+
+  /// Snackbar after saving a session.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum kaydedildi. Güzel çalışma!'**
+  String get coachSessionSaved;
+
+  /// Snackbar when saving a session failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum kaydedilemedi. Tekrar dene.'**
+  String get coachSessionSaveFailed;
+
+  /// Friendly message for a network failure.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koça ulaşılamadı. Bağlantını kontrol edip tekrar dene ya da hazır yanıtlarla devam et.'**
+  String get coachErrorNetwork;
+
+  /// Message when the server rate-limited the request.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok hızlı gidiyoruz. {seconds} sn sonra tekrar dene.'**
+  String coachErrorRateLimited(int seconds);
+
+  /// Message when the server rejected the request.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu mesaj gönderilemedi. Daha kısa yazıp tekrar dene.'**
+  String get coachErrorInvalid;
+
+  /// Button that answers the last message offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır yanıtla devam et'**
+  String get coachContinueOffline;
+
+  /// Fixed supportive reply shown when a message suggests self-harm; no AI is involved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu paylaştığın için teşekkürler. Çok zor bir şey yaşıyor olabilirsin ve bununla yalnız kalmak zorunda değilsin. Bu uygulama acil destek veremez. Kendine zarar verme riskin varsa ya da güvende değilsen hemen 112\'yi ara; Türkiye dışındaysan yerel acil numaranı ara. Mümkünse şimdi güvendiğin birine ulaş.'**
+  String get coachCrisisReply;
+
+  /// Title of the crisis information card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Destek için'**
+  String get coachCrisisCardTitle;
+
+  /// Body of the crisis information card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acil durumda 112\'yi ara. Türkiye dışındaysan yerel acil numaranı ara.'**
+  String get coachCrisisCardBody;
+
+  /// Title of the AI consent sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ partneriyle pratik'**
+  String get coachConsentTitle;
+
+  /// Intro of the AI consent sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç, yazdığın yanıtlara göre cevap veren bir yapay zekâ modelidir. Kullanmadan önce bilmen gerekenler:'**
+  String get coachConsentIntro;
+
+  /// Consent bullet about the data sent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neler gönderilir: yazdığın mesajlar ve seçtiğin senaryo. Ses kaydın gönderilmez.'**
+  String get coachConsentSent;
+
+  /// Consent bullet about recipients.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kime gönderilir: söz. sunucusu ve yanıtı yazan xAI Grok.'**
+  String get coachConsentRecipient;
+
+  /// Consent bullet about storage.
+  ///
+  /// In tr, this message translates to:
+  /// **'söz. yazdıklarını saklamaz. Konuşma yalnızca bu ekran açıkken cihazında durur.'**
+  String get coachConsentStorage;
+
+  /// Consent bullet about personal data.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişisel bilgilerini paylaşma: gerçek adını, adresini, telefonunu, kimlik ya da sağlık bilgilerini yazma.'**
+  String get coachConsentPersonal;
+
+  /// Consent bullet about AI mistakes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ yanılabilir ve yanlış ya da garip şeyler söyleyebilir.'**
+  String get coachConsentMistakes;
+
+  /// Consent bullet about therapy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir terapi değildir ve dil ve konuşma terapistinin yerini tutmaz.'**
+  String get coachConsentNotTherapy;
+
+  /// Primary button of the consent sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâya izin ver'**
+  String get coachConsentAllow;
+
+  /// Secondary button of the consent sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır yanıtlarla devam et'**
+  String get coachConsentDecline;
+
+  /// Button that withdraws AI consent.
+  ///
+  /// In tr, this message translates to:
+  /// **'İznimi geri çek'**
+  String get coachConsentWithdraw;
+
+  /// Note about the offline alternative.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin vermezsen pratik, cihazındaki hazır yanıtlarla yine çalışır.'**
+  String get coachConsentOfflineNote;
+
+  /// Note shown when consent is already granted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an izin verilmiş durumda. İstediğin zaman geri çekebilirsin.'**
+  String get coachConsentGrantedNote;
+
+  /// Error when persisting the consent choice failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tercihin kaydedilemedi. Tekrar dene.'**
+  String get coachConsentSaveFailed;
+
+  /// Goal line at the top of the role-play exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef: {goal}'**
+  String coachRoleplayGoal(String goal);
+
+  /// Accessibility label of the turn progress dots.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total}. tur'**
+  String coachRoleplayTurnProgress(int done, int total);
+
+  /// Title of the role-play wrap-up card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harika iş çıkardın!'**
+  String get coachRoleplayWrapTitle;
+
+  /// Summary on the role-play wrap-up card.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} turluk bir konuşmayı tamamladın.'**
+  String coachRoleplayWrapSummary(int count);
+
+  /// Heading of the positives list.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi giden şeyler'**
+  String get coachRoleplayWrapWell;
+
+  /// Positive point 1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayı baştan sona sürdürdün.'**
+  String get coachRoleplayWrapWell1;
+
+  /// Positive point 2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek bir durumu güvenli ortamda prova ettin.'**
+  String get coachRoleplayWrapWell2;
+
+  /// Positive point 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her turda kendi hızında ilerledin.'**
+  String get coachRoleplayWrapWell3;
+
+  /// Reminder of the technique after the role-play.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teknik hatırlatması: {focus}'**
+  String coachRoleplayWrapReminder(String focus);
+
+  /// Closing encouragement.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir dahaki sefere bunu gerçek bir konuşmada da dene.'**
+  String get coachRoleplayWrapNext;
+
+  /// Button on the wrap-up card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Egzersizi bitir'**
+  String get coachRoleplayFinish;
+
+  /// Fallback text when a scene image is missing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Resim yüklenemedi'**
+  String get coachPictureImageFallback;
+
+  /// Counter of the prompt carousel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru {current}/{total}'**
+  String coachPicturePromptCounter(int current, int total);
+
+  /// Carousel previous button tooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki soru'**
+  String get coachPicturePrev;
+
+  /// Carousel next button tooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki soru'**
+  String get coachPictureNext;
+
+  /// Badge on a prompt written by the coach.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koçtan yeni soru'**
+  String get coachPictureAiBadge;
+
+  /// Button that requests new picture questions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koçtan yeni sorular iste'**
+  String get coachPictureAsk;
+
+  /// Loading text while questions are generated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç sorular hazırlıyor…'**
+  String get coachPictureAsking;
+
+  /// Status after questions were added.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sorular eklendi. Kaydırarak bak.'**
+  String get coachPictureAsked;
+
+  /// Note when scripted questions were used.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ kapalı; hazır sorular eklendi.'**
+  String get coachPictureAskOfflineNote;
+
+  /// Shown when the extra-question limit is reached.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeterince soru var. Önce bunları konuş!'**
+  String get coachPictureAskLimit;
+
+  /// Accessibility label of the timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma süresi {time}'**
+  String coachPictureTimerLabel(String time);
+
+  /// Speaking target below the timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef: {seconds} sn'**
+  String coachPictureTarget(int seconds);
+
+  /// Button that starts the timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmaya başla'**
+  String get coachPictureStart;
+
+  /// Button that pauses the timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get coachPicturePause;
+
+  /// Button that resumes the timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get coachPictureResume;
+
+  /// Button that resets the timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırla'**
+  String get coachPictureReset;
+
+  /// Message once the speaking target is reached.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedefe ulaştın! Hazır olduğunda bitirebilirsin.'**
+  String get coachPictureReached;
+
+  /// Button that finishes the picture exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Egzersizi bitir'**
+  String get coachPictureFinish;
+
+  /// Title of the early-finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef süreye ulaşmadın'**
+  String get coachPictureEarlyTitle;
+
+  /// Body of the early-finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz daha konuşmak ister misin, yoksa şimdi bitirelim mi?'**
+  String get coachPictureEarlyBody;
+
+  /// Confirm button of the early-finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi bitir'**
+  String get coachPictureEarlyFinish;
+
+  /// Cancel button of the early-finish dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz daha konuş'**
+  String get coachPictureEarlyContinue;
+
+  /// Instruction above the timer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Resmi dikkatle incele, sonra yüksek sesle anlat. Kaydetmek istersen aşağıdaki kaydı kullan.'**
+  String get coachPictureHint;
+
   /// Brand name; keep lowercase with the trailing dot.
   ///
   /// In tr, this message translates to:
@@ -916,6 +1936,1392 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.'**
   String get onboardingLoadErrorBody;
+
+  /// Pause button on timed exercise players.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get practicePause;
+
+  /// Resume button on timed exercise players.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get practiceResume;
+
+  /// Status text shown while an exercise is paused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklatıldı'**
+  String get practicePaused;
+
+  /// Breathing phase: breathe in.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes al'**
+  String get practiceBreathInhale;
+
+  /// Breathing phase: hold the breath.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tut'**
+  String get practiceBreathHold;
+
+  /// Breathing phase: breathe out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes ver'**
+  String get practiceBreathExhale;
+
+  /// Breathing phase: rest between breaths.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlen'**
+  String get practiceBreathRest;
+
+  /// Breathing exercise before it starts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır olduğunda başla'**
+  String get practiceBreathReady;
+
+  /// Breathing exercise finished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harika, tamamladın'**
+  String get practiceBreathDone;
+
+  /// Button to repeat the breathing exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get practiceBreathAgain;
+
+  /// Round counter of a breathing exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur {round} / {rounds}'**
+  String practiceBreathRound(int round, int rounds);
+
+  /// Screen-reader text for the sound to voice while breathing out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesle söyle: {sound}'**
+  String practiceBreathSay(String sound);
+
+  /// Screen-reader label with the current phase and seconds left.
+  ///
+  /// In tr, this message translates to:
+  /// **'{phase}, {seconds} saniye kaldı'**
+  String practiceBreathAnnounce(String phase, int seconds);
+
+  /// Pill listing one breathing phase and its length in seconds.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} {seconds} sn'**
+  String practiceBreathPatternItem(String name, int seconds);
+
+  /// Guided exercise finished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm adımlar tamam'**
+  String get practiceGuidedDone;
+
+  /// Step counter of a guided exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım {current} / {total}'**
+  String practiceGuidedStep(int current, int total);
+
+  /// Position of a learning card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kart {position}/{total}'**
+  String practiceLearnCardPosition(int position, int total);
+
+  /// Button after the last card when a quiz follows.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorulara geç'**
+  String get practiceLearnToQuiz;
+
+  /// Button after the last card when there is no quiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartları bitir'**
+  String get practiceLearnFinishCards;
+
+  /// Button that checks the selected quiz answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontrol et'**
+  String get practiceLearnCheck;
+
+  /// Button after the final quiz answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu gör'**
+  String get practiceLearnSeeResult;
+
+  /// Button to go back and re-read the cards.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartlara dön'**
+  String get practiceLearnReviewCards;
+
+  /// Position of a quiz question.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru {position}/{total}'**
+  String practiceLearnQuestionPosition(int position, int total);
+
+  /// Tag on a quiz question that is asked again.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get practiceLearnRetryTag;
+
+  /// Feedback for a correct quiz answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru!'**
+  String get practiceLearnCorrect;
+
+  /// Feedback for a wrong quiz answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam olarak değil'**
+  String get practiceLearnIncorrect;
+
+  /// Note that a missed question comes back later.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soru sonda bir kez daha gelecek.'**
+  String get practiceLearnWillReturn;
+
+  /// Quiz score on the first attempt.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} sorudan {correct} tanesini ilk denemede bildin'**
+  String practiceLearnSummaryScore(int correct, int total);
+
+  /// Summary when a lesson has cards only.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartları bitirdin'**
+  String get practiceLearnSummaryNoQuiz;
+
+  /// Encouragement after missing some quiz questions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışları yeniden düşünmek de öğrenmenin parçası.'**
+  String get practiceLearnSummaryRetried;
+
+  /// Encouragement at the end of a lesson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru bilgi, yolculuğun ilk adımı. Devam!'**
+  String get practiceLearnSummaryKeepGoing;
+
+  /// Camperdown anchor for score 0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kekemelik yok'**
+  String get practiceRating0;
+
+  /// Camperdown anchor for score 1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son derece hafif'**
+  String get practiceRating1;
+
+  /// Camperdown anchor for score 2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok hafif'**
+  String get practiceRating2;
+
+  /// Camperdown anchor for score 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif'**
+  String get practiceRating3;
+
+  /// Camperdown anchor for score 4.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif-orta'**
+  String get practiceRating4;
+
+  /// Camperdown anchor for score 5.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get practiceRating5;
+
+  /// Camperdown anchor for score 6.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta-şiddetli'**
+  String get practiceRating6;
+
+  /// Camperdown anchor for score 7.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şiddetli'**
+  String get practiceRating7;
+
+  /// Camperdown anchor for score 8.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son derece şiddetli'**
+  String get practiceRating8;
+
+  /// Explains the 0-8 self-rating scale.
+  ///
+  /// In tr, this message translates to:
+  /// **'0 = kekemelik yok, 8 = son derece şiddetli. Doğru ya da yanlış yok; bugünkü konuşmana dürüstçe puan ver.'**
+  String get practiceRatingScaleHint;
+
+  /// Prompt before a score is chosen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir sayı seç'**
+  String get practiceRatingChoose;
+
+  /// Chosen score with its anchor label.
+  ///
+  /// In tr, this message translates to:
+  /// **'{score}: {label}'**
+  String practiceRatingSelected(int score, String label);
+
+  /// Button that saves the self-rating.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puanımı kaydet'**
+  String get practiceRatingSave;
+
+  /// Heading above the optional recording of a self-rating exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce kısa bir kayıt'**
+  String get practiceRatingRecordTitle;
+
+  /// Explains the optional recording before rating.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen birkaç cümle konuş, kaydet ve dinle. Puanlamana yardımcı olur.'**
+  String get practiceRatingRecordBody;
+
+  /// Pacing tempo in syllables per minute.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} hece/dk'**
+  String practicePacingTempo(int count);
+
+  /// Pacing style: visual metronome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metronom'**
+  String get practicePacingStyleBeat;
+
+  /// Pacing style: stretching bar under each syllable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzatma çubuğu'**
+  String get practicePacingStyleStretch;
+
+  /// Position of the current pacing item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek {current}/{total}'**
+  String practicePacingItemPosition(int current, int total);
+
+  /// Finish button label before every item was practised.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm örnekleri çalış ({done}/{total})'**
+  String practicePacingProgress(int done, int total);
+
+  /// Pacing status before starting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır olduğunda başlat'**
+  String get practicePacingReady;
+
+  /// Pacing status during the count-in.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlan…'**
+  String get practicePacingGetReady;
+
+  /// Instruction while a stretch-style item plays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her heceyi çubuğu dolana kadar uzat'**
+  String get practicePacingSpeakWithBar;
+
+  /// Instruction while a beat-style item plays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her vuruşta bir hece söyle'**
+  String get practicePacingSpeakOnBeat;
+
+  /// Status when one pacing item is finished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güzel! Tekrar et ya da sonrakine geç'**
+  String get practicePacingItemDone;
+
+  /// Button to repeat a pacing item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get practicePacingAgain;
+
+  /// Tooltip of the previous-item button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki örnek'**
+  String get practicePacingPreviousItem;
+
+  /// Tooltip of the next-item button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki örnek'**
+  String get practicePacingNextItem;
+
+  /// Screen-reader label for the item to say.
+  ///
+  /// In tr, this message translates to:
+  /// **'Söylenecek: {item}'**
+  String practicePacingItemLabel(String item);
+
+  /// Pause length between phrases.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama: {ms} ms'**
+  String practicePhrasingPause(int ms);
+
+  /// Phrasing mode: guided pass.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberli'**
+  String get practicePhrasingModeGuided;
+
+  /// Phrasing mode: free practice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest'**
+  String get practicePhrasingModeFree;
+
+  /// Phrasing status before starting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlatınca ifadeler sırayla yanar'**
+  String get practicePhrasingReady;
+
+  /// Phrasing status while a phrase is active.
+  ///
+  /// In tr, this message translates to:
+  /// **'İfade {current}/{total}: sesli oku'**
+  String practicePhrasingReadNow(int current, int total);
+
+  /// Phrasing status during a pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama: nefes al, sonraki ifadeye hazırlan'**
+  String get practicePhrasingPauseNow;
+
+  /// Phrasing status after the guided pass.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti! İstersen serbest çalışabilirsin'**
+  String get practicePhrasingComplete;
+
+  /// Instruction in free practice mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi hızında ilerle ve her ifadeden sonra bilerek dur'**
+  String get practicePhrasingFreeHint;
+
+  /// Button to switch to free practice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest çalış'**
+  String get practicePhrasingFree;
+
+  /// Button to return to the guided pass.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehbere dön'**
+  String get practicePhrasingBackToGuided;
+
+  /// Button for the next phrase in free practice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki ifade'**
+  String get practicePhrasingNextPhrase;
+
+  /// Tooltip of the previous-phrase button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki ifade'**
+  String get practicePhrasingPrevious;
+
+  /// Button to restart the guided pass.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan'**
+  String get practicePhrasingRestart;
+
+  /// Button to play the guided pass again.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar oku'**
+  String get practicePhrasingAgain;
+
+  /// Screen-reader label of the pause progress bar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama çubuğu'**
+  String get practicePhrasingPauseBar;
+
+  /// Heading of the goal card on the exercise intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden önemli?'**
+  String get practiceRunnerGoal;
+
+  /// Heading of the numbered instructions on the exercise intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl yapılır'**
+  String get practiceRunnerHowTo;
+
+  /// Heading of the safety note on the exercise intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dikkat'**
+  String get practiceRunnerCaution;
+
+  /// Chip that opens the sources of an exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynaklar ({count})'**
+  String practiceRunnerSourcesCount(int count);
+
+  /// Explains the sources sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu egzersizin dayandığı kaynaklar. Bağlantıyı kopyalayıp tarayıcında açabilirsin.'**
+  String get practiceRunnerSourcesNote;
+
+  /// Runner progress label: intro phase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş'**
+  String get practiceRunnerPhaseIntro;
+
+  /// Runner progress label: the exercise itself.
+  ///
+  /// In tr, this message translates to:
+  /// **'Egzersiz'**
+  String get practiceRunnerPhasePlay;
+
+  /// Runner progress label: result phase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç'**
+  String get practiceRunnerPhaseDone;
+
+  /// Screen-reader label of the runner phase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşama {step}/{total}: {label}'**
+  String practiceRunnerPhaseAnnounce(int step, int total, String label);
+
+  /// Headline on the result screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Egzersiz tamam!'**
+  String get practiceRunnerCompleteTitle;
+
+  /// Animated XP counter on the result screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{count} XP'**
+  String practiceRunnerXpGain(int count);
+
+  /// Screen-reader label for earned XP.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} XP kazandın'**
+  String practiceRunnerXpEarned(int count);
+
+  /// Shown while the result is being saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydediliyor…'**
+  String get practiceRunnerSaving;
+
+  /// Shown when the result is saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlerlemen kaydedildi'**
+  String get practiceRunnerSaved;
+
+  /// Shown when saving failed; the result is kept.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlerlemen kaydedilemedi. Sonucun burada duruyor, tekrar dene.'**
+  String get practiceRunnerSaveFailed;
+
+  /// Button to retry saving.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar kaydet'**
+  String get practiceRunnerRetrySave;
+
+  /// Shown when the level is finished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye tamamlandı!'**
+  String get practiceRunnerLevelComplete;
+
+  /// Exercises done in the level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seviyede {done}/{total} egzersiz tamam'**
+  String practiceRunnerLevelProgress(int done, int total);
+
+  /// Hint on how to earn the level star.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviyedeki tüm egzersizleri bitirince yıldız kazanırsın'**
+  String get practiceRunnerLevelHint;
+
+  /// Self-rating summary on the result screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öz değerlendirmen: {score}/{max} ({label})'**
+  String practiceRunnerRatingSummary(int score, int max, String label);
+
+  /// Dialog title when leaving a running exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Egzersizden çıkılsın mı?'**
+  String get practiceRunnerLeaveTitle;
+
+  /// Dialog body when leaving a running exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi çıkarsan bu egzersizdeki ilerlemen kaydedilmez.'**
+  String get practiceRunnerLeaveBody;
+
+  /// Dialog title when leaving before the result is saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç henüz kaydedilmedi'**
+  String get practiceRunnerLeaveUnsavedTitle;
+
+  /// Dialog body when leaving before the result is saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi çıkarsan bu egzersizin sonucu kaybolur.'**
+  String get practiceRunnerLeaveUnsavedBody;
+
+  /// Dialog button to stay in the exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada kal'**
+  String get practiceRunnerStay;
+
+  /// Dialog button to leave the exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çık'**
+  String get practiceRunnerLeave;
+
+  /// Intro of the fear-ladder builder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorlandığın konuşma durumlarını en kolaydan en zora doğru sıralayacaksın. Her basamağa 0–100 arası bir SUDS (sıkıntı) puanı ver: 0 hiç sıkıntı yok, 100 dayanılmaz.'**
+  String get practiceLadderIntro;
+
+  /// Heading of suggested ladder steps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerilerden seç'**
+  String get practiceLadderSuggestions;
+
+  /// Heading of the custom step field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi basamağını ekle'**
+  String get practiceLadderCustom;
+
+  /// Hint text of the custom step field.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Markette fiyat sormak'**
+  String get practiceLadderCustomHint;
+
+  /// Tooltip of the add-step button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get practiceLadderAdd;
+
+  /// Error when the custom step is empty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce bir şeyler yaz.'**
+  String get practiceLadderAddEmpty;
+
+  /// Error when the custom step is too long.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla {max} karakter.'**
+  String practiceLadderAddTooLong(int max);
+
+  /// Error when the step already exists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu basamak zaten var.'**
+  String get practiceLadderAddDuplicate;
+
+  /// Error when the ladder is full.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla {max} basamak ekleyebilirsin.'**
+  String practiceLadderAddFull(int max);
+
+  /// Heading of the steps list with the minimum.
+  ///
+  /// In tr, this message translates to:
+  /// **'Basamakların ({count}, en az {min})'**
+  String practiceLadderYourSteps(int count, int min);
+
+  /// Button that sorts the steps from easiest to hardest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kolaydan zora sırala'**
+  String get practiceLadderSort;
+
+  /// Empty state of the steps list.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz basamak yok. Bir öneri seç ya da kendin yaz.'**
+  String get practiceLadderEmpty;
+
+  /// Pill on a step that has no SUDS score yet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puanla'**
+  String get practiceLadderRateMe;
+
+  /// Screen-reader label of a SUDS slider.
+  ///
+  /// In tr, this message translates to:
+  /// **'{step} için SUDS puanı'**
+  String practiceLadderRateStep(String step);
+
+  /// SUDS score value.
+  ///
+  /// In tr, this message translates to:
+  /// **'SUDS {value}'**
+  String practiceLadderSuds(int value);
+
+  /// Screen-reader label of an unrated step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puanlanmadı'**
+  String get practiceLadderUnrated;
+
+  /// Hint under a SUDS slider.
+  ///
+  /// In tr, this message translates to:
+  /// **'0 rahat · 100 çok zor'**
+  String get practiceLadderSudsScale;
+
+  /// Tooltip to move a step up.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yukarı taşı'**
+  String get practiceLadderMoveUp;
+
+  /// Tooltip to move a step down.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşağı taşı'**
+  String get practiceLadderMoveDown;
+
+  /// Hint: how many more steps are needed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 basamak daha ekle} other{{count} basamak daha ekle}}'**
+  String practiceLadderNeedMore(int count);
+
+  /// Hint: how many steps still need a SUDS score.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 basamağı daha puanla} other{{count} basamağı daha puanla}}'**
+  String practiceLadderNeedRatings(int count);
+
+  /// Button that saves the ladder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merdiveni kaydet'**
+  String get practiceLadderSave;
+
+  /// Error when the ladder could not be saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merdiven kaydedilemedi. Tekrar dene.'**
+  String get practiceLadderSaveFailed;
+
+  /// Heading of the saved ladder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Korku merdivenin'**
+  String get practiceLadderSavedTitle;
+
+  /// Explains how to use the saved ladder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kolaydan zora sıralı. Sıradaki basamağı gerçek hayatta dene, sonra tamamlandı olarak işaretle.'**
+  String get practiceLadderSavedBody;
+
+  /// Shown when every ladder step is done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm basamakları tamamladın. Harika!'**
+  String get practiceLadderAllDone;
+
+  /// Number of ladder steps done.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} tamam'**
+  String practiceLadderDoneCount(int done, int total);
+
+  /// Pill on the next ladder step to try.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki'**
+  String get practiceLadderNextStep;
+
+  /// Screen-reader label to mark a step done.
+  ///
+  /// In tr, this message translates to:
+  /// **'{step} basamağını tamamlandı olarak işaretle'**
+  String practiceLadderMarkDone(String step);
+
+  /// Tooltip to mark a step done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı olarak işaretle'**
+  String get practiceLadderMarkDoneShort;
+
+  /// Tooltip to undo a done mark.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşareti kaldır'**
+  String get practiceLadderMarkUndone;
+
+  /// Error when a done mark could not be saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşaret kaydedilemedi. Tekrar dene.'**
+  String get practiceLadderDoneFailed;
+
+  /// Button to edit the saved ladder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get practiceLadderEdit;
+
+  /// Thought record field: situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durum'**
+  String get practiceThoughtSituation;
+
+  /// Thought record field: automatic thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik düşünce'**
+  String get practiceThoughtAutomatic;
+
+  /// Thought record field: balanced thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dengeli düşünce'**
+  String get practiceThoughtBalanced;
+
+  /// Thought record field: evidence for the thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünceyi destekleyen kanıtlar'**
+  String get practiceThoughtEvidenceFor;
+
+  /// Thought record field: evidence against the thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünceye karşı kanıtlar'**
+  String get practiceThoughtEvidenceAgainst;
+
+  /// Heading of the worked example.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek bir düşünce kaydı'**
+  String get practiceThoughtExampleTitle;
+
+  /// Intro of the worked example.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce örneğe bak: aynı olay, dengeli bir bakışla nasıl değişiyor?'**
+  String get practiceThoughtExampleIntro;
+
+  /// Button that starts a new thought record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi kaydımı başlat'**
+  String get practiceThoughtStart;
+
+  /// Button that starts another thought record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni kayıt'**
+  String get practiceThoughtNew;
+
+  /// Privacy note under the thought record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtların yalnızca bu cihazda saklanır.'**
+  String get practiceThoughtPrivacy;
+
+  /// Error when earlier records could not be read.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki kayıtların okunamadı.'**
+  String get practiceThoughtLoadFailed;
+
+  /// Step counter of the thought record form.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım {step}/{total}'**
+  String practiceThoughtStepPosition(int step, int total);
+
+  /// Form step title: situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne oldu?'**
+  String get practiceThoughtStepSituation;
+
+  /// Form step title: automatic thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aklından ne geçti?'**
+  String get practiceThoughtStepThought;
+
+  /// Form step title: feelings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne hissettin?'**
+  String get practiceThoughtStepFeelings;
+
+  /// Form step title: evidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kanıtlara bak'**
+  String get practiceThoughtStepEvidence;
+
+  /// Form step title: balanced thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha dengeli bir düşünce'**
+  String get practiceThoughtStepBalanced;
+
+  /// Form step title: re-rating.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi nasıl hissediyorsun?'**
+  String get practiceThoughtStepRerate;
+
+  /// Form hint: situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısaca anlat: nerede, kiminle, ne yapıyordun?'**
+  String get practiceThoughtHintSituation;
+
+  /// Form hint: automatic thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'O anda aklına gelen ilk düşünceyi olduğu gibi yaz.'**
+  String get practiceThoughtHintThought;
+
+  /// Form hint: feelings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ya da birkaç duygu seç, sonra ne kadar yoğun olduğunu işaretle.'**
+  String get practiceThoughtHintFeelings;
+
+  /// Form hint: evidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünceyi destekleyen ve ona karşı çıkan gerçekleri yaz. En az birini doldur.'**
+  String get practiceThoughtHintEvidence;
+
+  /// Form hint: balanced thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kanıtlara bakınca daha gerçekçi ve nazik bir düşünce ne olurdu?'**
+  String get practiceThoughtHintBalanced;
+
+  /// Form hint: re-rating.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dengeli düşünceyi okuyup duygunun yoğunluğunu yeniden değerlendir.'**
+  String get practiceThoughtHintRerate;
+
+  /// Placeholder: situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Kafede sipariş vermem gerekiyordu'**
+  String get practiceThoughtPlaceholderSituation;
+
+  /// Placeholder: automatic thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Takılırsam herkes bana gülecek'**
+  String get practiceThoughtPlaceholderThought;
+
+  /// Placeholder: evidence for.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Bir keresinde biri gülümsedi'**
+  String get practiceThoughtPlaceholderEvidenceFor;
+
+  /// Placeholder: evidence against.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Çoğu insan sabırla bekliyor'**
+  String get practiceThoughtPlaceholderEvidenceAgainst;
+
+  /// Placeholder: balanced thought.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Takılsam da çoğu kişi beni dinler'**
+  String get practiceThoughtPlaceholderBalanced;
+
+  /// Slider label: intensity at the time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duygu o an ne kadar yoğundu?'**
+  String get practiceThoughtIntensityBefore;
+
+  /// Slider label: intensity now.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi ne kadar yoğun?'**
+  String get practiceThoughtIntensityAfter;
+
+  /// Screen-reader value of an intensity slider.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoğunluk {value} / 100'**
+  String practiceThoughtIntensityValue(int value);
+
+  /// Reminder of the earlier intensity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıçtaki yoğunluk: {value}/100'**
+  String practiceThoughtWasIntensity(int value);
+
+  /// Feedback when intensity went down.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoğunluk {count} puan azaldı.'**
+  String practiceThoughtLower(int count);
+
+  /// Feedback when intensity went up.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoğunluk {count} puan arttı. Bu da olabilir; dengeli düşünceyi biraz daha sorgulamayı dene.'**
+  String practiceThoughtHigher(int count);
+
+  /// Feedback when intensity stayed the same.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoğunluk aynı kaldı. Dengeli düşünceyi birkaç kez yinelemek yardımcı olabilir.'**
+  String get practiceThoughtSame;
+
+  /// Confirmation after saving a record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünce kaydın kaydedildi.'**
+  String get practiceThoughtSaved;
+
+  /// Error when a record could not be saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt kaydedilemedi. Tekrar dene.'**
+  String get practiceThoughtSaveFailed;
+
+  /// Heading of earlier records.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki kayıtlarım'**
+  String get practiceThoughtHistoryTitle;
+
+  /// Button that opens earlier records.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki kayıtlarım ({count})'**
+  String practiceThoughtHistoryButton(int count);
+
+  /// Empty state of earlier records.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kaydın yok.'**
+  String get practiceThoughtHistoryEmpty;
+
+  /// Intensity before and after on a record card.
+  ///
+  /// In tr, this message translates to:
+  /// **'{before} → {after}'**
+  String practiceThoughtIntensityChange(int before, int after);
+
+  /// Dialog title to delete a record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt silinsin mi?'**
+  String get practiceThoughtDeleteTitle;
+
+  /// Dialog body to delete a record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu düşünce kaydı cihazından kalıcı olarak silinir.'**
+  String get practiceThoughtDeleteBody;
+
+  /// Error when a record could not be deleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt silinemedi. Tekrar dene.'**
+  String get practiceThoughtDeleteFailed;
+
+  /// Feeling: anxious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaygılı'**
+  String get practiceFeelingAnxious;
+
+  /// Feeling: embarrassed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Utanmış'**
+  String get practiceFeelingEmbarrassed;
+
+  /// Feeling: frustrated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayal kırıklığı'**
+  String get practiceFeelingFrustrated;
+
+  /// Feeling: sad.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üzgün'**
+  String get practiceFeelingSad;
+
+  /// Feeling: angry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öfkeli'**
+  String get practiceFeelingAngry;
+
+  /// Feeling: tense.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gergin'**
+  String get practiceFeelingTense;
+
+  /// Play button of the video lesson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynat'**
+  String get practiceVideoPlay;
+
+  /// Replay button of the video lesson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden oynat'**
+  String get practiceVideoReplay;
+
+  /// Heading and button of the practice step after the video.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi sen dene'**
+  String get practiceVideoNowYouTry;
+
+  /// Button that skips the video.
+  ///
+  /// In tr, this message translates to:
+  /// **'Videoyu atla'**
+  String get practiceVideoSkip;
+
+  /// Tooltip: previous video segment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki bölüm'**
+  String get practiceVideoPreviousSegment;
+
+  /// Tooltip: next video segment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki bölüm'**
+  String get practiceVideoNextSegment;
+
+  /// Screen-reader label of the video timeline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Video zaman çizelgesi'**
+  String get practiceVideoTimeline;
+
+  /// Playback position and total length.
+  ///
+  /// In tr, this message translates to:
+  /// **'{position} / {total}'**
+  String practiceVideoTimePosition(String position, String total);
+
+  /// Slow playback speed option.
+  ///
+  /// In tr, this message translates to:
+  /// **'0,75×'**
+  String get practiceVideoSpeedSlow;
+
+  /// Normal playback speed option.
+  ///
+  /// In tr, this message translates to:
+  /// **'1×'**
+  String get practiceVideoSpeedNormal;
+
+  /// Screen-reader label of the animated speaker.
+  ///
+  /// In tr, this message translates to:
+  /// **'{technique} videosu. Şu an: {action}'**
+  String practiceVideoStageLabel(String technique, String action);
+
+  /// Heading of the recap list after the video.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırla'**
+  String get practiceVideoRecap;
+
+  /// Heading of the try-it items.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dene'**
+  String get practiceVideoTryItems;
+
+  /// Instruction when a video lesson has no try-it items.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekniği kendi cümlelerinle dene: bir cümle seç ve şimdi söyle.'**
+  String get practiceVideoTryFree;
+
+  /// Finish button label before all try-it items are done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsini dene ({tried}/{total})'**
+  String practiceVideoTriedProgress(int tried, int total);
+
+  /// Button to watch the video again.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar izle'**
+  String get practiceVideoWatchAgain;
+
+  /// Name of a video technique: Voice on the breath.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefesle akan ses'**
+  String get practiceVideoTechniqueBreathFlow;
+
+  /// Name of a video technique: Easy onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak başlangıç'**
+  String get practiceVideoTechniqueEasyOnset;
+
+  /// Name of a video technique: Light contact.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif dokunuş'**
+  String get practiceVideoTechniqueLightContact;
+
+  /// Name of a video technique: Continuous voicing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürekli seslendirme'**
+  String get practiceVideoTechniqueContinuousPhonation;
+
+  /// Name of a video technique: Prolonged speech.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzatılmış konuşma'**
+  String get practiceVideoTechniqueProlongedSpeech;
+
+  /// Name of a video technique: Pausing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama'**
+  String get practiceVideoTechniquePausing;
+
+  /// Name of a video technique: Identifying the moment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takılma anını tanıma'**
+  String get practiceVideoTechniqueIdentification;
+
+  /// Name of a video technique: Voluntary stuttering.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönüllü kekeleme'**
+  String get practiceVideoTechniqueVoluntaryStuttering;
+
+  /// Name of a video technique: Cancellation.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal'**
+  String get practiceVideoTechniqueCancellation;
+
+  /// Name of a video technique: Pull-out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bloktan sıyrılma'**
+  String get practiceVideoTechniquePullOut;
+
+  /// Name of a video technique: Preparatory set.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlık'**
+  String get practiceVideoTechniquePreparatorySet;
+
+  /// Name of a video technique: Eye contact.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göz teması'**
+  String get practiceVideoTechniqueEyeContact;
+
+  /// Name of a video technique: Self-disclosure.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini açma'**
+  String get practiceVideoTechniqueSelfDisclosure;
+
+  /// Name of a video action: Breathe in.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes al'**
+  String get practiceVideoActionInhale;
+
+  /// Name of a video action: Breathe out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes ver'**
+  String get practiceVideoActionExhale;
+
+  /// Name of a video action: Hum.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mırıldan'**
+  String get practiceVideoActionHum;
+
+  /// Name of a video action: Voice on.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesi aç'**
+  String get practiceVideoActionVoiceOn;
+
+  /// Name of a video action: Soft start.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak başla'**
+  String get practiceVideoActionSoftStart;
+
+  /// Name of a video action: Light touch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif dokun'**
+  String get practiceVideoActionLightTouch;
+
+  /// Name of a video action: Stretch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzat'**
+  String get practiceVideoActionStretch;
+
+  /// Name of a video action: Link.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağla'**
+  String get practiceVideoActionLink;
+
+  /// Name of a video action: Pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama'**
+  String get practiceVideoActionPause;
+
+  /// Name of a video action: Tension.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerginlik'**
+  String get practiceVideoActionTense;
+
+  /// Name of a video action: Freeze.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dondur'**
+  String get practiceVideoActionFreeze;
+
+  /// Name of a video action: Release.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bırak'**
+  String get practiceVideoActionRelease;
+
+  /// Name of a video action: Slide out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydır'**
+  String get practiceVideoActionSlide;
+
+  /// Name of a video action: Repeat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get practiceVideoActionRepeat;
+
+  /// Name of a video action: Speak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuş'**
+  String get practiceVideoActionSpeak;
+
+  /// Name of a video action: Smile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gülümse'**
+  String get practiceVideoActionSmile;
+
+  /// Name of a video action: Look up.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göz teması'**
+  String get practiceVideoActionLook;
 
   /// Heading of the profile and privacy page.
   ///

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/features/assessment/assessment.dart';
+import 'package:soz_pratik/features/coach/application/coach_data_eraser.dart';
+import 'package:soz_pratik/features/coach/application/coach_providers.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
@@ -24,6 +26,7 @@ final localDataEraserProvider = Provider<LocalDataEraser>((ref) {
           await sessions.delete(record.id);
         }
       },
+      ref.watch(coachDataEraserProvider),
       ...ref.watch(extraDataErasersProvider),
     ],
     clearDocuments: database.clear,
@@ -31,7 +34,8 @@ final localDataEraserProvider = Provider<LocalDataEraser>((ref) {
       ref
         ..invalidate(profileStateProvider)
         ..invalidate(progressProvider)
-        ..invalidate(appLanguageProvider);
+        ..invalidate(appLanguageProvider)
+        ..invalidate(coachConsentProvider);
     },
   );
 });
