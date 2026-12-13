@@ -1,13 +1,22 @@
-import { paidAccess } from "./access";
+import {
+  PAID_COSTS,
+  admitPaidRequest,
+  openPaidRequest,
+  type SecurityBooks,
+} from "@/lib/security";
+
 import type { GrokFailure } from "./grok";
 import { grokConfigFromEnv, readLimited } from "./grok";
-import { CappedRateLimiter, COACH_RATE_LIMIT, type RateLimiter } from "./rate-limit";
 import { coachRequestSchema, LIMITS, type CoachErrorCode } from "./schema";
 import { CoachUnavailableError, generateCoachReply } from "./service";
 
+export type { SecurityBooks };
+
 export interface CoachHttpDeps {
   env: Record<string, string | undefined>;
-  rateLimiter: RateLimiter;
+  /** Omit on the server so this process shares one budget. Tests pass a fresh book. */
+  books?: SecurityBooks;
+  now?: () => number;
   fetch?: typeof fetch;
   timeoutMs?: number;
   retryDelayMs?: number;
@@ -20,9 +29,6 @@ const BASE_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
 } as const;
 
-const ALLOWED_FETCH_SITES = new Set(["same-origin", "none"]);
-const IP_LIKE = /^[0-9A-Fa-f:.]{2,45}$/;
-
 export function json(status: number, body: unknown, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -34,45 +40,10 @@ export function error(status: number, code: CoachErrorCode, headers?: Record<str
   return json(status, { error: code }, headers);
 }
 
-/**
- * Browsers send Sec-Fetch-Site on every request. A value other than
- * same-origin/none means another site triggered the request. A request that
- * omits the header (a script, or an old client) is refused unless it also
- * sends an Origin that is not the literal "null". The native app sends that
- * Origin; the value is not compared with the host, because a proxy rewrites it.
- */
-export function isCrossSite(headers: Headers): boolean {
-  const site = headers.get("sec-fetch-site");
-  if (site !== null) return !ALLOWED_FETCH_SITES.has(site.trim().toLowerCase());
-  const origin = headers.get("origin")?.trim().toLowerCase();
-  return !origin || origin === "null";
-}
+export { clientKey, isCrossSite } from "@/lib/security";
 
-/**
- * Last X-Forwarded-For hop (the one the nearest proxy appended, which a client
- * cannot choose), then X-Real-IP; shared bucket when neither is usable.
- */
-export function clientKey(headers: Headers): string {
-  const forwarded = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
-  if (forwarded && IP_LIKE.test(forwarded)) return forwarded;
-  const real = headers.get("x-real-ip")?.trim();
-  if (real && IP_LIKE.test(real)) return real;
-  return "unknown";
-}
-
-/** Shuts a paid route until the practice code is configured and presented. */
-export function refuseUnauthenticatedAi(
-  headers: Headers,
-  env: Record<string, string | undefined>,
-): Response | null {
-  switch (paidAccess(headers, env)) {
-    case "locked":
-      return error(503, "coach_locked");
-    case "required":
-      return error(401, "coach_code_required");
-    default:
-      return null;
-  }
+function security(deps: CoachHttpDeps) {
+  return { env: deps.env, books: deps.books, now: deps.now };
 }
 
 function isJson(headers: Headers): boolean {
@@ -84,14 +55,8 @@ export async function handleCoachRequest(
   request: Request,
   deps: CoachHttpDeps,
 ): Promise<Response> {
-  if (isCrossSite(request.headers)) return error(403, "forbidden");
-
-  const limit = deps.rateLimiter.check(clientKey(request.headers));
-  if (!limit.allowed) {
-    return error(429, "rate_limited", { "Retry-After": String(limit.retryAfterSeconds) });
-  }
-  const refused = refuseUnauthenticatedAi(request.headers, deps.env);
-  if (refused) return refused;
+  const opened = openPaidRequest(request, security(deps));
+  if (!opened.ok) return opened.response;
 
   if (!isJson(request.headers)) return error(415, "unsupported_media_type");
 
@@ -110,6 +75,9 @@ export async function handleCoachRequest(
   }
   const parsed = coachRequestSchema.safeParse(body);
   if (!parsed.success) return error(400, "invalid_request");
+
+  const admitted = admitPaidRequest(opened.value, PAID_COSTS.chat, security(deps));
+  if (!admitted.ok) return admitted.response;
 
   try {
     const reply = await generateCoachReply(parsed.data, {
@@ -131,12 +99,4 @@ export async function handleCoachRequest(
     deps.log?.("[coach] unexpected failure");
     return error(500, "internal");
   }
-}
-
-let sharedLimiter: RateLimiter | null = null;
-
-/** One limiter per server process, created on first use. */
-export function coachRateLimiter(): RateLimiter {
-  sharedLimiter ??= new CappedRateLimiter(COACH_RATE_LIMIT);
-  return sharedLimiter;
 }
