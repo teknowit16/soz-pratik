@@ -91,8 +91,9 @@ List<String>? _lines(Object? value, int max) {
   if (value is! List || value.length > max) return null;
   final lines = <String>[];
   for (final item in value) {
-    if (item is! String || item.trim().isEmpty || item.runes.length > 160)
+    if (item is! String || item.trim().isEmpty || item.runes.length > 160) {
       return null;
+    }
     lines.add(item.trim());
   }
   return List.unmodifiable(lines);

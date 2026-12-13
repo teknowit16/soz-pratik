@@ -8,7 +8,6 @@ import 'package:soz_pratik/features/coach/application/coach_insight_controller.d
 import 'package:soz_pratik/features/coach/application/session_review_controller.dart';
 import 'package:soz_pratik/features/coach/domain/coach_insight.dart';
 import 'package:soz_pratik/features/coach/domain/session_review.dart';
-import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 import 'package:soz_pratik/features/coach/domain/speaking_situation.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 

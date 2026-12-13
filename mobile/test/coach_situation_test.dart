@@ -26,10 +26,7 @@ void main() {
         classifySpeakingSituation(['I rush and speak too fast.']),
         SpeakingSituation.rush,
       );
-      expect(
-        classifySpeakingSituation(['A tea, please.']),
-        isNull,
-      );
+      expect(classifySpeakingSituation(['A tea, please.']), isNull);
     });
 
     test('a block wins over the setting it happened in', () {
