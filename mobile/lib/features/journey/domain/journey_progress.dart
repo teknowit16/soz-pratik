@@ -19,8 +19,9 @@ final class LevelProgress {
   /// Distinct exercises of this level completed at least once.
   final int completedExercises;
 
-  /// 0–3: the number of full passes through the level, capped at three.
-  /// Repetition is how fluency skills consolidate, so replays earn stars.
+  /// 0–3: the minimum completions among the exercises that gate the level,
+  /// capped at three. Repetition is how fluency skills consolidate, so
+  /// replays earn stars.
   final int stars;
 
   int get totalExercises => level.exercises.length;
@@ -29,10 +30,18 @@ final class LevelProgress {
   bool get isPlayable => status != LevelStatus.locked;
 }
 
+/// Transfer practice stays on the level, but it must not take away a level
+/// someone already finished. These ids still count in
+/// [LevelProgress.completedExercises]; they do not decide unlock, stars, or
+/// [JourneyProgress.currentLevel].
+bool _gatesLevelProgress(String exerciseId) =>
+    exerciseId != 'l21-avoidance-note' && !exerciseId.endsWith('-real-world');
+
 /// Journey state derived from how often each exercise has been completed.
 ///
-/// Levels unlock strictly in order: a level opens once every exercise of the
-/// previous level has been completed at least once.
+/// Levels unlock strictly in order: a level opens once every gating exercise
+/// of the previous level has been completed at least once. Stars are the
+/// minimum full pass across those same exercises, capped at three.
 final class JourneyProgress {
   factory JourneyProgress.compute(
     JourneyCatalog catalog,
@@ -45,11 +54,17 @@ final class JourneyProgress {
         for (final exercise in level.exercises)
           exerciseCounts[exercise.id] ?? 0,
       ];
+      final gating = [
+        for (final exercise in level.exercises)
+          if (_gatesLevelProgress(exercise.id))
+            exerciseCounts[exercise.id] ?? 0,
+      ];
       final completed = counts.where((count) => count > 0).length;
-      final passes = counts.isEmpty
+      final passes = gating.isEmpty
           ? 0
-          : counts.reduce((a, b) => a < b ? a : b);
-      final isComplete = counts.isNotEmpty && completed == counts.length;
+          : gating.reduce((a, b) => a < b ? a : b);
+      final isComplete =
+          gating.isNotEmpty && gating.every((count) => count > 0);
       final status = !previousCompleted
           ? LevelStatus.locked
           : isComplete
