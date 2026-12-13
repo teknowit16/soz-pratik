@@ -2,8 +2,14 @@
   "id": "real-world-orbit",
   "number": 6,
   "palette": "teal",
-  "title": {"tr": "Gerçek Dünya Yörüngesi", "en": "Real-World Orbit"},
-  "subtitle": {"tr": "Becerilerini gerçek hayata taşı, kalıcı bir plan kur", "en": "Carry your skills into real life and build a lasting plan"},
+  "title": {
+    "tr": "Gerçek Dünya Yörüngesi",
+    "en": "Real-World Orbit"
+  },
+  "subtitle": {
+    "tr": "Becerilerini gerçek hayata taşı, kalıcı bir plan kur",
+    "en": "Carry your skills into real life and build a lasting plan"
+  },
   "goal": {
     "tr": "Öğrendiklerini kafe, telefon, iş görüşmesi ve sunum gibi gerçek durumlara taşı ve yolculuğun bittikten sonra da sürecek bir bakım planı kur.",
     "en": "Carry what you learned into real situations such as the café, the phone, a job interview and a presentation, and build a maintenance plan that outlasts the journey."
@@ -12,17 +18,26 @@
     {
       "id": "l26",
       "number": 26,
-      "title": {"tr": "Kafede", "en": "At the café"},
-      "summary": {
-        "tr": "Sipariş vermek: kolay seçimi değil, gerçekten istediğini söyle.",
-        "en": "Ordering: say what you really want, not what is easiest to say."
+      "title": {
+        "tr": "Kafede",
+        "en": "At the café"
       },
-      "planet": {"palette": "teal", "style": "ocean"},
+      "summary": {
+        "tr": "Sipariş vermek: kolay seçimi değil, gerçekten istediğini söyle. Seviye, küçük bir gerçek hayat adımıyla kapanır.",
+        "en": "Ordering: say what you really want, not what is easiest to say. The level closes with a small real-world step."
+      },
+      "planet": {
+        "palette": "teal",
+        "style": "ocean"
+      },
       "exercises": [
         {
           "id": "l26-picture-cafe",
           "kind": "picture",
-          "title": {"tr": "Kafe tezgâhı", "en": "The café counter"},
+          "title": {
+            "tr": "Kafe tezgâhı",
+            "en": "The café counter"
+          },
           "goal": {
             "tr": "Sıra beklerken ve sipariş verirken kullanacağın sözcükleri sakin bir ortamda anlatarak ısın.",
             "en": "Warm up by describing, in a calm setting, the words you will use while queuing and ordering."
@@ -30,11 +45,24 @@
           "minutes": 4,
           "xp": 20,
           "instructions": [
-            {"tr": "Resmi incele ve yüksek sesle anlat.", "en": "Study the picture and describe it aloud."},
-            {"tr": "Anlatırken sözcük değiştirme; aklındaki sözcüğü söyle.", "en": "Do not swap words while describing; say the word you have in mind."},
-            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+            {
+              "tr": "Resmi incele ve yüksek sesle anlat.",
+              "en": "Study the picture and describe it aloud."
+            },
+            {
+              "tr": "Anlatırken sözcük değiştirme; aklındaki sözcüğü söyle.",
+              "en": "Do not swap words while describing; say the word you have in mind."
+            },
+            {
+              "tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.",
+              "en": "The AI coach writes feedback on how your description sounded."
+            }
           ],
-          "sources": ["cocukla-akademi", "kekemeler-duyarsizlasma", "stamma-cafes-shops"],
+          "sources": [
+            "cocukla-akademi",
+            "kekemeler-duyarsizlasma",
+            "stamma-cafes-shops"
+          ],
           "params": {
             "image": "assets/images/scenes/cafe-counter.webp",
             "alt": {
@@ -42,10 +70,22 @@
               "en": "A café counter with a smiling barista, a steaming espresso machine, a pastry display and three customers in the queue (one on a phone, one paying), with hanging lamps and plants."
             },
             "prompts": [
-              {"tr": "Kafede neler görüyorsun? Kimler var ve ne yapıyorlar?", "en": "What do you see in the café? Who is there and what are they doing?"},
-              {"tr": "Sıradaki üç müşteri ne sipariş eder? Birini seç ve sipariş cümlesini söyle.", "en": "What might each of the three customers order? Pick one and say their order out loud."},
-              {"tr": "Bu tezgâhın önünde sıra sana gelseydi ne söylerdin?", "en": "If it were your turn at this counter, what would you say?"},
-              {"tr": "Favori kafeni ve genelde ne içtiğini anlat.", "en": "Tell me about your favourite café and what you usually drink."}
+              {
+                "tr": "Kafede neler görüyorsun? Kimler var ve ne yapıyorlar?",
+                "en": "What do you see in the café? Who is there and what are they doing?"
+              },
+              {
+                "tr": "Sıradaki üç müşteri ne sipariş eder? Birini seç ve sipariş cümlesini söyle.",
+                "en": "What might each of the three customers order? Pick one and say their order out loud."
+              },
+              {
+                "tr": "Bu tezgâhın önünde sıra sana gelseydi ne söylerdin?",
+                "en": "If it were your turn at this counter, what would you say?"
+              },
+              {
+                "tr": "Favori kafeni ve genelde ne içtiğini anlat.",
+                "en": "Tell me about your favourite café and what you usually drink."
+              }
             ],
             "minSeconds": 45,
             "aiFeedback": true
@@ -54,34 +94,83 @@
         {
           "id": "l26-order-practice",
           "kind": "technique",
-          "title": {"tr": "Sipariş provası", "en": "Order rehearsal"},
+          "title": {
+            "tr": "Sipariş provası",
+            "en": "Order rehearsal"
+          },
           "goal": {
             "tr": "Gerçekten istediğini söylemek, kaçınma döngüsünü kırar; her başarılı sipariş bir sonrakini kolaylaştırır.",
             "en": "Saying what you really want breaks the avoidance cycle; every successful order makes the next one easier."
           },
-          "minutes": 5,
+          "minutes": 4,
           "xp": 20,
           "instructions": [
-            {"tr": "Siparişi yüksek sesle söyle; menüyü göstermek yok, kolay seçeneğe kaçmak yok.", "en": "Say the order aloud; no pointing at the menu and no escaping to an easier choice."},
-            {"tr": "Zor sözcükte yumuşak başlangıç, hazırlık ya da kısa bir gönüllü takılma kullan.", "en": "On a hard word use easy onset, a preparatory set or a short voluntary stutter."},
-            {"tr": "Sonrasında akıcılığı değil sonucu değerlendir: istediğini aldın mı?", "en": "Afterwards judge the outcome, not fluency: did you get what you wanted?"}
+            {
+              "tr": "Siparişi yüksek sesle söyle; menüyü göstermek yok, kolay seçeneğe kaçmak yok.",
+              "en": "Say the order aloud; no pointing at the menu and no escaping to an easier choice."
+            },
+            {
+              "tr": "Zor sözcükte yumuşak başlangıç, hazırlık ya da kısa bir gönüllü takılma kullan.",
+              "en": "On a hard word use easy onset, a preparatory set or a short voluntary stutter."
+            },
+            {
+              "tr": "Sonrasında akıcılığı değil sonucu değerlendir: istediğini aldın mı?",
+              "en": "Afterwards judge the outcome, not fluency: did you get what you wanted?"
+            }
           ],
-          "sources": ["stamma-cafes-shops", "kekemeler-duyarsizlasma", "cocukla-akademi"],
+          "sources": [
+            "stamma-cafes-shops",
+            "kekemeler-duyarsizlasma",
+            "cocukla-akademi"
+          ],
           "params": {
             "steps": [
-              {"tr": "Sıradayken siparişini zihninde düşün ve omuzlarını bırak.", "en": "While queuing, think through your order and drop your shoulders."},
-              {"tr": "Gülümse ve barista ile göz teması kur.", "en": "Smile and make eye contact with the barista."},
-              {"tr": "İstediğini söyle: sözcüğü değiştirme. Zor sözcükten önce kısa duraksayıp hazırlan.", "en": "Say what you want: do not swap the word. Pause briefly before a hard word and prepare."},
-              {"tr": "Takılırsan sessizliğe izin ver; gerekirse bloktan sıyrıl ya da sözcüğü bitirip iptal et.", "en": "If you stutter, allow the silence; pull out or finish the word and cancel if needed."},
-              {"tr": "Teşekkür et ve sonucu kendine söyle: \"İstediğimi aldım.\"", "en": "Say thanks and tell yourself the result: \"I got what I wanted.\""}
+              {
+                "tr": "Sıradayken siparişini zihninde düşün ve omuzlarını bırak.",
+                "en": "While queuing, think through your order and drop your shoulders."
+              },
+              {
+                "tr": "Gülümse ve barista ile göz teması kur.",
+                "en": "Smile and make eye contact with the barista."
+              },
+              {
+                "tr": "İstediğini söyle: sözcüğü değiştirme. Zor sözcükten önce kısa duraksayıp hazırlan.",
+                "en": "Say what you want: do not swap the word. Pause briefly before a hard word and prepare."
+              },
+              {
+                "tr": "Takılırsan sessizliğe izin ver; gerekirse bloktan sıyrıl ya da sözcüğü bitirip iptal et.",
+                "en": "If you stutter, allow the silence; pull out or finish the word and cancel if needed."
+              },
+              {
+                "tr": "Teşekkür et ve sonucu kendine söyle: \"İstediğimi aldım.\"",
+                "en": "Say thanks and tell yourself the result: \"I got what I wanted.\""
+              }
             ],
             "items": [
-              {"tr": "Bir orta boy sütlü kahve ve bir peynirli börek alabilir miyim?", "en": "Could I have a medium flat white and a cheese pastry, please?"},
-              {"tr": "Adım Kerem, isim yazılacaksa K-E-R-E-M.", "en": "It's Kerem, if you need a name for the cup: K-E-R-E-M."},
-              {"tr": "Yanında şeker var mı, bir de çilekli cheesecake istiyorum.", "en": "Do you have sugar? And I'd like a slice of strawberry cheesecake."},
-              {"tr": "Bunu paket yapabilir misiniz?", "en": "Could I get this to go?"},
-              {"tr": "Hesabı alabilir miyim, kartla ödeyeceğim.", "en": "Could I have the bill? I'll pay by card."},
-              {"tr": "Pardon, süt yerine yulaf sütü olur mu?", "en": "Excuse me, could I have oat milk instead of regular milk?"}
+              {
+                "tr": "Bir orta boy sütlü kahve ve bir peynirli börek alabilir miyim?",
+                "en": "Could I have a medium flat white and a cheese pastry, please?"
+              },
+              {
+                "tr": "Adım Kerem, isim yazılacaksa K-E-R-E-M.",
+                "en": "It's Kerem, if you need a name for the cup: K-E-R-E-M."
+              },
+              {
+                "tr": "Yanında şeker var mı, bir de çilekli cheesecake istiyorum.",
+                "en": "Do you have sugar? And I'd like a slice of strawberry cheesecake."
+              },
+              {
+                "tr": "Bunu paket yapabilir misiniz?",
+                "en": "Could I get this to go?"
+              },
+              {
+                "tr": "Hesabı alabilir miyim, kartla ödeyeceğim.",
+                "en": "Could I have the bill? I'll pay by card."
+              },
+              {
+                "tr": "Pardon, süt yerine yulaf sütü olur mu?",
+                "en": "Excuse me, could I have oat milk instead of regular milk?"
+              }
             ],
             "record": true
           }
@@ -89,7 +178,10 @@
         {
           "id": "l26-roleplay-cafe",
           "kind": "roleplay",
-          "title": {"tr": "Rol oyunu: kafe", "en": "Role-play: café"},
+          "title": {
+            "tr": "Rol oyunu: kafe",
+            "en": "Role-play: café"
+          },
           "goal": {
             "tr": "Yapay zekâ koçuyla bir kafe siparişi yapmak, gerçek hayata geçmeden önce güvenli bir prova sağlar.",
             "en": "Ordering from the AI coach gives you a safe rehearsal before the real thing."
@@ -97,11 +189,23 @@
           "minutes": 5,
           "xp": 25,
           "instructions": [
-            {"tr": "Yapay zekâ koçu baristayı oynayacak.", "en": "The AI coach will play the barista."},
-            {"tr": "Gerçekten sevdiğin bir içecek ve bir yiyecek sipariş et; kolay seçeneğe kaçma.", "en": "Order a drink and a snack you really like; do not escape to an easy choice."},
-            {"tr": "Sormak ya da bir şey değiştirmek istersen onu da dene: bu bir ekstra adımdır.", "en": "Also try asking a question or changing something: it is a bonus step."}
+            {
+              "tr": "Yapay zekâ koçu baristayı oynayacak.",
+              "en": "The AI coach will play the barista."
+            },
+            {
+              "tr": "Gerçekten sevdiğin bir içecek ve bir yiyecek sipariş et; kolay seçeneğe kaçma.",
+              "en": "Order a drink and a snack you really like; do not escape to an easy choice."
+            },
+            {
+              "tr": "Sormak ya da bir şey değiştirmek istersen onu da dene: bu bir ekstra adımdır.",
+              "en": "Also try asking a question or changing something: it is a bonus step."
+            }
           ],
-          "sources": ["stamma-cafes-shops", "kekemeler-duyarsizlasma"],
+          "sources": [
+            "stamma-cafes-shops",
+            "kekemeler-duyarsizlasma"
+          ],
           "params": {
             "scenario": "cafe",
             "goal": {
@@ -118,23 +222,116 @@
               "en": "Eye contact, ordering without swapping words and allowing silence if you stutter."
             }
           }
+        },
+        {
+          "id": "l26-real-world",
+          "kind": "technique",
+          "title": {
+            "tr": "Gerçek hayat: istediğini söyle",
+            "en": "Real life: order what you want"
+          },
+          "goal": {
+            "tr": "Kolay sözcüğe kaçmak korkuyu büyütür. İstediğin şeyi söylemek, siparişin asıl hedefidir.",
+            "en": "Switching to an easier word grows the fear. Saying what you want is the point of the order."
+          },
+          "minutes": 2,
+          "xp": 20,
+          "instructions": [
+            {
+              "tr": "Listeden bugün yapabileceğin en küçük maddeyi seç.",
+              "en": "Choose the smallest item you can do today."
+            },
+            {
+              "tr": "Sözcüğü değiştirmeden söyle. Takılırsan orada kal; amaç kaçınmamak.",
+              "en": "Say it without swapping the word. If you stutter, stay with it; the aim is not to avoid."
+            },
+            {
+              "tr": "Yalnız başına söylemek ısınmadır. Mümkünse bir kişiye söyle.",
+              "en": "Saying it alone is a warm-up. Say it to a person when you can."
+            }
+          ],
+          "sources": [
+            "stamma-cafes-shops",
+            "kekemeler-duyarsizlasma",
+            "sfa-self-therapy"
+          ],
+          "params": {
+            "steps": [
+              {
+                "tr": "Bugünkü en küçük sürümü seç. Bir tane yeter; daha büyüğü yarına kalabilir.",
+                "en": "Pick today's smallest version. One is enough; a bigger one can wait until tomorrow."
+              },
+              {
+                "tr": "Söyleyeceğin tam sözcükleri yaz. Kolayına kaçacak bir yedek sözcük hazırlama.",
+                "en": "Write the exact words you will say. Do not prepare an easier substitute."
+              },
+              {
+                "tr": "İstediğin içeceği ya da yemeği söyle. Kuyruk arkandakiler bekleyebilir.",
+                "en": "Say the drink or food you want. The people behind you can wait."
+              },
+              {
+                "tr": "Bitince akıcılığa değil sonuca bak: söyledin mi, mesaj gitti mi? İstersen şiddeti 0–8, gerginliği 0–10 diye not et.",
+                "en": "Afterwards judge the outcome, not fluency: did you say it, did the message land? Optionally note severity from 0 to 8 and tension from 0 to 10."
+              },
+              {
+                "tr": "Atladıysan bunu başarısızlık sayma. Yarını bir kademe küçült ve yeniden dene.",
+                "en": "If you skipped it, that is not a failure. Make tomorrow one step smaller and try again."
+              }
+            ],
+            "items": [
+              {
+                "tr": "Kasada günaydın de. Bu asgari hedeftir.",
+                "en": "Say good morning at the counter. That is the minimum."
+              },
+              {
+                "tr": "İstediğin ürünün adını söyle. Kolay içeceğe kaçma.",
+                "en": "Say the name of the item you want. Do not switch to an easier drink."
+              },
+              {
+                "tr": "Acele hissettirirlerse yavaşla. Söz hakkı sende de var.",
+                "en": "If they rush you, slow down. You have the right to speak too."
+              },
+              {
+                "tr": "İstersen kısa aç: kekeliyorum, bir saniye.",
+                "en": "If you want, open briefly: I stutter, give me a second."
+              },
+              {
+                "tr": "Göz teması kur, sonra siparişe dön.",
+                "en": "Make eye contact, then return to the order."
+              },
+              {
+                "tr": "Söyleyemediysen kendini azarlama. Bir sonraki sefer aynı sözcüğü dene.",
+                "en": "If you could not say it, do not scold yourself. Try the same word next time."
+              }
+            ],
+            "record": false
+          }
         }
       ]
     },
     {
       "id": "l27",
       "number": 27,
-      "title": {"tr": "Telefonda", "en": "On the phone"},
-      "summary": {
-        "tr": "Telefon çoğu kekeleyen için en zor durumdur; hazırlık, açılış cümlesi ve sessizliğe izin verme.",
-        "en": "The phone is the hardest situation for many people who stutter; use preparation, an opener and room for silence."
+      "title": {
+        "tr": "Telefonda",
+        "en": "On the phone"
       },
-      "planet": {"palette": "teal", "style": "rocky"},
+      "summary": {
+        "tr": "Telefon çoğu kekeleyen için en zor durumdur; hazırlık, açılış cümlesi ve sessizliğe izin verme. Seviye, küçük bir gerçek hayat adımıyla kapanır.",
+        "en": "The phone is the hardest situation for many people who stutter; use preparation, an opener and room for silence. The level closes with a small real-world step."
+      },
+      "planet": {
+        "palette": "teal",
+        "style": "rocky"
+      },
       "exercises": [
         {
           "id": "l27-phone-tips",
           "kind": "learn",
-          "title": {"tr": "Telefon için ipuçları", "en": "Phone tips"},
+          "title": {
+            "tr": "Telefon için ipuçları",
+            "en": "Phone tips"
+          },
           "goal": {
             "tr": "Telefonu zorlaştıran şeyleri bilmek ve pratik stratejiler edinmek, aramadan önceki baskıyı azaltır.",
             "en": "Knowing what makes the phone hard and having practical strategies reduces the pressure before a call."
@@ -142,54 +339,99 @@
           "minutes": 4,
           "xp": 10,
           "instructions": [
-            {"tr": "Kartları oku ve sana uyanları not et.", "en": "Read the cards and note the ones that suit you."},
-            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+            {
+              "tr": "Kartları oku ve sana uyanları not et.",
+              "en": "Read the cards and note the ones that suit you."
+            },
+            {
+              "tr": "Sonda iki kısa soruyu yanıtla.",
+              "en": "Answer two short questions at the end."
+            }
           ],
-          "sources": ["nidcd-stuttering", "stamma-self-help", "kekemeler-duyarsizlasma", "stamma-phone-calls"],
+          "sources": [
+            "nidcd-stuttering",
+            "stamma-self-help",
+            "kekemeler-duyarsizlasma",
+            "stamma-phone-calls"
+          ],
           "params": {
             "cards": [
               {
-                "title": {"tr": "Telefon neden zor?", "en": "Why is the phone hard?"},
+                "title": {
+                  "tr": "Telefon neden zor?",
+                  "en": "Why is the phone hard?"
+                },
                 "body": {
                   "tr": "Görsel ipuçları yoktur: karşı taraf mücadele ettiğini göremez, araya girebilir ya da hat koptu sanıp kapatabilir. Telefonda konuşmak, birçok kişide kekemeliği artıran durumlardan biridir (NIDCD).",
                   "en": "There are no visual cues: the other person cannot see you struggling, may talk over you or hang up thinking the line dropped. Talking on the phone is one of the situations that often makes stuttering more noticeable (NIDCD)."
                 }
               },
               {
-                "title": {"tr": "Aramadan önce", "en": "Before the call"},
+                "title": {
+                  "tr": "Aramadan önce",
+                  "en": "Before the call"
+                },
                 "body": {
                   "tr": "Ne söylemek istediğini birkaç anahtar sözcükle kâğıda yaz. İlk cümleni hazırla. Gerginsen omuzlarını bırak ve yavaş nefes ver. Birkaç aramayı kolaydan zora sırala ve en kolayından başla. Aramayı ertelemek onu daha da zorlaştırır.",
                   "en": "Write what you want to say in a few key words. Prepare your first sentence. If tense, drop your shoulders and breathe out slowly. Rank several calls from easy to hard and start with the easiest. Putting a call off makes it harder."
                 }
               },
               {
-                "title": {"tr": "Arama sırasında", "en": "During the call"},
+                "title": {
+                  "tr": "Arama sırasında",
+                  "en": "During the call"
+                },
                 "body": {
                   "tr": "Mesajına odaklan, takılmana değil. Sessizlik her konuşmada olur; boşluğu hemen doldurmaya çalışma. Rahat hissediyorsan en baştan söyleyebilirsin: \"Kekeliyorum; sessizlik olursa hâlâ buradayım.\" Gülümsemek sesine sıcaklık katar. Yanında ayna varsa gerginliği fark edip bırakabilirsin.",
                   "en": "Focus on your message, not on stuttering. Silence happens in every conversation; do not rush to fill it. If it feels comfortable you can say up front: \"I stutter, so if there is silence I'm still here.\" Smiling warms your voice. If a mirror is nearby you can notice and release tension."
                 }
               },
               {
-                "title": {"tr": "Gelen aramalar", "en": "Incoming calls"},
+                "title": {
+                  "tr": "Gelen aramalar",
+                  "en": "Incoming calls"
+                },
                 "body": {
                   "tr": "Telefonu istediğin an açabilirsin: birkaç çalmasına izin ver, bir nefes al, sonra aç. İlk cümleni hazır tut (\"Merhaba, ben ...\").",
                   "en": "You can answer in your own time: let it ring a few times, take a breath, then pick up. Keep your first sentence ready (\"Hello, this is ...\")."
                 }
               },
               {
-                "title": {"tr": "Sonra", "en": "Afterwards"},
+                "title": {
+                  "tr": "Sonra",
+                  "en": "Afterwards"
+                },
                 "body": {
                   "tr": "Ne kadar kekelediğine değil, amacına ulaşıp ulaşmadığına bak: bilgiyi aldın mı, randevuyu ayarladın mı? Küçük başarıları kutla; her arama bir sonrakini kolaylaştırır.",
                   "en": "Judge the call by whether you reached your goal, not by how much you stuttered: did you get the information, book the appointment? Celebrate small wins; each call makes the next one easier."
+                }
+              },
+              {
+                "title": {
+                  "tr": "İş aramaları",
+                  "en": "Calls at work"
+                },
+                "body": {
+                  "tr": "İşin telefon gerektiriyorsa, aramayı sessiz bir yerde yapmak ya da sabit bir metni kendi cümlene çevirmek işe yarayabilir. STAMMA, Birleşik Krallık'ta bunun makul uyarlama olarak istenebileceğini yazar. Türkiye'de de ihtiyacını sakin ve açık söyleyebilirsin. Bu uygulama hukuk danışmanlığı değildir.",
+                  "en": "If your job needs phone calls, making them somewhere quiet, or turning a fixed script into your own sentence, can help. STAMMA writes that in the United Kingdom this can be asked for as a reasonable adjustment. In Turkey you can also say what you need, calmly and clearly. This app is not legal advice."
                 }
               }
             ],
             "quiz": [
               {
-                "question": {"tr": "Telefon görüşmesinden sonra neyi değerlendirmek daha yararlıdır?", "en": "After a call, what is it more helpful to evaluate?"},
+                "question": {
+                  "tr": "Telefon görüşmesinden sonra neyi değerlendirmek daha yararlıdır?",
+                  "en": "After a call, what is it more helpful to evaluate?"
+                },
                 "options": [
-                  {"tr": "Ne kadar akıcı olduğunu", "en": "How fluent you were"},
-                  {"tr": "Amacına ulaşıp ulaşmadığını", "en": "Whether you reached your goal"}
+                  {
+                    "tr": "Ne kadar akıcı olduğunu",
+                    "en": "How fluent you were"
+                  },
+                  {
+                    "tr": "Amacına ulaşıp ulaşmadığını",
+                    "en": "Whether you reached your goal"
+                  }
                 ],
                 "answer": 1,
                 "explanation": {
@@ -198,10 +440,19 @@
                 }
               },
               {
-                "question": {"tr": "Telefon çalıyorsa ne yapabilirsin?", "en": "What can you do when the phone rings?"},
+                "question": {
+                  "tr": "Telefon çalıyorsa ne yapabilirsin?",
+                  "en": "What can you do when the phone rings?"
+                },
                 "options": [
-                  {"tr": "Hemen açmak zorundasın", "en": "You must answer immediately"},
-                  {"tr": "Bir nefes alıp hazır olunca açabilirsin", "en": "You can take a breath and answer when ready"}
+                  {
+                    "tr": "Hemen açmak zorundasın",
+                    "en": "You must answer immediately"
+                  },
+                  {
+                    "tr": "Bir nefes alıp hazır olunca açabilirsin",
+                    "en": "You can take a breath and answer when ready"
+                  }
                 ],
                 "answer": 1,
                 "explanation": {
@@ -215,34 +466,83 @@
         {
           "id": "l27-phone-openers",
           "kind": "technique",
-          "title": {"tr": "Açılış cümleleri", "en": "Phone openers"},
+          "title": {
+            "tr": "Açılış cümleleri",
+            "en": "Phone openers"
+          },
           "goal": {
             "tr": "Önceden hazırlanmış bir açılış cümlesi, aramanın en zor anını, ilk cümleyi, kolaylaştırır.",
             "en": "A prepared opener eases the hardest moment of a call: the first sentence."
           },
-          "minutes": 5,
+          "minutes": 4,
           "xp": 20,
           "instructions": [
-            {"tr": "Cümleleri yüksek sesle söyle; gerçek bir arama yapıyormuş gibi gülümse.", "en": "Say the sentences aloud and smile as if on a real call."},
-            {"tr": "İlk sözcükte yumuşak başlangıç ya da kısa bir hazırlık duraklaması kullan.", "en": "Use easy onset or a short preparatory pause on the first word."},
-            {"tr": "Kaydı dinleyip ilk cümlenin sakin ve net çıktığından emin ol.", "en": "Listen back to check that the first sentence sounds calm and clear."}
+            {
+              "tr": "Cümleleri yüksek sesle söyle; gerçek bir arama yapıyormuş gibi gülümse.",
+              "en": "Say the sentences aloud and smile as if on a real call."
+            },
+            {
+              "tr": "İlk sözcükte yumuşak başlangıç ya da kısa bir hazırlık duraklaması kullan.",
+              "en": "Use easy onset or a short preparatory pause on the first word."
+            },
+            {
+              "tr": "Kaydı dinleyip ilk cümlenin sakin ve net çıktığından emin ol.",
+              "en": "Listen back to check that the first sentence sounds calm and clear."
+            }
           ],
-          "sources": ["stamma-phone-calls", "stamma-self-help", "kekemeler-duyarsizlasma"],
+          "sources": [
+            "stamma-phone-calls",
+            "stamma-self-help",
+            "kekemeler-duyarsizlasma"
+          ],
           "params": {
             "steps": [
-              {"tr": "Aramadan önce omuzlarını bırak, bir nefes ver ve anahtar noktaları gözden geçir.", "en": "Before the call drop your shoulders, breathe out and review your key points."},
-              {"tr": "Açılışı hazırla: selam, adın, kısa neden.", "en": "Prepare your opener: greeting, your name, a short reason."},
-              {"tr": "İlk sözcükten önce kısa duraksa ve sesi yumuşakça başlat.", "en": "Pause briefly before the first word and start the voice softly."},
-              {"tr": "Takılırsan sessizliğe izin ver; gerekirse \"Hâlâ buradayım, kekeliyorum\" de.", "en": "If you stutter, allow the silence; say \"I'm still here, I stutter\" if you like."},
-              {"tr": "Aramayı \"teşekkürler\" ile bitir ve sonucu değerlendir.", "en": "End the call with a thank you and judge the outcome."}
+              {
+                "tr": "Aramadan önce omuzlarını bırak, bir nefes ver ve anahtar noktaları gözden geçir.",
+                "en": "Before the call drop your shoulders, breathe out and review your key points."
+              },
+              {
+                "tr": "Açılışı hazırla: selam, adın, kısa neden.",
+                "en": "Prepare your opener: greeting, your name, a short reason."
+              },
+              {
+                "tr": "İlk sözcükten önce kısa duraksa ve sesi yumuşakça başlat.",
+                "en": "Pause briefly before the first word and start the voice softly."
+              },
+              {
+                "tr": "Takılırsan sessizliğe izin ver; gerekirse \"Hâlâ buradayım, kekeliyorum\" de.",
+                "en": "If you stutter, allow the silence; say \"I'm still here, I stutter\" if you like."
+              },
+              {
+                "tr": "Aramayı \"teşekkürler\" ile bitir ve sonucu değerlendir.",
+                "en": "End the call with a thank you and judge the outcome."
+              }
             ],
             "items": [
-              {"tr": "Merhaba, ben Selin Aydın. Perşembe için bir randevu almak istiyorum.", "en": "Hello, this is Selin Aydin. I'd like to book an appointment for Thursday."},
-              {"tr": "İyi günler, kargomun durumunu öğrenmek için arıyorum.", "en": "Good afternoon, I'm calling to check on the status of my parcel."},
-              {"tr": "Merhaba, bugün saat altıya iki kişilik masa ayırtmak istiyorum.", "en": "Hi, I'd like to reserve a table for two at six o'clock tonight."},
-              {"tr": "Merhaba, çalışma saatlerinizi öğrenebilir miyim?", "en": "Hello, could you tell me your opening hours?"},
-              {"tr": "Merhaba, ben kekeliyorum; bazen biraz zaman alabilirim. Faturamla ilgili bir sorum var.", "en": "Hello, I stutter, so I may take a little time. I have a question about my bill."},
-              {"tr": "İyi akşamlar, sizi yarınki toplantı için arıyorum.", "en": "Good evening, I'm calling about tomorrow's meeting."}
+              {
+                "tr": "Merhaba, ben Selin Aydın. Perşembe için bir randevu almak istiyorum.",
+                "en": "Hello, this is Selin Aydin. I'd like to book an appointment for Thursday."
+              },
+              {
+                "tr": "İyi günler, kargomun durumunu öğrenmek için arıyorum.",
+                "en": "Good afternoon, I'm calling to check on the status of my parcel."
+              },
+              {
+                "tr": "Merhaba, bugün saat altıya iki kişilik masa ayırtmak istiyorum.",
+                "en": "Hi, I'd like to reserve a table for two at six o'clock tonight."
+              },
+              {
+                "tr": "Merhaba, çalışma saatlerinizi öğrenebilir miyim?",
+                "en": "Hello, could you tell me your opening hours?"
+              },
+              {
+                "tr": "Merhaba, ben kekeliyorum; bazen biraz zaman alabilirim. Faturamla ilgili bir sorum var.",
+                "en": "Hello, I stutter, so I may take a little time. I have a question about my bill."
+              },
+              {
+                "tr": "İyi akşamlar, sizi yarınki toplantı için arıyorum.",
+                "en": "Good evening, I'm calling about tomorrow's meeting."
+              }
             ],
             "record": true
           }
@@ -250,7 +550,10 @@
         {
           "id": "l27-roleplay-phone",
           "kind": "roleplay",
-          "title": {"tr": "Rol oyunu: randevu araması", "en": "Role-play: booking call"},
+          "title": {
+            "tr": "Rol oyunu: randevu araması",
+            "en": "Role-play: booking call"
+          },
           "goal": {
             "tr": "Bir randevu araması provası, gerçek aramaya gitmeden önce açılışı ve sessizlik anlarını güvenle denemeni sağlar.",
             "en": "Rehearsing a booking call lets you try the opener and the silences safely before the real call."
@@ -258,11 +561,24 @@
           "minutes": 5,
           "xp": 25,
           "instructions": [
-            {"tr": "Yapay zekâ koçu bir kliniğin resepsiyonunda olacak.", "en": "The AI coach will be a clinic receptionist."},
-            {"tr": "Hazırladığın açılış cümlesiyle başla; randevu gün ve saatini sor.", "en": "Start with your prepared opener and ask about a day and time."},
-            {"tr": "Telefonda görmediği için cevabı sessizlikle beklemek normal; acele etme.", "en": "Since they cannot see you, waiting in silence is normal; do not rush."}
+            {
+              "tr": "Yapay zekâ koçu bir kliniğin resepsiyonunda olacak.",
+              "en": "The AI coach will be a clinic receptionist."
+            },
+            {
+              "tr": "Hazırladığın açılış cümlesiyle başla; randevu gün ve saatini sor.",
+              "en": "Start with your prepared opener and ask about a day and time."
+            },
+            {
+              "tr": "Telefonda görmediği için cevabı sessizlikle beklemek normal; acele etme.",
+              "en": "Since they cannot see you, waiting in silence is normal; do not rush."
+            }
           ],
-          "sources": ["stamma-phone-calls", "nidcd-stuttering", "kekemeler-duyarsizlasma"],
+          "sources": [
+            "stamma-phone-calls",
+            "nidcd-stuttering",
+            "kekemeler-duyarsizlasma"
+          ],
           "params": {
             "scenario": "phone",
             "goal": {
@@ -279,35 +595,141 @@
               "en": "A prepared opener, easy onset on the first word and allowing silence."
             }
           }
+        },
+        {
+          "id": "l27-real-world",
+          "kind": "technique",
+          "title": {
+            "tr": "Gerçek hayat: ertelemediğin arama",
+            "en": "Real life: the call you do not postpone"
+          },
+          "goal": {
+            "tr": "Ertelenen arama büyür. Önce kolay bir arama, sonra gerekirse asıl arama yapılır.",
+            "en": "A postponed call grows. Make an easy call first, then the real one if you still need to."
+          },
+          "minutes": 2,
+          "xp": 20,
+          "instructions": [
+            {
+              "tr": "Listeden bugün yapabileceğin en küçük maddeyi seç.",
+              "en": "Choose the smallest item you can do today."
+            },
+            {
+              "tr": "Sözcüğü değiştirmeden söyle. Takılırsan orada kal; amaç kaçınmamak.",
+              "en": "Say it without swapping the word. If you stutter, stay with it; the aim is not to avoid."
+            },
+            {
+              "tr": "Yalnız başına söylemek ısınmadır. Mümkünse bir kişiye söyle.",
+              "en": "Saying it alone is a warm-up. Say it to a person when you can."
+            }
+          ],
+          "sources": [
+            "stamma-phone-calls",
+            "sfa-self-therapy",
+            "camperdown-guide"
+          ],
+          "params": {
+            "steps": [
+              {
+                "tr": "Bugünkü en küçük sürümü seç. Bir tane yeter; daha büyüğü yarına kalabilir.",
+                "en": "Pick today's smallest version. One is enough; a bigger one can wait until tomorrow."
+              },
+              {
+                "tr": "Söyleyeceğin tam sözcükleri yaz. Kolayına kaçacak bir yedek sözcük hazırlama.",
+                "en": "Write the exact words you will say. Do not prepare an easier substitute."
+              },
+              {
+                "tr": "İlk cümleyi yaz, kolay birini ara ve aramayı bugün kapat. Sonuca bak.",
+                "en": "Write the first sentence, call someone easy and finish the call today. Judge the outcome."
+              },
+              {
+                "tr": "Bitince akıcılığa değil sonuca bak: söyledin mi, mesaj gitti mi? İstersen şiddeti 0–8, gerginliği 0–10 diye not et.",
+                "en": "Afterwards judge the outcome, not fluency: did you say it, did the message land? Optionally note severity from 0 to 8 and tension from 0 to 10."
+              },
+              {
+                "tr": "Atladıysan bunu başarısızlık sayma. Yarını bir kademe küçült ve yeniden dene.",
+                "en": "If you skipped it, that is not a failure. Make tomorrow one step smaller and try again."
+              }
+            ],
+            "items": [
+              {
+                "tr": "Bir arkadaşını ya da ailenden birini ara. Bu ısınmadır.",
+                "en": "Call a friend or someone in your family. That is the warm-up."
+              },
+              {
+                "tr": "Asıl aramanın ilk cümlesini kâğıda yaz.",
+                "en": "Write the first sentence of the real call on paper."
+              },
+              {
+                "tr": "Zor aramayı bugün erteleme. Önce kolayını bitir, sonra onu aç.",
+                "en": "Do not postpone the hard call today. Finish the easy one, then open the hard one."
+              },
+              {
+                "tr": "İstersen söyle: kekeliyorum, sessizlik olursa hattayım.",
+                "en": "If you want, say: I stutter, so if there is silence I am still here."
+              },
+              {
+                "tr": "Ayna varsa gerginliği gör ve bırak. Sesin sıcak kalsın.",
+                "en": "If you have a mirror, see the tension and let it go. Keep your voice warm."
+              },
+              {
+                "tr": "Kapatınca sor: bilgiyi aldım mı? Ne kadar kekeledim diye değil.",
+                "en": "After you hang up, ask: did I get the information? Not: how much did I stutter?"
+              }
+            ],
+            "record": true
+          }
         }
       ]
     },
     {
       "id": "l28",
       "number": 28,
-      "title": {"tr": "İş görüşmesi", "en": "Job interview"},
-      "summary": {
-        "tr": "Görüşme öncesi kaygılı düşünceleri dengele, kendini tanıtma metnini hazırla ve prova yap.",
-        "en": "Balance anxious thoughts before an interview, prepare your introduction and rehearse."
+      "title": {
+        "tr": "İş görüşmesi",
+        "en": "Job interview"
       },
-      "planet": {"palette": "teal", "style": "gas"},
+      "summary": {
+        "tr": "Görüşme öncesi kaygılı düşünceleri dengele, kendini tanıtma metnini hazırla ve prova yap. Seviye, küçük bir gerçek hayat adımıyla kapanır.",
+        "en": "Balance anxious thoughts before an interview, prepare your introduction and rehearse. The level closes with a small real-world step."
+      },
+      "planet": {
+        "palette": "teal",
+        "style": "gas"
+      },
       "exercises": [
         {
           "id": "l28-interview-thoughts",
           "kind": "thoughtRecord",
-          "title": {"tr": "Görüşme öncesi düşünceler", "en": "Thoughts before the interview"},
+          "title": {
+            "tr": "Görüşme öncesi düşünceler",
+            "en": "Thoughts before the interview"
+          },
           "goal": {
             "tr": "Görüşme öncesi felaket düşüncelerini yazıp tartmak, daha dengeli ve hazırlıklı olmana yardım eder.",
             "en": "Writing down and weighing pre-interview worst-case thoughts helps you feel more balanced and prepared."
           },
-          "minutes": 5,
+          "minutes": 4,
           "xp": 20,
           "instructions": [
-            {"tr": "Örneği oku, sonra kendi iş görüşmesi ya da sınav kaygını yaz.", "en": "Read the example, then write your own interview or exam worry."},
-            {"tr": "Düşüncenin lehinde ve aleyhindeki gerçek kanıtları ayır; tahminleri kanıt sayma.", "en": "Separate real evidence for and against the thought; do not count predictions as evidence."},
-            {"tr": "Dengeli düşünceni, bir sonraki küçük adımınla bitir.", "en": "End your balanced thought with a small next step."}
+            {
+              "tr": "Örneği oku, sonra kendi iş görüşmesi ya da sınav kaygını yaz.",
+              "en": "Read the example, then write your own interview or exam worry."
+            },
+            {
+              "tr": "Düşüncenin lehinde ve aleyhindeki gerçek kanıtları ayır; tahminleri kanıt sayma.",
+              "en": "Separate real evidence for and against the thought; do not count predictions as evidence."
+            },
+            {
+              "tr": "Dengeli düşünceni, bir sonraki küçük adımınla bitir.",
+              "en": "End your balanced thought with a small next step."
+            }
           ],
-          "sources": ["menzies-cbt-2008", "stamma-self-help", "stamma-job-interviews"],
+          "sources": [
+            "menzies-cbt-2008",
+            "stamma-self-help",
+            "stamma-job-interviews"
+          ],
           "params": {
             "example": {
               "situation": {
@@ -328,7 +750,10 @@
         {
           "id": "l28-elevator-pitch",
           "kind": "reading",
-          "title": {"tr": "30 saniyelik tanıtım", "en": "A 30-second introduction"},
+          "title": {
+            "tr": "30 saniyelik tanıtım",
+            "en": "A 30-second introduction"
+          },
           "goal": {
             "tr": "Kısa, hazırlıklı bir tanıtım metni, görüşmenin en yaygın ilk sorusuna güvenle yanıt vermeni sağlar.",
             "en": "A short, prepared introduction lets you answer the most common first question with confidence."
@@ -336,11 +761,24 @@
           "minutes": 4,
           "xp": 15,
           "instructions": [
-            {"tr": "Metni önce olduğu gibi oku, sonra kendi bilgilerinle değiştir.", "en": "Read the text as it is first, then swap in your own details."},
-            {"tr": "Cümleler arasında duraksa; sözcükleri yavaş ve hafifçe uzatarak söyle.", "en": "Pause between sentences and say the words slowly with light stretching."},
-            {"tr": "Kaydı dinleyip tonun sıcak ve net olduğundan emin ol.", "en": "Listen back to check that your tone is warm and clear."}
+            {
+              "tr": "Metni önce olduğu gibi oku, sonra kendi bilgilerinle değiştir.",
+              "en": "Read the text as it is first, then swap in your own details."
+            },
+            {
+              "tr": "Cümleler arasında duraksa; sözcükleri yavaş ve hafifçe uzatarak söyle.",
+              "en": "Pause between sentences and say the words slowly with light stretching."
+            },
+            {
+              "tr": "Kaydı dinleyip tonun sıcak ve net olduğundan emin ol.",
+              "en": "Listen back to check that your tone is warm and clear."
+            }
           ],
-          "sources": ["stamma-job-interviews", "stamma-self-help", "menzies-cbt-2008"],
+          "sources": [
+            "stamma-job-interviews",
+            "stamma-self-help",
+            "menzies-cbt-2008"
+          ],
           "params": {
             "text": {
               "tr": "Merhaba, ben Deniz Kaya. Altı yıldır müşteri hizmetlerinde çalışıyorum ve son iki yıldır ekip lideri olarak on kişilik bir ekibi yönetiyorum. İnsanları dinlemekten ve sorunlara birlikte çözüm bulmaktan keyif alıyorum. Bu pozisyona başvurdum çünkü deneyimimi daha büyük bir ekipte kullanmak istiyorum. Sorularınızı memnuniyetle yanıtlarım.",
@@ -356,7 +794,10 @@
         {
           "id": "l28-roleplay-interview",
           "kind": "roleplay",
-          "title": {"tr": "Rol oyunu: iş görüşmesi", "en": "Role-play: job interview"},
+          "title": {
+            "tr": "Rol oyunu: iş görüşmesi",
+            "en": "Role-play: job interview"
+          },
           "goal": {
             "tr": "Gerçek bir görüşmeye girmeden önce tipik soruları güvenli bir ortamda denemek, hazırlığı pekiştirir.",
             "en": "Trying typical questions in a safe setting before a real interview strengthens your preparation."
@@ -364,11 +805,24 @@
           "minutes": 5,
           "xp": 25,
           "instructions": [
-            {"tr": "Yapay zekâ koçu işe alım yöneticisini oynayacak.", "en": "The AI coach will play the hiring manager."},
-            {"tr": "Soruyu dinle, kısa bir duraksama yap ve hazırladığın bir örnekle yanıtla.", "en": "Listen to the question, take a short pause and answer with a prepared example."},
-            {"tr": "İstersen bir yerde kekelediğini kısa ve özür dilemeden söyle.", "en": "If you like, say briefly and without apology that you stutter."}
+            {
+              "tr": "Yapay zekâ koçu işe alım yöneticisini oynayacak.",
+              "en": "The AI coach will play the hiring manager."
+            },
+            {
+              "tr": "Soruyu dinle, kısa bir duraksama yap ve hazırladığın bir örnekle yanıtla.",
+              "en": "Listen to the question, take a short pause and answer with a prepared example."
+            },
+            {
+              "tr": "İstersen bir yerde kekelediğini kısa ve özür dilemeden söyle.",
+              "en": "If you like, say briefly and without apology that you stutter."
+            }
           ],
-          "sources": ["stamma-job-interviews", "stamma-self-help", "menzies-cbt-2008"],
+          "sources": [
+            "stamma-job-interviews",
+            "stamma-self-help",
+            "menzies-cbt-2008"
+          ],
           "params": {
             "scenario": "interview",
             "goal": {
@@ -385,23 +839,116 @@
               "en": "A short pause after each question, a calm start and focusing on content, not fluency."
             }
           }
+        },
+        {
+          "id": "l28-real-world",
+          "kind": "technique",
+          "title": {
+            "tr": "Gerçek hayat: içeriği anlat",
+            "en": "Real life: say what you know"
+          },
+          "goal": {
+            "tr": "Görüşmede ya da provada başarı, ne bildiğini anlatmaktır. Akıcılık puanı değildir.",
+            "en": "In an interview or a rehearsal, success is saying what you know. It is not a fluency score."
+          },
+          "minutes": 2,
+          "xp": 20,
+          "instructions": [
+            {
+              "tr": "Listeden bugün yapabileceğin en küçük maddeyi seç.",
+              "en": "Choose the smallest item you can do today."
+            },
+            {
+              "tr": "Sözcüğü değiştirmeden söyle. Takılırsan orada kal; amaç kaçınmamak.",
+              "en": "Say it without swapping the word. If you stutter, stay with it; the aim is not to avoid."
+            },
+            {
+              "tr": "Yalnız başına söylemek ısınmadır. Mümkünse bir kişiye söyle.",
+              "en": "Saying it alone is a warm-up. Say it to a person when you can."
+            }
+          ],
+          "sources": [
+            "stamma-job-interviews",
+            "byrd-disclosure-2017",
+            "menzies-cbt-2008"
+          ],
+          "params": {
+            "steps": [
+              {
+                "tr": "Bugünkü en küçük sürümü seç. Bir tane yeter; daha büyüğü yarına kalabilir.",
+                "en": "Pick today's smallest version. One is enough; a bigger one can wait until tomorrow."
+              },
+              {
+                "tr": "Söyleyeceğin tam sözcükleri yaz. Kolayına kaçacak bir yedek sözcük hazırlama.",
+                "en": "Write the exact words you will say. Do not prepare an easier substitute."
+              },
+              {
+                "tr": "Bir yanıtı, söylemek istediğin örnekle anlat. Açılış bilgi olsun, özür olmasın.",
+                "en": "Give one answer with the example you want to tell. Let the opening be information, not an apology."
+              },
+              {
+                "tr": "Bitince akıcılığa değil sonuca bak: söyledin mi, mesaj gitti mi? İstersen şiddeti 0–8, gerginliği 0–10 diye not et.",
+                "en": "Afterwards judge the outcome, not fluency: did you say it, did the message land? Optionally note severity from 0 to 8 and tension from 0 to 10."
+              },
+              {
+                "tr": "Atladıysan bunu başarısızlık sayma. Yarını bir kademe küçült ve yeniden dene.",
+                "en": "If you skipped it, that is not a failure. Make tomorrow one step smaller and try again."
+              }
+            ],
+            "items": [
+              {
+                "tr": "Görüşün yoksa bir arkadaşına bir yanıtı yüksek sesle prova et.",
+                "en": "If you have no interview, rehearse one answer aloud with a friend."
+              },
+              {
+                "tr": "Açılış: bazen kekeliyorum, yanıtlarken biraz zaman iyi gelir.",
+                "en": "Opening: I stutter sometimes, so a little time while I answer helps."
+              },
+              {
+                "tr": "Üç anahtar sözcük seç ve onları atlamadan kullan.",
+                "en": "Choose three key words and use them without leaving any out."
+              },
+              {
+                "tr": "Bir soruda sustuğun yeri, bildiğin bir örnekle doldur.",
+                "en": "Where you would have gone quiet, fill it with an example you know."
+              },
+              {
+                "tr": "Sonra yaz: neyi anlatabildim? Takılma sayısını yazma.",
+                "en": "Then write: what did I manage to say? Do not write the stutter count."
+              },
+              {
+                "tr": "Heyecan, anlattığın işin değerini silmez.",
+                "en": "Nerves do not erase the value of the work you described."
+              }
+            ],
+            "record": true
+          }
         }
       ]
     },
     {
       "id": "l29",
       "number": 29,
-      "title": {"tr": "Sunum", "en": "Presentation"},
-      "summary": {
-        "tr": "Duraklamalarla sunum yap, resimle anlat ve yapay zekâ koçuyla bir ekip önünde konuşmayı dene.",
-        "en": "Present with planned pauses, narrate a picture and practise speaking to a team with the AI coach."
+      "title": {
+        "tr": "Sunum",
+        "en": "Presentation"
       },
-      "planet": {"palette": "teal", "style": "ringed"},
+      "summary": {
+        "tr": "Duraklamalarla sunum yap, resimle anlat ve yapay zekâ koçuyla bir ekip önünde konuşmayı dene. Seviye, küçük bir gerçek hayat adımıyla kapanır.",
+        "en": "Present with planned pauses, narrate a picture and practise speaking to a team with the AI coach. The level closes with a small real-world step."
+      },
+      "planet": {
+        "palette": "teal",
+        "style": "ringed"
+      },
       "exercises": [
         {
           "id": "l29-phrasing-presentation",
           "kind": "phrasing",
-          "title": {"tr": "Sunum metnini bölerek oku", "en": "Phrase a presentation"},
+          "title": {
+            "tr": "Sunum metnini bölerek oku",
+            "en": "Phrase a presentation"
+          },
           "goal": {
             "tr": "Sunumda doğal duraklamalar nefesi toplar, anlamı vurgular ve takılma ihtimalini azaltmasa bile baskıyı düşürür.",
             "en": "Natural pauses in a presentation gather breath, emphasise meaning and take pressure off, even if they do not prevent every stutter."
@@ -409,10 +956,20 @@
           "minutes": 4,
           "xp": 15,
           "instructions": [
-            {"tr": "Metni sesli oku; | işaretinde sakin bir duraklama yap.", "en": "Read the text aloud; take a calm pause at each | mark."},
-            {"tr": "Duraklamada nefes ver, gerginliği bırak ve dinleyiciye bak.", "en": "In the pause breathe out, release tension and look at your audience."}
+            {
+              "tr": "Metni sesli oku; | işaretinde sakin bir duraklama yap.",
+              "en": "Read the text aloud; take a calm pause at each | mark."
+            },
+            {
+              "tr": "Duraklamada nefes ver, gerginliği bırak ve dinleyiciye bak.",
+              "en": "In the pause breathe out, release tension and look at your audience."
+            }
           ],
-          "sources": ["asha-fluency", "kekemeler-duyarsizlasma", "stamma-presentations"],
+          "sources": [
+            "asha-fluency",
+            "kekemeler-duyarsizlasma",
+            "stamma-presentations"
+          ],
           "params": {
             "text": {
               "tr": "Günaydın, | bugün ilk çeyrek sonuçlarımızı paylaşacağım. | Önce genel tabloya bakalım, | sonra üç ana başlığı ele alacağız. | Birinci başlık satışlar: | geçen çeyreğe göre yüzde on iki arttık. | İkinci başlık müşteri memnuniyeti, | puanımız dört buçuğun üzerine çıktı. | Son olarak, | önümüzdeki çeyrek için hedeflerimizi konuşalım. | Sorularınızı sunumun sonunda memnuniyetle alırım.",
@@ -424,7 +981,10 @@
         {
           "id": "l29-picture-office",
           "kind": "picture",
-          "title": {"tr": "Toplantı odası", "en": "The meeting room"},
+          "title": {
+            "tr": "Toplantı odası",
+            "en": "The meeting room"
+          },
           "goal": {
             "tr": "Grafikli bir ekranı yorumlamak, sunum sırasında slayttaki bilgileri kendi sözlerinle anlatma pratiğidir.",
             "en": "Interpreting a screen of charts is practice for explaining slide content in your own words during a presentation."
@@ -432,11 +992,24 @@
           "minutes": 4,
           "xp": 20,
           "instructions": [
-            {"tr": "Resmi incele ve sanki bu toplantıyı sen yönetiyormuşsun gibi anlat.", "en": "Study the picture and describe it as if you were leading this meeting."},
-            {"tr": "Slayttaki yazıyı okumak yerine grafiği yorumla; cümleler arasında duraksa.", "en": "Instead of reading slide text, interpret the chart; pause between sentences."},
-            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+            {
+              "tr": "Resmi incele ve sanki bu toplantıyı sen yönetiyormuşsun gibi anlat.",
+              "en": "Study the picture and describe it as if you were leading this meeting."
+            },
+            {
+              "tr": "Slayttaki yazıyı okumak yerine grafiği yorumla; cümleler arasında duraksa.",
+              "en": "Instead of reading slide text, interpret the chart; pause between sentences."
+            },
+            {
+              "tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.",
+              "en": "The AI coach writes feedback on how your description sounded."
+            }
           ],
-          "sources": ["asha-fluency", "kekemeler-duyarsizlasma", "stamma-presentations"],
+          "sources": [
+            "asha-fluency",
+            "kekemeler-duyarsizlasma",
+            "stamma-presentations"
+          ],
           "params": {
             "image": "assets/images/scenes/office-meeting.webp",
             "alt": {
@@ -444,10 +1017,22 @@
               "en": "A small team meeting: a presenter at a big screen with bar and pie charts, colleagues at a table with laptops and mugs, one person raising a hand, sticky notes on a whiteboard and a city view through the window."
             },
             "prompts": [
-              {"tr": "Ekrandaki grafikler neyi gösteriyor olabilir? Yorumla.", "en": "What might the charts on the screen be showing? Interpret them."},
-              {"tr": "Sunucu olsaydın toplantıyı nasıl açardın?", "en": "If you were the presenter, how would you open the meeting?"},
-              {"tr": "Elini kaldıran kişi hangi soruyu soruyor olabilir? Sen nasıl yanıtlardın?", "en": "What question might the person raising a hand be asking? How would you answer?"},
-              {"tr": "Bu toplantının sonunda ekip neye karar verir?", "en": "What does the team decide at the end of this meeting?"}
+              {
+                "tr": "Ekrandaki grafikler neyi gösteriyor olabilir? Yorumla.",
+                "en": "What might the charts on the screen be showing? Interpret them."
+              },
+              {
+                "tr": "Sunucu olsaydın toplantıyı nasıl açardın?",
+                "en": "If you were the presenter, how would you open the meeting?"
+              },
+              {
+                "tr": "Elini kaldıran kişi hangi soruyu soruyor olabilir? Sen nasıl yanıtlardın?",
+                "en": "What question might the person raising a hand be asking? How would you answer?"
+              },
+              {
+                "tr": "Bu toplantının sonunda ekip neye karar verir?",
+                "en": "What does the team decide at the end of this meeting?"
+              }
             ],
             "minSeconds": 60,
             "aiFeedback": true
@@ -456,19 +1041,35 @@
         {
           "id": "l29-roleplay-presentation",
           "kind": "roleplay",
-          "title": {"tr": "Rol oyunu: ekip sunumu", "en": "Role-play: team presentation"},
+          "title": {
+            "tr": "Rol oyunu: ekip sunumu",
+            "en": "Role-play: team presentation"
+          },
           "goal": {
             "tr": "Bir ekibe kısa bir sunum yapmak ve soruları yanıtlamak, gerçek sunumdan önceki en iyi provadır.",
             "en": "Giving a short presentation to a team and answering questions is the best rehearsal before the real one."
           },
-          "minutes": 6,
+          "minutes": 5,
           "xp": 25,
           "instructions": [
-            {"tr": "Yapay zekâ koçu toplantıdaki iş arkadaşın olacak ve sunumun sonunda soru soracak.", "en": "The AI coach will be a colleague in the meeting and ask questions at the end."},
-            {"tr": "Kısa bir giriş yap, üç ana noktanı söyle ve soruları yanıtla.", "en": "Give a short opening, state your three key points and answer questions."},
-            {"tr": "Cümleler arasında duraksa; takılırsan sessizliği kullan ve devam et.", "en": "Pause between sentences; if you stutter, use the silence and carry on."}
+            {
+              "tr": "Yapay zekâ koçu toplantıdaki iş arkadaşın olacak ve sunumun sonunda soru soracak.",
+              "en": "The AI coach will be a colleague in the meeting and ask questions at the end."
+            },
+            {
+              "tr": "Kısa bir giriş yap, üç ana noktanı söyle ve soruları yanıtla.",
+              "en": "Give a short opening, state your three key points and answer questions."
+            },
+            {
+              "tr": "Cümleler arasında duraksa; takılırsan sessizliği kullan ve devam et.",
+              "en": "Pause between sentences; if you stutter, use the silence and carry on."
+            }
           ],
-          "sources": ["asha-fluency", "kekemeler-duyarsizlasma", "stamma-presentations"],
+          "sources": [
+            "asha-fluency",
+            "kekemeler-duyarsizlasma",
+            "stamma-presentations"
+          ],
           "params": {
             "scenario": "presentation",
             "goal": {
@@ -485,23 +1086,116 @@
               "en": "Planned pauses between sentences, a slower pace and looking at your audience."
             }
           }
+        },
+        {
+          "id": "l29-real-world",
+          "kind": "technique",
+          "title": {
+            "tr": "Gerçek hayat: bir kısa konuşma",
+            "en": "Real life: one short talk"
+          },
+          "goal": {
+            "tr": "Kısa bir konuşmada bir duraklama ve isteğe bağlı bir açılış, sunumu akıcılık sınavından çıkarır.",
+            "en": "One pause, and an optional opening, take a short talk out of the fluency exam."
+          },
+          "minutes": 2,
+          "xp": 20,
+          "instructions": [
+            {
+              "tr": "Listeden bugün yapabileceğin en küçük maddeyi seç.",
+              "en": "Choose the smallest item you can do today."
+            },
+            {
+              "tr": "Sözcüğü değiştirmeden söyle. Takılırsan orada kal; amaç kaçınmamak.",
+              "en": "Say it without swapping the word. If you stutter, stay with it; the aim is not to avoid."
+            },
+            {
+              "tr": "Yalnız başına söylemek ısınmadır. Mümkünse bir kişiye söyle.",
+              "en": "Saying it alone is a warm-up. Say it to a person when you can."
+            }
+          ],
+          "sources": [
+            "stamma-presentations",
+            "asha-fluency",
+            "camperdown-guide"
+          ],
+          "params": {
+            "steps": [
+              {
+                "tr": "Bugünkü en küçük sürümü seç. Bir tane yeter; daha büyüğü yarına kalabilir.",
+                "en": "Pick today's smallest version. One is enough; a bigger one can wait until tomorrow."
+              },
+              {
+                "tr": "Söyleyeceğin tam sözcükleri yaz. Kolayına kaçacak bir yedek sözcük hazırlama.",
+                "en": "Write the exact words you will say. Do not prepare an easier substitute."
+              },
+              {
+                "tr": "Otuz ile altmış saniye konuş. Bir duraklamayı bilerek kullan. İstersen başta kekelediğini söyle.",
+                "en": "Speak for thirty to sixty seconds. Use one pause on purpose. If you want, say at the start that you stutter."
+              },
+              {
+                "tr": "Bitince akıcılığa değil sonuca bak: söyledin mi, mesaj gitti mi? İstersen şiddeti 0–8, gerginliği 0–10 diye not et.",
+                "en": "Afterwards judge the outcome, not fluency: did you say it, did the message land? Optionally note severity from 0 to 8 and tension from 0 to 10."
+              },
+              {
+                "tr": "Atladıysan bunu başarısızlık sayma. Yarını bir kademe küçült ve yeniden dene.",
+                "en": "If you skipped it, that is not a failure. Make tomorrow one step smaller and try again."
+              }
+            ],
+            "items": [
+              {
+                "tr": "Evde, derste ya da işte bir kişiye otuz saniye anlat.",
+                "en": "Talk for thirty seconds to one person at home, in class or at work."
+              },
+              {
+                "tr": "Bir duraklamayı doldurma. Orada nefes al.",
+                "en": "Do not fill one pause. Breathe there."
+              },
+              {
+                "tr": "Bir güler yüz seç ve ara sıra ona dön.",
+                "en": "Pick one friendly face and return to it now and then."
+              },
+              {
+                "tr": "İstersen başta söyle: kekeliyorum, ara sıra durabilirim. Özür yok.",
+                "en": "If you want, say at the start: I stutter, so I may pause now and then. No apology."
+              },
+              {
+                "tr": "Slayt varsa bak, sonra yine bir yüze dön.",
+                "en": "If you have slides, look at them, then come back to a face."
+              },
+              {
+                "tr": "Bitince mesajın gidip gitmediğini sor. Akıcılık puanı isteme.",
+                "en": "Afterwards ask whether the message landed. Do not ask for a fluency score."
+              }
+            ],
+            "record": true
+          }
         }
       ]
     },
     {
       "id": "l30",
       "number": 30,
-      "title": {"tr": "Bakım planı", "en": "Maintenance plan"},
-      "summary": {
-        "tr": "Kazanımlarını koru: günlük rutin, zor günler için plan, destek grupları ve son değerlendirme.",
-        "en": "Keep your gains: a daily routine, a bad-day plan, support groups and a final rating."
+      "title": {
+        "tr": "Bakım planı",
+        "en": "Maintenance plan"
       },
-      "planet": {"palette": "teal", "style": "crystal"},
+      "summary": {
+        "tr": "Kazanımlarını koru: günlük rutin, zor günler için plan, destek grupları ve son değerlendirme. Seviye, küçük bir gerçek hayat adımıyla kapanır.",
+        "en": "Keep your gains: a daily routine, a bad-day plan, support groups and a final rating. The level closes with a small real-world step."
+      },
+      "planet": {
+        "palette": "teal",
+        "style": "crystal"
+      },
       "exercises": [
         {
           "id": "l30-maintenance",
           "kind": "learn",
-          "title": {"tr": "Kazanımları korumak", "en": "Keeping your gains"},
+          "title": {
+            "tr": "Kazanımları korumak",
+            "en": "Keeping your gains"
+          },
           "goal": {
             "tr": "Dalgalanmaların normal olduğunu bilmek ve bir planın olması, kötü günlerde geri çekilmeyi önler.",
             "en": "Knowing fluctuations are normal and having a plan stops a bad day turning into a retreat."
@@ -509,42 +1203,68 @@
           "minutes": 3,
           "xp": 10,
           "instructions": [
-            {"tr": "Kartları oku ve kendi planına eklemek istediklerini işaretle.", "en": "Read the cards and note what you would add to your own plan."},
-            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+            {
+              "tr": "Kartları oku ve kendi planına eklemek istediklerini işaretle.",
+              "en": "Read the cards and note what you would add to your own plan."
+            },
+            {
+              "tr": "Sonda iki kısa soruyu yanıtla.",
+              "en": "Answer two short questions at the end."
+            }
           ],
-          "sources": ["kekemeler-oz-yardim", "nsa-adults", "stamma-self-help", "camperdown-guide"],
+          "sources": [
+            "kekemeler-oz-yardim",
+            "nsa-adults",
+            "stamma-self-help",
+            "camperdown-guide"
+          ],
           "params": {
             "cards": [
               {
-                "title": {"tr": "Günlük rutin", "en": "A daily routine"},
+                "title": {
+                  "tr": "Günlük rutin",
+                  "en": "A daily routine"
+                },
                 "body": {
                   "tr": "Kısa ve düzenli çalışma, uzun ve seyrek çalışmadan daha etkilidir. Günde 10–15 dakika: birkaç dakika yumuşak başlangıç ve hız çalışması, bir dakika farkındalık ve gün içinde bir küçük gerçek hayat adımı.",
                   "en": "Short, regular practice beats long, rare sessions. Ten to fifteen minutes a day: a few minutes of easy onset and pacing, one minute of mindfulness and one small real-life step."
                 }
               },
               {
-                "title": {"tr": "Dalgalanma normaldir", "en": "Fluctuation is normal"},
+                "title": {
+                  "tr": "Dalgalanma normaldir",
+                  "en": "Fluctuation is normal"
+                },
                 "body": {
                   "tr": "Kekemelik değişkendir: yorgunluk, stres ya da yeni bir durum zor günler getirebilir. Camperdown programı da kekemeliğin nüksetmeye açık bir durum olduğunu ve zor dönemlerde destek istemenin olağan olduğunu söyler. Zor bir gün geri gitmek demek değildir.",
                   "en": "Stuttering varies: tiredness, stress or a new situation can bring harder days. The Camperdown guide also notes that stuttering is prone to relapse and that seeking support again is common. A hard day is not going backwards."
                 }
               },
               {
-                "title": {"tr": "Zor gün planı", "en": "A bad-day plan"},
+                "title": {
+                  "tr": "Zor gün planı",
+                  "en": "A bad-day plan"
+                },
                 "body": {
-                  "tr": "Önceden yaz: uyarı işaretlerin (kaçınmaya başlamak, telefonu ertelemek), ilk yapacağın üç şey (kısa duraklama, hafif başlangıç, bir gönüllü takılma), kime ulaşacağın ve zor gün sonrası kendine nasıl davranacağın.",
-                  "en": "Write it in advance: your warning signs (starting to avoid, putting off the phone), your first three moves (short pause, easy onset, one voluntary stutter), who you will contact and how you will treat yourself afterwards."
+                  "tr": "Önceden yaz: uyarı işaretlerin (sözcük değiştirmek, telefonu ertelemek), ilk üç hamlen (kısa duraklama, yumuşak başlangıç, bir kolay gönüllü takılma) ve kime yazacağın. Konuşmayı yeniden yapılandıran turda şiddetin çoğu zaman 2'nin üstündeyse, o gün tekniği bir basamak artır. Yarın aynı saatte kısa çalışmaya dön.",
+                  "en": "Write it in advance: your warning signs (swapping words, postponing the phone), your first three moves (a short pause, an easy onset, one easy voluntary stutter) and who you will contact. On a speech-restructuring day, if severity is above 2 most of the time, raise the technique one step that day. Come back to a short practice at the same time tomorrow."
                 }
               },
               {
-                "title": {"tr": "Destek bul", "en": "Find support"},
+                "title": {
+                  "tr": "Destek bul",
+                  "en": "Find support"
+                },
                 "body": {
                   "tr": "Kekemeler Derneği'nin Özgürce Kekele öz yardım buluşmaları birçok ilde ücretsiz düzenleniyor; yer yoksa bir WhatsApp grubu var. ABD'de Ulusal Kekemelik Derneği (NSA) yerel gruplar ve konferanslar sunuyor. Destek grupları özgüven kurar ve güvenli bir prova alanı sağlar.",
                   "en": "The Turkish Stuttering Association runs free Özgürce Kekele self-help meetings in many cities, with a WhatsApp group where there is none. In the US the National Stuttering Association (NSA) offers local chapters and conferences. Support groups build confidence and give you a safe place to practise."
                 }
               },
               {
-                "title": {"tr": "Terapiye dönmek", "en": "Returning to therapy"},
+                "title": {
+                  "tr": "Terapiye dönmek",
+                  "en": "Returning to therapy"
+                },
                 "body": {
                   "tr": "Uzun süre zorlanıyorsan ya da yeni hedeflerin varsa bir dil ve konuşma terapistiyle yeniden çalışmak güçlü bir seçenektir. Bu uygulama terapinin yerine geçmez; yolculuğunu destekler.",
                   "en": "If you struggle for a long time or have new goals, working again with a speech-language therapist is a strong option. This app does not replace therapy; it supports your journey."
@@ -553,10 +1273,19 @@
             ],
             "quiz": [
               {
-                "question": {"tr": "Zor bir gün yaşadığında ne olduğu doğrudur?", "en": "What is true when you have a hard day?"},
+                "question": {
+                  "tr": "Zor bir gün yaşadığında ne olduğu doğrudur?",
+                  "en": "What is true when you have a hard day?"
+                },
                 "options": [
-                  {"tr": "Tüm ilerlemen kaybolmuştur", "en": "All your progress is lost"},
-                  {"tr": "Dalgalanmalar normaldir; planına dönebilirsin", "en": "Fluctuations are normal; you can return to your plan"}
+                  {
+                    "tr": "Tüm ilerlemen kaybolmuştur",
+                    "en": "All your progress is lost"
+                  },
+                  {
+                    "tr": "Dalgalanmalar normaldir; planına dönebilirsin",
+                    "en": "Fluctuations are normal; you can return to your plan"
+                  }
                 ],
                 "answer": 1,
                 "explanation": {
@@ -565,10 +1294,19 @@
                 }
               },
               {
-                "question": {"tr": "Öz yardım grupları ne sağlar?", "en": "What do self-help groups provide?"},
+                "question": {
+                  "tr": "Öz yardım grupları ne sağlar?",
+                  "en": "What do self-help groups provide?"
+                },
                 "options": [
-                  {"tr": "Kekemeliği ortadan kaldırmayı vaat eder", "en": "A promise to remove stuttering"},
-                  {"tr": "Destek, deneyim paylaşımı ve güvenli bir prova alanı", "en": "Support, shared experience and a safe place to practise"}
+                  {
+                    "tr": "Kekemeliği ortadan kaldırmayı vaat eder",
+                    "en": "A promise to remove stuttering"
+                  },
+                  {
+                    "tr": "Destek, deneyim paylaşımı ve güvenli bir prova alanı",
+                    "en": "Support, shared experience and a safe place to practise"
+                  }
                 ],
                 "answer": 1,
                 "explanation": {
@@ -582,35 +1320,88 @@
         {
           "id": "l30-my-plan",
           "kind": "technique",
-          "title": {"tr": "Kendi bakım planını yaz", "en": "Write your own maintenance plan"},
+          "title": {
+            "tr": "Kendi bakım planını yaz",
+            "en": "Write your own maintenance plan"
+          },
           "goal": {
             "tr": "Yazılı bir plan, niyetini eyleme çevirir ve zor günlerde ne yapacağını önceden belirler.",
             "en": "A written plan turns intention into action and decides in advance what to do on hard days."
           },
-          "minutes": 5,
+          "minutes": 4,
           "xp": 20,
           "instructions": [
-            {"tr": "Her cümleyi kendi sözlerinle tamamla; kısa ve somut olsun.", "en": "Complete each sentence in your own words; keep it short and concrete."},
-            {"tr": "Planı bir deftere ya da telefonuna kaydet ve görünür bir yere koy.", "en": "Save the plan in a notebook or on your phone and keep it where you can see it."},
-            {"tr": "Bir ay sonra için takvimine \"planı gözden geçir\" ekle.", "en": "Add a \"review my plan\" reminder to your calendar for one month from now."}
+            {
+              "tr": "Her cümleyi kendi sözlerinle tamamla; kısa ve somut olsun.",
+              "en": "Complete each sentence in your own words; keep it short and concrete."
+            },
+            {
+              "tr": "Planı bir deftere ya da telefonuna kaydet ve görünür bir yere koy.",
+              "en": "Save the plan in a notebook or on your phone and keep it where you can see it."
+            },
+            {
+              "tr": "Bir ay sonra için takvimine \"planı gözden geçir\" ekle.",
+              "en": "Add a \"review my plan\" reminder to your calendar for one month from now."
+            }
           ],
-          "sources": ["kekemeler-oz-yardim", "nsa-adults", "camperdown-guide", "stamma-self-help"],
+          "sources": [
+            "kekemeler-oz-yardim",
+            "nsa-adults",
+            "camperdown-guide",
+            "stamma-self-help"
+          ],
           "params": {
             "steps": [
-              {"tr": "Günlük pratiğini seç: hangi 2–3 çalışma, günün hangi saatinde?", "en": "Choose your daily practice: which 2–3 exercises, at what time of day?"},
-              {"tr": "Haftalık gerçek hayat adımını seç: korku merdivenindeki bir basamak.", "en": "Choose your weekly real-life step: one rung on your fear ladder."},
-              {"tr": "Uyarı işaretlerini yaz: kaçınmaya başladığını nasıl anlarsın?", "en": "Write your warning signs: how will you notice you are starting to avoid?"},
-              {"tr": "Zor gün planını yaz: ilk üç hamlen ve kime ulaşacağın.", "en": "Write your bad-day plan: your first three moves and who you will contact."},
-              {"tr": "Destek kaynağını seç: öz yardım grubu, arkadaş ya da terapist.", "en": "Pick your support: a self-help group, a friend or a therapist."},
-              {"tr": "Bir inceleme tarihi belirle ve küçük bir ödül koy.", "en": "Set a review date and add a small reward."}
+              {
+                "tr": "Günlük pratiğini seç: hangi 2–3 çalışma, günün hangi saatinde?",
+                "en": "Choose your daily practice: which 2–3 exercises, at what time of day?"
+              },
+              {
+                "tr": "Haftalık gerçek hayat adımını seç: korku merdivenindeki bir basamak.",
+                "en": "Choose your weekly real-life step: one rung on your fear ladder."
+              },
+              {
+                "tr": "Uyarı işaretlerini yaz: kaçınmaya başladığını nasıl anlarsın?",
+                "en": "Write your warning signs: how will you notice you are starting to avoid?"
+              },
+              {
+                "tr": "Zor gün planını yaz: ilk üç hamlen ve kime ulaşacağın.",
+                "en": "Write your bad-day plan: your first three moves and who you will contact."
+              },
+              {
+                "tr": "Destek kaynağını seç: öz yardım grubu, arkadaş ya da terapist.",
+                "en": "Pick your support: a self-help group, a friend or a therapist."
+              },
+              {
+                "tr": "Bir inceleme tarihi belirle ve küçük bir ödül koy.",
+                "en": "Set a review date and add a small reward."
+              }
             ],
             "items": [
-              {"tr": "Her gün saat ... sularında ... dakika ... çalışacağım.", "en": "Every day around ... I'll practise ... for ... minutes."},
-              {"tr": "Bu hafta ... adımını atacağım.", "en": "This week I'll take the step: ..."},
-              {"tr": "Kaçınmaya başladığımı şundan anlarım: ...", "en": "I'll know I'm starting to avoid when: ..."},
-              {"tr": "Zor bir günde önce ..., sonra ... ve ... yapacağım.", "en": "On a hard day I'll first ..., then ... and ..."},
-              {"tr": "Destek için ... ile iletişime geçeceğim.", "en": "For support I'll contact ..."},
-              {"tr": "Planımı ... tarihinde gözden geçireceğim; ilerlememi ... ile kutlayacağım.", "en": "I'll review my plan on ...; I'll celebrate my progress with ..."}
+              {
+                "tr": "Her gün saat ... sularında ... dakika ... çalışacağım.",
+                "en": "Every day around ... I'll practise ... for ... minutes."
+              },
+              {
+                "tr": "Bu hafta ... adımını atacağım.",
+                "en": "This week I'll take the step: ..."
+              },
+              {
+                "tr": "Kaçınmaya başladığımı şundan anlarım: ...",
+                "en": "I'll know I'm starting to avoid when: ..."
+              },
+              {
+                "tr": "Zor bir günde önce ..., sonra ... ve ... yapacağım.",
+                "en": "On a hard day I'll first ..., then ... and ..."
+              },
+              {
+                "tr": "Destek için ... ile iletişime geçeceğim.",
+                "en": "For support I'll contact ..."
+              },
+              {
+                "tr": "Planımı ... tarihinde gözden geçireceğim; ilerlememi ... ile kutlayacağım.",
+                "en": "I'll review my plan on ...; I'll celebrate my progress with ..."
+              }
             ],
             "record": false
           }
@@ -618,7 +1409,10 @@
         {
           "id": "l30-picture-journey",
           "kind": "picture",
-          "title": {"tr": "Yıldızlı gece, yolculuğun", "en": "A starry night, your journey"},
+          "title": {
+            "tr": "Yıldızlı gece, yolculuğun",
+            "en": "A starry night, your journey"
+          },
           "goal": {
             "tr": "Yolculuğuna dönüp bakmak ve sahneyi anlatmak, kazanımlarını hatırlamanı ve bir sonraki adımı düşünmeni sağlar.",
             "en": "Looking back on your journey while describing the scene helps you remember your gains and think about your next step."
@@ -626,11 +1420,24 @@
           "minutes": 4,
           "xp": 20,
           "instructions": [
-            {"tr": "Resmi incele ve sahneyi, sonra da kendi yolculuğunu anlat.", "en": "Study the picture and describe the scene, then your own journey."},
-            {"tr": "Öğrendiğin teknikleri kendi hızında kullan: yumuşak başlangıç, duraklama, gerekirse sıyrılma.", "en": "Use the techniques you learned at your own pace: easy onset, pausing, pull-out if needed."},
-            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+            {
+              "tr": "Resmi incele ve sahneyi, sonra da kendi yolculuğunu anlat.",
+              "en": "Study the picture and describe the scene, then your own journey."
+            },
+            {
+              "tr": "Öğrendiğin teknikleri kendi hızında kullan: yumuşak başlangıç, duraklama, gerekirse sıyrılma.",
+              "en": "Use the techniques you learned at your own pace: easy onset, pausing, pull-out if needed."
+            },
+            {
+              "tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.",
+              "en": "The AI coach writes feedback on how your description sounded."
+            }
           ],
-          "sources": ["stamma-self-help", "camperdown-guide", "nsa-adults"],
+          "sources": [
+            "stamma-self-help",
+            "camperdown-guide",
+            "nsa-adults"
+          ],
           "params": {
             "image": "assets/images/scenes/night-sky-camp.webp",
             "alt": {
@@ -638,10 +1445,22 @@
               "en": "Friends around a campfire under a starry sky with a shooting star and a crescent moon: one plays guitar, one looks through a telescope, two tents glow with lanterns, with pine trees and mountains behind."
             },
             "prompts": [
-              {"tr": "Kamp ateşinin çevresinde neler oluyor? Sahneyi ayrıntılarıyla anlat.", "en": "What is happening around the campfire? Describe the scene in detail."},
-              {"tr": "Kayan yıldıza bir dilek tutsan ne dilerdin?", "en": "If you made a wish on the shooting star, what would you wish for?"},
-              {"tr": "Bu yolculukta en çok neyi öğrendin? Bir örnek anlat.", "en": "What did you learn most on this journey? Tell me an example."},
-              {"tr": "Önümüzdeki aylarda kendin için hangi konuşma hedefini koyuyorsun?", "en": "What speaking goal are you setting for yourself in the coming months?"}
+              {
+                "tr": "Kamp ateşinin çevresinde neler oluyor? Sahneyi ayrıntılarıyla anlat.",
+                "en": "What is happening around the campfire? Describe the scene in detail."
+              },
+              {
+                "tr": "Kayan yıldıza bir dilek tutsan ne dilerdin?",
+                "en": "If you made a wish on the shooting star, what would you wish for?"
+              },
+              {
+                "tr": "Bu yolculukta en çok neyi öğrendin? Bir örnek anlat.",
+                "en": "What did you learn most on this journey? Tell me an example."
+              },
+              {
+                "tr": "Önümüzdeki aylarda kendin için hangi konuşma hedefini koyuyorsun?",
+                "en": "What speaking goal are you setting for yourself in the coming months?"
+              }
             ],
             "minSeconds": 60,
             "aiFeedback": true
@@ -650,7 +1469,10 @@
         {
           "id": "l30-final-rating",
           "kind": "selfRating",
-          "title": {"tr": "Son puan", "en": "Final rating"},
+          "title": {
+            "tr": "Son puan",
+            "en": "Final rating"
+          },
           "goal": {
             "tr": "Yolculuğun sonunda konuşmanı yeniden puanlayıp başlangıç puanınla karşılaştırmak, ilerlemeni görünür kılar.",
             "en": "Rating your speech again at the end and comparing it with your starting score makes your progress visible."
@@ -658,17 +1480,114 @@
           "minutes": 2,
           "xp": 10,
           "instructions": [
-            {"tr": "0 kekemelik yok, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 8 means extremely severe."},
-            {"tr": "İsteğe bağlı olarak kısa bir kayıt al ve gündelik konuşmanı değerlendir.", "en": "Optionally record a short sample and rate your everyday speech."},
-            {"tr": "Sonucu 1. seviyedeki başlangıç puanınla karşılaştır; amaç mükemmel akıcılık değil, daha rahat ve özgür konuşmaktır.", "en": "Compare the result with your baseline from level 1; the aim is not perfect fluency, it is speaking with more ease and freedom."}
+            {
+              "tr": "0 kekemelik yok, 8 çok şiddetli demektir.",
+              "en": "0 means no stuttering, 8 means extremely severe."
+            },
+            {
+              "tr": "İsteğe bağlı olarak kısa bir kayıt al ve gündelik konuşmanı değerlendir.",
+              "en": "Optionally record a short sample and rate your everyday speech."
+            },
+            {
+              "tr": "Sonucu 1. seviyedeki başlangıç puanınla karşılaştır; amaç mükemmel akıcılık değil, daha rahat ve özgür konuşmaktır.",
+              "en": "Compare the result with your baseline from level 1; the aim is not perfect fluency, it is speaking with more ease and freedom."
+            }
           ],
-          "sources": ["camperdown-guide", "kekemeler-oz-yardim"],
+          "sources": [
+            "camperdown-guide",
+            "kekemeler-oz-yardim"
+          ],
           "params": {
             "prompt": {
               "tr": "Yolculuğun sonunda gündelik konuşmanı 0–8 arasında kaç puanlarsın? Başlangıçtaki puanınla karşılaştır.",
               "en": "At the end of the journey, how would you rate your everyday speech from 0 to 8? Compare it with your starting score."
             },
             "record": true
+          }
+        },
+        {
+          "id": "l30-real-world",
+          "kind": "technique",
+          "title": {
+            "tr": "Gerçek hayat: yarının planı",
+            "en": "Real life: tomorrow's plan"
+          },
+          "goal": {
+            "tr": "Bakım, yarının on beş dakikasını ve bir konuşma adımını bugünden takvime yazmaktır.",
+            "en": "Maintenance means putting tomorrow's fifteen minutes and one speaking step on the calendar today."
+          },
+          "minutes": 2,
+          "xp": 20,
+          "instructions": [
+            {
+              "tr": "Listeden bugün yapabileceğin en küçük maddeyi seç.",
+              "en": "Choose the smallest item you can do today."
+            },
+            {
+              "tr": "Sözcüğü değiştirmeden söyle. Takılırsan orada kal; amaç kaçınmamak.",
+              "en": "Say it without swapping the word. If you stutter, stay with it; the aim is not to avoid."
+            },
+            {
+              "tr": "Yalnız başına söylemek ısınmadır. Mümkünse bir kişiye söyle.",
+              "en": "Saying it alone is a warm-up. Say it to a person when you can."
+            }
+          ],
+          "sources": [
+            "camperdown-guide",
+            "kekemeler-oz-yardim",
+            "nsa-adults",
+            "stamma-self-help"
+          ],
+          "params": {
+            "steps": [
+              {
+                "tr": "Bugünkü en küçük sürümü seç. Bir tane yeter; daha büyüğü yarına kalabilir.",
+                "en": "Pick today's smallest version. One is enough; a bigger one can wait until tomorrow."
+              },
+              {
+                "tr": "Söyleyeceğin tam sözcükleri yaz. Kolayına kaçacak bir yedek sözcük hazırlama.",
+                "en": "Write the exact words you will say. Do not prepare an easier substitute."
+              },
+              {
+                "tr": "Yarının saatini yaz, bugün bir küçük konuşma adımı at ve bir destek seç.",
+                "en": "Write tomorrow's time, take one small speaking step today and choose one support."
+              },
+              {
+                "tr": "Bitince akıcılığa değil sonuca bak: söyledin mi, mesaj gitti mi? İstersen şiddeti 0–8, gerginliği 0–10 diye not et.",
+                "en": "Afterwards judge the outcome, not fluency: did you say it, did the message land? Optionally note severity from 0 to 8 and tension from 0 to 10."
+              },
+              {
+                "tr": "Atladıysan bunu başarısızlık sayma. Yarını bir kademe küçült ve yeniden dene.",
+                "en": "If you skipped it, that is not a failure. Make tomorrow one step smaller and try again."
+              }
+            ],
+            "items": [
+              {
+                "tr": "Yarının 10–15 dakikasını takvime yaz: saat ve hangi iki çalışma.",
+                "en": "Put tomorrow's 10–15 minutes on the calendar: the time and which two exercises."
+              },
+              {
+                "tr": "Bugün bir küçük adım at: selam, sipariş ya da kısa arama.",
+                "en": "Take one small step today: a greeting, an order or a short call."
+              },
+              {
+                "tr": "Zor gün işaretini yaz: ne yapınca kaçındığını anlarsın.",
+                "en": "Write your hard-day sign: what you do when you start avoiding."
+              },
+              {
+                "tr": "Bir destek seç: bir kişi, öz yardım grubu ya da terapist.",
+                "en": "Choose one support: a person, a self-help group or a therapist."
+              },
+              {
+                "tr": "Bir ay sonraya planı gözden geçir diye hatırlatıcı koy.",
+                "en": "Set a reminder for one month from now: review the plan."
+              },
+              {
+                "tr": "Dalgalanırsan ertesi gün aynı saatte dön. Bu geri gitmek değil.",
+                "en": "If you fluctuate, come back at the same time the next day. That is not going backwards."
+              }
+            ],
+            "record": false
           }
         }
       ]

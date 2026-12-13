@@ -140,11 +140,11 @@ kurmak.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
-| 26 | Kafede / At the café | `l26-picture-cafe` picture (cafe-counter, yapay zekâ) · `l26-order-practice` technique, kayıt · `l26-roleplay-cafe` roleplay cafe | cocukla-akademi, kekemeler-duyarsizlasma, stamma-cafes-shops |
-| 27 | Telefonda / On the phone | `l27-phone-tips` learn · `l27-phone-openers` technique, kayıt · `l27-roleplay-phone` roleplay phone | nidcd-stuttering, stamma-self-help, kekemeler-duyarsizlasma, stamma-phone-calls |
-| 28 | İş görüşmesi / Job interview | `l28-interview-thoughts` thoughtRecord · `l28-elevator-pitch` reading, kayıt · `l28-roleplay-interview` roleplay interview | menzies-cbt-2008, stamma-self-help, stamma-job-interviews |
-| 29 | Sunum / Presentation | `l29-phrasing-presentation` phrasing · `l29-picture-office` picture (office-meeting, yapay zekâ) · `l29-roleplay-presentation` roleplay presentation | asha-fluency, kekemeler-duyarsizlasma, stamma-presentations |
-| 30 | Bakım planı / Maintenance plan | `l30-maintenance` learn (günlük rutin, dalgalanma normaldir, destek grupları + soru) · `l30-my-plan` technique · `l30-picture-journey` picture (night-sky-camp, yapay zekâ) · `l30-final-rating` selfRating, kayıt | kekemeler-oz-yardim, nsa-adults, stamma-self-help, camperdown-guide |
+| 26 | Kafede / At the café | `l26-picture-cafe` picture (cafe-counter, yapay zekâ) · `l26-order-practice` technique, kayıt · `l26-roleplay-cafe` roleplay cafe · `l26-real-world` technique (gerçek hayat görevi) | cocukla-akademi, kekemeler-duyarsizlasma, stamma-cafes-shops |
+| 27 | Telefonda / On the phone | `l27-phone-tips` learn · `l27-phone-openers` technique, kayıt · `l27-roleplay-phone` roleplay phone · `l27-real-world` technique (gerçek hayat görevi) | nidcd-stuttering, stamma-self-help, kekemeler-duyarsizlasma, stamma-phone-calls |
+| 28 | İş görüşmesi / Job interview | `l28-interview-thoughts` thoughtRecord · `l28-elevator-pitch` reading, kayıt · `l28-roleplay-interview` roleplay interview · `l28-real-world` technique (gerçek hayat görevi) | menzies-cbt-2008, stamma-self-help, stamma-job-interviews |
+| 29 | Sunum / Presentation | `l29-phrasing-presentation` phrasing · `l29-picture-office` picture (office-meeting, yapay zekâ) · `l29-roleplay-presentation` roleplay presentation · `l29-real-world` technique (gerçek hayat görevi) | asha-fluency, kekemeler-duyarsizlasma, stamma-presentations |
+| 30 | Bakım planı / Maintenance plan | `l30-maintenance` learn (günlük rutin, dalgalanma normaldir, destek grupları + soru) · `l30-my-plan` technique · `l30-picture-journey` picture (night-sky-camp, yapay zekâ) · `l30-final-rating` selfRating, kayıt · `l30-real-world` technique (gerçek hayat görevi) | kekemeler-oz-yardim, nsa-adults, stamma-self-help, camperdown-guide |
 
 ## Görseller
 
