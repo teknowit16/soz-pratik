@@ -1913,6 +1913,558 @@ abstract class AppLocalizations {
   /// **'söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.'**
   String get commonNotTherapy;
 
+  /// Status while today's plan is loading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan hazırlanıyor.'**
+  String get engagementPlanLoading;
+
+  /// Error shown when engagement data cannot be read.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan okunamadı. Pratiğin duruyor.'**
+  String get engagementPlanError;
+
+  /// Button that retries loading the engagement plan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planı yenile'**
+  String get engagementPlanRetry;
+
+  /// Heading of the daily plan card on the journey.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün planı'**
+  String get engagementTodayTitle;
+
+  /// Short today-versus-daily-share label.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {goal} dk'**
+  String engagementDoseLabel(int done, int goal);
+
+  /// Screen reader label for today's practice dose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {done} dakika, günlük pay {goal} dakika.'**
+  String engagementDoseSemantics(int done, int goal);
+
+  /// Shown when today's minutes reach the daily share.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü pay tamam. Bu kadar yeter.'**
+  String get engagementDoseMet;
+
+  /// Names the exercise the plan suggests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki: {title}'**
+  String engagementNextExercise(String title);
+
+  /// Shown when the plan suggests replaying a finished level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık seviyelerin hepsi tamam. Tekrar etmek beceriyi sıcak tutar.'**
+  String get engagementJourneyReplay;
+
+  /// Shown when the catalog has no exercise to suggest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada açık bir egzersiz yok.'**
+  String get engagementNoExercise;
+
+  /// Button that opens the suggested exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu adıma geç'**
+  String get engagementOpenPractice;
+
+  /// Button label when the streak has paused and a gentle restart is offered.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir başlangıç'**
+  String get engagementRestartAction;
+
+  /// Supportive line when a streak has ended.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir seans, yeniden başlamanın nazik yolu.'**
+  String get engagementGentleRestart;
+
+  /// How many streak freezes are banked.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 seri koruması hazır} other{{count} seri koruması hazır}}'**
+  String engagementFreezeReady(int count);
+
+  /// Shown when a freeze kept the streak across one missed day.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dünkü boşluğu bir koruma kapattı. Serin duruyor.'**
+  String get engagementFreezeUsed;
+
+  /// Heading after three or more days away.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar hoş geldin'**
+  String get engagementWelcomeTitle;
+
+  /// Welcome-back message with no guilt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara vermek bu yolun parçası. Birkaç dakika fazlasıyla yeter.'**
+  String get engagementWelcomeBody;
+
+  /// Dismisses the welcome-back note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam, buradayım'**
+  String get engagementWelcomeDismiss;
+
+  /// Suggests one coach role-play scenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç fikri: {scenario}'**
+  String engagementCoachSuggestion(String scenario);
+
+  /// Screen reader label for the explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rütbe: {name}'**
+  String engagementRankSemantics(String name);
+
+  /// XP remaining until the next rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için {xp} XP'**
+  String engagementRankNext(String name, int xp);
+
+  /// Shown at the top explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yüksek rütbe. Sende kalır.'**
+  String get engagementRankMax;
+
+  /// Heading of the rank card on the progress screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rütbe'**
+  String get engagementRankHeading;
+
+  /// Explorer rank at the start.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldız tozu'**
+  String get engagementRankStardust;
+
+  /// Explorer rank after the first XP threshold.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gözlemci'**
+  String get engagementRankObserver;
+
+  /// Explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzci'**
+  String get engagementRankScout;
+
+  /// Explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol bulan'**
+  String get engagementRankWayfinder;
+
+  /// Explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pilot'**
+  String get engagementRankPilot;
+
+  /// Explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaptan'**
+  String get engagementRankCaptain;
+
+  /// Explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaşif'**
+  String get engagementRankExplorer;
+
+  /// Explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolcu'**
+  String get engagementRankVoyager;
+
+  /// Explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takımyıldız'**
+  String get engagementRankConstellation;
+
+  /// Highest explorer rank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Işık yılı'**
+  String get engagementRankLightyear;
+
+  /// Heading of the badge collection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler'**
+  String get engagementBadgeHeading;
+
+  /// How many badges are unlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'{unlocked} / {total}'**
+  String engagementBadgeProgress(int unlocked, int total);
+
+  /// Screen reader label for a locked badge.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}. Henüz değil. {body}'**
+  String engagementBadgeLocked(String title, String body);
+
+  /// Screen reader label for an unlocked badge.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}. Açıldı. {body}'**
+  String engagementBadgeUnlocked(String title, String body);
+
+  /// Badge title for the first finished exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk adım'**
+  String get engagementBadgeFirstSessionTitle;
+
+  /// Badge description for the first finished exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk egzersizi bitirdin. Yolculuk başladı.'**
+  String get engagementBadgeFirstSessionBody;
+
+  /// Badge title for the first saved recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk kayıt'**
+  String get engagementBadgeFirstRecordingTitle;
+
+  /// Badge description for the first recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesini kaydettin. Dinlemek, yargılamak değil fark etmektir.'**
+  String get engagementBadgeFirstRecordingBody;
+
+  /// Badge title for the first completed fear-ladder step.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk gerçek adım'**
+  String get engagementBadgeFirstRealWorldTitle;
+
+  /// Badge description for the first fear-ladder step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Korku merdiveninde gerçek bir adımı işaretledin.'**
+  String get engagementBadgeFirstRealWorldBody;
+
+  /// Badge title for a seven-day practice run.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedi gün'**
+  String get engagementBadgeWeekStreakTitle;
+
+  /// Badge description for a seven-day run.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedi gün pratik. Ara günler de bu yolun parçası.'**
+  String get engagementBadgeWeekStreakBody;
+
+  /// Badge title for a thirty-day practice run.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otuz gün'**
+  String get engagementBadgeMonthStreakTitle;
+
+  /// Badge description for a thirty-day run.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otuz gün. Bu, hız değil devamlılık.'**
+  String get engagementBadgeMonthStreakBody;
+
+  /// Badge title for completing one galaxy.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk galaksi'**
+  String get engagementBadgeFirstGalaxyTitle;
+
+  /// Badge description for the first finished galaxy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir galaksinin bütün seviyeleri tamam.'**
+  String get engagementBadgeFirstGalaxyBody;
+
+  /// Badge title for completing three galaxies.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üç galaksi'**
+  String get engagementBadgeThreeGalaxiesTitle;
+
+  /// Badge description for three finished galaxies.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üç galaksi bitti. Harita genişliyor.'**
+  String get engagementBadgeThreeGalaxiesBody;
+
+  /// Badge title for finishing half the levels.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolun yarısı'**
+  String get engagementBadgeHalfwayJourneyTitle;
+
+  /// Badge description for the halfway mark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviyelerin yarısı geride. Kalanı da kendi hızında.'**
+  String get engagementBadgeHalfwayJourneyBody;
+
+  /// Badge title for the first saved coach session.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk koç sahnesi'**
+  String get engagementBadgeFirstCoachTitle;
+
+  /// Badge description for the first coach session.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koçla ilk sahneyi denedin.'**
+  String get engagementBadgeFirstCoachBody;
+
+  /// Badge title for the first thought record.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk düşünce kaydı'**
+  String get engagementBadgeFirstThoughtTitle;
+
+  /// Badge description for the first thought record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir düşünce kaydı tuttun. Düşünce, gerçek değil.'**
+  String get engagementBadgeFirstThoughtBody;
+
+  /// Badge title for ten voluntary-stuttering reps.
+  ///
+  /// In tr, this message translates to:
+  /// **'On gönüllü tekrar'**
+  String get engagementBadgeVoluntaryRepsTitle;
+
+  /// Badge description for voluntary stuttering reps.
+  ///
+  /// In tr, this message translates to:
+  /// **'On gönüllü kekemelik tekrarı. Kontrol sende.'**
+  String get engagementBadgeVoluntaryRepsBody;
+
+  /// Badge title for ten finished exercises.
+  ///
+  /// In tr, this message translates to:
+  /// **'On egzersiz'**
+  String get engagementBadgeTenSessionsTitle;
+
+  /// Badge description for ten exercises.
+  ///
+  /// In tr, this message translates to:
+  /// **'On egzersiz. Kısa tekrarlar beceriyi yerleştirir.'**
+  String get engagementBadgeTenSessionsBody;
+
+  /// Badge title for sixty minutes of practice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir saat'**
+  String get engagementBadgeHourOfPracticeTitle;
+
+  /// Badge description for one hour of practice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam bir saat. Dakikalar birikti.'**
+  String get engagementBadgeHourOfPracticeBody;
+
+  /// Badge title for practising again after a pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri dönüş'**
+  String get engagementBadgeComebackTitle;
+
+  /// Badge description for returning after a gap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara verdin ve döndün. Dönmek yeter.'**
+  String get engagementBadgeComebackBody;
+
+  /// Badge title for earning three stars on a level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üç yıldız'**
+  String get engagementBadgeThreeStarsTitle;
+
+  /// Badge description for three stars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir seviyede üç yıldız. Tekrar, pekiştirir.'**
+  String get engagementBadgeThreeStarsBody;
+
+  /// Heading of the badge celebration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir rozet'**
+  String get engagementCelebrateHeading;
+
+  /// Button that dismisses the badge celebration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu saklıyorum'**
+  String get engagementCelebrateAction;
+
+  /// Heading of the weekly recap card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get engagementRecapHeading;
+
+  /// Minutes practised this week.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk'**
+  String engagementRecapMinutes(int minutes);
+
+  /// Active days in the current week.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 gün pratik} other{{count} gün pratik}}'**
+  String engagementRecapDays(int count);
+
+  /// Exercises finished this week.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 egzersiz} other{{count} egzersiz}}'**
+  String engagementRecapExercises(int count);
+
+  /// Levels finished for the first time this week.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 seviye bitti} other{{count} seviye bitti}}'**
+  String engagementRecapLevels(int count);
+
+  /// Encouragement when this week has no practice yet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta yeni. Kısa bir seans bile bu haftayı başlatır.'**
+  String get engagementRecapOpen;
+
+  /// Encouragement when self-ratings moved toward easier.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta konuşman sana daha kolay gelmiş. Güzel bir iz.'**
+  String get engagementRecapEasier;
+
+  /// Supportive note when self-ratings moved toward harder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta biraz daha zor gelmiş. Zor haftalar olur; kısa ve yumuşak pratik de sayılır.'**
+  String get engagementRecapHarder;
+
+  /// Encouragement when the weekly minute target is met.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık süre doldu. Ritmi bozmadan devam etmek yeterli.'**
+  String get engagementRecapGoal;
+
+  /// Suggests a coach scene after a couple of active days.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki gündür buradasın. Koçla kısa bir sahne iyi bir sonraki adım olabilir.'**
+  String get engagementRecapCoach;
+
+  /// Encouragement for a steady week that has not hit another milestone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük adımlar birikiyor. Aynı tempo yeterli.'**
+  String get engagementRecapSteady;
+
+  /// Heading of the reminder setting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük hatırlatma'**
+  String get engagementReminderHeading;
+
+  /// Explains the optional daily reminder.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstediğin saatte kısa bir davet. Kapalıyken hiçbir bildirim gitmez.'**
+  String get engagementReminderBody;
+
+  /// Label of the reminder switch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatmayı aç'**
+  String get engagementReminderSwitch;
+
+  /// Button that shows and edits the reminder time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat {time}'**
+  String engagementReminderTime(String time);
+
+  /// Explains the in-app fallback when notifications are unavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem bildirimi kapalıysa söz. açıkken, seçtiğin saatten sonra kısa bir not görünür.'**
+  String get engagementReminderFallback;
+
+  /// Shown when saving the reminder fails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma kaydedilemedi. Tekrar deneyebilirsin.'**
+  String get engagementReminderSaveError;
+
+  /// Heading of the in-app reminder banner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir pratik için iyi bir an'**
+  String get engagementBannerHeading;
+
+  /// Body of the in-app reminder banner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü pay henüz duruyor. Birkaç dakika yeter.'**
+  String get engagementBannerBody;
+
+  /// Dismisses the in-app reminder banner for today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get engagementBannerDismiss;
+
+  /// Button on the reminder banner that opens today's exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi başla'**
+  String get engagementBannerAction;
+
+  /// Title of the scheduled local notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir pratik'**
+  String get engagementNotifyTitle;
+
+  /// Body of the scheduled local notification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç dakika yeterli. Hazır olduğunda söz. burada.'**
+  String get engagementNotifyBody;
+
   /// Title of the optional intake assessment.
   ///
   /// In tr, this message translates to:

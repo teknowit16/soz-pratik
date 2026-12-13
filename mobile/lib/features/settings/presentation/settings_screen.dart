@@ -7,6 +7,7 @@ import 'package:soz_pratik/features/auth/auth.dart';
 import 'package:soz_pratik/features/intake/application/intake_launch.dart';
 import 'package:soz_pratik/features/intake/presentation/intake_screen.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
+import 'package:soz_pratik/features/engagement/presentation/reminder_settings_tile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/routes/recordings_screen.dart';
 
@@ -55,6 +56,8 @@ class SettingsScreen extends ConsumerWidget {
         const _ShareCard(),
         SizedBox(height: tokens.space3),
         const WeeklyTargetTile(),
+        SizedBox(height: tokens.space3),
+        const ReminderSettingsTile(),
         SizedBox(height: tokens.space3),
         SettingsNavTile(
           key: const ValueKey('settings-profile'),

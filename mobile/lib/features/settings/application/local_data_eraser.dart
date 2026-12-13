@@ -6,6 +6,7 @@ import 'package:soz_pratik/features/coach/application/coach_data_eraser.dart';
 import 'package:soz_pratik/features/coach/application/coach_insight_controller.dart';
 import 'package:soz_pratik/features/coach/application/coach_providers.dart';
 import 'package:soz_pratik/features/coach/application/session_review_controller.dart';
+import 'package:soz_pratik/features/engagement/engagement.dart';
 import 'package:soz_pratik/features/intake/application/intake_controller.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
@@ -24,6 +25,7 @@ final localDataEraserProvider = Provider<LocalDataEraser>((ref) {
     erasers: [
       ref.watch(voiceDataEraserProvider),
       ref.watch(coachDataEraserProvider),
+      ref.watch(engagementDataEraserProvider),
       ...ref.watch(extraDataErasersProvider),
     ],
     clearDocuments: database.clear,
@@ -35,7 +37,8 @@ final localDataEraserProvider = Provider<LocalDataEraser>((ref) {
         ..invalidate(coachConsentProvider)
         ..invalidate(coachInsightsProvider)
         ..invalidate(sessionReviewsProvider)
-        ..invalidate(intakeSnapshotProvider);
+        ..invalidate(intakeSnapshotProvider)
+        ..invalidate(engagementControllerProvider);
     },
   );
 });

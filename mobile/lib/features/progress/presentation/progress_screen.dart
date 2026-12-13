@@ -9,6 +9,7 @@ import 'package:soz_pratik/features/coach/application/session_review_controller.
 import 'package:soz_pratik/features/coach/domain/coach_insight.dart';
 import 'package:soz_pratik/features/coach/domain/session_review.dart';
 import 'package:soz_pratik/features/coach/domain/speaking_situation.dart';
+import 'package:soz_pratik/features/engagement/presentation/engagement_progress_section.dart';
 import 'package:soz_pratik/features/intake/presentation/intake_progress_card.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 
@@ -72,6 +73,8 @@ class ProgressScreen extends ConsumerWidget {
               _EmptyState(onOpenDaily: onOpenDaily),
               SizedBox(height: tokens.space4),
               const WeeklyTargetTile(),
+              SizedBox(height: tokens.space4),
+              const EngagementProgressSection(),
             ],
           ),
           AsyncValue(:final value?) => _Dashboard(
@@ -207,6 +210,8 @@ class _Dashboard extends ConsumerWidget {
           ),
         SizedBox(height: tokens.space4),
         const WeeklyTargetTile(),
+        SizedBox(height: tokens.space5),
+        const EngagementProgressSection(),
       ],
     );
   }

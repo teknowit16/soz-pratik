@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/core/ui/ui.dart';
+import 'package:soz_pratik/features/engagement/presentation/rank_line.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
 /// Streak, total XP and weekly-goal ring. Compact on phones; wide layouts add
@@ -42,58 +43,66 @@ class JourneyStats extends StatelessWidget {
     final l10n = context.l10n;
     final wide = MediaQuery.sizeOf(context).width >= 600;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.09),
-          borderRadius: BorderRadius.circular(context.tokens.radiusLg),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _Stat(
-                semantics: l10n.journeyHeaderStreak(streakDays),
-                caption: wide ? l10n.journeyHeaderStreakLabel : null,
-                leading: Icon(
-                  Icons.local_fire_department_rounded,
-                  size: 28,
-                  color: streakDays > 0
-                      ? SozPalette.orange
-                      : Colors.white.withValues(alpha: 0.45),
-                ),
-                value: '$streakDays',
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.09),
+              borderRadius: BorderRadius.circular(context.tokens.radiusLg),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _Stat(
+                    semantics: l10n.journeyHeaderStreak(streakDays),
+                    caption: wide ? l10n.journeyHeaderStreakLabel : null,
+                    leading: Icon(
+                      Icons.local_fire_department_rounded,
+                      size: 28,
+                      color: streakDays > 0
+                          ? SozPalette.orange
+                          : Colors.white.withValues(alpha: 0.45),
+                    ),
+                    value: '$streakDays',
+                  ),
+                  _Stat(
+                    semantics: l10n.journeyHeaderXpSemantics(totalXp),
+                    caption: wide ? l10n.journeyHeaderXpLabel : null,
+                    leading: const Icon(
+                      Icons.bolt_rounded,
+                      size: 28,
+                      color: SozPalette.sun,
+                    ),
+                    value: l10n.journeyHeaderXp(totalXp),
+                  ),
+                  _Stat(
+                    semantics: l10n.journeyHeaderWeekSemantics(
+                      weeklyMinutes,
+                      weeklyTarget,
+                    ),
+                    caption: wide ? l10n.journeyHeaderWeekLabel : null,
+                    leading: ProgressRing(
+                      value: weeklyTarget == 0
+                          ? 0
+                          : weeklyMinutes / weeklyTarget,
+                      size: 30,
+                      stroke: 5,
+                      color: SozPalette.mint,
+                      track: Colors.white.withValues(alpha: 0.2),
+                    ),
+                    value: l10n.journeyHeaderWeek(weeklyMinutes, weeklyTarget),
+                  ),
+                ],
               ),
-              _Stat(
-                semantics: l10n.journeyHeaderXpSemantics(totalXp),
-                caption: wide ? l10n.journeyHeaderXpLabel : null,
-                leading: const Icon(
-                  Icons.bolt_rounded,
-                  size: 28,
-                  color: SozPalette.sun,
-                ),
-                value: l10n.journeyHeaderXp(totalXp),
-              ),
-              _Stat(
-                semantics: l10n.journeyHeaderWeekSemantics(
-                  weeklyMinutes,
-                  weeklyTarget,
-                ),
-                caption: wide ? l10n.journeyHeaderWeekLabel : null,
-                leading: ProgressRing(
-                  value: weeklyTarget == 0 ? 0 : weeklyMinutes / weeklyTarget,
-                  size: 30,
-                  stroke: 5,
-                  color: SozPalette.mint,
-                  track: Colors.white.withValues(alpha: 0.2),
-                ),
-                value: l10n.journeyHeaderWeek(weeklyMinutes, weeklyTarget),
-              ),
-            ],
+            ),
           ),
-        ),
+          const RankLine(),
+        ],
       ),
     );
   }

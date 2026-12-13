@@ -1,4 +1,6 @@
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -69,6 +71,7 @@ Future<HarnessHandle> pumpWithProviders(
   bool useFixtureCatalog = true,
   bool settle = true,
   bool showIntakeReminder = false,
+  LocalDatabase? database,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -79,12 +82,16 @@ Future<HarnessHandle> pumpWithProviders(
   final repository = FakeProgressRepository(
     entriesFor(journey, counts, day: harnessNow),
   );
+  final ownedDatabase = database == null;
+  final documents = database ?? LocalDatabase(NativeDatabase.memory());
+  if (ownedDatabase) addTearDown(documents.close);
   final container = ProviderContainer(
     overrides: [
       if (!showIntakeReminder)
         intakeReminderSnoozeProvider.overrideWith(
           () => IntakeReminderSnooze(initiallySnoozed: true),
         ),
+      localDatabaseProvider.overrideWithValue(documents),
       if (useFixtureCatalog)
         journeyCatalogProvider.overrideWith((ref) async => journey),
       progressRepositoryProvider.overrideWithValue(repository),

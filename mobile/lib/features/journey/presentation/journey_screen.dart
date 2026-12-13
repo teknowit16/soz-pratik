@@ -8,6 +8,9 @@ import 'package:soz_pratik/features/intake/presentation/intake_reminder.dart';
 import '../application/journey_providers.dart';
 import '../domain/journey_models.dart';
 import '../domain/journey_progress.dart';
+
+import 'package:soz_pratik/features/engagement/presentation/today_plan_card.dart';
+
 import 'celebration/celebration_overlay.dart';
 import 'celebration/level_celebration.dart';
 import 'header/journey_header.dart';
@@ -106,7 +109,13 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
               Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 560),
-                  child: const JourneyHeader(),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const JourneyHeader(),
+                      TodayPlanCard(onOpenLevel: _openLevel),
+                    ],
+                  ),
                 ),
               ),
               Expanded(child: _body(context, progress)),

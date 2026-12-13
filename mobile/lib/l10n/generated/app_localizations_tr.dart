@@ -1059,6 +1059,365 @@ class AppLocalizationsTr extends AppLocalizations {
       'söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.';
 
   @override
+  String get engagementPlanLoading => 'Plan hazırlanıyor.';
+
+  @override
+  String get engagementPlanError => 'Plan okunamadı. Pratiğin duruyor.';
+
+  @override
+  String get engagementPlanRetry => 'Planı yenile';
+
+  @override
+  String get engagementTodayTitle => 'Bugünün planı';
+
+  @override
+  String engagementDoseLabel(int done, int goal) {
+    return '$done / $goal dk';
+  }
+
+  @override
+  String engagementDoseSemantics(int done, int goal) {
+    return 'Bugün $done dakika, günlük pay $goal dakika.';
+  }
+
+  @override
+  String get engagementDoseMet => 'Bugünkü pay tamam. Bu kadar yeter.';
+
+  @override
+  String engagementNextExercise(String title) {
+    return 'Sıradaki: $title';
+  }
+
+  @override
+  String get engagementJourneyReplay =>
+      'Açık seviyelerin hepsi tamam. Tekrar etmek beceriyi sıcak tutar.';
+
+  @override
+  String get engagementNoExercise => 'Haritada açık bir egzersiz yok.';
+
+  @override
+  String get engagementOpenPractice => 'Bu adıma geç';
+
+  @override
+  String get engagementRestartAction => 'Kısa bir başlangıç';
+
+  @override
+  String get engagementGentleRestart =>
+      'Kısa bir seans, yeniden başlamanın nazik yolu.';
+
+  @override
+  String engagementFreezeReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seri koruması hazır',
+      one: '1 seri koruması hazır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get engagementFreezeUsed =>
+      'Dünkü boşluğu bir koruma kapattı. Serin duruyor.';
+
+  @override
+  String get engagementWelcomeTitle => 'Tekrar hoş geldin';
+
+  @override
+  String get engagementWelcomeBody =>
+      'Ara vermek bu yolun parçası. Birkaç dakika fazlasıyla yeter.';
+
+  @override
+  String get engagementWelcomeDismiss => 'Tamam, buradayım';
+
+  @override
+  String engagementCoachSuggestion(String scenario) {
+    return 'Koç fikri: $scenario';
+  }
+
+  @override
+  String engagementRankSemantics(String name) {
+    return 'Rütbe: $name';
+  }
+
+  @override
+  String engagementRankNext(String name, int xp) {
+    return '$name için $xp XP';
+  }
+
+  @override
+  String get engagementRankMax => 'En yüksek rütbe. Sende kalır.';
+
+  @override
+  String get engagementRankHeading => 'Rütbe';
+
+  @override
+  String get engagementRankStardust => 'Yıldız tozu';
+
+  @override
+  String get engagementRankObserver => 'Gözlemci';
+
+  @override
+  String get engagementRankScout => 'İzci';
+
+  @override
+  String get engagementRankWayfinder => 'Yol bulan';
+
+  @override
+  String get engagementRankPilot => 'Pilot';
+
+  @override
+  String get engagementRankCaptain => 'Kaptan';
+
+  @override
+  String get engagementRankExplorer => 'Kaşif';
+
+  @override
+  String get engagementRankVoyager => 'Yolcu';
+
+  @override
+  String get engagementRankConstellation => 'Takımyıldız';
+
+  @override
+  String get engagementRankLightyear => 'Işık yılı';
+
+  @override
+  String get engagementBadgeHeading => 'Rozetler';
+
+  @override
+  String engagementBadgeProgress(int unlocked, int total) {
+    return '$unlocked / $total';
+  }
+
+  @override
+  String engagementBadgeLocked(String title, String body) {
+    return '$title. Henüz değil. $body';
+  }
+
+  @override
+  String engagementBadgeUnlocked(String title, String body) {
+    return '$title. Açıldı. $body';
+  }
+
+  @override
+  String get engagementBadgeFirstSessionTitle => 'İlk adım';
+
+  @override
+  String get engagementBadgeFirstSessionBody =>
+      'İlk egzersizi bitirdin. Yolculuk başladı.';
+
+  @override
+  String get engagementBadgeFirstRecordingTitle => 'İlk kayıt';
+
+  @override
+  String get engagementBadgeFirstRecordingBody =>
+      'Sesini kaydettin. Dinlemek, yargılamak değil fark etmektir.';
+
+  @override
+  String get engagementBadgeFirstRealWorldTitle => 'İlk gerçek adım';
+
+  @override
+  String get engagementBadgeFirstRealWorldBody =>
+      'Korku merdiveninde gerçek bir adımı işaretledin.';
+
+  @override
+  String get engagementBadgeWeekStreakTitle => 'Yedi gün';
+
+  @override
+  String get engagementBadgeWeekStreakBody =>
+      'Yedi gün pratik. Ara günler de bu yolun parçası.';
+
+  @override
+  String get engagementBadgeMonthStreakTitle => 'Otuz gün';
+
+  @override
+  String get engagementBadgeMonthStreakBody =>
+      'Otuz gün. Bu, hız değil devamlılık.';
+
+  @override
+  String get engagementBadgeFirstGalaxyTitle => 'İlk galaksi';
+
+  @override
+  String get engagementBadgeFirstGalaxyBody =>
+      'Bir galaksinin bütün seviyeleri tamam.';
+
+  @override
+  String get engagementBadgeThreeGalaxiesTitle => 'Üç galaksi';
+
+  @override
+  String get engagementBadgeThreeGalaxiesBody =>
+      'Üç galaksi bitti. Harita genişliyor.';
+
+  @override
+  String get engagementBadgeHalfwayJourneyTitle => 'Yolun yarısı';
+
+  @override
+  String get engagementBadgeHalfwayJourneyBody =>
+      'Seviyelerin yarısı geride. Kalanı da kendi hızında.';
+
+  @override
+  String get engagementBadgeFirstCoachTitle => 'İlk koç sahnesi';
+
+  @override
+  String get engagementBadgeFirstCoachBody => 'Koçla ilk sahneyi denedin.';
+
+  @override
+  String get engagementBadgeFirstThoughtTitle => 'İlk düşünce kaydı';
+
+  @override
+  String get engagementBadgeFirstThoughtBody =>
+      'Bir düşünce kaydı tuttun. Düşünce, gerçek değil.';
+
+  @override
+  String get engagementBadgeVoluntaryRepsTitle => 'On gönüllü tekrar';
+
+  @override
+  String get engagementBadgeVoluntaryRepsBody =>
+      'On gönüllü kekemelik tekrarı. Kontrol sende.';
+
+  @override
+  String get engagementBadgeTenSessionsTitle => 'On egzersiz';
+
+  @override
+  String get engagementBadgeTenSessionsBody =>
+      'On egzersiz. Kısa tekrarlar beceriyi yerleştirir.';
+
+  @override
+  String get engagementBadgeHourOfPracticeTitle => 'Bir saat';
+
+  @override
+  String get engagementBadgeHourOfPracticeBody =>
+      'Toplam bir saat. Dakikalar birikti.';
+
+  @override
+  String get engagementBadgeComebackTitle => 'Geri dönüş';
+
+  @override
+  String get engagementBadgeComebackBody =>
+      'Ara verdin ve döndün. Dönmek yeter.';
+
+  @override
+  String get engagementBadgeThreeStarsTitle => 'Üç yıldız';
+
+  @override
+  String get engagementBadgeThreeStarsBody =>
+      'Bir seviyede üç yıldız. Tekrar, pekiştirir.';
+
+  @override
+  String get engagementCelebrateHeading => 'Yeni bir rozet';
+
+  @override
+  String get engagementCelebrateAction => 'Bunu saklıyorum';
+
+  @override
+  String get engagementRecapHeading => 'Bu hafta';
+
+  @override
+  String engagementRecapMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String engagementRecapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün pratik',
+      one: '1 gün pratik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String engagementRecapExercises(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count egzersiz',
+      one: '1 egzersiz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String engagementRecapLevels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seviye bitti',
+      one: '1 seviye bitti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get engagementRecapOpen =>
+      'Hafta yeni. Kısa bir seans bile bu haftayı başlatır.';
+
+  @override
+  String get engagementRecapEasier =>
+      'Bu hafta konuşman sana daha kolay gelmiş. Güzel bir iz.';
+
+  @override
+  String get engagementRecapHarder =>
+      'Bu hafta biraz daha zor gelmiş. Zor haftalar olur; kısa ve yumuşak pratik de sayılır.';
+
+  @override
+  String get engagementRecapGoal =>
+      'Haftalık süre doldu. Ritmi bozmadan devam etmek yeterli.';
+
+  @override
+  String get engagementRecapCoach =>
+      'İki gündür buradasın. Koçla kısa bir sahne iyi bir sonraki adım olabilir.';
+
+  @override
+  String get engagementRecapSteady =>
+      'Küçük adımlar birikiyor. Aynı tempo yeterli.';
+
+  @override
+  String get engagementReminderHeading => 'Günlük hatırlatma';
+
+  @override
+  String get engagementReminderBody =>
+      'İstediğin saatte kısa bir davet. Kapalıyken hiçbir bildirim gitmez.';
+
+  @override
+  String get engagementReminderSwitch => 'Hatırlatmayı aç';
+
+  @override
+  String engagementReminderTime(String time) {
+    return 'Saat $time';
+  }
+
+  @override
+  String get engagementReminderFallback =>
+      'Sistem bildirimi kapalıysa söz. açıkken, seçtiğin saatten sonra kısa bir not görünür.';
+
+  @override
+  String get engagementReminderSaveError =>
+      'Hatırlatma kaydedilemedi. Tekrar deneyebilirsin.';
+
+  @override
+  String get engagementBannerHeading => 'Kısa bir pratik için iyi bir an';
+
+  @override
+  String get engagementBannerBody =>
+      'Bugünkü pay henüz duruyor. Birkaç dakika yeter.';
+
+  @override
+  String get engagementBannerDismiss => 'Sonra';
+
+  @override
+  String get engagementBannerAction => 'Şimdi başla';
+
+  @override
+  String get engagementNotifyTitle => 'Kısa bir pratik';
+
+  @override
+  String get engagementNotifyBody =>
+      'Birkaç dakika yeterli. Hazır olduğunda söz. burada.';
+
+  @override
   String get intakeTitle => 'Tanıma testleri';
 
   @override

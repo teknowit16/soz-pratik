@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
+import 'package:soz_pratik/features/engagement/presentation/achievement_celebration.dart';
 import 'package:soz_pratik/features/intake/application/intake_launch.dart';
 import 'package:soz_pratik/features/intake/presentation/intake_screen.dart';
 import 'package:soz_pratik/features/coach/coach.dart';
@@ -81,9 +82,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Widget build(BuildContext context) {
     ref.watch(guestSessionProvider);
     final wide = MediaQuery.sizeOf(context).width >= shellWideBreakpoint;
-    final body = IndexedStack(
-      index: _tab.index,
-      children: [for (final tab in ShellTab.values) _page(tab)],
+    final body = AchievementCelebrationHost(
+      child: IndexedStack(
+        index: _tab.index,
+        children: [for (final tab in ShellTab.values) _page(tab)],
+      ),
     );
     final destinations = _Destinations(context.l10n);
 
