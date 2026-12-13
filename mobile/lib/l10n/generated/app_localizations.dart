@@ -1913,6 +1913,1440 @@ abstract class AppLocalizations {
   /// **'söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.'**
   String get commonNotTherapy;
 
+  /// Title of the optional intake assessment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıma testleri'**
+  String get intakeTitle;
+
+  /// Home explanation under the intake title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmanın senin için nerede kolay, nerede zor olduğunu birlikte görelim. Bu bir tanı değildir; pratik planını sana göre kurmak için kısa bir bakıştır.'**
+  String get intakeHomeBody;
+
+  /// How long the intake takes and that it can be skipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşık 12–18 dakika. Her bölümü atlayabilirsin ve kaldığın yer kaydedilir.'**
+  String get intakeHomeDuration;
+
+  /// Standing disclaimer that the intake is not a diagnosis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sonuç bir tanı, tedavi veya ilaç önerisi değildir. Yetişkinlikte başlayan, ani değişen ya da nörolojik bir olaydan sonra gelen kekemelik için bir doktora veya nöroloğa görün.'**
+  String get intakeDisclaimer;
+
+  /// Starts a new intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi başla'**
+  String get intakeStart;
+
+  /// Resumes a saved intake draft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldığın yerden devam et'**
+  String get intakeResume;
+
+  /// Opens the latest intake results.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçları gör'**
+  String get intakeViewResults;
+
+  /// Starts another intake after one is finished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden yap'**
+  String get intakeRetake;
+
+  /// Discards an unfinished intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taslağı sil'**
+  String get intakeDiscardDraft;
+
+  /// Settings row title for the intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıma testleri'**
+  String get intakeSettingsTitle;
+
+  /// Settings row subtitle for the intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla, devam et veya sonuçlarına bak.'**
+  String get intakeSettingsBody;
+
+  /// Progress card title for the latest intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilin'**
+  String get intakeProgressTitle;
+
+  /// Progress card when no intake is stored.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bir tanıma testin yok. İstersen ayarlardan başlayabilirsin.'**
+  String get intakeProgressEmpty;
+
+  /// Camperdown rating on the progress card.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tipik hafta: {score}/8'**
+  String intakeProgressSeverity(int score);
+
+  /// Trend copy when only one rated intake exists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ilk puanın. Sonraki testte kıyaslarız.'**
+  String get intakeTrendFirst;
+
+  /// Trend copy when severity fell.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir önceki teste göre tipik haftan daha hafif.'**
+  String get intakeTrendEasier;
+
+  /// Trend copy when severity did not change.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tipik haftan bir önceki testle aynı.'**
+  String get intakeTrendSame;
+
+  /// Trend copy when severity rose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir önceki teste göre tipik haftan daha zor.'**
+  String get intakeTrendHarder;
+
+  /// Trend copy when the latest intake has no severity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu testte şiddet puanı yok.'**
+  String get intakeTrendUnrated;
+
+  /// Optional last onboarding step title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seni daha iyi tanıyalım'**
+  String get intakeOnboardingTitle;
+
+  /// Optional last onboarding step body.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen kısa bir tanıma testi yapalım. Konuşmanın nerede zorlandığını görür, pratik planını ona göre kurarız. Bu bir tanı değildir. Şimdi başlamazsan istediğin zaman Ayarlar’dan açabilirsin.'**
+  String get intakeOnboardingBody;
+
+  /// Onboarding button that saves and opens the intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi başla'**
+  String get intakeOnboardingStart;
+
+  /// Onboarding button that saves without opening the intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get intakeOnboardingLater;
+
+  /// Reminder dialog title before practice or coach.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce seni tanıyalım mı?'**
+  String get intakeReminderTitle;
+
+  /// Reminder dialog body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıma testi, pratik ve koç sahnesini sana göre ayarlar. Yaklaşık 12–18 dakika sürer ve bir tanı değildir. Şimdi yapmak zorunda değilsin.'**
+  String get intakeReminderBody;
+
+  /// Reminder button that opens the intake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi yap'**
+  String get intakeReminderNow;
+
+  /// Reminder button that hides the dialog until the app restarts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get intakeReminderLater;
+
+  /// Module position, for example 2 / 8.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current} / {total}'**
+  String intakeModuleStep(int current, int total);
+
+  /// Background module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öykü'**
+  String get intakeModuleBackgroundTitle;
+
+  /// Background module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kekemeliğin ne zaman başladığını, daha önce destek alıp almadığını ve şu an yanında kim olduğunu soruyoruz.'**
+  String get intakeModuleBackgroundBody;
+
+  /// Speech self-report module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma davranışları'**
+  String get intakeModuleSpeechTitle;
+
+  /// Speech module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son haftalarda konuşmanda neleri fark ettiğini işaretle. Bilmediğin maddeyi boş bırakabilirsin.'**
+  String get intakeModuleSpeechBody;
+
+  /// Camperdown and situations module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şiddet ve değişkenlik'**
+  String get intakeModuleSeverityTitle;
+
+  /// Severity module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'0 hiç kekemelik olmadığı, 8 aşırı şiddetli olduğu bir cetvel. Tipik, en iyi ve en zor haftanı işaretle.'**
+  String get intakeModuleSeverityBody;
+
+  /// Avoidance module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaçınma ve güvence'**
+  String get intakeModuleAvoidanceTitle;
+
+  /// Avoidance module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayı kolaylaştırmak için kullandığın yollar. Sık kullanman bir başarısızlık değildir.'**
+  String get intakeModuleAvoidanceBody;
+
+  /// Feelings module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duygular ve düşünceler'**
+  String get intakeModuleFeelingsTitle;
+
+  /// Feelings module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayla ilgili duygular ve iki kısa tarama soru çifti. Bunlar tanı koymaz; nasıl hissettiğini anlamamıza yardım eder.'**
+  String get intakeModuleFeelingsBody;
+
+  /// Impact module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşam, hedefler, hazırlık'**
+  String get intakeModuleImpactTitle;
+
+  /// Impact module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmanın yaşamındaki yerini, neyi değiştirmek istediğini ve ne kadar hazır hissettiğini soruyoruz.'**
+  String get intakeModuleImpactBody;
+
+  /// Optional speech sample module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma örneği'**
+  String get intakeModuleSampleTitle;
+
+  /// Speech sample module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen kısa bir okuma ve bir dakikalık serbest konuşma kaydı al. Kayıt cihazında kalır; izin vermeden gönderilmez.'**
+  String get intakeModuleSampleBody;
+
+  /// AI follow-up module title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek sorular'**
+  String get intakeModuleFollowupTitle;
+
+  /// Follow-up module introduction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarına göre üç kısa soru. İstersen boş bırakıp bitirebilirsin.'**
+  String get intakeModuleFollowupBody;
+
+  /// Onset question.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kekemelik ne zaman başladı?'**
+  String get intakeOnsetLabel;
+
+  /// Onset answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuklukta'**
+  String get intakeOnsetChildhood;
+
+  /// Onset answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ergenlikte'**
+  String get intakeOnsetAdolescence;
+
+  /// Onset answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetişkinlikte'**
+  String get intakeOnsetAdulthood;
+
+  /// Onset answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Emin değilim'**
+  String get intakeOnsetUnsure;
+
+  /// Family history question.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ailende kekemelik var mı?'**
+  String get intakeFamilyLabel;
+
+  /// Family history yes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evet'**
+  String get intakeFamilyYes;
+
+  /// Family history no.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayır'**
+  String get intakeFamilyNo;
+
+  /// Family history unsure.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilmiyorum'**
+  String get intakeFamilyUnsure;
+
+  /// Therapy history question.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil ve konuşma terapisi aldın mı?'**
+  String get intakeTherapyLabel;
+
+  /// No therapy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayır'**
+  String get intakeTherapyNone;
+
+  /// Past therapy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eskiden aldım'**
+  String get intakeTherapyPast;
+
+  /// Current therapy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anda alıyorum'**
+  String get intakeTherapyCurrent;
+
+  /// Current therapist question.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anda bir dil ve konuşma terapistiyle çalışıyor musun?'**
+  String get intakeSlpLabel;
+
+  /// Generic yes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evet'**
+  String get intakeYes;
+
+  /// Generic no.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayır'**
+  String get intakeNo;
+
+  /// Languages question. More than one may be selected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi dillerde konuşuyorsun?'**
+  String get intakeLanguagesLabel;
+
+  /// Language option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçe'**
+  String get intakeLanguageTr;
+
+  /// Language option.
+  ///
+  /// In tr, this message translates to:
+  /// **'İngilizce'**
+  String get intakeLanguageEn;
+
+  /// Language option.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir dil'**
+  String get intakeLanguageOther;
+
+  /// Current support question.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anda en çok kimden destek alıyorsun?'**
+  String get intakeSupportLabel;
+
+  /// No current support.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kimse'**
+  String get intakeSupportNone;
+
+  /// Support from family or friends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aile veya arkadaşlar'**
+  String get intakeSupportFamily;
+
+  /// Support from a therapist.
+  ///
+  /// In tr, this message translates to:
+  /// **'Terapistim'**
+  String get intakeSupportSlp;
+
+  /// Support from a group.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi kendine yardım grubu'**
+  String get intakeSupportSelfHelp;
+
+  /// Other support.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka'**
+  String get intakeSupportOther;
+
+  /// Red-flag checklist label. Multiple may be selected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunlardan biri seni anlatıyor mu?'**
+  String get intakeRedFlagsLabel;
+
+  /// Red flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kekemelik yetişkinlikte başladı'**
+  String get intakeRedFlagAdult;
+
+  /// Red flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnme, kafa travması veya nörolojik bir hastalıktan sonra başladı'**
+  String get intakeRedFlagNeurological;
+
+  /// Red flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ilaç değişikliğinden sonra başladı veya değişti'**
+  String get intakeRedFlagMedication;
+
+  /// Red flag for a recent sudden change.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son zamanlarda birden değişti'**
+  String get intakeRedFlagSudden;
+
+  /// Gentle referral headline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir hekime danışmak iyi olur'**
+  String get intakeReferralTitle;
+
+  /// Gentle referral body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetişkinlikte başlayan, ani değişen veya nörolojik bir olaydan sonra gelen konuşma farkı için bir doktora veya nöroloğa görünmeni öneririz. Bu bir acil alarm değildir. Pratiğe yine de devam edebilirsin.'**
+  String get intakeReferralBody;
+
+  /// Likert prompt for speech items.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son haftalarda bunu ne kadar yaşadın?'**
+  String get intakeSpeechPrompt;
+
+  /// Speech behaviour.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses veya hece tekrarları'**
+  String get intakeSpeechRepetitions;
+
+  /// Speech behaviour.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzatmalar'**
+  String get intakeSpeechProlongations;
+
+  /// Speech behaviour.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takılmalar, sesin çıkmaması'**
+  String get intakeSpeechBlocks;
+
+  /// Speech behaviour.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüz, çene veya boyunda gerginlik'**
+  String get intakeSpeechTension;
+
+  /// Secondary behaviours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göz kırpma, baş hareketi gibi ek davranışlar'**
+  String get intakeSpeechSecondary;
+
+  /// Cluttering signs section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız ve anlaşılırlık'**
+  String get intakeClutterTitle;
+
+  /// Cluttering sign.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmam çok hızlı veya düzensiz olur'**
+  String get intakeClutterRate;
+
+  /// Cluttering sign.
+  ///
+  /// In tr, this message translates to:
+  /// **'Heceleri yutar veya kelimeleri birbirine karıştırırım'**
+  String get intakeClutterCollapsing;
+
+  /// Cluttering sign.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnsanlar ne dediğimi anlamadığını söyler'**
+  String get intakeClutterUnderstanding;
+
+  /// Cluttering sign about low awareness.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlandığımı ben fark etmem, başkası söyler'**
+  String get intakeClutterAwareness;
+
+  /// Frequency 0 of 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiç'**
+  String get intakeFrequency0;
+
+  /// Frequency 1 of 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazen'**
+  String get intakeFrequency1;
+
+  /// Frequency 2 of 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sık sık'**
+  String get intakeFrequency2;
+
+  /// Frequency 3 of 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neredeyse her zaman'**
+  String get intakeFrequency3;
+
+  /// Endpoints of the 0–8 severity scale.
+  ///
+  /// In tr, this message translates to:
+  /// **'0 hiç kekemelik yok. 8 aşırı şiddetli.'**
+  String get intakeCamperdownHelp;
+
+  /// Camperdown typical week.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tipik bir hafta'**
+  String get intakeSeverityTypical;
+
+  /// Camperdown best week.
+  ///
+  /// In tr, this message translates to:
+  /// **'En iyi haftan'**
+  String get intakeSeverityBest;
+
+  /// Camperdown worst week.
+  ///
+  /// In tr, this message translates to:
+  /// **'En zor haftan'**
+  String get intakeSeverityWorst;
+
+  /// Situational rating prompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu durumlarda kekemelik seni ne kadar zorlar? 0 hiç, 8 çok.'**
+  String get intakeSituationsLabel;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get intakeSituationPhone;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi adını söylemek'**
+  String get intakeSituationOwnName;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanışmak'**
+  String get intakeSituationIntroductions;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sipariş vermek'**
+  String get intakeSituationOrdering;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışveriş'**
+  String get intakeSituationShopping;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplantılar'**
+  String get intakeSituationMeetings;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunumlar'**
+  String get intakeSituationPresentations;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş görüşmeleri'**
+  String get intakeSituationInterviews;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanımadığın kişiler'**
+  String get intakeSituationStrangers;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetkili biriyle konuşmak'**
+  String get intakeSituationAuthority;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aile'**
+  String get intakeSituationFamily;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlar'**
+  String get intakeSituationFriends;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okul veya ders'**
+  String get intakeSituationSchool;
+
+  /// Situation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli okuma'**
+  String get intakeSituationReading;
+
+  /// Avoidance item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor kelimenin yerine başka kelime koyarım'**
+  String get intakeAvoidanceSubstitution;
+
+  /// Avoidance item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dolaylı anlatırım, asıl kelimeyi söylemem'**
+  String get intakeAvoidanceCircumlocution;
+
+  /// Avoidance item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazı ortamları baştan hiç seçmem'**
+  String get intakeAvoidanceSituations;
+
+  /// Avoidance item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takıldığımda düşünüyormuş gibi yaparım'**
+  String get intakeAvoidancePretending;
+
+  /// Avoidance item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayı başkasına bırakırım'**
+  String get intakeAvoidanceLettingOthers;
+
+  /// Feeling item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmadan önce veya konuşurken kaygı'**
+  String get intakeFeelingAnxiety;
+
+  /// Feeling item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kötü değerlendirilme korkusu'**
+  String get intakeFeelingEvaluation;
+
+  /// Feeling item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Utanç'**
+  String get intakeFeelingShame;
+
+  /// Self-efficacy item. Higher means more confidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor bir anda konuşmayı sürdürebilirim'**
+  String get intakeFeelingEfficacy;
+
+  /// Feeling intensity 0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiç'**
+  String get intakeIntensity0;
+
+  /// Feeling intensity 1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz'**
+  String get intakeIntensity1;
+
+  /// Feeling intensity 2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Epey'**
+  String get intakeIntensity2;
+
+  /// Feeling intensity 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok'**
+  String get intakeIntensity3;
+
+  /// PHQ-2 section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son iki hafta'**
+  String get intakePhqTitle;
+
+  /// PHQ-2 interest item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir şeyleri yapmaya ilgi veya keyif duymamak'**
+  String get intakePhqInterest;
+
+  /// PHQ-2 mood item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini çökkün, depresif veya umutsuz hissetmek'**
+  String get intakePhqMood;
+
+  /// GAD-2 section title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaygı taraması'**
+  String get intakeGadTitle;
+
+  /// GAD-2 nervous item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sinirli, kaygılı veya gerilmiş hissetmek'**
+  String get intakeGadNervous;
+
+  /// GAD-2 control item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaygıyı durduramamak veya kontrol edememek'**
+  String get intakeGadControl;
+
+  /// PHQ/GAD frequency 0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiç'**
+  String get intakeDays0;
+
+  /// PHQ/GAD frequency 1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç gün'**
+  String get intakeDays1;
+
+  /// PHQ/GAD frequency 2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlerin yarısından çoğu'**
+  String get intakeDays2;
+
+  /// PHQ/GAD frequency 3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neredeyse her gün'**
+  String get intakeDays3;
+
+  /// Non-diagnostic note under PHQ-2 and GAD-2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu iki kısa tarama tanı koymaz. Yüksek bir puan, bir uzmanla konuşmanın faydalı olabileceğini gösterir.'**
+  String get intakeWellbeingNote;
+
+  /// Optional free-text label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eklemek istediğin bir şey var mı?'**
+  String get intakeNoteLabel;
+
+  /// Hint for the optional note.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen boş bırak.'**
+  String get intakeNoteHint;
+
+  /// Crisis resources headline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi destek almak önemli'**
+  String get intakeCrisisTitle;
+
+  /// Crisis resources, including 112 in Türkiye.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazdıkların zor bir ana işaret ediyor. Türkiye\'deysen 112\'yi ara. Başka bir ülkedeysen yerel acil yardım numarasını kullan. Burada tanı koymuyoruz ve bu metin bir uzmanın yerini tutmaz.'**
+  String get intakeCrisisBody;
+
+  /// Life area.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş veya meslek'**
+  String get intakeImpactWork;
+
+  /// Life area.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okul veya öğrenim'**
+  String get intakeImpactSchool;
+
+  /// Life area.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sosyal hayat'**
+  String get intakeImpactSocial;
+
+  /// Life area.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakın ilişkiler'**
+  String get intakeImpactRelationship;
+
+  /// Goals question. Up to four are kept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dönemde neye yaklaşmak istersin?'**
+  String get intakeGoalsLabel;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon konuşmaları'**
+  String get intakeGoalPhone;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş yerinde konuşmak'**
+  String get intakeGoalWork;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sosyal sohbet'**
+  String get intakeGoalSocial;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sipariş vermek'**
+  String get intakeGoalOrdering;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunum yapmak'**
+  String get intakeGoalPresentations;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüşmeler'**
+  String get intakeGoalInterviews;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli okuma'**
+  String get intakeGoalReading;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşurken daha emin hissetmek'**
+  String get intakeGoalConfidence;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha az kaçınmak'**
+  String get intakeGoalLessAvoidance;
+
+  /// Goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha az gerginlikle konuşmak'**
+  String get intakeGoalLessTension;
+
+  /// Readiness question.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişime ne kadar yakınsın?'**
+  String get intakeReadinessLabel;
+
+  /// Precontemplation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an bir değişiklik düşünmüyorum'**
+  String get intakeReadinessPre;
+
+  /// Contemplation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünüyorum, henüz başlamadım'**
+  String get intakeReadinessContemplation;
+
+  /// Preparation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlamaya hazırlanıyorum'**
+  String get intakeReadinessPreparation;
+
+  /// Action.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdiden pratik yapıyorum'**
+  String get intakeReadinessAction;
+
+  /// Maintenance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışkanlığı sürdürüyorum'**
+  String get intakeReadinessMaintenance;
+
+  /// Preferred practice time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pratiği ne zaman yapmak istersin?'**
+  String get intakeTimeLabel;
+
+  /// Practice time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah'**
+  String get intakeTimeMorning;
+
+  /// Practice time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğleden sonra'**
+  String get intakeTimeAfternoon;
+
+  /// Practice time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam'**
+  String get intakeTimeEvening;
+
+  /// Practice time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fark etmez'**
+  String get intakeTimeFlexible;
+
+  /// Shown when the profile cannot record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma kaydı yalnızca 18 yaş ve üstü profillerde, ses izniyle açılır. Bu bölümü atlayabilirsin.'**
+  String get intakeSampleMinor;
+
+  /// Consent note before transcription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı yazıya dökmek, sesin cihazdan çıkması demektir. Göndermeden önce izin isteriz. Sunucu sesi saklamaz.'**
+  String get intakeSampleConsent;
+
+  /// Reading passage heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okuma parçası'**
+  String get intakeReadingTitle;
+
+  /// Original reading passage of about 120 words. Not a published passage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah kahvesini mutfak penceresinin önünde içmeyi severdi. Dışarıda çocuklar okula giderken gülüyor, bir satıcı elma kasasını tezgâha çekiyordu. O gün öğleden sonra küçük bir toplantısı vardı. Notlarını sade tutmuştu: selam, adını söylemek, üç kısa cümle ve bir soru. Yolda komşusuyla havadan sudan konuştu. Marketin kasasında sırası gelince bir ekmek ve bir su istedi. Akşam annesini aradı. Telefonun öbür ucundaki ses tanıdıktı, yine de ilk cümleyi biraz yavaş kurdu. Konuşmak bir sınav değildi. Her cümle, bir sonrakine yer açan küçük bir adımdı. Yarın aynı mutfak penceresinden başlayacaktı, çünkü pratik ancak tekrar edince yerine oturuyordu. Akşamüstü kısa bir yürüyüş yaptı ve markette gördüğü komşusuna günün nasıl geçtiğini sordu. Cevabı beklerken acele etmedi.'**
+  String get intakeReadingPassage;
+
+  /// Spontaneous prompt heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest konuşma'**
+  String get intakeSpontaneousTitle;
+
+  /// 60-second spontaneous speech prompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son haftanda seni gerçekten uğraştıran bir konuşmayı anlat. Nerede olduğunu, kiminle konuştuğunu ve o anda ne istediğini söyle. Doğru cevap yok. Yaklaşık bir dakika yeter.'**
+  String get intakeSpontaneousPrompt;
+
+  /// Button that sends a take for speech-to-text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıya dök'**
+  String get intakeTranscribe;
+
+  /// Shown while transcription is in progress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıya dökülüyor…'**
+  String get intakeTranscribeWorking;
+
+  /// Shown when transcription fails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıya dökülemedi. Kendin 0–8 arası puan verebilirsin.'**
+  String get intakeTranscribeFailed;
+
+  /// Syllable rate after transcription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşık {rate} hece/dk. Bu bir akıcılık puanı değildir; duraklamalar da süreye dahildir.'**
+  String intakeRateResult(String rate);
+
+  /// Shown when no rate is available.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız için önce bir kayıt yazıya dökülmeli.'**
+  String get intakeRateEmpty;
+
+  /// Self-rating after the sample.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu örnekte kendini nasıl değerlendirirsin?'**
+  String get intakeSelfRateLabel;
+
+  /// Intro above AI follow-up questions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sorular tanı sormaz. Kısa cevap yeter.'**
+  String get intakeFollowupIntro;
+
+  /// Button that requests follow-up questions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruları getir'**
+  String get intakeFollowupLoad;
+
+  /// Shown when follow-up generation fails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorular şu an gelmedi. Yerel sonuçların yine de kaydedilir.'**
+  String get intakeFollowupMissing;
+
+  /// Hint under a follow-up answer.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen boş bırak.'**
+  String get intakeFollowupHint;
+
+  /// Shown when crisis text blocks the model call.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu metin bir destek anına işaret ediyor. Sorular modele gönderilmedi.'**
+  String get intakeFollowupCrisis;
+
+  /// Results screen title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçların'**
+  String get intakeResultsTitle;
+
+  /// Heading for the deterministic scores.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel puanlar'**
+  String get intakeLocalTitle;
+
+  /// Heading for the model narrative.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum'**
+  String get intakeAiTitle;
+
+  /// Shown when the model narrative is missing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum gelmedi. Puanların duruyor. İstersen yeniden dene. Uydurma bir metin göstermiyoruz.'**
+  String get intakeAiMissing;
+
+  /// Retries analysis without discarding local scores.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumu yeniden dene'**
+  String get intakeAiRetry;
+
+  /// Domain bar label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma davranışları'**
+  String get intakeDomainSpeech;
+
+  /// Domain bar label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız ve anlaşılırlık'**
+  String get intakeDomainClutter;
+
+  /// Domain bar label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaçınma'**
+  String get intakeDomainAvoidance;
+
+  /// Domain bar label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaygı ve duygular'**
+  String get intakeDomainAnxiety;
+
+  /// Domain bar label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşamdaki yer'**
+  String get intakeDomainImpact;
+
+  /// Band label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük'**
+  String get intakeBandLow;
+
+  /// Band label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get intakeBandModerate;
+
+  /// Band label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek'**
+  String get intakeBandHigh;
+
+  /// Shown when a domain was skipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puan yok'**
+  String get intakeBandUnknown;
+
+  /// Severity line on results.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tipik hafta {score}/8'**
+  String intakeSeverityLine(int score);
+
+  /// Shown when severity was skipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şiddet puanı yok. İstersen testi yeniden yaparken ekleyebilirsin.'**
+  String get intakeSeverityMissing;
+
+  /// Variability line.
+  ///
+  /// In tr, this message translates to:
+  /// **'En zor ve en iyi hafta arasındaki fark: {score}'**
+  String intakeVariabilityLine(int score);
+
+  /// Priorities heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelikler'**
+  String get intakePrioritiesTitle;
+
+  /// Priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce bir hekim görüşü'**
+  String get intakePriorityReferral;
+
+  /// Priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız ve anlaşılırlık'**
+  String get intakePriorityRate;
+
+  /// Priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayı yeniden kurmak'**
+  String get intakePriorityRestructuring;
+
+  /// Priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaçınmayı azaltmak'**
+  String get intakePriorityAvoidance;
+
+  /// Priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaygı ve duygular'**
+  String get intakePriorityFeelings;
+
+  /// Priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir destek ağı'**
+  String get intakePrioritySupport;
+
+  /// Priority when nothing else stands out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temel pratik'**
+  String get intakePriorityFoundations;
+
+  /// Techniques heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teknik odağı'**
+  String get intakeTechniquesTitle;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak başlangıç'**
+  String get intakeTechniqueEasyOnset;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif temas'**
+  String get intakeTechniqueLightContact;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürekli seslendirme'**
+  String get intakeTechniqueContinuousVoicing;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzatmalı konuşma'**
+  String get intakeTechniqueProlongedSpeech;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama'**
+  String get intakeTechniquePausing;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız kontrolü'**
+  String get intakeTechniqueRateControl;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal'**
+  String get intakeTechniqueCancellation;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış'**
+  String get intakeTechniquePullOut;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlık'**
+  String get intakeTechniquePreparatorySet;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstemli kekemelik'**
+  String get intakeTechniqueVoluntaryStuttering;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duyarsızlaştırma'**
+  String get intakeTechniqueDesensitization;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini açma'**
+  String get intakeTechniqueSelfDisclosure;
+
+  /// Technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünceyi yeniden çerçeveleme'**
+  String get intakeTechniqueCognitiveRestructuring;
+
+  /// Flags heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dikkat bayrakları'**
+  String get intakeFlagsTitle;
+
+  /// Flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetişkin başlangıcı'**
+  String get intakeFlagAdultOnset;
+
+  /// Flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nörolojik olay'**
+  String get intakeFlagNeurological;
+
+  /// Flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaç değişikliği'**
+  String get intakeFlagMedication;
+
+  /// Flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız ve anlaşılırlık işaretleri'**
+  String get intakeFlagCluttering;
+
+  /// Flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek zorlanma'**
+  String get intakeFlagDistress;
+
+  /// Flag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an düzenli destek yok'**
+  String get intakeFlagSupport;
+
+  /// Opens the recommended level.
+  ///
+  /// In tr, this message translates to:
+  /// **'{level}. seviyeyi aç'**
+  String intakeOpenLevel(int level);
+
+  /// Opens a coach scenario from the results.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç sahnesini aç'**
+  String get intakeOpenCoach;
+
+  /// Snackbar when a recommended level is absent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seviye bu sürümde henüz yok.'**
+  String get intakeLevelMissing;
+
+  /// Weekly target suggestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerilen haftalık hedef: {minutes} dakika'**
+  String intakeWeeklyLine(int minutes);
+
+  /// Local summary when severity is known. No free text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıma testin kaydedildi. Tipik haftan {score}/8. {level}. seviyeden başlamanı ve haftada {minutes} dakika ayırmanı öneriyoruz.'**
+  String intakeSummaryRated(int score, int level, int minutes);
+
+  /// Local summary when severity was skipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıma testin kaydedildi. Şiddet puanı yok. {level}. seviyeden başlamanı ve haftada {minutes} dakika ayırmanı öneriyoruz.'**
+  String intakeSummaryUnrated(int level, int minutes);
+
+  /// Fixed clause appended when a referral flag is set.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir doktor veya nörolog görüşü de iyi olur.'**
+  String get intakeSummaryReferral;
+
+  /// Fixed clause appended when distress is high.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorlanıyorsan Türkiye\'de 112\'yi, başka yerde yerel acil numarayı ara.'**
+  String get intakeSummaryDistress;
+
+  /// Loading state.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıma testin yükleniyor…'**
+  String get intakeLoading;
+
+  /// Error state when storage fails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt açılamadı.'**
+  String get intakeLoadError;
+
+  /// Percent label on a domain bar.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{value}'**
+  String intakePercent(int value);
+
   /// Accessibility label for the scrollable planet map on the journey tab.
   ///
   /// In tr, this message translates to:

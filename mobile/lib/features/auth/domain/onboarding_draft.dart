@@ -3,7 +3,7 @@ import 'package:soz_pratik/features/profile/domain/user_model.dart';
 import 'package:soz_pratik/features/progress/domain/practice_progress.dart';
 
 /// First-run steps in display order.
-enum OnboardingStep { welcome, language, age, goal, privacy, target }
+enum OnboardingStep { welcome, language, age, goal, privacy, target, intake }
 
 /// Unsaved first-run choices. Every transition returns a new draft, so the
 /// flow can be unit tested without widgets or storage.
@@ -50,6 +50,7 @@ final class OnboardingDraft {
     OnboardingStep.goal => goal != null,
     OnboardingStep.privacy => acceptLocalProfile,
     OnboardingStep.target => isComplete,
+    OnboardingStep.intake => isComplete,
   };
 
   /// Everything required to save the profile has been chosen.

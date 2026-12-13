@@ -1078,6 +1078,792 @@ class AppLocalizationsEn extends AppLocalizations {
       'söz. is not a treatment and does not replace a speech-language therapist.';
 
   @override
+  String get intakeTitle => 'Getting-to-know-you check';
+
+  @override
+  String get intakeHomeBody =>
+      'Let us see where speaking feels easier and where it feels harder. This is not a diagnosis. It is a short look that shapes your practice.';
+
+  @override
+  String get intakeHomeDuration =>
+      'About 12–18 minutes. You can skip any section, and your place is saved.';
+
+  @override
+  String get intakeDisclaimer =>
+      'These results are not a diagnosis, a treatment, or a prescription. If stuttering began in adulthood, changed suddenly, or followed a neurological event, see a doctor or a neurologist.';
+
+  @override
+  String get intakeStart => 'Start now';
+
+  @override
+  String get intakeResume => 'Continue where you left off';
+
+  @override
+  String get intakeViewResults => 'See your results';
+
+  @override
+  String get intakeRetake => 'Take it again';
+
+  @override
+  String get intakeDiscardDraft => 'Delete the draft';
+
+  @override
+  String get intakeSettingsTitle => 'Getting-to-know-you check';
+
+  @override
+  String get intakeSettingsBody => 'Start, continue, or review your results.';
+
+  @override
+  String get intakeProgressTitle => 'Your profile';
+
+  @override
+  String get intakeProgressEmpty =>
+      'You have not done a getting-to-know-you check yet. You can start it from Settings.';
+
+  @override
+  String intakeProgressSeverity(int score) {
+    return 'Typical week: $score/8';
+  }
+
+  @override
+  String get intakeTrendFirst =>
+      'This is your first rating. We will compare it next time.';
+
+  @override
+  String get intakeTrendEasier =>
+      'Your typical week is lighter than the previous check.';
+
+  @override
+  String get intakeTrendSame => 'Your typical week matches the previous check.';
+
+  @override
+  String get intakeTrendHarder =>
+      'Your typical week is harder than the previous check.';
+
+  @override
+  String get intakeTrendUnrated => 'This check has no severity rating.';
+
+  @override
+  String get intakeOnboardingTitle => 'Let us get to know you';
+
+  @override
+  String get intakeOnboardingBody =>
+      'If you like, take a short getting-to-know-you check. We will see where speaking is harder and shape practice around that. This is not a diagnosis. You can open it later from Settings.';
+
+  @override
+  String get intakeOnboardingStart => 'Start now';
+
+  @override
+  String get intakeOnboardingLater => 'Later';
+
+  @override
+  String get intakeReminderTitle => 'Shall we get to know you first?';
+
+  @override
+  String get intakeReminderBody =>
+      'The check tunes practice and the coach scene to you. It takes about 12–18 minutes and is not a diagnosis. You do not have to do it now.';
+
+  @override
+  String get intakeReminderNow => 'Do it now';
+
+  @override
+  String get intakeReminderLater => 'Later';
+
+  @override
+  String intakeModuleStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get intakeModuleBackgroundTitle => 'Your story';
+
+  @override
+  String get intakeModuleBackgroundBody =>
+      'We ask when stuttering began, whether you have had support, and who is with you now.';
+
+  @override
+  String get intakeModuleSpeechTitle => 'Speech behaviours';
+
+  @override
+  String get intakeModuleSpeechBody =>
+      'Mark what you have noticed in your speech over recent weeks. Leave blank anything you are unsure about.';
+
+  @override
+  String get intakeModuleSeverityTitle => 'Severity and variability';
+
+  @override
+  String get intakeModuleSeverityBody =>
+      'A scale where 0 is no stuttering and 8 is extremely severe. Mark a typical week, your best week, and your hardest week.';
+
+  @override
+  String get intakeModuleAvoidanceTitle => 'Avoidance and safety tricks';
+
+  @override
+  String get intakeModuleAvoidanceBody =>
+      'Ways you make speaking feel safer. Using them often is not a failure.';
+
+  @override
+  String get intakeModuleFeelingsTitle => 'Feelings and thoughts';
+
+  @override
+  String get intakeModuleFeelingsBody =>
+      'Feelings about speaking, plus two short screening pairs. They do not diagnose anything. They help us understand how you feel.';
+
+  @override
+  String get intakeModuleImpactTitle => 'Life, goals, readiness';
+
+  @override
+  String get intakeModuleImpactBody =>
+      'We ask where speaking sits in your life, what you want to change, and how ready you feel.';
+
+  @override
+  String get intakeModuleSampleTitle => 'Speech sample';
+
+  @override
+  String get intakeModuleSampleBody =>
+      'If you want, record a short reading and about a minute of spontaneous speech. The recording stays on your device and is not sent without consent.';
+
+  @override
+  String get intakeModuleFollowupTitle => 'Follow-up questions';
+
+  @override
+  String get intakeModuleFollowupBody =>
+      'Three short questions based on your answers. You can leave them blank and finish.';
+
+  @override
+  String get intakeOnsetLabel => 'When did stuttering begin?';
+
+  @override
+  String get intakeOnsetChildhood => 'In childhood';
+
+  @override
+  String get intakeOnsetAdolescence => 'In adolescence';
+
+  @override
+  String get intakeOnsetAdulthood => 'In adulthood';
+
+  @override
+  String get intakeOnsetUnsure => 'I am not sure';
+
+  @override
+  String get intakeFamilyLabel => 'Does stuttering run in your family?';
+
+  @override
+  String get intakeFamilyYes => 'Yes';
+
+  @override
+  String get intakeFamilyNo => 'No';
+
+  @override
+  String get intakeFamilyUnsure => 'I do not know';
+
+  @override
+  String get intakeTherapyLabel => 'Have you had speech therapy?';
+
+  @override
+  String get intakeTherapyNone => 'No';
+
+  @override
+  String get intakeTherapyPast => 'I used to';
+
+  @override
+  String get intakeTherapyCurrent => 'I am in therapy now';
+
+  @override
+  String get intakeSlpLabel =>
+      'Are you working with a speech-language therapist now?';
+
+  @override
+  String get intakeYes => 'Yes';
+
+  @override
+  String get intakeNo => 'No';
+
+  @override
+  String get intakeLanguagesLabel => 'Which languages do you speak?';
+
+  @override
+  String get intakeLanguageTr => 'Turkish';
+
+  @override
+  String get intakeLanguageEn => 'English';
+
+  @override
+  String get intakeLanguageOther => 'Another language';
+
+  @override
+  String get intakeSupportLabel => 'Who supports you most right now?';
+
+  @override
+  String get intakeSupportNone => 'No one';
+
+  @override
+  String get intakeSupportFamily => 'Family or friends';
+
+  @override
+  String get intakeSupportSlp => 'My therapist';
+
+  @override
+  String get intakeSupportSelfHelp => 'A self-help group';
+
+  @override
+  String get intakeSupportOther => 'Someone else';
+
+  @override
+  String get intakeRedFlagsLabel => 'Do any of these describe you?';
+
+  @override
+  String get intakeRedFlagAdult => 'Stuttering began in adulthood';
+
+  @override
+  String get intakeRedFlagNeurological =>
+      'It began after a stroke, head injury, or neurological illness';
+
+  @override
+  String get intakeRedFlagMedication =>
+      'It began or changed after a medication change';
+
+  @override
+  String get intakeRedFlagSudden => 'It changed suddenly recently';
+
+  @override
+  String get intakeReferralTitle => 'A medical check is a good idea';
+
+  @override
+  String get intakeReferralBody =>
+      'If a speech difference began in adulthood, changed suddenly, or followed a neurological event, we suggest seeing a doctor or a neurologist. This is not an emergency alarm. You can still keep practising.';
+
+  @override
+  String get intakeSpeechPrompt =>
+      'How often did you notice this in recent weeks?';
+
+  @override
+  String get intakeSpeechRepetitions => 'Sound or syllable repetitions';
+
+  @override
+  String get intakeSpeechProlongations => 'Prolongations';
+
+  @override
+  String get intakeSpeechBlocks => 'Blocks, when the sound will not come';
+
+  @override
+  String get intakeSpeechTension => 'Tension in the face, jaw, or neck';
+
+  @override
+  String get intakeSpeechSecondary =>
+      'Extra movements such as blinking or a head jerk';
+
+  @override
+  String get intakeClutterTitle => 'Rate and clarity';
+
+  @override
+  String get intakeClutterRate => 'My speech gets very fast or irregular';
+
+  @override
+  String get intakeClutterCollapsing =>
+      'I collapse syllables or run words together';
+
+  @override
+  String get intakeClutterUnderstanding =>
+      'People say they did not catch what I said';
+
+  @override
+  String get intakeClutterAwareness =>
+      'I do not notice the rush; someone else points it out';
+
+  @override
+  String get intakeFrequency0 => 'Never';
+
+  @override
+  String get intakeFrequency1 => 'Sometimes';
+
+  @override
+  String get intakeFrequency2 => 'Often';
+
+  @override
+  String get intakeFrequency3 => 'Almost always';
+
+  @override
+  String get intakeCamperdownHelp =>
+      '0 is no stuttering. 8 is extremely severe.';
+
+  @override
+  String get intakeSeverityTypical => 'A typical week';
+
+  @override
+  String get intakeSeverityBest => 'Your best week';
+
+  @override
+  String get intakeSeverityWorst => 'Your hardest week';
+
+  @override
+  String get intakeSituationsLabel =>
+      'How hard is stuttering in each situation? 0 is not at all, 8 is extremely.';
+
+  @override
+  String get intakeSituationPhone => 'Phone calls';
+
+  @override
+  String get intakeSituationOwnName => 'Saying your own name';
+
+  @override
+  String get intakeSituationIntroductions => 'Introductions';
+
+  @override
+  String get intakeSituationOrdering => 'Ordering';
+
+  @override
+  String get intakeSituationShopping => 'Shopping';
+
+  @override
+  String get intakeSituationMeetings => 'Meetings';
+
+  @override
+  String get intakeSituationPresentations => 'Presentations';
+
+  @override
+  String get intakeSituationInterviews => 'Interviews';
+
+  @override
+  String get intakeSituationStrangers => 'Strangers';
+
+  @override
+  String get intakeSituationAuthority => 'Speaking with someone in authority';
+
+  @override
+  String get intakeSituationFamily => 'Family';
+
+  @override
+  String get intakeSituationFriends => 'Friends';
+
+  @override
+  String get intakeSituationSchool => 'School or class';
+
+  @override
+  String get intakeSituationReading => 'Reading aloud';
+
+  @override
+  String get intakeAvoidanceSubstitution => 'I swap in an easier word';
+
+  @override
+  String get intakeAvoidanceCircumlocution =>
+      'I talk around the word instead of saying it';
+
+  @override
+  String get intakeAvoidanceSituations => 'I avoid some situations altogether';
+
+  @override
+  String get intakeAvoidancePretending =>
+      'When I get stuck I pretend I am thinking';
+
+  @override
+  String get intakeAvoidanceLettingOthers =>
+      'I let someone else do the talking';
+
+  @override
+  String get intakeFeelingAnxiety => 'Anxiety before or during speaking';
+
+  @override
+  String get intakeFeelingEvaluation => 'Fear of being judged';
+
+  @override
+  String get intakeFeelingShame => 'Shame';
+
+  @override
+  String get intakeFeelingEfficacy =>
+      'I can keep speaking when a moment gets hard';
+
+  @override
+  String get intakeIntensity0 => 'Not at all';
+
+  @override
+  String get intakeIntensity1 => 'A little';
+
+  @override
+  String get intakeIntensity2 => 'Quite a bit';
+
+  @override
+  String get intakeIntensity3 => 'Very much';
+
+  @override
+  String get intakePhqTitle => 'The last two weeks';
+
+  @override
+  String get intakePhqInterest => 'Little interest or pleasure in doing things';
+
+  @override
+  String get intakePhqMood => 'Feeling down, depressed, or hopeless';
+
+  @override
+  String get intakeGadTitle => 'Anxiety screening';
+
+  @override
+  String get intakeGadNervous => 'Feeling nervous, anxious, or on edge';
+
+  @override
+  String get intakeGadControl => 'Not being able to stop or control worrying';
+
+  @override
+  String get intakeDays0 => 'Not at all';
+
+  @override
+  String get intakeDays1 => 'Several days';
+
+  @override
+  String get intakeDays2 => 'More than half the days';
+
+  @override
+  String get intakeDays3 => 'Nearly every day';
+
+  @override
+  String get intakeWellbeingNote =>
+      'These two short screenings do not diagnose anything. A higher score means a conversation with a clinician could help.';
+
+  @override
+  String get intakeNoteLabel => 'Anything you want to add?';
+
+  @override
+  String get intakeNoteHint => 'You can leave this empty.';
+
+  @override
+  String get intakeCrisisTitle => 'Support matters right now';
+
+  @override
+  String get intakeCrisisBody =>
+      'What you wrote points to a hard moment. In Türkiye, call 112. Elsewhere, use your local emergency number. We do not diagnose here, and this text does not replace a clinician.';
+
+  @override
+  String get intakeImpactWork => 'Work';
+
+  @override
+  String get intakeImpactSchool => 'School or study';
+
+  @override
+  String get intakeImpactSocial => 'Social life';
+
+  @override
+  String get intakeImpactRelationship => 'Close relationships';
+
+  @override
+  String get intakeGoalsLabel => 'What do you want to move toward?';
+
+  @override
+  String get intakeGoalPhone => 'Phone calls';
+
+  @override
+  String get intakeGoalWork => 'Speaking at work';
+
+  @override
+  String get intakeGoalSocial => 'Social conversation';
+
+  @override
+  String get intakeGoalOrdering => 'Ordering';
+
+  @override
+  String get intakeGoalPresentations => 'Giving presentations';
+
+  @override
+  String get intakeGoalInterviews => 'Interviews';
+
+  @override
+  String get intakeGoalReading => 'Reading aloud';
+
+  @override
+  String get intakeGoalConfidence => 'Feeling more confident while speaking';
+
+  @override
+  String get intakeGoalLessAvoidance => 'Avoiding less';
+
+  @override
+  String get intakeGoalLessTension => 'Speaking with less tension';
+
+  @override
+  String get intakeReadinessLabel => 'How close are you to making a change?';
+
+  @override
+  String get intakeReadinessPre => 'I am not thinking about a change right now';
+
+  @override
+  String get intakeReadinessContemplation =>
+      'I am thinking about it and have not started';
+
+  @override
+  String get intakeReadinessPreparation => 'I am getting ready to start';
+
+  @override
+  String get intakeReadinessAction => 'I am already practising';
+
+  @override
+  String get intakeReadinessMaintenance => 'I am keeping the habit going';
+
+  @override
+  String get intakeTimeLabel => 'When do you prefer to practise?';
+
+  @override
+  String get intakeTimeMorning => 'Morning';
+
+  @override
+  String get intakeTimeAfternoon => 'Afternoon';
+
+  @override
+  String get intakeTimeEvening => 'Evening';
+
+  @override
+  String get intakeTimeFlexible => 'Whenever';
+
+  @override
+  String get intakeSampleMinor =>
+      'Speech recording is available only on adult profiles, and only with voice consent. You can skip this section.';
+
+  @override
+  String get intakeSampleConsent =>
+      'Turning a recording into text means the audio leaves the device. We ask permission before sending it. The server does not keep the audio.';
+
+  @override
+  String get intakeReadingTitle => 'Reading passage';
+
+  @override
+  String get intakeReadingPassage =>
+      'She liked her morning coffee by the kitchen window. Outside, children laughed on the way to school, and a seller pulled a crate of apples onto the stall. That afternoon she had a small meeting. She kept her notes plain: a greeting, her name, three short sentences, and one question. On the way she talked with a neighbor about the weather. At the market she asked for one loaf and a bottle of water. In the evening she called her mother. The familiar voice still met a first sentence she shaped a little slowly. Speaking was not an exam. Each sentence made room for the next. Tomorrow she would begin again at the same window, because practice settles when it is repeated. She took a short walk and asked how the day had gone. She did not rush the answer.';
+
+  @override
+  String get intakeSpontaneousTitle => 'Spontaneous speech';
+
+  @override
+  String get intakeSpontaneousPrompt =>
+      'Tell us about a conversation in the last week that really took effort. Say where you were, who you were talking with, and what you wanted in that moment. There is no right answer. About a minute is enough.';
+
+  @override
+  String get intakeTranscribe => 'Transcribe';
+
+  @override
+  String get intakeTranscribeWorking => 'Transcribing…';
+
+  @override
+  String get intakeTranscribeFailed =>
+      'Transcription failed. You can still rate yourself from 0 to 8.';
+
+  @override
+  String intakeRateResult(String rate) {
+    return 'About $rate syllables per minute. This is not a fluency score. Pauses count in the time.';
+  }
+
+  @override
+  String get intakeRateEmpty =>
+      'A recording has to be transcribed before a rate can be shown.';
+
+  @override
+  String get intakeSelfRateLabel =>
+      'How would you rate yourself on this sample?';
+
+  @override
+  String get intakeFollowupIntro =>
+      'These questions do not ask for a diagnosis. A short answer is enough.';
+
+  @override
+  String get intakeFollowupLoad => 'Get the questions';
+
+  @override
+  String get intakeFollowupMissing =>
+      'The questions did not arrive. Your local results are still saved.';
+
+  @override
+  String get intakeFollowupHint => 'You can leave this blank.';
+
+  @override
+  String get intakeFollowupCrisis =>
+      'This text points to a moment that needs support. The questions were not sent to the model.';
+
+  @override
+  String get intakeResultsTitle => 'Your results';
+
+  @override
+  String get intakeLocalTitle => 'Local scores';
+
+  @override
+  String get intakeAiTitle => 'Narrative';
+
+  @override
+  String get intakeAiMissing =>
+      'The narrative did not arrive. Your scores are here. You can try again. We do not show invented text.';
+
+  @override
+  String get intakeAiRetry => 'Try the narrative again';
+
+  @override
+  String get intakeDomainSpeech => 'Speech behaviours';
+
+  @override
+  String get intakeDomainClutter => 'Rate and clarity';
+
+  @override
+  String get intakeDomainAvoidance => 'Avoidance';
+
+  @override
+  String get intakeDomainAnxiety => 'Anxiety and feelings';
+
+  @override
+  String get intakeDomainImpact => 'Place in daily life';
+
+  @override
+  String get intakeBandLow => 'Low';
+
+  @override
+  String get intakeBandModerate => 'Moderate';
+
+  @override
+  String get intakeBandHigh => 'High';
+
+  @override
+  String get intakeBandUnknown => 'No score';
+
+  @override
+  String intakeSeverityLine(int score) {
+    return 'Typical week $score/8';
+  }
+
+  @override
+  String get intakeSeverityMissing =>
+      'There is no severity rating. You can add one if you take the check again.';
+
+  @override
+  String intakeVariabilityLine(int score) {
+    return 'Gap between the hardest and best week: $score';
+  }
+
+  @override
+  String get intakePrioritiesTitle => 'Priorities';
+
+  @override
+  String get intakePriorityReferral => 'A medical opinion first';
+
+  @override
+  String get intakePriorityRate => 'Rate and clarity';
+
+  @override
+  String get intakePriorityRestructuring => 'Reshaping speech';
+
+  @override
+  String get intakePriorityAvoidance => 'Reducing avoidance';
+
+  @override
+  String get intakePriorityFeelings => 'Anxiety and feelings';
+
+  @override
+  String get intakePrioritySupport => 'A support network';
+
+  @override
+  String get intakePriorityFoundations => 'Foundation practice';
+
+  @override
+  String get intakeTechniquesTitle => 'Technique focus';
+
+  @override
+  String get intakeTechniqueEasyOnset => 'Easy onset';
+
+  @override
+  String get intakeTechniqueLightContact => 'Light contact';
+
+  @override
+  String get intakeTechniqueContinuousVoicing => 'Continuous voicing';
+
+  @override
+  String get intakeTechniqueProlongedSpeech => 'Prolonged speech';
+
+  @override
+  String get intakeTechniquePausing => 'Pausing';
+
+  @override
+  String get intakeTechniqueRateControl => 'Rate control';
+
+  @override
+  String get intakeTechniqueCancellation => 'Cancellation';
+
+  @override
+  String get intakeTechniquePullOut => 'Pull-out';
+
+  @override
+  String get intakeTechniquePreparatorySet => 'Preparatory set';
+
+  @override
+  String get intakeTechniqueVoluntaryStuttering => 'Voluntary stuttering';
+
+  @override
+  String get intakeTechniqueDesensitization => 'Desensitization';
+
+  @override
+  String get intakeTechniqueSelfDisclosure => 'Self-disclosure';
+
+  @override
+  String get intakeTechniqueCognitiveRestructuring => 'Cognitive restructuring';
+
+  @override
+  String get intakeFlagsTitle => 'Flags to keep in mind';
+
+  @override
+  String get intakeFlagAdultOnset => 'Adult onset';
+
+  @override
+  String get intakeFlagNeurological => 'Neurological event';
+
+  @override
+  String get intakeFlagMedication => 'Medication change';
+
+  @override
+  String get intakeFlagCluttering => 'Rate and clarity signs';
+
+  @override
+  String get intakeFlagDistress => 'High distress';
+
+  @override
+  String get intakeFlagSupport => 'No regular support right now';
+
+  @override
+  String intakeOpenLevel(int level) {
+    return 'Open level $level';
+  }
+
+  @override
+  String get intakeOpenCoach => 'Open a coach scene';
+
+  @override
+  String get intakeLevelMissing => 'That level is not in this version yet.';
+
+  @override
+  String intakeWeeklyLine(int minutes) {
+    return 'Suggested weekly target: $minutes minutes';
+  }
+
+  @override
+  String intakeSummaryRated(int score, int level, int minutes) {
+    return 'Your check is saved. A typical week is $score/8. We suggest starting at level $level and setting aside $minutes minutes a week.';
+  }
+
+  @override
+  String intakeSummaryUnrated(int level, int minutes) {
+    return 'Your check is saved. There is no severity rating. We suggest starting at level $level and setting aside $minutes minutes a week.';
+  }
+
+  @override
+  String get intakeSummaryReferral =>
+      'A visit with a doctor or neurologist would also help.';
+
+  @override
+  String get intakeSummaryDistress =>
+      'If you are in distress, call 112 in Türkiye or your local emergency number.';
+
+  @override
+  String get intakeLoading => 'Loading your check…';
+
+  @override
+  String get intakeLoadError => 'The saved check could not be opened.';
+
+  @override
+  String intakePercent(int value) {
+    return '$value%';
+  }
+
+  @override
   String get journeyMapLabel => 'Galaxy map';
 
   @override

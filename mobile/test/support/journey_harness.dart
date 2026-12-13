@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/intake/application/intake_launch.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
@@ -67,6 +68,7 @@ Future<HarnessHandle> pumpWithProviders(
   List<Override> overrides = const [],
   bool useFixtureCatalog = true,
   bool settle = true,
+  bool showIntakeReminder = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -79,6 +81,10 @@ Future<HarnessHandle> pumpWithProviders(
   );
   final container = ProviderContainer(
     overrides: [
+      if (!showIntakeReminder)
+        intakeReminderSnoozeProvider.overrideWith(
+          () => IntakeReminderSnooze(initiallySnoozed: true),
+        ),
       if (useFixtureCatalog)
         journeyCatalogProvider.overrideWith((ref) async => journey),
       progressRepositoryProvider.overrideWithValue(repository),
@@ -127,6 +133,7 @@ Future<HarnessHandle> pumpJourney(
   List<Override> overrides = const [],
   bool useFixtureCatalog = true,
   bool settle = true,
+  bool showIntakeReminder = false,
   ExercisePageBuilder exercisePage = fakeRunnerPage,
 }) => pumpWithProviders(
   tester,
@@ -140,6 +147,7 @@ Future<HarnessHandle> pumpJourney(
   overrides: overrides,
   useFixtureCatalog: useFixtureCatalog,
   settle: settle,
+  showIntakeReminder: showIntakeReminder,
 );
 
 double mapScrollOffset(WidgetTester tester) => tester

@@ -4,7 +4,7 @@ import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
 void main() {
-  test('steps run welcome, language, age, goal, privacy, target', () {
+  test('steps run welcome, language, age, goal, privacy, target, intake', () {
     expect(OnboardingStep.values, [
       OnboardingStep.welcome,
       OnboardingStep.language,
@@ -12,11 +12,12 @@ void main() {
       OnboardingStep.goal,
       OnboardingStep.privacy,
       OnboardingStep.target,
+      OnboardingStep.intake,
     ]);
     const draft = OnboardingDraft();
     expect(draft.isFirstStep, isTrue);
     expect(draft.stepNumber, 1);
-    expect(OnboardingDraft.stepCount, 6);
+    expect(OnboardingDraft.stepCount, 7);
   });
 
   test('each step needs its answer before advancing', () {
@@ -36,9 +37,13 @@ void main() {
 
     draft = draft.withLocalProfileConsent(true).advance();
     expect(draft.step, OnboardingStep.target);
+    expect(draft.isLastStep, isFalse);
+    expect(draft.canContinue, isTrue);
+    draft = draft.advance();
+    expect(draft.step, OnboardingStep.intake);
     expect(draft.isLastStep, isTrue);
     expect(draft.canContinue, isTrue);
-    expect(draft.advance().step, OnboardingStep.target);
+    expect(draft.advance().step, OnboardingStep.intake);
   });
 
   test('back goes one step and stops at the first step', () {

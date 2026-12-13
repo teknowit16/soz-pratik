@@ -9,6 +9,7 @@ import 'package:soz_pratik/features/coach/application/session_review_controller.
 import 'package:soz_pratik/features/coach/domain/coach_insight.dart';
 import 'package:soz_pratik/features/coach/domain/session_review.dart';
 import 'package:soz_pratik/features/coach/domain/speaking_situation.dart';
+import 'package:soz_pratik/features/intake/presentation/intake_progress_card.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 
 import '../domain/practice_progress.dart';
@@ -61,6 +62,7 @@ class ProgressScreen extends ConsumerWidget {
               ?.copyWith(color: SozPalette.muted),
         ),
         SizedBox(height: tokens.space5),
+        const IntakeProgressCard(),
         switch (progress) {
           AsyncValue(:final value?) when value.entries.isEmpty => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

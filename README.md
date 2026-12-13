@@ -12,6 +12,7 @@ Uygulamanın kendisi [`mobile/`](mobile/README.md) altındaki Flutter projesidir
 - **Egzersiz türleri:** Bilgi kartları ve kısa sorular, öz değerlendirme, nefes, rehberli çalışma, hece temposu, öbekleme, animasyonlu konuşmacı modeli ("video model"), kaçınma merdiveni, düşünce kaydı, ses başlangıcı geri bildirimi, sesli okuma, teknik kayıtları, rol canlandırma ve resim anlatma.
 - **Koç:** On senaryo ve serbest sohbet. İlk mesajdan önce açık onay istenir. Onay yoksa koç cihazdaki hazır yanıtlarla çalışır. Kriz ifadelerinde model çağrılmaz ve 112 bilgisi gösterilir.
 - **İlerleme ve ayarlar:** Seri, XP, haftalık hedef (30–105 dk), Camperdown puan eğilimi, kaynakça, dil seçimi ve tüm yerel verileri silme.
+- **Tanıma testleri:** İsteğe bağlı, yaklaşık 12–18 dakikalık bir ön görüşme. Tanı koymaz ve tedavi önermez. Yerel puanlar her zaman kaydedilir; yapay zekâ anlatısı ancak model yanıt verirse eklenir.
 
 ## Yerelde çalıştır
 
@@ -49,6 +50,11 @@ Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Kek
 | `POST /api/coach` | Anahtarı sunucuda tutan bir proxy olarak xAI Grok'a bağlanır (Responses API, varsayılan model `grok-4.7`). Rol yapma, serbest sohbet ve resim sorusu üretme kipleri vardır. |
 | `POST /api/coach/transcribe` | Çok parçalı `audio` (WAV, en fazla 8 MB) ve `locale` alır; xAI konuşmadan yazıya servisiyle (`/v1/stt`) `{"text": "..."}` döner. Konuşma bulunamazsa `422 no_speech`. |
 | `POST /api/coach/speak` | `{"text", "locale"}` alır (en fazla 1200 karakter); xAI yazıdan sese servisiyle (`/v1/tts`) MP3 döner. |
+| `POST /api/session` | Boş gövdeyle kısa ömürlü anonim bir oturum verir. Tanıma uçları bu jetonu `X-Soz-Session` başlığıyla geri gönderir. |
+| `POST /api/intake/followups` | Puanlar ve kısa bir nottan üç soru üretir. Sohbet ağırlığında, maliyet 1. |
+| `POST /api/intake/analyze` | Aynı gövdeden yapılandırılmış bir anlatı üretir. Maliyet yine 1. Ses kaydı bu gövdede yoktur. |
+
+Tanıma uçları anahtar yoksa `503 {"error":"ai_unavailable"}` döner ve bu yanıt kotadan düşülmez. Kriz ifadesi modele gitmez; yanıt `200 {"crisis":true}` olur. Bozuk model çıktısı uydurulmaz, `503` döner. Anlatının uyarı cümlesi sabittir.
 
 Uygulama önce `POST /api/session` ile yaklaşık iki saatlik imzalı bir oturum jetonu alır ve her ücretli istekte `X-Soz-Session` başlığıyla gönderir. Jeton yoksa, sahteyse ya da süresi dolduysa yanıt `401 {"error":"session_invalid"}` olur; kota harcanmaz. Başka bir siteden gelen istekler (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) `403` ile reddedilir. Başlık hiç yoksa istek yalnızca gerçek bir `Origin` ile kabul edilir (telefon uygulaması bunu gönderir; `null` ya da boş değer reddedilir). İstemci, ara sunucunun eklediği son `X-Forwarded-For` adresiyle tanınır.
 

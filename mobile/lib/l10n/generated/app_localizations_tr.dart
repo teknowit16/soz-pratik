@@ -1059,6 +1059,787 @@ class AppLocalizationsTr extends AppLocalizations {
       'söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.';
 
   @override
+  String get intakeTitle => 'Tanıma testleri';
+
+  @override
+  String get intakeHomeBody =>
+      'Konuşmanın senin için nerede kolay, nerede zor olduğunu birlikte görelim. Bu bir tanı değildir; pratik planını sana göre kurmak için kısa bir bakıştır.';
+
+  @override
+  String get intakeHomeDuration =>
+      'Yaklaşık 12–18 dakika. Her bölümü atlayabilirsin ve kaldığın yer kaydedilir.';
+
+  @override
+  String get intakeDisclaimer =>
+      'Bu sonuç bir tanı, tedavi veya ilaç önerisi değildir. Yetişkinlikte başlayan, ani değişen ya da nörolojik bir olaydan sonra gelen kekemelik için bir doktora veya nöroloğa görün.';
+
+  @override
+  String get intakeStart => 'Şimdi başla';
+
+  @override
+  String get intakeResume => 'Kaldığın yerden devam et';
+
+  @override
+  String get intakeViewResults => 'Sonuçları gör';
+
+  @override
+  String get intakeRetake => 'Yeniden yap';
+
+  @override
+  String get intakeDiscardDraft => 'Taslağı sil';
+
+  @override
+  String get intakeSettingsTitle => 'Tanıma testleri';
+
+  @override
+  String get intakeSettingsBody => 'Başla, devam et veya sonuçlarına bak.';
+
+  @override
+  String get intakeProgressTitle => 'Profilin';
+
+  @override
+  String get intakeProgressEmpty =>
+      'Henüz bir tanıma testin yok. İstersen ayarlardan başlayabilirsin.';
+
+  @override
+  String intakeProgressSeverity(int score) {
+    return 'Tipik hafta: $score/8';
+  }
+
+  @override
+  String get intakeTrendFirst => 'Bu ilk puanın. Sonraki testte kıyaslarız.';
+
+  @override
+  String get intakeTrendEasier =>
+      'Bir önceki teste göre tipik haftan daha hafif.';
+
+  @override
+  String get intakeTrendSame => 'Tipik haftan bir önceki testle aynı.';
+
+  @override
+  String get intakeTrendHarder =>
+      'Bir önceki teste göre tipik haftan daha zor.';
+
+  @override
+  String get intakeTrendUnrated => 'Bu testte şiddet puanı yok.';
+
+  @override
+  String get intakeOnboardingTitle => 'Seni daha iyi tanıyalım';
+
+  @override
+  String get intakeOnboardingBody =>
+      'İstersen kısa bir tanıma testi yapalım. Konuşmanın nerede zorlandığını görür, pratik planını ona göre kurarız. Bu bir tanı değildir. Şimdi başlamazsan istediğin zaman Ayarlar’dan açabilirsin.';
+
+  @override
+  String get intakeOnboardingStart => 'Şimdi başla';
+
+  @override
+  String get intakeOnboardingLater => 'Sonra';
+
+  @override
+  String get intakeReminderTitle => 'Önce seni tanıyalım mı?';
+
+  @override
+  String get intakeReminderBody =>
+      'Tanıma testi, pratik ve koç sahnesini sana göre ayarlar. Yaklaşık 12–18 dakika sürer ve bir tanı değildir. Şimdi yapmak zorunda değilsin.';
+
+  @override
+  String get intakeReminderNow => 'Şimdi yap';
+
+  @override
+  String get intakeReminderLater => 'Sonra';
+
+  @override
+  String intakeModuleStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get intakeModuleBackgroundTitle => 'Öykü';
+
+  @override
+  String get intakeModuleBackgroundBody =>
+      'Kekemeliğin ne zaman başladığını, daha önce destek alıp almadığını ve şu an yanında kim olduğunu soruyoruz.';
+
+  @override
+  String get intakeModuleSpeechTitle => 'Konuşma davranışları';
+
+  @override
+  String get intakeModuleSpeechBody =>
+      'Son haftalarda konuşmanda neleri fark ettiğini işaretle. Bilmediğin maddeyi boş bırakabilirsin.';
+
+  @override
+  String get intakeModuleSeverityTitle => 'Şiddet ve değişkenlik';
+
+  @override
+  String get intakeModuleSeverityBody =>
+      '0 hiç kekemelik olmadığı, 8 aşırı şiddetli olduğu bir cetvel. Tipik, en iyi ve en zor haftanı işaretle.';
+
+  @override
+  String get intakeModuleAvoidanceTitle => 'Kaçınma ve güvence';
+
+  @override
+  String get intakeModuleAvoidanceBody =>
+      'Konuşmayı kolaylaştırmak için kullandığın yollar. Sık kullanman bir başarısızlık değildir.';
+
+  @override
+  String get intakeModuleFeelingsTitle => 'Duygular ve düşünceler';
+
+  @override
+  String get intakeModuleFeelingsBody =>
+      'Konuşmayla ilgili duygular ve iki kısa tarama soru çifti. Bunlar tanı koymaz; nasıl hissettiğini anlamamıza yardım eder.';
+
+  @override
+  String get intakeModuleImpactTitle => 'Yaşam, hedefler, hazırlık';
+
+  @override
+  String get intakeModuleImpactBody =>
+      'Konuşmanın yaşamındaki yerini, neyi değiştirmek istediğini ve ne kadar hazır hissettiğini soruyoruz.';
+
+  @override
+  String get intakeModuleSampleTitle => 'Konuşma örneği';
+
+  @override
+  String get intakeModuleSampleBody =>
+      'İstersen kısa bir okuma ve bir dakikalık serbest konuşma kaydı al. Kayıt cihazında kalır; izin vermeden gönderilmez.';
+
+  @override
+  String get intakeModuleFollowupTitle => 'Ek sorular';
+
+  @override
+  String get intakeModuleFollowupBody =>
+      'Cevaplarına göre üç kısa soru. İstersen boş bırakıp bitirebilirsin.';
+
+  @override
+  String get intakeOnsetLabel => 'Kekemelik ne zaman başladı?';
+
+  @override
+  String get intakeOnsetChildhood => 'Çocuklukta';
+
+  @override
+  String get intakeOnsetAdolescence => 'Ergenlikte';
+
+  @override
+  String get intakeOnsetAdulthood => 'Yetişkinlikte';
+
+  @override
+  String get intakeOnsetUnsure => 'Emin değilim';
+
+  @override
+  String get intakeFamilyLabel => 'Ailende kekemelik var mı?';
+
+  @override
+  String get intakeFamilyYes => 'Evet';
+
+  @override
+  String get intakeFamilyNo => 'Hayır';
+
+  @override
+  String get intakeFamilyUnsure => 'Bilmiyorum';
+
+  @override
+  String get intakeTherapyLabel => 'Dil ve konuşma terapisi aldın mı?';
+
+  @override
+  String get intakeTherapyNone => 'Hayır';
+
+  @override
+  String get intakeTherapyPast => 'Eskiden aldım';
+
+  @override
+  String get intakeTherapyCurrent => 'Şu anda alıyorum';
+
+  @override
+  String get intakeSlpLabel =>
+      'Şu anda bir dil ve konuşma terapistiyle çalışıyor musun?';
+
+  @override
+  String get intakeYes => 'Evet';
+
+  @override
+  String get intakeNo => 'Hayır';
+
+  @override
+  String get intakeLanguagesLabel => 'Hangi dillerde konuşuyorsun?';
+
+  @override
+  String get intakeLanguageTr => 'Türkçe';
+
+  @override
+  String get intakeLanguageEn => 'İngilizce';
+
+  @override
+  String get intakeLanguageOther => 'Başka bir dil';
+
+  @override
+  String get intakeSupportLabel => 'Şu anda en çok kimden destek alıyorsun?';
+
+  @override
+  String get intakeSupportNone => 'Kimse';
+
+  @override
+  String get intakeSupportFamily => 'Aile veya arkadaşlar';
+
+  @override
+  String get intakeSupportSlp => 'Terapistim';
+
+  @override
+  String get intakeSupportSelfHelp => 'Kendi kendine yardım grubu';
+
+  @override
+  String get intakeSupportOther => 'Başka';
+
+  @override
+  String get intakeRedFlagsLabel => 'Bunlardan biri seni anlatıyor mu?';
+
+  @override
+  String get intakeRedFlagAdult => 'Kekemelik yetişkinlikte başladı';
+
+  @override
+  String get intakeRedFlagNeurological =>
+      'İnme, kafa travması veya nörolojik bir hastalıktan sonra başladı';
+
+  @override
+  String get intakeRedFlagMedication =>
+      'Bir ilaç değişikliğinden sonra başladı veya değişti';
+
+  @override
+  String get intakeRedFlagSudden => 'Son zamanlarda birden değişti';
+
+  @override
+  String get intakeReferralTitle => 'Bir hekime danışmak iyi olur';
+
+  @override
+  String get intakeReferralBody =>
+      'Yetişkinlikte başlayan, ani değişen veya nörolojik bir olaydan sonra gelen konuşma farkı için bir doktora veya nöroloğa görünmeni öneririz. Bu bir acil alarm değildir. Pratiğe yine de devam edebilirsin.';
+
+  @override
+  String get intakeSpeechPrompt => 'Son haftalarda bunu ne kadar yaşadın?';
+
+  @override
+  String get intakeSpeechRepetitions => 'Ses veya hece tekrarları';
+
+  @override
+  String get intakeSpeechProlongations => 'Uzatmalar';
+
+  @override
+  String get intakeSpeechBlocks => 'Takılmalar, sesin çıkmaması';
+
+  @override
+  String get intakeSpeechTension => 'Yüz, çene veya boyunda gerginlik';
+
+  @override
+  String get intakeSpeechSecondary =>
+      'Göz kırpma, baş hareketi gibi ek davranışlar';
+
+  @override
+  String get intakeClutterTitle => 'Hız ve anlaşılırlık';
+
+  @override
+  String get intakeClutterRate => 'Konuşmam çok hızlı veya düzensiz olur';
+
+  @override
+  String get intakeClutterCollapsing =>
+      'Heceleri yutar veya kelimeleri birbirine karıştırırım';
+
+  @override
+  String get intakeClutterUnderstanding =>
+      'İnsanlar ne dediğimi anlamadığını söyler';
+
+  @override
+  String get intakeClutterAwareness =>
+      'Hızlandığımı ben fark etmem, başkası söyler';
+
+  @override
+  String get intakeFrequency0 => 'Hiç';
+
+  @override
+  String get intakeFrequency1 => 'Bazen';
+
+  @override
+  String get intakeFrequency2 => 'Sık sık';
+
+  @override
+  String get intakeFrequency3 => 'Neredeyse her zaman';
+
+  @override
+  String get intakeCamperdownHelp => '0 hiç kekemelik yok. 8 aşırı şiddetli.';
+
+  @override
+  String get intakeSeverityTypical => 'Tipik bir hafta';
+
+  @override
+  String get intakeSeverityBest => 'En iyi haftan';
+
+  @override
+  String get intakeSeverityWorst => 'En zor haftan';
+
+  @override
+  String get intakeSituationsLabel =>
+      'Bu durumlarda kekemelik seni ne kadar zorlar? 0 hiç, 8 çok.';
+
+  @override
+  String get intakeSituationPhone => 'Telefon';
+
+  @override
+  String get intakeSituationOwnName => 'Kendi adını söylemek';
+
+  @override
+  String get intakeSituationIntroductions => 'Tanışmak';
+
+  @override
+  String get intakeSituationOrdering => 'Sipariş vermek';
+
+  @override
+  String get intakeSituationShopping => 'Alışveriş';
+
+  @override
+  String get intakeSituationMeetings => 'Toplantılar';
+
+  @override
+  String get intakeSituationPresentations => 'Sunumlar';
+
+  @override
+  String get intakeSituationInterviews => 'İş görüşmeleri';
+
+  @override
+  String get intakeSituationStrangers => 'Tanımadığın kişiler';
+
+  @override
+  String get intakeSituationAuthority => 'Yetkili biriyle konuşmak';
+
+  @override
+  String get intakeSituationFamily => 'Aile';
+
+  @override
+  String get intakeSituationFriends => 'Arkadaşlar';
+
+  @override
+  String get intakeSituationSchool => 'Okul veya ders';
+
+  @override
+  String get intakeSituationReading => 'Sesli okuma';
+
+  @override
+  String get intakeAvoidanceSubstitution =>
+      'Zor kelimenin yerine başka kelime koyarım';
+
+  @override
+  String get intakeAvoidanceCircumlocution =>
+      'Dolaylı anlatırım, asıl kelimeyi söylemem';
+
+  @override
+  String get intakeAvoidanceSituations => 'Bazı ortamları baştan hiç seçmem';
+
+  @override
+  String get intakeAvoidancePretending =>
+      'Takıldığımda düşünüyormuş gibi yaparım';
+
+  @override
+  String get intakeAvoidanceLettingOthers => 'Konuşmayı başkasına bırakırım';
+
+  @override
+  String get intakeFeelingAnxiety => 'Konuşmadan önce veya konuşurken kaygı';
+
+  @override
+  String get intakeFeelingEvaluation => 'Kötü değerlendirilme korkusu';
+
+  @override
+  String get intakeFeelingShame => 'Utanç';
+
+  @override
+  String get intakeFeelingEfficacy => 'Zor bir anda konuşmayı sürdürebilirim';
+
+  @override
+  String get intakeIntensity0 => 'Hiç';
+
+  @override
+  String get intakeIntensity1 => 'Biraz';
+
+  @override
+  String get intakeIntensity2 => 'Epey';
+
+  @override
+  String get intakeIntensity3 => 'Çok';
+
+  @override
+  String get intakePhqTitle => 'Son iki hafta';
+
+  @override
+  String get intakePhqInterest =>
+      'Bir şeyleri yapmaya ilgi veya keyif duymamak';
+
+  @override
+  String get intakePhqMood => 'Kendini çökkün, depresif veya umutsuz hissetmek';
+
+  @override
+  String get intakeGadTitle => 'Kaygı taraması';
+
+  @override
+  String get intakeGadNervous => 'Sinirli, kaygılı veya gerilmiş hissetmek';
+
+  @override
+  String get intakeGadControl => 'Kaygıyı durduramamak veya kontrol edememek';
+
+  @override
+  String get intakeDays0 => 'Hiç';
+
+  @override
+  String get intakeDays1 => 'Birkaç gün';
+
+  @override
+  String get intakeDays2 => 'Günlerin yarısından çoğu';
+
+  @override
+  String get intakeDays3 => 'Neredeyse her gün';
+
+  @override
+  String get intakeWellbeingNote =>
+      'Bu iki kısa tarama tanı koymaz. Yüksek bir puan, bir uzmanla konuşmanın faydalı olabileceğini gösterir.';
+
+  @override
+  String get intakeNoteLabel => 'Eklemek istediğin bir şey var mı?';
+
+  @override
+  String get intakeNoteHint => 'İstersen boş bırak.';
+
+  @override
+  String get intakeCrisisTitle => 'Şimdi destek almak önemli';
+
+  @override
+  String get intakeCrisisBody =>
+      'Yazdıkların zor bir ana işaret ediyor. Türkiye\'deysen 112\'yi ara. Başka bir ülkedeysen yerel acil yardım numarasını kullan. Burada tanı koymuyoruz ve bu metin bir uzmanın yerini tutmaz.';
+
+  @override
+  String get intakeImpactWork => 'İş veya meslek';
+
+  @override
+  String get intakeImpactSchool => 'Okul veya öğrenim';
+
+  @override
+  String get intakeImpactSocial => 'Sosyal hayat';
+
+  @override
+  String get intakeImpactRelationship => 'Yakın ilişkiler';
+
+  @override
+  String get intakeGoalsLabel => 'Bu dönemde neye yaklaşmak istersin?';
+
+  @override
+  String get intakeGoalPhone => 'Telefon konuşmaları';
+
+  @override
+  String get intakeGoalWork => 'İş yerinde konuşmak';
+
+  @override
+  String get intakeGoalSocial => 'Sosyal sohbet';
+
+  @override
+  String get intakeGoalOrdering => 'Sipariş vermek';
+
+  @override
+  String get intakeGoalPresentations => 'Sunum yapmak';
+
+  @override
+  String get intakeGoalInterviews => 'Görüşmeler';
+
+  @override
+  String get intakeGoalReading => 'Sesli okuma';
+
+  @override
+  String get intakeGoalConfidence => 'Konuşurken daha emin hissetmek';
+
+  @override
+  String get intakeGoalLessAvoidance => 'Daha az kaçınmak';
+
+  @override
+  String get intakeGoalLessTension => 'Daha az gerginlikle konuşmak';
+
+  @override
+  String get intakeReadinessLabel => 'Değişime ne kadar yakınsın?';
+
+  @override
+  String get intakeReadinessPre => 'Şu an bir değişiklik düşünmüyorum';
+
+  @override
+  String get intakeReadinessContemplation => 'Düşünüyorum, henüz başlamadım';
+
+  @override
+  String get intakeReadinessPreparation => 'Başlamaya hazırlanıyorum';
+
+  @override
+  String get intakeReadinessAction => 'Şimdiden pratik yapıyorum';
+
+  @override
+  String get intakeReadinessMaintenance => 'Alışkanlığı sürdürüyorum';
+
+  @override
+  String get intakeTimeLabel => 'Pratiği ne zaman yapmak istersin?';
+
+  @override
+  String get intakeTimeMorning => 'Sabah';
+
+  @override
+  String get intakeTimeAfternoon => 'Öğleden sonra';
+
+  @override
+  String get intakeTimeEvening => 'Akşam';
+
+  @override
+  String get intakeTimeFlexible => 'Fark etmez';
+
+  @override
+  String get intakeSampleMinor =>
+      'Konuşma kaydı yalnızca 18 yaş ve üstü profillerde, ses izniyle açılır. Bu bölümü atlayabilirsin.';
+
+  @override
+  String get intakeSampleConsent =>
+      'Kaydı yazıya dökmek, sesin cihazdan çıkması demektir. Göndermeden önce izin isteriz. Sunucu sesi saklamaz.';
+
+  @override
+  String get intakeReadingTitle => 'Okuma parçası';
+
+  @override
+  String get intakeReadingPassage =>
+      'Sabah kahvesini mutfak penceresinin önünde içmeyi severdi. Dışarıda çocuklar okula giderken gülüyor, bir satıcı elma kasasını tezgâha çekiyordu. O gün öğleden sonra küçük bir toplantısı vardı. Notlarını sade tutmuştu: selam, adını söylemek, üç kısa cümle ve bir soru. Yolda komşusuyla havadan sudan konuştu. Marketin kasasında sırası gelince bir ekmek ve bir su istedi. Akşam annesini aradı. Telefonun öbür ucundaki ses tanıdıktı, yine de ilk cümleyi biraz yavaş kurdu. Konuşmak bir sınav değildi. Her cümle, bir sonrakine yer açan küçük bir adımdı. Yarın aynı mutfak penceresinden başlayacaktı, çünkü pratik ancak tekrar edince yerine oturuyordu. Akşamüstü kısa bir yürüyüş yaptı ve markette gördüğü komşusuna günün nasıl geçtiğini sordu. Cevabı beklerken acele etmedi.';
+
+  @override
+  String get intakeSpontaneousTitle => 'Serbest konuşma';
+
+  @override
+  String get intakeSpontaneousPrompt =>
+      'Son haftanda seni gerçekten uğraştıran bir konuşmayı anlat. Nerede olduğunu, kiminle konuştuğunu ve o anda ne istediğini söyle. Doğru cevap yok. Yaklaşık bir dakika yeter.';
+
+  @override
+  String get intakeTranscribe => 'Yazıya dök';
+
+  @override
+  String get intakeTranscribeWorking => 'Yazıya dökülüyor…';
+
+  @override
+  String get intakeTranscribeFailed =>
+      'Yazıya dökülemedi. Kendin 0–8 arası puan verebilirsin.';
+
+  @override
+  String intakeRateResult(String rate) {
+    return 'Yaklaşık $rate hece/dk. Bu bir akıcılık puanı değildir; duraklamalar da süreye dahildir.';
+  }
+
+  @override
+  String get intakeRateEmpty => 'Hız için önce bir kayıt yazıya dökülmeli.';
+
+  @override
+  String get intakeSelfRateLabel =>
+      'Bu örnekte kendini nasıl değerlendirirsin?';
+
+  @override
+  String get intakeFollowupIntro => 'Bu sorular tanı sormaz. Kısa cevap yeter.';
+
+  @override
+  String get intakeFollowupLoad => 'Soruları getir';
+
+  @override
+  String get intakeFollowupMissing =>
+      'Sorular şu an gelmedi. Yerel sonuçların yine de kaydedilir.';
+
+  @override
+  String get intakeFollowupHint => 'İstersen boş bırak.';
+
+  @override
+  String get intakeFollowupCrisis =>
+      'Bu metin bir destek anına işaret ediyor. Sorular modele gönderilmedi.';
+
+  @override
+  String get intakeResultsTitle => 'Sonuçların';
+
+  @override
+  String get intakeLocalTitle => 'Yerel puanlar';
+
+  @override
+  String get intakeAiTitle => 'Yorum';
+
+  @override
+  String get intakeAiMissing =>
+      'Yorum gelmedi. Puanların duruyor. İstersen yeniden dene. Uydurma bir metin göstermiyoruz.';
+
+  @override
+  String get intakeAiRetry => 'Yorumu yeniden dene';
+
+  @override
+  String get intakeDomainSpeech => 'Konuşma davranışları';
+
+  @override
+  String get intakeDomainClutter => 'Hız ve anlaşılırlık';
+
+  @override
+  String get intakeDomainAvoidance => 'Kaçınma';
+
+  @override
+  String get intakeDomainAnxiety => 'Kaygı ve duygular';
+
+  @override
+  String get intakeDomainImpact => 'Yaşamdaki yer';
+
+  @override
+  String get intakeBandLow => 'Düşük';
+
+  @override
+  String get intakeBandModerate => 'Orta';
+
+  @override
+  String get intakeBandHigh => 'Yüksek';
+
+  @override
+  String get intakeBandUnknown => 'Puan yok';
+
+  @override
+  String intakeSeverityLine(int score) {
+    return 'Tipik hafta $score/8';
+  }
+
+  @override
+  String get intakeSeverityMissing =>
+      'Şiddet puanı yok. İstersen testi yeniden yaparken ekleyebilirsin.';
+
+  @override
+  String intakeVariabilityLine(int score) {
+    return 'En zor ve en iyi hafta arasındaki fark: $score';
+  }
+
+  @override
+  String get intakePrioritiesTitle => 'Öncelikler';
+
+  @override
+  String get intakePriorityReferral => 'Önce bir hekim görüşü';
+
+  @override
+  String get intakePriorityRate => 'Hız ve anlaşılırlık';
+
+  @override
+  String get intakePriorityRestructuring => 'Konuşmayı yeniden kurmak';
+
+  @override
+  String get intakePriorityAvoidance => 'Kaçınmayı azaltmak';
+
+  @override
+  String get intakePriorityFeelings => 'Kaygı ve duygular';
+
+  @override
+  String get intakePrioritySupport => 'Bir destek ağı';
+
+  @override
+  String get intakePriorityFoundations => 'Temel pratik';
+
+  @override
+  String get intakeTechniquesTitle => 'Teknik odağı';
+
+  @override
+  String get intakeTechniqueEasyOnset => 'Yumuşak başlangıç';
+
+  @override
+  String get intakeTechniqueLightContact => 'Hafif temas';
+
+  @override
+  String get intakeTechniqueContinuousVoicing => 'Sürekli seslendirme';
+
+  @override
+  String get intakeTechniqueProlongedSpeech => 'Uzatmalı konuşma';
+
+  @override
+  String get intakeTechniquePausing => 'Duraklama';
+
+  @override
+  String get intakeTechniqueRateControl => 'Hız kontrolü';
+
+  @override
+  String get intakeTechniqueCancellation => 'İptal';
+
+  @override
+  String get intakeTechniquePullOut => 'Çıkış';
+
+  @override
+  String get intakeTechniquePreparatorySet => 'Hazırlık';
+
+  @override
+  String get intakeTechniqueVoluntaryStuttering => 'İstemli kekemelik';
+
+  @override
+  String get intakeTechniqueDesensitization => 'Duyarsızlaştırma';
+
+  @override
+  String get intakeTechniqueSelfDisclosure => 'Kendini açma';
+
+  @override
+  String get intakeTechniqueCognitiveRestructuring =>
+      'Düşünceyi yeniden çerçeveleme';
+
+  @override
+  String get intakeFlagsTitle => 'Dikkat bayrakları';
+
+  @override
+  String get intakeFlagAdultOnset => 'Yetişkin başlangıcı';
+
+  @override
+  String get intakeFlagNeurological => 'Nörolojik olay';
+
+  @override
+  String get intakeFlagMedication => 'İlaç değişikliği';
+
+  @override
+  String get intakeFlagCluttering => 'Hız ve anlaşılırlık işaretleri';
+
+  @override
+  String get intakeFlagDistress => 'Yüksek zorlanma';
+
+  @override
+  String get intakeFlagSupport => 'Şu an düzenli destek yok';
+
+  @override
+  String intakeOpenLevel(int level) {
+    return '$level. seviyeyi aç';
+  }
+
+  @override
+  String get intakeOpenCoach => 'Koç sahnesini aç';
+
+  @override
+  String get intakeLevelMissing => 'Bu seviye bu sürümde henüz yok.';
+
+  @override
+  String intakeWeeklyLine(int minutes) {
+    return 'Önerilen haftalık hedef: $minutes dakika';
+  }
+
+  @override
+  String intakeSummaryRated(int score, int level, int minutes) {
+    return 'Tanıma testin kaydedildi. Tipik haftan $score/8. $level. seviyeden başlamanı ve haftada $minutes dakika ayırmanı öneriyoruz.';
+  }
+
+  @override
+  String intakeSummaryUnrated(int level, int minutes) {
+    return 'Tanıma testin kaydedildi. Şiddet puanı yok. $level. seviyeden başlamanı ve haftada $minutes dakika ayırmanı öneriyoruz.';
+  }
+
+  @override
+  String get intakeSummaryReferral =>
+      'Bir doktor veya nörolog görüşü de iyi olur.';
+
+  @override
+  String get intakeSummaryDistress =>
+      'Zorlanıyorsan Türkiye\'de 112\'yi, başka yerde yerel acil numarayı ara.';
+
+  @override
+  String get intakeLoading => 'Tanıma testin yükleniyor…';
+
+  @override
+  String get intakeLoadError => 'Kayıt açılamadı.';
+
+  @override
+  String intakePercent(int value) {
+    return '%$value';
+  }
+
+  @override
   String get journeyMapLabel => 'Galaksi haritası';
 
   @override
