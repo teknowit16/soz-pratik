@@ -6,11 +6,13 @@ import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
+import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
 Future<ProviderContainer> bootApp(
   WidgetTester tester, {
   AppLanguage language = AppLanguage.tr,
+  bool onboarded = true,
 }) async {
   final database = LocalDatabase(NativeDatabase.memory());
   final container = ProviderContainer(
@@ -28,6 +30,15 @@ Future<ProviderContainer> bootApp(
     await container.read(appLanguageProvider.future);
     await container.read(journeyCatalogProvider.future);
     await container.read(progressProvider.future);
+    if (onboarded) {
+      await container
+          .read(profileStateProvider.notifier)
+          .completeOnboarding(
+            ageGroup: AgeGroup.adult,
+            goal: PracticeGoal.daily,
+            acceptLocalProfile: true,
+          );
+    }
   });
   await tester.pumpWidget(
     UncontrolledProviderScope(container: container, child: const SozApp()),
@@ -41,6 +52,14 @@ void main() {
     await bootApp(tester);
     expect(find.text('Keşif Bulutsusu'), findsOneWidget);
     expect(find.text('Yolculuk'), findsOneWidget);
+  });
+
+  testWidgets('first run shows onboarding instead of the journey', (
+    tester,
+  ) async {
+    await bootApp(tester, onboarded: false);
+    expect(find.text("söz.'e hoş geldin"), findsOneWidget);
+    expect(find.text('Keşif Bulutsusu'), findsNothing);
   });
 
   testWidgets('switching the language updates content and chrome', (
