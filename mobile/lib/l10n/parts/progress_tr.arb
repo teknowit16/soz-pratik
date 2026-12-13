@@ -1,0 +1,289 @@
+{
+  "progressTitle": "İlerleme",
+  "@progressTitle": {
+    "description": "Heading of the progress dashboard."
+  },
+  "progressSubtitle": "Kendi hızında attığın adımlar.",
+  "@progressSubtitle": {
+    "description": "Subtitle under the progress heading."
+  },
+  "progressLoadErrorTitle": "İlerlemen okunamadı",
+  "@progressLoadErrorTitle": {
+    "description": "Error title when practice history cannot be loaded."
+  },
+  "progressLoadErrorBody": "Hiçbir şey silinmedi. Tekrar deneyebilirsin.",
+  "@progressLoadErrorBody": {
+    "description": "Error body when practice history cannot be loaded."
+  },
+  "progressEmptyTitle": "İlk adımı atmaya hazır mısın?",
+  "@progressEmptyTitle": {
+    "description": "Empty state title on the progress dashboard."
+  },
+  "progressEmptyBody": "Seviye 1'i tamamladığında serin, XP'in ve haftalık dakikaların burada görünür. Kısa ve düzenli pratik, uzun ve nadir pratikten daha etkilidir.",
+  "@progressEmptyBody": {
+    "description": "Empty state body inviting the user to start level 1."
+  },
+  "progressEmptyAction": "Seviye 1'e başla",
+  "@progressEmptyAction": {
+    "description": "Button that returns to the journey."
+  },
+  "progressStreakDays": "{count, plural, =0{Seri yok} =1{1 günlük seri} other{{count} günlük seri}}",
+  "@progressStreakDays": {
+    "description": "Consecutive practice days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStreakHint": "Böyle devam et. Bir gün ara vermek de normal.",
+  "@progressStreakHint": {
+    "description": "Encouragement under an active streak."
+  },
+  "progressStreakStart": "Bugün kısa bir pratikle yeni bir seri başlat.",
+  "@progressStreakStart": {
+    "description": "Encouragement when there is no streak."
+  },
+  "progressXpTotal": "{count} XP",
+  "@progressXpTotal": {
+    "description": "Total experience points.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressWeekRingLabel": "Bu hafta {minutes} dakika, hedef {target} dakika",
+  "@progressWeekRingLabel": {
+    "description": "Screen reader label of the weekly minutes ring.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "progressLevelsLabel": "Tamamlanan seviye",
+  "@progressLevelsLabel": {
+    "description": "Label of the completed levels tile."
+  },
+  "progressStarsLabel": "Toplam yıldız",
+  "@progressStarsLabel": {
+    "description": "Label of the total stars tile."
+  },
+  "progressWeekTitle": "Son 7 gün",
+  "@progressWeekTitle": {
+    "description": "Heading of the weekly minutes chart."
+  },
+  "progressWeekLegend": "Kesikli çizgi: günlük payın (yaklaşık {minutes} dk)",
+  "@progressWeekLegend": {
+    "description": "Legend of the weekly bar chart.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressWeekChartEmpty": "Son yedi günde pratik yok.",
+  "@progressWeekChartEmpty": {
+    "description": "Chart summary for an empty week."
+  },
+  "progressWeekChartSummary": "Son yedi günde toplam {total} dakika, {days} günde pratik.",
+  "@progressWeekChartSummary": {
+    "description": "Chart summary of total minutes and active days.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressWeekChartBest": "En çok pratik: {day}, {minutes} dakika.",
+  "@progressWeekChartBest": {
+    "description": "Chart summary naming the best day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDayMinutes": "{day}: {minutes} dakika.",
+  "@progressDayMinutes": {
+    "description": "Chart summary entry for one day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingTitle": "Konuşma öz değerlendirmen",
+  "@progressRatingTitle": {
+    "description": "Heading of the Camperdown self-rating chart."
+  },
+  "progressRatingEmpty": "Henüz öz değerlendirme yok. Yolculukta bir değerlendirme egzersizini tamamlayınca burada görünür.",
+  "@progressRatingEmpty": {
+    "description": "Empty state of the rating chart."
+  },
+  "progressRatingCount": "{count, plural, =1{1 değerlendirme} other{{count} değerlendirme}}",
+  "@progressRatingCount": {
+    "description": "Number of self-ratings.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingBaseline": "İlk puan: {rating}",
+  "@progressRatingBaseline": {
+    "description": "First self-rating on the 0 to 8 scale.",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingLatest": "Son puan: {rating}",
+  "@progressRatingLatest": {
+    "description": "Latest self-rating on the 0 to 8 scale.",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingEasier": "İlk puanına göre {points, plural, =1{1 puan} other{{points} puan}} daha düşük: konuşman sana daha kolay geliyor.",
+  "@progressRatingEasier": {
+    "description": "Trend text when the latest rating is lower.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingSame": "İlk puanınla aynı. Dalgalanmalar normaldir.",
+  "@progressRatingSame": {
+    "description": "Trend text when the rating did not change."
+  },
+  "progressRatingHarder": "İlk puanına göre {points, plural, =1{1 puan} other{{points} puan}} daha yüksek. Zor dönemler olur; sorun değil, yavaş ve kendi hızında devam et.",
+  "@progressRatingHarder": {
+    "description": "Trend text when the latest rating is higher; reassuring.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingExplain": "Camperdown ölçeği 0 ile 8 arasındadır: düşük puan konuşmanın sana daha kolay geldiği anlamına gelir. Bu bir tıbbi puan ya da tanı değil; yalnızca kendi gözlemin.",
+  "@progressRatingExplain": {
+    "description": "Plain-language explanation of the self-rating scale."
+  },
+  "progressRecentTitle": "Son etkinlikler",
+  "@progressRecentTitle": {
+    "description": "Heading of the recent activity list."
+  },
+  "progressEntryCoach": "Yapay zekâ koçuyla sohbet",
+  "@progressEntryCoach": {
+    "description": "Title of a coach session in the activity list."
+  },
+  "progressEntryRecording": "Ses kaydı",
+  "@progressEntryRecording": {
+    "description": "Title of a recording in the activity list."
+  },
+  "progressKindExercise": "Egzersiz",
+  "@progressKindExercise": {
+    "description": "Kind label for a journey exercise."
+  },
+  "progressKindCoach": "Koç",
+  "@progressKindCoach": {
+    "description": "Kind label for a coach session."
+  },
+  "progressKindRecording": "Kayıt",
+  "@progressKindRecording": {
+    "description": "Kind label for a recording."
+  },
+  "progressKindLegacy": "Önceki pratik",
+  "@progressKindLegacy": {
+    "description": "Kind label for entries from before the journey."
+  },
+  "progressToday": "Bugün",
+  "@progressToday": {
+    "description": "Relative date: today."
+  },
+  "progressYesterday": "Dün",
+  "@progressYesterday": {
+    "description": "Relative date: yesterday."
+  },
+  "progressDaysAgo": "{count} gün önce",
+  "@progressDaysAgo": {
+    "description": "Relative date within the last week.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetTitle": "Haftalık hedef",
+  "@progressTargetTitle": {
+    "description": "Title of the weekly target tile."
+  },
+  "progressTargetValue": "{minutes} dakika",
+  "@progressTargetValue": {
+    "description": "Weekly target option in minutes per week.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetPerDay": "haftada · günde yaklaşık {minutes} dk",
+  "@progressTargetPerDay": {
+    "description": "Per-day hint under a weekly target option.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetSummary": "Haftada {minutes} dakika · günde yaklaşık {perDay} dk",
+  "@progressTargetSummary": {
+    "description": "Summary on the weekly target tile.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "perDay": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetRecommended": "Önerilen",
+  "@progressTargetRecommended": {
+    "description": "Badge on the recommended weekly target."
+  },
+  "progressTargetPickerTitle": "Haftalık hedefini seç",
+  "@progressTargetPickerTitle": {
+    "description": "Title of the weekly target picker."
+  },
+  "progressTargetPickerBody": "Günde 10–15 dakikalık kısa ve düzenli pratik çoğu insan için yeterlidir. Hedefi istediğin zaman değiştirebilirsin.",
+  "@progressTargetPickerBody": {
+    "description": "Guidance in the weekly target picker."
+  },
+  "progressTargetSaveError": "Hedef kaydedilemedi. Tekrar dene.",
+  "@progressTargetSaveError": {
+    "description": "Snackbar when saving the weekly target failed."
+  },
+  "progressTargetLoadError": "Hedef okunamadı. Dokunarak tekrar dene.",
+  "@progressTargetLoadError": {
+    "description": "Weekly target tile error state."
+  }
+}
