@@ -1,6 +1,6 @@
 # söz.
 
-Kekemeliği olan yetişkinler (18+) için Türkçe/İngilizce akıcılık pratiği uygulaması. Pratik, altı galaksiye yayılmış 30 seviyelik bir gezegen yolculuğu olarak ilerler. Konuşmayı yeniden yapılandırma, Van Riper takılma yönetimi, bilişsel davranışçı yaklaşım ve Camperdown 0–8 öz değerlendirme ölçeği temel alınır. Seviyelerin içeriği ve kaynakları [`mobile/docs/curriculum.md`](mobile/docs/curriculum.md) dosyasındadır.
+Kekemeliği olan yetişkinler (18+) için Türkçe/İngilizce akıcılık pratiği uygulaması. Pratik, sekiz galaksiye yayılmış 40 seviyelik bir gezegen yolculuğu olarak ilerler. Konuşmayı yeniden yapılandırma, Van Riper takılma yönetimi, bilişsel davranışçı yaklaşım ve Camperdown 0–8 öz değerlendirme ölçeği temel alınır. Seviyelerin içeriği ve kaynakları [`mobile/docs/curriculum.md`](mobile/docs/curriculum.md) dosyasındadır.
 
 söz. bir tedavi değildir ve tanı koymaz; dil ve konuşma terapistinin yerini tutmaz.
 
@@ -8,7 +8,7 @@ Uygulamanın kendisi [`mobile/`](mobile/README.md) altındaki Flutter projesidir
 
 ## Neler var
 
-- **Yolculuk:** 30 seviye ve 94 egzersiz. Nefes ve gevşeme, yumuşak başlangıç, hafif dokunuş, uzatılmış konuşma, hız basamakları ve duraklamalar ile başlar. Ardından iptal, bloktan sıyrılma, hazırlık ve gönüllü kekeleme gibi takılma yönetimi teknikleri gelir. Kaçınma merdiveni ve düşünce kaydı çalışmalarından sonra kafe, telefon, iş görüşmesi ve sunum provalarıyla devam eder ve bakım planıyla biter.
+- **Yolculuk:** 40 seviye ve 133 egzersiz. Nefes ve gevşeme, yumuşak başlangıç, hafif dokunuş, uzatılmış konuşma, hız basamakları ve duraklamalar ile başlar. Ardından iptal, bloktan sıyrılma, hazırlık ve gönüllü kekeleme gibi takılma yönetimi teknikleri gelir. Kaçınma merdiveni ve düşünce kaydı çalışmalarından sonra kafe, telefon, iş görüşmesi ve sunum provaları gelir. İlk bakım planı bir ara kontroldür. Yolculuk muayene, tezgâh, sofra, şikâyet ve grup hikâyesiyle devam eder ve uzun vadeli öz terapi planıyla biter.
 - **Egzersiz türleri:** Bilgi kartları ve kısa sorular, öz değerlendirme, nefes, rehberli çalışma, hece temposu, öbekleme, animasyonlu konuşmacı modeli ("video model"), kaçınma merdiveni, düşünce kaydı, ses başlangıcı geri bildirimi, sesli okuma, teknik kayıtları, rol canlandırma ve resim anlatma.
 - **Koç:** On senaryo ve serbest sohbet. İlk mesajdan önce açık onay istenir. Onay yoksa koç cihazdaki hazır yanıtlarla çalışır. Kriz ifadelerinde model çağrılmaz ve 112 bilgisi gösterilir.
 - **İlerleme ve ayarlar:** Seri, XP, haftalık hedef (30–105 dk), Camperdown puan eğilimi, kaynakça, dil seçimi ve tüm yerel verileri silme.

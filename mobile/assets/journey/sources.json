@@ -239,6 +239,54 @@
       "url": "https://sozluk.gov.tr/kelime/ulama",
       "language": "tr",
       "type": "organization"
+    },
+    {
+      "id": "camperdown-guide-2024",
+      "title": "The Camperdown Program Treatment Guide (2024)",
+      "publisher": "Australian Stuttering Research Centre",
+      "url": "https://www.uts.edu.au/globalassets/sites/default/files/2024-07/camperdown-program-treatment-guide-2024-07-09.pdf",
+      "language": "en",
+      "type": "guideline"
+    },
+    {
+      "id": "stamma-gp-access",
+      "title": "Making GP bookings accessible: patient experiences",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/about-us/campaigns/making-gp-bookings-accessible/patient-experiences",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-healthcare",
+      "title": "For healthcare staff",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/healthcare-staff",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-advocacy",
+      "title": "Advocacy service for stammering",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/get-help-now-or-chat-us/advocacy-service",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-work",
+      "title": "Stammering at work",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/people-who-stammer/work-job-hunting/stammering-work",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "andrews-craig-1988",
+      "title": "Prediction of Outcome After Treatment for Stuttering",
+      "publisher": "The British Journal of Psychiatry",
+      "url": "https://doi.org/10.1192/bjp.153.2.236",
+      "language": "en",
+      "type": "research"
     }
   ]
 }

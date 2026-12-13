@@ -26,8 +26,8 @@ void main() {
     tester,
   ) async {
     final catalog = await loadCatalog(tester);
-    expect(catalog.levels, hasLength(30));
-    expect(catalog.galaxies, hasLength(6));
+    expect(catalog.levels, hasLength(40));
+    expect(catalog.galaxies, hasLength(8));
     for (final level in catalog.levels) {
       expect(
         PlanetPalette.byName(level.planet.palette),
@@ -45,20 +45,24 @@ void main() {
 
   for (final locale in [trLocale, enLocale]) {
     testWidgets(
-      '${locale.languageCode}: all 30 planets render at 360 px / 1.3x',
+      '${locale.languageCode}: all bundled planets render at 360 px / 1.3x',
       (tester) async {
         final semantics = tester.ensureSemantics();
+        final catalog = await loadCatalog(tester);
         await pumpJourney(
           tester,
-          catalog: await loadCatalog(tester),
+          catalog: catalog,
           locale: locale,
           size: const Size(360, 780),
           textScale: 1.3,
         );
-        expect(find.byType(PlanetNode), findsNWidgets(30));
-        expect(find.byType(GalaxyBanner), findsNWidgets(6));
-        for (var n = 1; n <= 30; n++) {
-          await tester.ensureVisible(planet(n));
+        expect(find.byType(PlanetNode), findsNWidgets(catalog.levels.length));
+        expect(
+          find.byType(GalaxyBanner),
+          findsNWidgets(catalog.galaxies.length),
+        );
+        for (final level in catalog.levels) {
+          await tester.ensureVisible(planet(level.number));
           await tester.pump();
         }
         expect(tester.takeException(), isNull);

@@ -12,7 +12,7 @@ void main() {
       for (final width in [320.0, 360.0, 412.0, 600.0, 1200.0]) {
         final geometry = MapGeometry(width: width);
         expect(geometry.amplitude, lessThanOrEqualTo(geometry.maxAmplitude));
-        for (var i = 0; i < 30; i++) {
+        for (var i = 0; i < 40; i++) {
           final left = geometry.centerX(i) - geometry.node.width / 2;
           final right = geometry.centerX(i) + geometry.node.width / 2;
           expect(left, greaterThanOrEqualTo(0), reason: 'width $width #$i');
@@ -23,7 +23,7 @@ void main() {
 
     test('the path winds: neighbours never share a column', () {
       const geometry = MapGeometry(width: 412);
-      for (var i = 0; i < 29; i++) {
+      for (var i = 0; i < 39; i++) {
         expect(geometry.centerX(i), isNot(geometry.centerX(i + 1)));
       }
       expect(geometry.centerX(0), 206);
