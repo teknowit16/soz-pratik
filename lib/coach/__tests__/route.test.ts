@@ -221,7 +221,7 @@ describe("handleCoachRequest", () => {
           now: () => 0,
         }),
       });
-      const as = (ip: string) => post(roleplayBody, { "x-forwarded-for": `${ip}, 10.0.0.1` });
+      const as = (ip: string) => post(roleplayBody, { "x-forwarded-for": `9.9.9.9, ${ip}` });
       expect((await handleCoachRequest(as("1.1.1.1"), limited)).status).toBe(200);
       expect((await handleCoachRequest(as("1.1.1.1"), limited)).status).toBe(200);
       const denied = await handleCoachRequest(as("1.1.1.1"), limited);
@@ -248,8 +248,8 @@ describe("helpers", () => {
     expect(isCrossSite(new Headers({ "sec-fetch-site": "cross-site" }))).toBe(true);
   });
 
-  it("clientKey uses the first forwarded hop and ignores junk", () => {
-    expect(clientKey(new Headers({ "x-forwarded-for": "203.0.113.9, 10.0.0.2" }))).toBe("203.0.113.9");
+  it("clientKey uses the last forwarded hop, which a client cannot choose, and ignores junk", () => {
+    expect(clientKey(new Headers({ "x-forwarded-for": "6.6.6.6, 203.0.113.9" }))).toBe("203.0.113.9");
     expect(clientKey(new Headers({ "x-forwarded-for": "evil<script>", "x-real-ip": "198.51.100.1" }))).toBe(
       "198.51.100.1",
     );

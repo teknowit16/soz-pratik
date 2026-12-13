@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { grokConfigFromEnv } from "./grok";
 import { clientKey, error, isCrossSite, json } from "./http";
-import { SlidingWindowRateLimiter } from "./rate-limit";
+import { CappedRateLimiter, type RateLimiter } from "./rate-limit";
 import { LOCALES, type Locale } from "./scenarios";
 import { codePointLength } from "./text";
 
@@ -31,7 +31,7 @@ const TTS_TIMEOUT_MS = 30_000;
 
 export interface VoiceHttpDeps {
   env: Record<string, string | undefined>;
-  rateLimiter: SlidingWindowRateLimiter;
+  rateLimiter: RateLimiter;
   fetch?: typeof fetch;
   timeoutMs?: number;
   log?: (message: string) => void;
@@ -318,10 +318,10 @@ export async function handleSpeakRequest(
   });
 }
 
-let sharedLimiter: SlidingWindowRateLimiter | null = null;
+let sharedLimiter: RateLimiter | null = null;
 
 /** Shared by the speech-to-text and text-to-speech routes. */
-export function voiceRateLimiter(): SlidingWindowRateLimiter {
-  sharedLimiter ??= new SlidingWindowRateLimiter(VOICE_RATE_LIMIT);
+export function voiceRateLimiter(): RateLimiter {
+  sharedLimiter ??= new CappedRateLimiter(VOICE_RATE_LIMIT);
   return sharedLimiter;
 }

@@ -22,11 +22,44 @@ export const COACH_RATE_LIMIT: Omit<RateLimitOptions, "now"> = {
   maxClients: 10_000,
 };
 
+export interface RateLimiter {
+  check(key: string): RateLimitDecision;
+}
+
+/** Ceiling on all clients together, so spoofed or rotating client keys cannot raise the AI spend. */
+export const GLOBAL_RATE_LIMIT: Omit<RateLimitOptions, "now"> = {
+  limit: 150,
+  windowMs: 60_000,
+  burst: 40,
+  burstWindowMs: 10_000,
+  maxClients: 1,
+};
+
+/** Applies a per-client limit and then one shared limit over every client. */
+export class CappedRateLimiter implements RateLimiter {
+  private readonly perClient: SlidingWindowRateLimiter;
+  private readonly shared: SlidingWindowRateLimiter;
+
+  constructor(
+    perClient: Omit<RateLimitOptions, "now">,
+    shared: Omit<RateLimitOptions, "now"> = GLOBAL_RATE_LIMIT,
+  ) {
+    this.perClient = new SlidingWindowRateLimiter(perClient);
+    this.shared = new SlidingWindowRateLimiter(shared);
+  }
+
+  check(key: string): RateLimitDecision {
+    const own = this.perClient.check(key);
+    if (!own.allowed) return own;
+    return this.shared.check("all");
+  }
+}
+
 /**
  * In-memory sliding-window limiter keyed by client. State lives in one server
  * process; a multi-instance deployment needs a shared store instead.
  */
-export class SlidingWindowRateLimiter {
+export class SlidingWindowRateLimiter implements RateLimiter {
   private readonly hits = new Map<string, number[]>();
   private readonly now: () => number;
 

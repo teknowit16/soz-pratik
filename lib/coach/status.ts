@@ -1,13 +1,13 @@
 import { grokConfigFromEnv } from "./grok";
 import { clientKey, isCrossSite, error, json } from "./http";
-import type { SlidingWindowRateLimiter } from "./rate-limit";
+import type { RateLimiter } from "./rate-limit";
 
 export const XAI_MODELS_URL = "https://api.x.ai/v1/models";
 const STATUS_TIMEOUT_MS = 8_000;
 
 export interface StatusDeps {
   env: Record<string, string | undefined>;
-  rateLimiter: SlidingWindowRateLimiter;
+  rateLimiter: RateLimiter;
   fetch?: typeof fetch;
   timeoutMs?: number;
 }

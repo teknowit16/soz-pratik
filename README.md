@@ -50,7 +50,7 @@ Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Ana
 | `POST /api/coach/transcribe` | Çok parçalı `audio` (WAV, en fazla 8 MB) ve `locale` alır; xAI konuşmadan yazıya servisiyle (`/v1/stt`) `{"text": "..."}` döner. Konuşma bulunamazsa `422 no_speech`. |
 | `POST /api/coach/speak` | `{"text", "locale"}` alır (en fazla 1200 karakter); xAI yazıdan sese servisiyle (`/v1/tts`) MP3 döner. |
 
-Tüm uç noktalar zod ile doğrulanır, başka bir siteden gelen istekleri (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) reddeder ve istemci başına hız sınırı uygular. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
+Tüm uç noktalar zod ile doğrulanır, başka bir siteden gelen istekleri (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) reddeder ve istemci başına hız sınırı uygular; istemci, ara sunucunun eklediği son `X-Forwarded-For` adresiyle tanınır. Ayrıca tüm istemciler için ortak bir tavan (dakikada 150 istek) vardır, böylece anahtar kotası herkese açık yayında bile sınırlı kalır. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
 
 | Değişken | Açıklama |
 | --- | --- |

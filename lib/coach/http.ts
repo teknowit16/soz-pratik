@@ -1,12 +1,12 @@
 import type { GrokFailure } from "./grok";
 import { grokConfigFromEnv, readLimited } from "./grok";
-import { COACH_RATE_LIMIT, SlidingWindowRateLimiter } from "./rate-limit";
+import { CappedRateLimiter, COACH_RATE_LIMIT, type RateLimiter } from "./rate-limit";
 import { coachRequestSchema, LIMITS, type CoachErrorCode } from "./schema";
 import { CoachUnavailableError, generateCoachReply } from "./service";
 
 export interface CoachHttpDeps {
   env: Record<string, string | undefined>;
-  rateLimiter: SlidingWindowRateLimiter;
+  rateLimiter: RateLimiter;
   fetch?: typeof fetch;
   timeoutMs?: number;
   retryDelayMs?: number;
@@ -43,9 +43,12 @@ export function isCrossSite(headers: Headers): boolean {
   return site !== null && !ALLOWED_FETCH_SITES.has(site.trim().toLowerCase());
 }
 
-/** First X-Forwarded-For hop, then X-Real-IP; shared bucket when neither is usable. */
+/**
+ * Last X-Forwarded-For hop (the one the nearest proxy appended, which a client
+ * cannot choose), then X-Real-IP; shared bucket when neither is usable.
+ */
 export function clientKey(headers: Headers): string {
-  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const forwarded = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
   if (forwarded && IP_LIKE.test(forwarded)) return forwarded;
   const real = headers.get("x-real-ip")?.trim();
   if (real && IP_LIKE.test(real)) return real;
@@ -108,10 +111,10 @@ export async function handleCoachRequest(
   }
 }
 
-let sharedLimiter: SlidingWindowRateLimiter | null = null;
+let sharedLimiter: RateLimiter | null = null;
 
 /** One limiter per server process, created on first use. */
-export function coachRateLimiter(): SlidingWindowRateLimiter {
-  sharedLimiter ??= new SlidingWindowRateLimiter(COACH_RATE_LIMIT);
+export function coachRateLimiter(): RateLimiter {
+  sharedLimiter ??= new CappedRateLimiter(COACH_RATE_LIMIT);
   return sharedLimiter;
 }

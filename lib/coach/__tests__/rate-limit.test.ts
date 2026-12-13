@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { SlidingWindowRateLimiter } from "../rate-limit";
+import { CappedRateLimiter, SlidingWindowRateLimiter } from "../rate-limit";
 
 function limiter(overrides: Partial<ConstructorParameters<typeof SlidingWindowRateLimiter>[0]> = {}) {
   let now = 1_000_000;
@@ -68,5 +68,23 @@ describe("SlidingWindowRateLimiter", () => {
 
   it("rejects a burst window larger than the main window", () => {
     expect(() => limiter({ burst: 10 })).toThrow(RangeError);
+  });
+});
+
+describe("CappedRateLimiter", () => {
+  const options = { limit: 100, windowMs: 60_000, burst: 100, burstWindowMs: 10_000, maxClients: 10 };
+
+  it("limits one client on its own", () => {
+    const capped = new CappedRateLimiter({ ...options, limit: 2, burst: 2 }, { ...options, maxClients: 1 });
+    expect(capped.check("a").allowed).toBe(true);
+    expect(capped.check("a").allowed).toBe(true);
+    expect(capped.check("a").allowed).toBe(false);
+    expect(capped.check("b").allowed).toBe(true);
+  });
+
+  it("caps all clients together even when every key is new", () => {
+    const capped = new CappedRateLimiter(options, { ...options, limit: 3, burst: 3, maxClients: 1 });
+    const results = ["a", "b", "c", "d", "e"].map((key) => capped.check(key).allowed);
+    expect(results).toEqual([true, true, true, false, false]);
   });
 });
