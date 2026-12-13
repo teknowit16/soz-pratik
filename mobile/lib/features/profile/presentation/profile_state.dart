@@ -101,7 +101,9 @@ final class ProfileState extends AsyncNotifier<UserModel> {
 
   Future<void> updateName(String input) async {
     final validation = validateDisplayName(input);
-    if (validation != null) throw ArgumentError.value(input, 'input', validation.name);
+    if (validation != null) {
+      throw ArgumentError.value(input, 'input', validation.name);
+    }
     final name = input.trim();
     await _update((current) {
       if (!current.onboardingCompleted) {

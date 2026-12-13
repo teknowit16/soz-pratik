@@ -361,9 +361,8 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
           SizedBox(height: tokens.space2),
           Text(
             l10n.profileConsentRecorded(
-              DateFormat.yMMMd(
-                Localizations.localeOf(context).toLanguageTag(),
-              ).format(date.toLocal()),
+              DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag())
+                  .format(date.toLocal()),
               PrivacyConsent.currentNoticeVersion,
             ),
             style: text.bodySmall?.copyWith(color: SozPalette.muted),
@@ -443,9 +442,8 @@ class _Avatar extends StatelessWidget {
                 ? const Icon(Icons.person_rounded, color: Colors.white)
                 : Text(
                     initial,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Colors.white,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(color: Colors.white),
                   ),
           ),
         ),
@@ -504,7 +502,9 @@ class _DeleteAllCardState extends State<_DeleteAllCard> {
     final messenger = ScaffoldMessenger.maybeOf(context);
     try {
       await widget.onDelete();
-      messenger?.showSnackBar(SnackBar(content: Text(l10n.profileDeleteAllDone)));
+      messenger?.showSnackBar(
+        SnackBar(content: Text(l10n.profileDeleteAllDone)),
+      );
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     } finally {

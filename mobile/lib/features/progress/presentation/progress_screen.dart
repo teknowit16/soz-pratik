@@ -1,10 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/core/ui/ui.dart';
+import 'package:soz_pratik/features/journey/journey.dart';
 
 import '../domain/practice_progress.dart';
+import 'progress_charts.dart';
+import 'progress_dashboard.dart';
 import 'progress_notifier.dart';
+import 'weekly_target.dart';
 
+/// Progress dashboard: streak, XP, weekly minutes, journey stats, charts and
+/// recent activity.
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({
     super.key,
@@ -14,130 +23,536 @@ class ProgressScreen extends ConsumerWidget {
 
   final VoidCallback onOpenDaily;
 
-  /// Localized title for an entry; the journey catalog lives outside this
-  /// feature, so the shell supplies it.
+  /// Localized title for a journey exercise or legacy entry; the journey
+  /// catalog lives outside this feature, so the shell supplies it.
   final String Function(BuildContext context, PracticeEntry entry)
   describeEntry;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final value = ref.watch(progressProvider);
-    final now = DateTime.now();
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final progress = ref.watch(progressProvider);
+    final now = ref.watch(clockProvider)();
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.fromLTRB(
+        tokens.space5,
+        tokens.space5,
+        tokens.space5,
+        tokens.space6,
+      ),
       children: [
-        Text('Geçmiş', style: Theme.of(context).textTheme.displaySmall),
-        const SizedBox(height: 8),
-        const Text('Kendi hızında attığın adımlar.'),
-        const SizedBox(height: 20),
-        ...value.when(
-          loading: () => [const Center(child: CircularProgressIndicator())],
-          error: (_, _) => [
-            const Text('Pratik geçmişin okunamadı.'),
-            TextButton(
-              onPressed: () => ref.invalidate(progressProvider),
-              child: const Text('Yeniden dene'),
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.progressTitle,
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
+        ),
+        SizedBox(height: tokens.space1),
+        Text(
+          l10n.progressSubtitle,
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(color: SozPalette.muted),
+        ),
+        SizedBox(height: tokens.space5),
+        switch (progress) {
+          AsyncValue(:final value?) when value.entries.isEmpty => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _EmptyState(onOpenDaily: onOpenDaily),
+              SizedBox(height: tokens.space4),
+              const WeeklyTargetTile(),
+            ],
+          ),
+          AsyncValue(:final value?) => _Dashboard(
+            progress: value,
+            now: now,
+            describeEntry: describeEntry,
+          ),
+          AsyncError() => SizedBox(
+            height: 320,
+            child: ErrorView(
+              title: l10n.progressLoadErrorTitle,
+              message: l10n.progressLoadErrorBody,
+              onRetry: () => ref.invalidate(progressProvider),
             ),
-          ],
-          data: (progress) => [
-            if (progress.entries.isEmpty) ...[
-              const Text('Henüz tamamlanmış pratiğin yok.'),
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: onOpenDaily,
-                child: const Text('Günlük pratiğe dön'),
-              ),
-            ] else ...[
-              Text(
-                '${progress.weeklyMinutes(now)} dk bu hafta · ${progress.streakDays(now)} günlük seri',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: SozColors.green,
-                ),
-              ),
-              const SizedBox(height: 12),
-              for (final entry in progress.entries)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Card(
-                    color: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      side: const BorderSide(color: SozColors.line),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: ListTile(
-                      leading: const Icon(
-                        Icons.check_circle_outline,
-                        color: SozColors.green,
-                      ),
-                      title: Text(describeEntry(context, entry)),
-                      subtitle: Text(
-                        '${MaterialLocalizations.of(context).formatMediumDate(entry.completedAt.toLocal())} · ${entry.minutes} dk',
-                      ),
+          ),
+          _ => const SizedBox(height: 240, child: LoadingView()),
+        },
+      ],
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  const _EmptyState({required this.onOpenDaily});
+
+  final VoidCallback onOpenDaily;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    return SozCard(
+      key: const ValueKey('progress-empty'),
+      gradient: PlanetPalette.violet.gradient,
+      padding: EdgeInsets.all(tokens.space5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const ExcludeSemantics(
+            child: Icon(
+              Icons.rocket_launch_rounded,
+              size: 48,
+              color: Colors.white,
+            ),
+          ),
+          SizedBox(height: tokens.space3),
+          Text(
+            l10n.progressEmptyTitle,
+            style: Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(color: Colors.white),
+          ),
+          SizedBox(height: tokens.space2),
+          Text(
+            l10n.progressEmptyBody,
+            style: Theme.of(context).textTheme.bodyLarge
+                ?.copyWith(color: Colors.white),
+          ),
+          SizedBox(height: tokens.space4),
+          FilledButton.icon(
+            key: const ValueKey('progress-start'),
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: SozPalette.violetDark,
+            ),
+            onPressed: onOpenDaily,
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(l10n.progressEmptyAction),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Dashboard extends ConsumerWidget {
+  const _Dashboard({
+    required this.progress,
+    required this.now,
+    required this.describeEntry,
+  });
+
+  final PracticeProgress progress;
+  final DateTime now;
+  final String Function(BuildContext, PracticeEntry) describeEntry;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final journey = ref.watch(journeyProgressProvider).asData?.value;
+    final week = WeekChartData.from(progress, now);
+    final ratings = RatingTrendData(progress.selfRatings);
+    final recent = recentEntries(progress);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Hero(progress: progress, now: now),
+        SizedBox(height: tokens.space4),
+        _JourneyStats(
+          levels: journey?.completedLevels,
+          totalLevels: journey?.catalog.levels.length,
+          stars: journey?.totalStars,
+        ),
+        SizedBox(height: tokens.space5),
+        SectionHeader(title: l10n.progressWeekTitle),
+        SozCard(child: WeeklyBarChart(data: week)),
+        SizedBox(height: tokens.space2),
+        Text(
+          l10n.progressWeekLegend(week.dailyGoal),
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: SozPalette.muted),
+        ),
+        SizedBox(height: tokens.space5),
+        SectionHeader(title: l10n.progressRatingTitle),
+        _RatingCard(data: ratings),
+        SizedBox(height: tokens.space5),
+        SectionHeader(title: l10n.progressRecentTitle),
+        for (final entry in recent)
+          Padding(
+            padding: EdgeInsets.only(bottom: tokens.space2),
+            child: _EntryTile(
+              entry: entry,
+              now: now,
+              title: switch (entry.kind) {
+                PracticeKind.exercise ||
+                PracticeKind.legacy => describeEntry(context, entry),
+                PracticeKind.coach => l10n.progressEntryCoach,
+                PracticeKind.recording => l10n.progressEntryRecording,
+              },
+            ),
+          ),
+        SizedBox(height: tokens.space4),
+        const WeeklyTargetTile(),
+      ],
+    );
+  }
+}
+
+class _Hero extends StatelessWidget {
+  const _Hero({required this.progress, required this.now});
+
+  final PracticeProgress progress;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final text = Theme.of(context).textTheme;
+    final streak = progress.streakDays(now);
+    final minutes = progress.weeklyMinutes(now);
+    final ratio = weeklyRatio(progress, now);
+    final reached = ratio >= 1;
+    return SozCard(
+      key: const ValueKey('progress-hero'),
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [SozPalette.space, SozPalette.violetDark],
+      ),
+      padding: EdgeInsets.all(tokens.space5),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  label: l10n.progressStreakDays(streak),
+                  child: ExcludeSemantics(
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.local_fire_department_rounded,
+                          size: 36,
+                          color: streak > 0
+                              ? PlanetPalette.orange.base
+                              : Colors.white54,
+                        ),
+                        SizedBox(width: tokens.space1),
+                        Flexible(
+                          child: Text(
+                            l10n.progressStreakDays(streak),
+                            style: text.titleLarge?.copyWith(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-            ],
-          ],
+                SizedBox(height: tokens.space2),
+                Text(
+                  streak > 0
+                      ? l10n.progressStreakHint
+                      : l10n.progressStreakStart,
+                  style: text.bodyMedium?.copyWith(color: Colors.white70),
+                ),
+                SizedBox(height: tokens.space3),
+                SozPill(
+                  icon: Icons.bolt_rounded,
+                  label: l10n.progressXpTotal(progress.totalXp),
+                  color: SozPalette.ink,
+                  background: SozPalette.sun,
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: tokens.space4),
+          Semantics(
+            label: l10n.progressWeekRingLabel(minutes, progress.weeklyTarget),
+            child: ExcludeSemantics(
+              child: ProgressRing(
+                size: 104,
+                stroke: 11,
+                value: ratio,
+                color: reached ? SozPalette.mint : SozPalette.sun,
+                track: Colors.white24,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      reached ? Icons.check_rounded : Icons.timer_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    Text(
+                      '$minutes',
+                      style: text.titleLarge?.copyWith(color: Colors.white),
+                    ),
+                    Text(
+                      '/ ${progress.weeklyTarget}',
+                      style: text.labelSmall?.copyWith(color: Colors.white70),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _JourneyStats extends StatelessWidget {
+  const _JourneyStats({
+    required this.levels,
+    required this.totalLevels,
+    required this.stars,
+  });
+
+  final int? levels;
+  final int? totalLevels;
+  final int? stars;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final levelValue = levels == null || totalLevels == null
+        ? '–'
+        : '$levels/$totalLevels';
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: _StatTile(
+            key: const ValueKey('progress-levels'),
+            icon: Icons.public_rounded,
+            color: SozPalette.sky,
+            value: levelValue,
+            label: l10n.progressLevelsLabel,
+          ),
+        ),
+        SizedBox(width: tokens.space3),
+        Expanded(
+          child: _StatTile(
+            key: const ValueKey('progress-stars'),
+            icon: Icons.star_rounded,
+            color: SozPalette.sun,
+            value: stars == null ? '–' : '$stars',
+            label: l10n.progressStarsLabel,
+          ),
         ),
       ],
     );
   }
 }
 
-class WeeklyTargetTile extends ConsumerWidget {
-  const WeeklyTargetTile({super.key});
+class _StatTile extends StatelessWidget {
+  const _StatTile({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.value,
+    required this.label,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String value;
+  final String label;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final value = ref.watch(progressProvider);
-    return value.when(
-      loading: () => const LinearProgressIndicator(),
-      error: (_, _) => ListTile(
-        title: const Text('Haftalık hedef okunamadı'),
-        onTap: () => ref.invalidate(progressProvider),
-        trailing: const Icon(Icons.refresh),
-      ),
-      data: (progress) => ListTile(
-        leading: const Icon(Icons.flag_outlined),
-        title: const Text('Haftalık hedef'),
-        subtitle: Text('${progress.weeklyTarget} dakika'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () async {
-          final target = await showModalBottomSheet<int>(
-            context: context,
-            builder: (context) => SafeArea(
-              child: ListView(
-                shrinkWrap: true,
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final text = Theme.of(context).textTheme;
+    return SozCard(
+      semanticLabel: '$label: $value',
+      padding: EdgeInsets.all(tokens.space4),
+      child: ExcludeSemantics(
+        child: Row(
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.2),
+                shape: BoxShape.circle,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Icon(icon, color: color),
+              ),
+            ),
+            SizedBox(width: tokens.space3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const ListTile(title: Text('Haftalık hedefini seç')),
-                  for (final target in PracticeProgress.targets)
-                    ListTile(
-                      title: Text('$target dakika'),
-                      trailing: target == progress.weeklyTarget
-                          ? const Icon(Icons.check, color: SozColors.green)
-                          : null,
-                      onTap: () => Navigator.pop(context, target),
-                    ),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(value, style: text.headlineSmall),
+                  ),
+                  Text(
+                    label,
+                    style: text.bodySmall?.copyWith(color: SozPalette.muted),
+                  ),
                 ],
               ),
             ),
-          );
-          if (target == null || !context.mounted) return;
-          try {
-            await ref.read(progressProvider.notifier).setWeeklyTarget(target);
-          } catch (_) {
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Hedef kaydedilemedi. Yeniden dene.'),
-                ),
-              );
-            }
-          }
-        },
+          ],
+        ),
       ),
     );
   }
+}
+
+class _RatingCard extends StatelessWidget {
+  const _RatingCard({required this.data});
+
+  final RatingTrendData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final text = Theme.of(context).textTheme;
+    final trend = ratingTrendText(l10n, data);
+    return SozCard(
+      key: const ValueKey('progress-rating-card'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (data.isEmpty)
+            Text(l10n.progressRatingEmpty, style: text.bodyMedium)
+          else ...[
+            Wrap(
+              spacing: tokens.space2,
+              runSpacing: tokens.space2,
+              children: [
+                SozPill(
+                  icon: Icons.flag_rounded,
+                  label: l10n.progressRatingBaseline(data.baseline!),
+                  color: SozPalette.muted,
+                ),
+                if (data.hasTrend)
+                  SozPill(
+                    icon: Icons.my_location_rounded,
+                    label: l10n.progressRatingLatest(data.latest!),
+                    color: SozPalette.violetDark,
+                  ),
+              ],
+            ),
+            SizedBox(height: tokens.space3),
+            RatingTrendChart(data: data),
+            if (trend != null) ...[
+              SizedBox(height: tokens.space3),
+              Text(
+                trend,
+                key: const ValueKey('progress-rating-trend'),
+                style: text.titleSmall,
+              ),
+            ],
+          ],
+          SizedBox(height: tokens.space3),
+          Text(
+            l10n.progressRatingExplain,
+            style: text.bodySmall?.copyWith(color: SozPalette.muted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EntryTile extends StatelessWidget {
+  const _EntryTile({
+    required this.entry,
+    required this.now,
+    required this.title,
+  });
+
+  final PracticeEntry entry;
+  final DateTime now;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final text = Theme.of(context).textTheme;
+    final (icon, color) = switch (entry.kind) {
+      PracticeKind.exercise => (Icons.task_alt_rounded, SozPalette.violet),
+      PracticeKind.coach => (Icons.forum_rounded, SozPalette.coral),
+      PracticeKind.recording => (Icons.mic_rounded, SozPalette.teal),
+      PracticeKind.legacy => (Icons.history_rounded, SozPalette.muted),
+    };
+    final kind = switch (entry.kind) {
+      PracticeKind.exercise => l10n.progressKindExercise,
+      PracticeKind.coach => l10n.progressKindCoach,
+      PracticeKind.recording => l10n.progressKindRecording,
+      PracticeKind.legacy => l10n.progressKindLegacy,
+    };
+    final when = _relativeLabel(context, entry.completedAt, now);
+    final detail = [
+      kind,
+      when,
+      l10n.commonMinutes(entry.minutes),
+      if (entry.xp > 0) l10n.commonXp(entry.xp),
+    ].join(' · ');
+    return SozCard(
+      padding: EdgeInsets.symmetric(
+        horizontal: tokens.space3,
+        vertical: tokens.space3,
+      ),
+      semanticLabel: '$title, $detail',
+      child: ExcludeSemantics(
+        child: Row(
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.15),
+                shape: BoxShape.circle,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Icon(icon, color: color, size: 22),
+              ),
+            ),
+            SizedBox(width: tokens.space3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: text.titleSmall),
+                  Text(
+                    detail,
+                    style: text.bodySmall?.copyWith(color: SozPalette.muted),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String _relativeLabel(BuildContext context, DateTime date, DateTime now) {
+  final l10n = context.l10n;
+  final (:kind, :daysAgo) = relativeDay(date, now);
+  return switch (kind) {
+    RelativeDayKind.today => l10n.progressToday,
+    RelativeDayKind.yesterday => l10n.progressYesterday,
+    RelativeDayKind.thisWeek => l10n.progressDaysAgo(daysAgo),
+    RelativeDayKind.earlier => DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(date.toLocal()),
+  };
 }
