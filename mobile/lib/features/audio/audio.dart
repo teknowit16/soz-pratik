@@ -1,3 +1,9 @@
-export 'audio_capture.dart';
-export 'audio_preview.dart';
-export 'recorded_audio.dart';
+export 'application/audio_focus.dart';
+export 'application/audio_providers.dart';
+export 'application/capture_controller.dart';
+export 'application/take_playback.dart';
+export 'domain/level_meter.dart';
+export 'domain/take_player.dart';
+export 'domain/take_store.dart';
+export 'domain/voice_recorder.dart';
+export 'domain/wav.dart';

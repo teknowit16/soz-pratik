@@ -65,34 +65,62 @@ final class AnalysisConfig {
 }
 
 abstract interface class StutterAnalysisService {
-  Future<AnalysisReport> analyze(RecordedAudio? audio);
+  Future<AnalysisReport> analyze(TakeInfo? audio);
 }
 
 final class ExampleStutterAnalysisService implements StutterAnalysisService {
   const ExampleStutterAnalysisService();
 
   @override
-  Future<AnalysisReport> analyze(RecordedAudio? audio) async =>
+  Future<AnalysisReport> analyze(TakeInfo? audio) async =>
       const AnalysisReport.example();
 }
 
-final class AnalysisFailure implements Exception {
-  const AnalysisFailure(this.message);
+/// Why an analysis request produced no report. The UI maps each reason to a
+/// localised message.
+enum AnalysisFailureReason {
+  /// No consent, no endpoint or no recording: nothing was sent.
+  notSent,
 
-  final String message;
+  /// The recording could not be read back from storage.
+  unreadable,
+
+  /// Consent was withdrawn while the request was being prepared.
+  consentChanged,
+
+  /// The service did not answer in time.
+  timeout,
+
+  /// The service answered but its reply failed validation.
+  badResponse,
+
+  /// The service could not be reached.
+  unreachable,
+
+  /// The service refused or failed the request.
+  rejected,
+}
+
+final class AnalysisFailure implements Exception {
+  const AnalysisFailure(this.reason);
+
+  final AnalysisFailureReason reason;
+
+  @override
+  String toString() => 'AnalysisFailure(${reason.name})';
 }
 
 final class ProxyStutterAnalysisService implements StutterAnalysisService {
   const ProxyStutterAnalysisService({
     required this.config,
-    required this.audioStore,
+    required this.takes,
     required this.clientFactory,
     required this.hasConsent,
     this.timeout = const Duration(seconds: 10),
   });
 
   final AnalysisConfig config;
-  final AudioStore audioStore;
+  final TakeStore takes;
   final http.Client Function() clientFactory;
 
   /// True only when the current request has explicit user consent, the user
@@ -101,24 +129,23 @@ final class ProxyStutterAnalysisService implements StutterAnalysisService {
   final Duration timeout;
 
   @override
-  Future<AnalysisReport> analyze(RecordedAudio? audio) async {
+  Future<AnalysisReport> analyze(TakeInfo? audio) async {
     final endpoint = config.analyzeEndpoint;
     if (endpoint == null || audio == null || !hasConsent()) {
-      throw const AnalysisFailure(
-        'Ses gönderilmedi. Gerçek analiz için geçerli izin ve bir kayıt gerekli.',
-      );
+      throw const AnalysisFailure(AnalysisFailureReason.notSent);
     }
 
     final Uint8List bytes;
     try {
-      bytes = await audioStore.readForAnalysis(audio);
+      bytes = await takes.read(audio.takeId);
+      if (parseWav(bytes).duration != audio.duration) {
+        throw const FormatException('Recording changed');
+      }
     } catch (_) {
-      throw const AnalysisFailure(
-        'Ses kaydı okunamadı. Yeni bir kayıt alıp tekrar dene.',
-      );
+      throw const AnalysisFailure(AnalysisFailureReason.unreadable);
     }
     if (!hasConsent()) {
-      throw const AnalysisFailure('İzin değiştiği için ses gönderilmedi.');
+      throw const AnalysisFailure(AnalysisFailureReason.consentChanged);
     }
 
     final client = clientFactory();
@@ -128,21 +155,15 @@ final class ProxyStutterAnalysisService implements StutterAnalysisService {
         timeout,
         onTimeout: () {
           abort.complete();
-          throw const AnalysisFailure(
-            'Analiz zamanında yanıt vermedi. Kaydın cihazında; tekrar deneyebilirsin.',
-          );
+          throw const AnalysisFailure(AnalysisFailureReason.timeout);
         },
       );
     } on AnalysisFailure {
       rethrow;
     } on FormatException {
-      throw const AnalysisFailure(
-        'Analiz yanıtı doğrulanamadı. Tekrar deneyebilirsin.',
-      );
+      throw const AnalysisFailure(AnalysisFailureReason.badResponse);
     } catch (_) {
-      throw const AnalysisFailure(
-        'Analiz hizmetine ulaşılamadı. Bağlantını kontrol edip tekrar dene.',
-      );
+      throw const AnalysisFailure(AnalysisFailureReason.unreachable);
     } finally {
       if (!abort.isCompleted) abort.complete();
       client.close();
@@ -162,25 +183,23 @@ final class ProxyStutterAnalysisService implements StutterAnalysisService {
       ..bodyBytes = audio;
     final response = await client.send(request);
     if (response.statusCode != 200) {
-      throw const AnalysisFailure(
-        'Analiz hizmeti bu kaydı işleyemedi. Tekrar deneyebilirsin.',
-      );
+      throw const AnalysisFailure(AnalysisFailureReason.rejected);
     }
     const maxResponseBytes = 16 * 1024;
     if (response.contentLength case final length?
         when length > maxResponseBytes) {
-      throw const FormatException('Analiz yanıtı çok büyük.');
+      throw const FormatException('Analysis response too large');
     }
     final body = BytesBuilder(copy: false);
     await for (final chunk in response.stream) {
       if (chunk.length > maxResponseBytes - body.length) {
-        throw const FormatException('Analiz yanıtı çok büyük.');
+        throw const FormatException('Analysis response too large');
       }
       body.add(chunk);
     }
     final decoded = jsonDecode(utf8.decode(body.takeBytes()));
     if (decoded is! Map<String, Object?>) {
-      throw const FormatException('Analiz yanıtı geçersiz.');
+      throw const FormatException('Invalid analysis response');
     }
     return AnalysisReport.fromProxy(decoded);
   }
