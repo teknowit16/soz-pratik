@@ -9,10 +9,6 @@ import 'package:soz_pratik/features/audio/audio.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/voice/voice.dart';
 
-final _sessionsProvider = FutureProvider.autoDispose<List<SessionRecord>>(
-  (ref) => ref.watch(sessionRepositoryProvider).list(),
-);
-
 /// One row of the list: an assessment result, a practice take, or both.
 final class _Entry {
   const _Entry({
@@ -67,7 +63,7 @@ class RecordingsScreen extends ConsumerWidget {
         builder: (_) => RecorderScreen(exerciseTitle: exerciseTitle),
       ),
     );
-    if (context.mounted) ref.invalidate(_sessionsProvider);
+    if (context.mounted) ref.invalidate(sessionListProvider);
   }
 
   Future<bool> _confirm(
@@ -114,7 +110,7 @@ class RecordingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final tokens = context.tokens;
-    final sessions = ref.watch(_sessionsProvider);
+    final sessions = ref.watch(sessionListProvider);
     final takes = ref.watch(takeListProvider);
     final store = ref.watch(takeStoreProvider);
     final catalog = ref.watch(journeyCatalogProvider).asData?.value;
@@ -149,7 +145,7 @@ class RecordingsScreen extends ConsumerWidget {
                 await _guard(context, () async {
                   await ref.read(sessionRepositoryProvider).deleteAll();
                   await ref.read(deleteAllTakesProvider)();
-                  ref.invalidate(_sessionsProvider);
+                  ref.invalidate(sessionListProvider);
                 });
               },
               icon: const Icon(Icons.delete_sweep_outlined),
@@ -161,7 +157,7 @@ class RecordingsScreen extends ConsumerWidget {
         value: value,
         onRetry: () {
           ref
-            ..invalidate(_sessionsProvider)
+            ..invalidate(sessionListProvider)
             ..invalidate(takeListProvider);
         },
         data: (entries) => ListView(
@@ -228,7 +224,7 @@ class RecordingsScreen extends ConsumerWidget {
                               exerciseTitle: entry.session!.exerciseTitle,
                             );
                           } else {
-                            ref.invalidate(_sessionsProvider);
+                            ref.invalidate(sessionListProvider);
                           }
                         },
                   onDelete: () async {
@@ -249,7 +245,7 @@ class RecordingsScreen extends ConsumerWidget {
                       } else {
                         await store.delete(entry.take!.takeId);
                       }
-                      ref.invalidate(_sessionsProvider);
+                      ref.invalidate(sessionListProvider);
                     });
                   },
                 ),

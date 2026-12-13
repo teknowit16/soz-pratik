@@ -14,6 +14,12 @@ final sessionRepositoryProvider = Provider<SessionRepository>((ref) {
   );
 });
 
+/// Saved results, newest first. Auto-disposed, so every visit re-reads the
+/// store; [voiceDataEraserProvider] also invalidates it after an erase.
+final sessionListProvider = FutureProvider.autoDispose<List<SessionRecord>>(
+  (ref) => ref.watch(sessionRepositoryProvider).list(),
+);
+
 final class SessionRecord {
   const SessionRecord({
     required this.id,
