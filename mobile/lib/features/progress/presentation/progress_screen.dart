@@ -327,29 +327,31 @@ class _JourneyStats extends StatelessWidget {
     final levelValue = levels == null || totalLevels == null
         ? '–'
         : '$levels/$totalLevels';
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: _StatTile(
-            key: const ValueKey('progress-levels'),
-            icon: Icons.public_rounded,
-            color: SozPalette.sky,
-            value: levelValue,
-            label: l10n.progressLevelsLabel,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _StatTile(
+              key: const ValueKey('progress-levels'),
+              icon: Icons.public_rounded,
+              color: SozPalette.sky,
+              value: levelValue,
+              label: l10n.progressLevelsLabel,
+            ),
           ),
-        ),
-        SizedBox(width: tokens.space3),
-        Expanded(
-          child: _StatTile(
-            key: const ValueKey('progress-stars'),
-            icon: Icons.star_rounded,
-            color: SozPalette.sun,
-            value: stars == null ? '–' : '$stars',
-            label: l10n.progressStarsLabel,
+          SizedBox(width: tokens.space3),
+          Expanded(
+            child: _StatTile(
+              key: const ValueKey('progress-stars'),
+              icon: Icons.star_rounded,
+              color: SozPalette.sun,
+              value: stars == null ? '–' : '$stars',
+              label: l10n.progressStarsLabel,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
