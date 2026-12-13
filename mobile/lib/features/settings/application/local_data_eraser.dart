@@ -12,20 +12,14 @@ import 'package:soz_pratik/features/progress/progress.dart';
 typedef DataEraser = Future<void> Function();
 
 /// Registration point for features with data outside the document store.
-/// Override it (or add to the list) where the app is composed, for example to
-/// delete voice takes.
+/// Override it (or add to the list) where the app is composed.
 final extraDataErasersProvider = Provider<List<DataEraser>>((ref) => const []);
 
 final localDataEraserProvider = Provider<LocalDataEraser>((ref) {
   final database = ref.watch(localDatabaseProvider);
-  final sessions = ref.watch(sessionRepositoryProvider);
   return LocalDataEraser(
     erasers: [
-      () async {
-        for (final record in await sessions.list()) {
-          await sessions.delete(record.id);
-        }
-      },
+      ref.watch(voiceDataEraserProvider),
       ref.watch(coachDataEraserProvider),
       ...ref.watch(extraDataErasersProvider),
     ],

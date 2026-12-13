@@ -22,6 +22,299 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTabSettings => 'Settings';
 
   @override
+  String get assessmentBaselineTitle => 'Starting assessment';
+
+  @override
+  String assessmentStepLabel(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get assessmentErrorTitle => 'That did not work';
+
+  @override
+  String get assessmentBusyLabel => 'One moment';
+
+  @override
+  String get assessmentBusyTitle => 'Working on it';
+
+  @override
+  String get assessmentBusyBody => 'Getting the microphone or result ready.';
+
+  @override
+  String get assessmentRecordingLabel => 'Recording';
+
+  @override
+  String get assessmentRecordingTitle => 'Speak at your own pace';
+
+  @override
+  String assessmentRecordingBody(int seconds) {
+    return 'Stop when you are ready. The recording stops by itself after $seconds seconds.';
+  }
+
+  @override
+  String get assessmentPreviewLabel => 'Recording preview';
+
+  @override
+  String get assessmentPreviewTitle => 'Listen to your sample';
+
+  @override
+  String get assessmentPreviewBody =>
+      'Listen to it or record again if you like. You do not have to keep the recording.';
+
+  @override
+  String get assessmentDiscard => 'Delete recording';
+
+  @override
+  String get assessmentPrivacyTitle => 'Recording and privacy';
+
+  @override
+  String get assessmentPreviewPrivacyAnalysis =>
+      'Audio does not leave your device unless you approve this recording.';
+
+  @override
+  String get assessmentPreviewPrivacyLocal =>
+      'Audio never leaves your device; the example result does not analyse your speech.';
+
+  @override
+  String get assessmentRetainOn =>
+      'When you open the result the recording is kept on your device.';
+
+  @override
+  String get assessmentRetainOff =>
+      'Saving is off; the audio in this preview is temporary.';
+
+  @override
+  String get assessmentOptionalLabel => 'Optional';
+
+  @override
+  String get assessmentPracticeLabel => 'Speaking practice';
+
+  @override
+  String get assessmentBaselineIntroTitle => 'Share a short voice sample';
+
+  @override
+  String get assessmentBaselineIntroBody =>
+      'Read the sentence below at your own pace if you like. You can also see an example result without recording.';
+
+  @override
+  String get assessmentPracticeIntroTitle => 'Make a short recording';
+
+  @override
+  String get assessmentPracticeIntroBody =>
+      'Read at your own pace or talk about a topic. Start when you feel ready.';
+
+  @override
+  String get assessmentPromptBaselineLabel => 'Reading sample';
+
+  @override
+  String get assessmentPromptTipLabel => 'Recording tip';
+
+  @override
+  String get assessmentPromptBaseline =>
+      '“Hello, I would like to make an appointment for tomorrow.”';
+
+  @override
+  String get assessmentPromptTip => 'Start with one sentence. Pausing is fine.';
+
+  @override
+  String get assessmentMicPrivacyTitle => 'Microphone and privacy';
+
+  @override
+  String get assessmentMicPrivacyAnalysis =>
+      'Permission is requested only when you start recording. Audio is sent for analysis only if you approve this recording.';
+
+  @override
+  String get assessmentMicPrivacyLocal =>
+      'Permission is requested only when you start recording. Audio stays on your device; the example result does not analyse your speech.';
+
+  @override
+  String get assessmentStart => 'Start recording';
+
+  @override
+  String get assessmentSkip => 'Continue without recording';
+
+  @override
+  String get assessmentRealAnalysis => 'Choose real analysis';
+
+  @override
+  String get assessmentExampleResult => 'See the example result';
+
+  @override
+  String get assessmentSendTitle => 'Send this recording?';
+
+  @override
+  String assessmentSendBody(String host) {
+    return 'Only this recording is sent to $host over HTTPS for analysis. Nothing is sent for the example result. The result is stored on your device. Keeping the recording itself depends on your separate audio-storage setting.';
+  }
+
+  @override
+  String get assessmentSendConfirm => 'Send and analyse';
+
+  @override
+  String get assessmentIssuePermissionDenied =>
+      'Microphone permission was not granted. Try again if you like.';
+
+  @override
+  String get assessmentIssuePermissionBlocked =>
+      'Microphone permission is off. Allow it in the app or browser settings to record.';
+
+  @override
+  String get assessmentIssueUnsupported =>
+      'The microphone is not available here. On the web it needs a secure (https) connection.';
+
+  @override
+  String get assessmentIssueStartFailed =>
+      'Recording could not start. Check the microphone and try again.';
+
+  @override
+  String get assessmentIssueRecordingFailed =>
+      'The recording did not finish. Check the microphone and record again.';
+
+  @override
+  String get assessmentIssueTooShort =>
+      'That recording was too short. Record a little longer.';
+
+  @override
+  String get assessmentIssueDiscardFailed =>
+      'The recording could not be deleted. Try again.';
+
+  @override
+  String get assessmentIssueSaveFailed =>
+      'The result could not be saved. Your recording is still on your device; try again.';
+
+  @override
+  String get assessmentIssueDraftCleanupFailed =>
+      'The temporary recording could not be removed. Try deleting it again.';
+
+  @override
+  String get assessmentIssueSettingsUnavailable =>
+      'Settings could not be opened. You can allow the microphone in your device or browser settings.';
+
+  @override
+  String get assessmentAnalysisNotSent =>
+      'Nothing was sent. Real analysis needs valid permission and a recording.';
+
+  @override
+  String get assessmentAnalysisUnreadable =>
+      'The recording could not be read. Record again and retry.';
+
+  @override
+  String get assessmentAnalysisConsentChanged =>
+      'Nothing was sent because the permission changed.';
+
+  @override
+  String get assessmentAnalysisTimeout =>
+      'The analysis did not answer in time. Your recording is on your device; you can try again.';
+
+  @override
+  String get assessmentAnalysisBadResponse =>
+      'The analysis reply could not be verified. You can try again.';
+
+  @override
+  String get assessmentAnalysisUnreachable =>
+      'The analysis service could not be reached. Check your connection and try again.';
+
+  @override
+  String get assessmentAnalysisRejected =>
+      'The analysis service could not process this recording. You can try again.';
+
+  @override
+  String get assessmentExampleLabel => 'Example feedback';
+
+  @override
+  String get assessmentExampleTitle => 'Example result';
+
+  @override
+  String get assessmentExampleBody =>
+      'Example scores show how a result looks. They do not measure your performance.';
+
+  @override
+  String get assessmentResultTitle => 'Analysis result';
+
+  @override
+  String get assessmentResultBody =>
+      'This feedback is about this voice sample only.';
+
+  @override
+  String get assessmentExampleNoteTitle =>
+      'Example result · your speech was not analysed';
+
+  @override
+  String get assessmentExampleNoteBody =>
+      'The scores shown are fixed; since your audio was not used there is no confidence level.';
+
+  @override
+  String get assessmentLowConfidenceTitle => 'Low confidence';
+
+  @override
+  String get assessmentLowConfidenceBody =>
+      'No score is shown. Find a quieter spot, move closer to the microphone, say a few sentences and try again.';
+
+  @override
+  String assessmentConfidence(int percent) {
+    return 'Analysis confidence: $percent%';
+  }
+
+  @override
+  String get assessmentScoreExample => 'Example score';
+
+  @override
+  String get assessmentScoreOverall => 'Overall score';
+
+  @override
+  String get assessmentFluency => 'Fluency';
+
+  @override
+  String get assessmentPace => 'Speaking pace';
+
+  @override
+  String get assessmentPauses => 'Pauses';
+
+  @override
+  String assessmentRatingOutOf(int rating) {
+    return '$rating / 100';
+  }
+
+  @override
+  String get assessmentDisclaimer =>
+      'This is practice feedback, not a level test or a medical diagnosis.';
+
+  @override
+  String get assessmentStoredNote =>
+      'söz. keeps the result and, if any, the recording on your device. You can delete both any time.';
+
+  @override
+  String get assessmentStoredNoteTab =>
+      'söz. keeps the result on your device; the recording is kept until you close this tab. You can delete both any time.';
+
+  @override
+  String get assessmentDeleteResult => 'Delete result';
+
+  @override
+  String get assessmentDeleteRecordingAndResult =>
+      'Delete recording and result';
+
+  @override
+  String get assessmentDeleteTitle => 'Delete this session?';
+
+  @override
+  String get assessmentDeleteBody =>
+      'The recording, if any, and this result are removed from your device.';
+
+  @override
+  String get assessmentDeleting => 'Deleting session';
+
+  @override
+  String get assessmentDeleteFailedTitle => 'The session could not be deleted';
+
+  @override
+  String get assessmentDeleteFailedBody => 'Try deleting it again.';
+
+  @override
+  String get assessmentCloseResult => 'Close result';
+
+  @override
   String get coachScenarioCafeTitle => 'Ordering at a café';
 
   @override
@@ -2476,6 +2769,65 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t read your target. Tap to retry.';
 
   @override
+  String get recordingsTitle => 'Recordings';
+
+  @override
+  String get recordingsHeading => 'Recordings and results';
+
+  @override
+  String get recordingsIntro =>
+      'Listen to, open and delete the recordings and results you kept.';
+
+  @override
+  String get recordingsWebNotice =>
+      'In the browser recordings are kept only while this tab is open; closing the tab deletes them.';
+
+  @override
+  String get recordingsEmptyTitle => 'No recordings yet';
+
+  @override
+  String get recordingsEmptyBody =>
+      'Recordings from exercises or a new recording appear here.';
+
+  @override
+  String get recordingsGenericTake => 'Recording';
+
+  @override
+  String get recordingsKindExample => 'Example result';
+
+  @override
+  String get recordingsKindAnalysis => 'Analysis result';
+
+  @override
+  String get recordingsOpenResult => 'Open result';
+
+  @override
+  String get recordingsDeleteOne => 'Delete';
+
+  @override
+  String get recordingsDeleteTitle => 'Delete this item?';
+
+  @override
+  String get recordingsDeleteBody =>
+      'The recording and its result, if any, are permanently deleted from your device.';
+
+  @override
+  String get recordingsDeleteAll => 'Delete all';
+
+  @override
+  String get recordingsDeleteAllTitle => 'Delete all recordings?';
+
+  @override
+  String get recordingsDeleteAllBody =>
+      'All recordings and assessment results are permanently deleted from this device.';
+
+  @override
+  String get recordingsDeleteFailed => 'Could not delete. Try again.';
+
+  @override
+  String get recordingsNewBaseline => 'New starting recording';
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -2666,4 +3018,302 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsSafetyCrisisBody =>
       'If you have thoughts of harming yourself or you aren\'t safe: in Türkiye call 112. If you\'re in another country, call your local emergency number. If you can, ask someone you trust to be with you now. The AI coach cannot provide emergency support.';
+
+  @override
+  String get voiceTitle => 'Voice take';
+
+  @override
+  String get voicePlay => 'Play recording';
+
+  @override
+  String get voicePause => 'Pause';
+
+  @override
+  String voicePlaybackClock(String position, String total) {
+    return '$position of $total';
+  }
+
+  @override
+  String get voicePlaybackMissing => 'This recording can no longer be found.';
+
+  @override
+  String get voicePlaybackFailed =>
+      'The recording could not be played. Try again.';
+
+  @override
+  String get voiceRecordStart => 'Start recording';
+
+  @override
+  String get voiceRecordStop => 'Stop recording';
+
+  @override
+  String get voiceRecordAgain => 'Record again';
+
+  @override
+  String get voiceDelete => 'Delete recording';
+
+  @override
+  String get voiceDeleteTitle => 'Delete this recording?';
+
+  @override
+  String get voiceDeleteBody =>
+      'The recording is permanently removed from this device.';
+
+  @override
+  String get voiceDeleteFailed =>
+      'The recording could not be deleted. Try again.';
+
+  @override
+  String get voiceSaveFailed =>
+      'The recording could not be saved. Try recording again.';
+
+  @override
+  String voiceIdleHint(String maxLength) {
+    return 'Record when you are ready, then listen back. Recordings last up to $maxLength.';
+  }
+
+  @override
+  String get voiceRequesting => 'Waiting for microphone permission…';
+
+  @override
+  String get voiceSaving => 'Saving the recording…';
+
+  @override
+  String voiceRecordingStatus(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Recording, $seconds seconds',
+      one: 'Recording, 1 second',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceMeterLabel => 'Sound level';
+
+  @override
+  String get voiceReadyTitle => 'Your recording is ready';
+
+  @override
+  String get voiceStoredOnDevice =>
+      'Recordings are stored only on this device.';
+
+  @override
+  String get voiceStoredInTab =>
+      'Recordings are kept until you close this tab, then they are deleted.';
+
+  @override
+  String get voiceConsentTitle => 'Permission needed to record';
+
+  @override
+  String get voiceConsentBody =>
+      'Your recordings stay on this device and are never sent anywhere. You can turn this off any time in Settings.';
+
+  @override
+  String get voiceConsentEnable => 'Allow saving on this device';
+
+  @override
+  String get voiceConsentFailed => 'The setting could not be saved. Try again.';
+
+  @override
+  String get voiceMinorTitle => 'Voice recording is off';
+
+  @override
+  String get voiceMinorBody =>
+      'Voice recording is not available under 18. You can still do the exercise and listen to yourself as you go.';
+
+  @override
+  String get voiceOpenSettings => 'Open settings';
+
+  @override
+  String get voiceIssueDenied =>
+      'Microphone permission was not granted. You can try again whenever you are ready.';
+
+  @override
+  String get voiceIssueBlocked =>
+      'Microphone access is blocked. Allow the microphone in your browser or device settings to record.';
+
+  @override
+  String get voiceIssueUnsupported =>
+      'The microphone is not available here. On the web it needs a secure (https) connection.';
+
+  @override
+  String get voiceIssueStartFailed =>
+      'The microphone could not be opened. Another app may be using it; check and try again.';
+
+  @override
+  String get voiceIssueCaptureFailed =>
+      'The recording did not finish. Check the microphone and record again.';
+
+  @override
+  String get voiceIssueTooShort =>
+      'That recording was too short. Record a little longer.';
+
+  @override
+  String get voiceOnsetModeVowel => 'Easy onset';
+
+  @override
+  String get voiceOnsetModeContact => 'Light contact';
+
+  @override
+  String voiceOnsetStep(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String voiceOnsetRepetition(int current, int total) {
+    return 'Round $current/$total';
+  }
+
+  @override
+  String get voiceOnsetHowVowel =>
+      'Let a little breath out first, then grow your voice slowly. Start the vowel stretched out.';
+
+  @override
+  String get voiceOnsetHowContact =>
+      'Do not press your lips or tongue hard; touch lightly and let the voice start softly.';
+
+  @override
+  String get voiceOnsetMicNote =>
+      'The microphone only measures loudness; nothing is recorded.';
+
+  @override
+  String get voiceOnsetReadyHint =>
+      'Press “Try” when you are ready, then say the word.';
+
+  @override
+  String get voiceOnsetCalibrating => 'Stay quiet for a moment…';
+
+  @override
+  String get voiceOnsetSpeakNow => 'Say it now!';
+
+  @override
+  String get voiceOnsetListening => 'Listening…';
+
+  @override
+  String get voiceOnsetTry => 'Try';
+
+  @override
+  String get voiceOnsetTryAgain => 'Try again';
+
+  @override
+  String get voiceOnsetNext => 'Next';
+
+  @override
+  String get voiceOnsetManual => 'I did it';
+
+  @override
+  String get voiceOnsetManualDone => 'Nice, you practised this word.';
+
+  @override
+  String get voiceOnsetUseMic => 'Try with the microphone';
+
+  @override
+  String get voiceOnsetNoMic =>
+      'The microphone is not available. You can still practise: say the word, then mark it below.';
+
+  @override
+  String get voiceOnsetNoMicMinor =>
+      'The microphone is off under 18. Say the word, then mark it below.';
+
+  @override
+  String get voiceOnsetHistory => 'Your attempts';
+
+  @override
+  String get voiceOnsetHistorySoft => 'Soft';
+
+  @override
+  String get voiceOnsetHistoryHard => 'Abrupt';
+
+  @override
+  String get voiceOnsetHistoryUnmeasured => 'Not measured';
+
+  @override
+  String get voiceOnsetHistoryManual => 'Marked';
+
+  @override
+  String get voiceOnsetSoftTitle => 'A soft start, well done!';
+
+  @override
+  String get voiceOnsetHardTitle => 'That started a little abruptly';
+
+  @override
+  String voiceOnsetRise(int ms, int target) {
+    return 'Your voice rose over $ms ms (aim for at least $target ms).';
+  }
+
+  @override
+  String get voiceOnsetHardTipVowel =>
+      'Let the breath out first, then bring the voice in slowly.';
+
+  @override
+  String get voiceOnsetHardTipContact =>
+      'Touch lips or tongue more lightly and start the voice softly.';
+
+  @override
+  String get voiceOnsetNoVoiceTitle => 'No voice heard';
+
+  @override
+  String get voiceOnsetNoVoiceBody =>
+      'Move a little closer to the microphone and say the word again.';
+
+  @override
+  String get voiceOnsetTooQuietTitle => 'Too quiet to measure';
+
+  @override
+  String get voiceOnsetTooQuietBody =>
+      'Try a little louder and closer to the microphone.';
+
+  @override
+  String get voiceOnsetNoisyTitle => 'The room is too noisy';
+
+  @override
+  String get voiceOnsetNoisyBody => 'Move somewhere quieter and try again.';
+
+  @override
+  String get voiceOnsetClippedTitle => 'The microphone was overloaded';
+
+  @override
+  String get voiceOnsetClippedBody =>
+      'Move a little away from the microphone and try again.';
+
+  @override
+  String voiceReadingFocus(String focus) {
+    return 'Focus: $focus';
+  }
+
+  @override
+  String get voiceReadingSmaller => 'Smaller text';
+
+  @override
+  String get voiceReadingLarger => 'Larger text';
+
+  @override
+  String get voiceReadingLineMode => 'Line by line';
+
+  @override
+  String get voiceReadingPreviousLine => 'Previous';
+
+  @override
+  String get voiceReadingNextLine => 'Next';
+
+  @override
+  String voiceReadingLineCounter(int current, int total) {
+    return 'Line $current of $total';
+  }
+
+  @override
+  String get voiceTechniqueSteps => 'Steps';
+
+  @override
+  String get voiceTechniquePractise => 'Practise now';
+
+  @override
+  String voiceTechniqueProgress(int done, int total) {
+    return '$done of $total practised';
+  }
+
+  @override
+  String get voiceTechniqueMark => 'Tick when you have practised it';
 }

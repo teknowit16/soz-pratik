@@ -16,6 +16,362 @@
   "@appTabSettings": {
     "description": "Bottom navigation tab for settings and privacy."
   },
+  "assessmentBaselineTitle": "Başlangıç değerlendirmesi",
+  "@assessmentBaselineTitle": {
+    "description": "Title of the baseline assessment screens."
+  },
+  "assessmentStepLabel": "{current}. adım, toplam {total}",
+  "@assessmentStepLabel": {
+    "description": "Spoken step counter of the baseline flow.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assessmentErrorTitle": "İşlem tamamlanamadı",
+  "@assessmentErrorTitle": {
+    "description": "Title of the error note."
+  },
+  "assessmentBusyLabel": "Bir an bekle",
+  "@assessmentBusyLabel": {
+    "description": "Small label above the busy heading."
+  },
+  "assessmentBusyTitle": "İşlem sürüyor",
+  "@assessmentBusyTitle": {
+    "description": "Heading while the microphone or result is prepared."
+  },
+  "assessmentBusyBody": "Mikrofon ya da sonuç hazırlanıyor.",
+  "@assessmentBusyBody": {
+    "description": "Body while busy."
+  },
+  "assessmentRecordingLabel": "Kayıt alınıyor",
+  "@assessmentRecordingLabel": {
+    "description": "Small label above the recording heading."
+  },
+  "assessmentRecordingTitle": "Kendi hızında konuş",
+  "@assessmentRecordingTitle": {
+    "description": "Heading while recording."
+  },
+  "assessmentRecordingBody": "Hazır olduğunda durdur. Kayıt {seconds} saniye sonra kendiliğinden durur.",
+  "@assessmentRecordingBody": {
+    "description": "Explains the automatic stop.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "assessmentPreviewLabel": "Kayıt önizlemesi",
+  "@assessmentPreviewLabel": {
+    "description": "Small label above the preview heading."
+  },
+  "assessmentPreviewTitle": "Ses örneğini dinle",
+  "@assessmentPreviewTitle": {
+    "description": "Heading of the preview."
+  },
+  "assessmentPreviewBody": "İstersen kaydını dinle ya da yeniden al. Kaydı saklamak zorunda değilsin.",
+  "@assessmentPreviewBody": {
+    "description": "Body of the preview."
+  },
+  "assessmentDiscard": "Kaydı sil",
+  "@assessmentDiscard": {
+    "description": "Button that discards the preview recording."
+  },
+  "assessmentPrivacyTitle": "Kayıt ve gizlilik",
+  "@assessmentPrivacyTitle": {
+    "description": "Title of the preview privacy note."
+  },
+  "assessmentPreviewPrivacyAnalysis": "Bu kayda özel onay vermedikçe ses cihazından çıkmaz.",
+  "@assessmentPreviewPrivacyAnalysis": {
+    "description": "Preview privacy when analysis is available."
+  },
+  "assessmentPreviewPrivacyLocal": "Ses cihazından çıkmaz; örnek sonuç konuşmanı analiz etmez.",
+  "@assessmentPreviewPrivacyLocal": {
+    "description": "Preview privacy without analysis."
+  },
+  "assessmentRetainOn": "Sonucu açtığında kayıt cihazında saklanır.",
+  "@assessmentRetainOn": {
+    "description": "Preview note when local storage is allowed."
+  },
+  "assessmentRetainOff": "Saklama izni kapalı; önizlemedeki ses geçicidir.",
+  "@assessmentRetainOff": {
+    "description": "Preview note when local storage is off."
+  },
+  "assessmentOptionalLabel": "İsteğe bağlı",
+  "@assessmentOptionalLabel": {
+    "description": "Label for the optional baseline recording."
+  },
+  "assessmentPracticeLabel": "Konuşma pratiği",
+  "@assessmentPracticeLabel": {
+    "description": "Label for practice recordings and results."
+  },
+  "assessmentBaselineIntroTitle": "Kısa bir ses örneği ver",
+  "@assessmentBaselineIntroTitle": {
+    "description": "Heading of the baseline intro."
+  },
+  "assessmentBaselineIntroBody": "İstersen aşağıdaki cümleyi kendi hızında oku. Kayıt vermeden de örnek sonucu görebilirsin.",
+  "@assessmentBaselineIntroBody": {
+    "description": "Body of the baseline intro."
+  },
+  "assessmentPracticeIntroTitle": "Kısa bir kayıt al",
+  "@assessmentPracticeIntroTitle": {
+    "description": "Heading of the practice intro."
+  },
+  "assessmentPracticeIntroBody": "Kendi hızında oku ya da bir konu hakkında konuş. Hazır hissettiğinde kayda başla.",
+  "@assessmentPracticeIntroBody": {
+    "description": "Body of the practice intro."
+  },
+  "assessmentPromptBaselineLabel": "Okuma örneği",
+  "@assessmentPromptBaselineLabel": {
+    "description": "Label of the reading prompt."
+  },
+  "assessmentPromptTipLabel": "Kayıt ipucu",
+  "@assessmentPromptTipLabel": {
+    "description": "Label of the recording tip."
+  },
+  "assessmentPromptBaseline": "“Merhaba, yarın için bir randevu almak istiyorum.”",
+  "@assessmentPromptBaseline": {
+    "description": "Sample sentence to read aloud."
+  },
+  "assessmentPromptTip": "Bir cümleyle başla. Duraklaman sorun değil.",
+  "@assessmentPromptTip": {
+    "description": "Encouraging tip before a practice recording."
+  },
+  "assessmentMicPrivacyTitle": "Mikrofon ve gizlilik",
+  "@assessmentMicPrivacyTitle": {
+    "description": "Title of the pre-recording privacy note."
+  },
+  "assessmentMicPrivacyAnalysis": "İzin yalnızca kayıt başlatırken istenir. Ses ancak bu kayda özel onayınla analiz için gönderilir.",
+  "@assessmentMicPrivacyAnalysis": {
+    "description": "Pre-recording privacy with analysis."
+  },
+  "assessmentMicPrivacyLocal": "İzin yalnızca kayıt başlatırken istenir. Ses cihazında kalır; örnek sonuç konuşmanı analiz etmez.",
+  "@assessmentMicPrivacyLocal": {
+    "description": "Pre-recording privacy without analysis."
+  },
+  "assessmentStart": "Kayda başla",
+  "@assessmentStart": {
+    "description": "Button that starts the assessment recording."
+  },
+  "assessmentSkip": "Kayıt olmadan devam et",
+  "@assessmentSkip": {
+    "description": "Button that skips the optional baseline recording."
+  },
+  "assessmentRealAnalysis": "Gerçek analizi seç",
+  "@assessmentRealAnalysis": {
+    "description": "Button that asks to analyse the recording."
+  },
+  "assessmentExampleResult": "Örnek sonucu gör",
+  "@assessmentExampleResult": {
+    "description": "Button that shows the fixed example result."
+  },
+  "assessmentSendTitle": "Bu ses kaydı gönderilsin mi?",
+  "@assessmentSendTitle": {
+    "description": "Title of the analysis consent dialog."
+  },
+  "assessmentSendBody": "Yalnız bu kayıt, analiz için {host} sunucusuna HTTPS üzerinden gönderilir. Örnek sonuç için ses gönderilmez. Sonuç cihazında saklanır. Kaydın kalıcı olarak saklanması, ayrı ses saklama iznine bağlıdır.",
+  "@assessmentSendBody": {
+    "description": "Consent text; host is the analysis server.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "assessmentSendConfirm": "Gönder ve analiz et",
+  "@assessmentSendConfirm": {
+    "description": "Confirm button of the analysis consent dialog."
+  },
+  "assessmentIssuePermissionDenied": "Mikrofon izni verilmedi. İstersen tekrar dene.",
+  "@assessmentIssuePermissionDenied": {
+    "description": "Error: permission declined."
+  },
+  "assessmentIssuePermissionBlocked": "Mikrofon izni kapalı. Kayıt almak için uygulama ya da tarayıcı ayarlarından izin ver.",
+  "@assessmentIssuePermissionBlocked": {
+    "description": "Error: permission blocked."
+  },
+  "assessmentIssueUnsupported": "Bu cihazda ya da tarayıcıda mikrofon kullanılamıyor. Web’de mikrofon için güvenli (https) bağlantı gerekir.",
+  "@assessmentIssueUnsupported": {
+    "description": "Error: no microphone support."
+  },
+  "assessmentIssueStartFailed": "Kayıt başlatılamadı. Mikrofonu kontrol edip tekrar dene.",
+  "@assessmentIssueStartFailed": {
+    "description": "Error: start failed."
+  },
+  "assessmentIssueRecordingFailed": "Kayıt tamamlanamadı. Mikrofonu kontrol edip yeniden kaydet.",
+  "@assessmentIssueRecordingFailed": {
+    "description": "Error: stop failed."
+  },
+  "assessmentIssueTooShort": "Kayıt çok kısaydı. Biraz daha uzun kaydet.",
+  "@assessmentIssueTooShort": {
+    "description": "Error: too short."
+  },
+  "assessmentIssueDiscardFailed": "Kayıt silinemedi. Yeniden dene.",
+  "@assessmentIssueDiscardFailed": {
+    "description": "Error: discard failed."
+  },
+  "assessmentIssueSaveFailed": "Sonuç kaydedilemedi. Kaydın cihazında; tekrar dene.",
+  "@assessmentIssueSaveFailed": {
+    "description": "Error: saving the result failed."
+  },
+  "assessmentIssueDraftCleanupFailed": "Geçici ses kaydı silinemedi. Kaydı silmeyi yeniden dene.",
+  "@assessmentIssueDraftCleanupFailed": {
+    "description": "Error: draft cleanup failed."
+  },
+  "assessmentIssueSettingsUnavailable": "Ayarlar açılamadı. Mikrofon iznini cihaz ya da tarayıcı ayarlarından açabilirsin.",
+  "@assessmentIssueSettingsUnavailable": {
+    "description": "Error: settings cannot be opened."
+  },
+  "assessmentAnalysisNotSent": "Ses gönderilmedi. Gerçek analiz için geçerli izin ve bir kayıt gerekli.",
+  "@assessmentAnalysisNotSent": {
+    "description": "Analysis error: nothing sent."
+  },
+  "assessmentAnalysisUnreadable": "Ses kaydı okunamadı. Yeni bir kayıt alıp tekrar dene.",
+  "@assessmentAnalysisUnreadable": {
+    "description": "Analysis error: unreadable."
+  },
+  "assessmentAnalysisConsentChanged": "İzin değiştiği için ses gönderilmedi.",
+  "@assessmentAnalysisConsentChanged": {
+    "description": "Analysis error: consent changed."
+  },
+  "assessmentAnalysisTimeout": "Analiz zamanında yanıt vermedi. Kaydın cihazında; tekrar deneyebilirsin.",
+  "@assessmentAnalysisTimeout": {
+    "description": "Analysis error: timeout."
+  },
+  "assessmentAnalysisBadResponse": "Analiz yanıtı doğrulanamadı. Tekrar deneyebilirsin.",
+  "@assessmentAnalysisBadResponse": {
+    "description": "Analysis error: invalid reply."
+  },
+  "assessmentAnalysisUnreachable": "Analiz hizmetine ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
+  "@assessmentAnalysisUnreachable": {
+    "description": "Analysis error: unreachable."
+  },
+  "assessmentAnalysisRejected": "Analiz hizmeti bu kaydı işleyemedi. Tekrar deneyebilirsin.",
+  "@assessmentAnalysisRejected": {
+    "description": "Analysis error: rejected."
+  },
+  "assessmentExampleLabel": "Örnek geri bildirim",
+  "@assessmentExampleLabel": {
+    "description": "Label above the example result heading."
+  },
+  "assessmentExampleTitle": "Örnek sonuç",
+  "@assessmentExampleTitle": {
+    "description": "Heading of the example result."
+  },
+  "assessmentExampleBody": "Örnek puanlar sonucun nasıl görüneceğini gösterir. Performansını ölçmez.",
+  "@assessmentExampleBody": {
+    "description": "Body of the example result."
+  },
+  "assessmentResultTitle": "Analiz sonucu",
+  "@assessmentResultTitle": {
+    "description": "Heading of a real result."
+  },
+  "assessmentResultBody": "Bu geri bildirim yalnızca bu ses örneğine aittir.",
+  "@assessmentResultBody": {
+    "description": "Body of a real result."
+  },
+  "assessmentExampleNoteTitle": "Örnek sonuç · konuşman analiz edilmedi",
+  "@assessmentExampleNoteTitle": {
+    "description": "Title of the example note."
+  },
+  "assessmentExampleNoteBody": "Gösterilen puanlar sabittir; sesin kullanılmadığı için güven düzeyi yoktur.",
+  "@assessmentExampleNoteBody": {
+    "description": "Body of the example note."
+  },
+  "assessmentLowConfidenceTitle": "Güven düzeyi düşük",
+  "@assessmentLowConfidenceTitle": {
+    "description": "Title of the low-confidence note."
+  },
+  "assessmentLowConfidenceBody": "Puan gösterilmiyor. Daha sessiz bir yerde mikrofonu yaklaştır, birkaç cümle söyle ve yeniden dene.",
+  "@assessmentLowConfidenceBody": {
+    "description": "Body of the low-confidence note."
+  },
+  "assessmentConfidence": "Analizin güven düzeyi: %{percent}",
+  "@assessmentConfidence": {
+    "description": "Confidence percentage of a real analysis.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "assessmentScoreExample": "Örnek puan",
+  "@assessmentScoreExample": {
+    "description": "Label of the example overall score."
+  },
+  "assessmentScoreOverall": "Genel puan",
+  "@assessmentScoreOverall": {
+    "description": "Label of the overall score."
+  },
+  "assessmentFluency": "Akıcılık",
+  "@assessmentFluency": {
+    "description": "Rating label."
+  },
+  "assessmentPace": "Konuşma temposu",
+  "@assessmentPace": {
+    "description": "Rating label."
+  },
+  "assessmentPauses": "Duraklamalar",
+  "@assessmentPauses": {
+    "description": "Rating label."
+  },
+  "assessmentRatingOutOf": "{rating} / 100",
+  "@assessmentRatingOutOf": {
+    "description": "A rating out of one hundred.",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "assessmentDisclaimer": "Bu bir pratik geri bildirimidir; seviye tespiti veya tıbbi tanı değildir.",
+  "@assessmentDisclaimer": {
+    "description": "Disclaimer under results."
+  },
+  "assessmentStoredNote": "söz. sonucu ve varsa ses kaydını cihazında saklar. İstediğin zaman ikisini de silebilirsin.",
+  "@assessmentStoredNote": {
+    "description": "Storage note on phones."
+  },
+  "assessmentStoredNoteTab": "söz. sonucu cihazında saklar; ses kaydı bu sekme kapanana kadar tutulur. İstediğin zaman ikisini de silebilirsin.",
+  "@assessmentStoredNoteTab": {
+    "description": "Storage note on web."
+  },
+  "assessmentDeleteResult": "Sonucu sil",
+  "@assessmentDeleteResult": {
+    "description": "Button that deletes a result."
+  },
+  "assessmentDeleteRecordingAndResult": "Kaydı ve sonucu sil",
+  "@assessmentDeleteRecordingAndResult": {
+    "description": "Button that deletes both."
+  },
+  "assessmentDeleteTitle": "Bu oturum silinsin mi?",
+  "@assessmentDeleteTitle": {
+    "description": "Dialog title."
+  },
+  "assessmentDeleteBody": "Varsa ses kaydı ve bu sonuç cihazından silinir.",
+  "@assessmentDeleteBody": {
+    "description": "Dialog body."
+  },
+  "assessmentDeleting": "Oturum siliniyor",
+  "@assessmentDeleting": {
+    "description": "Spoken label of the deletion progress bar."
+  },
+  "assessmentDeleteFailedTitle": "Oturum silinemedi",
+  "@assessmentDeleteFailedTitle": {
+    "description": "Error title."
+  },
+  "assessmentDeleteFailedBody": "Silme işlemini yeniden dene.",
+  "@assessmentDeleteFailedBody": {
+    "description": "Error body."
+  },
+  "assessmentCloseResult": "Sonucu kapat",
+  "@assessmentCloseResult": {
+    "description": "Button that closes the result."
+  },
   "coachScenarioCafeTitle": "Kafede sipariş",
   "@coachScenarioCafeTitle": {
     "description": "Name of the \"cafe\" practice scenario."
@@ -3322,6 +3678,78 @@
   "@progressTargetLoadError": {
     "description": "Weekly target tile error state."
   },
+  "recordingsTitle": "Ses kayıtları",
+  "@recordingsTitle": {
+    "description": "App bar title of the recordings screen."
+  },
+  "recordingsHeading": "Kayıt ve sonuçlar",
+  "@recordingsHeading": {
+    "description": "Heading of the recordings screen."
+  },
+  "recordingsIntro": "Sakladığın kayıt ve sonuçları buradan dinleyebilir, açabilir ve silebilirsin.",
+  "@recordingsIntro": {
+    "description": "Intro of the recordings screen."
+  },
+  "recordingsWebNotice": "Tarayıcıda kayıtlar yalnızca bu sekme açıkken saklanır; sekmeyi kapatınca silinir.",
+  "@recordingsWebNotice": {
+    "description": "Notice shown on web."
+  },
+  "recordingsEmptyTitle": "Henüz kayıt yok",
+  "@recordingsEmptyTitle": {
+    "description": "Empty state title."
+  },
+  "recordingsEmptyBody": "Alıştırmalarda ya da yeni bir kayıtla aldığın sesler burada görünür.",
+  "@recordingsEmptyBody": {
+    "description": "Empty state body."
+  },
+  "recordingsGenericTake": "Ses kaydı",
+  "@recordingsGenericTake": {
+    "description": "Fallback title of a take."
+  },
+  "recordingsKindExample": "Örnek sonuç",
+  "@recordingsKindExample": {
+    "description": "Kind of a stored result."
+  },
+  "recordingsKindAnalysis": "Analiz sonucu",
+  "@recordingsKindAnalysis": {
+    "description": "Kind of a stored result."
+  },
+  "recordingsOpenResult": "Sonucu aç",
+  "@recordingsOpenResult": {
+    "description": "Tooltip of the open-result button."
+  },
+  "recordingsDeleteOne": "Sil",
+  "@recordingsDeleteOne": {
+    "description": "Tooltip of the per-item delete button."
+  },
+  "recordingsDeleteTitle": "Bu kayıt silinsin mi?",
+  "@recordingsDeleteTitle": {
+    "description": "Dialog title."
+  },
+  "recordingsDeleteBody": "Kayıt ve varsa sonucu cihazından kalıcı olarak silinir.",
+  "@recordingsDeleteBody": {
+    "description": "Dialog body."
+  },
+  "recordingsDeleteAll": "Tümünü sil",
+  "@recordingsDeleteAll": {
+    "description": "Button that deletes everything."
+  },
+  "recordingsDeleteAllTitle": "Tüm kayıtlar silinsin mi?",
+  "@recordingsDeleteAllTitle": {
+    "description": "Dialog title."
+  },
+  "recordingsDeleteAllBody": "Tüm ses kayıtları ve değerlendirme sonuçları bu cihazdan kalıcı olarak silinir.",
+  "@recordingsDeleteAllBody": {
+    "description": "Dialog body."
+  },
+  "recordingsDeleteFailed": "Silinemedi. Yeniden dene.",
+  "@recordingsDeleteFailed": {
+    "description": "Snackbar after a failed deletion."
+  },
+  "recordingsNewBaseline": "Yeni başlangıç kaydı",
+  "@recordingsNewBaseline": {
+    "description": "Button that opens the baseline recorder."
+  },
   "settingsTitle": "Ayarlar",
   "@settingsTitle": {
     "description": "Heading of the settings page."
@@ -3548,5 +3976,400 @@
   "settingsSafetyCrisisBody": "Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye'de 112'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.",
   "@settingsSafetyCrisisBody": {
     "description": "Safety page crisis guidance with emergency numbers."
+  },
+  "voiceTitle": "Sesli deneme",
+  "@voiceTitle": {
+    "description": "Title of the recording panel used inside exercises."
+  },
+  "voicePlay": "Kaydı dinle",
+  "@voicePlay": {
+    "description": "Play button label for a recorded take."
+  },
+  "voicePause": "Duraklat",
+  "@voicePause": {
+    "description": "Pause button label while a take plays."
+  },
+  "voicePlaybackClock": "{position} / {total}",
+  "@voicePlaybackClock": {
+    "description": "Spoken playback position, for example \"0:03 of 0:10\".",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "voicePlaybackMissing": "Bu kayıt artık bulunamıyor.",
+  "@voicePlaybackMissing": {
+    "description": "Shown when a stored take was removed while the player was open."
+  },
+  "voicePlaybackFailed": "Kayıt çalınamadı. Yeniden dene.",
+  "@voicePlaybackFailed": {
+    "description": "Shown when audio playback fails."
+  },
+  "voiceRecordStart": "Kayda başla",
+  "@voiceRecordStart": {
+    "description": "Button that starts a microphone recording."
+  },
+  "voiceRecordStop": "Kaydı durdur",
+  "@voiceRecordStop": {
+    "description": "Button that stops the running recording."
+  },
+  "voiceRecordAgain": "Yeniden kaydet",
+  "@voiceRecordAgain": {
+    "description": "Button that replaces a take with a new recording."
+  },
+  "voiceDelete": "Kaydı sil",
+  "@voiceDelete": {
+    "description": "Button that deletes a take."
+  },
+  "voiceDeleteTitle": "Bu kayıt silinsin mi?",
+  "@voiceDeleteTitle": {
+    "description": "Title of the delete-take confirmation dialog."
+  },
+  "voiceDeleteBody": "Kayıt bu cihazdan kalıcı olarak silinir.",
+  "@voiceDeleteBody": {
+    "description": "Body of the delete-take confirmation dialog."
+  },
+  "voiceDeleteFailed": "Kayıt silinemedi. Yeniden dene.",
+  "@voiceDeleteFailed": {
+    "description": "Error after a failed deletion."
+  },
+  "voiceSaveFailed": "Kayıt saklanamadı. Yeniden kaydetmeyi dene.",
+  "@voiceSaveFailed": {
+    "description": "Error after a failed save of a take."
+  },
+  "voiceIdleHint": "Hazır olduğunda kaydet, sonra kendi sesini dinle. En fazla {maxLength} kayıt alınır.",
+  "@voiceIdleHint": {
+    "description": "Hint above the record button. maxLength is a clock like 3:00.",
+    "placeholders": {
+      "maxLength": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceRequesting": "Mikrofon izni bekleniyor…",
+  "@voiceRequesting": {
+    "description": "Shown while the microphone permission prompt is open."
+  },
+  "voiceSaving": "Kayıt saklanıyor…",
+  "@voiceSaving": {
+    "description": "Shown briefly after stopping a recording."
+  },
+  "voiceRecordingStatus": "{seconds, plural, =1{Kayıt alınıyor, 1 saniye} other{Kayıt alınıyor, {seconds} saniye}}",
+  "@voiceRecordingStatus": {
+    "description": "Spoken status while recording; seconds is the elapsed time.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceMeterLabel": "Ses seviyesi",
+  "@voiceMeterLabel": {
+    "description": "Spoken label of the live microphone level meter."
+  },
+  "voiceReadyTitle": "Kaydın hazır",
+  "@voiceReadyTitle": {
+    "description": "Heading above the player once a take exists."
+  },
+  "voiceStoredOnDevice": "Kayıtlar yalnızca bu cihazda saklanır.",
+  "@voiceStoredOnDevice": {
+    "description": "Privacy note under the recording panel on phones."
+  },
+  "voiceStoredInTab": "Kayıtlar bu sekme kapanana kadar saklanır; sonra silinir.",
+  "@voiceStoredInTab": {
+    "description": "Privacy note on web, where takes live in memory."
+  },
+  "voiceConsentTitle": "Kayıt için izin gerekli",
+  "@voiceConsentTitle": {
+    "description": "Heading when local audio storage is not allowed yet."
+  },
+  "voiceConsentBody": "Kayıtların yalnızca bu cihazda tutulur ve hiçbir yere gönderilmez. İzni istediğin zaman Ayarlar’dan kapatabilirsin.",
+  "@voiceConsentBody": {
+    "description": "Explains local audio consent before recording."
+  },
+  "voiceConsentEnable": "Cihazda kaydetmeye izin ver",
+  "@voiceConsentEnable": {
+    "description": "Button that turns on local audio storage."
+  },
+  "voiceConsentFailed": "İzin kaydedilemedi. Yeniden dene.",
+  "@voiceConsentFailed": {
+    "description": "Error after failing to turn on local audio storage."
+  },
+  "voiceMinorTitle": "Ses kaydı kapalı",
+  "@voiceMinorTitle": {
+    "description": "Heading shown to profiles under 18."
+  },
+  "voiceMinorBody": "18 yaş altında ses kaydı kullanılamaz. Alıştırmayı yine de yapabilirsin; sesini kendi kulağınla takip et.",
+  "@voiceMinorBody": {
+    "description": "Explains why recording is disabled for minors."
+  },
+  "voiceOpenSettings": "Ayarları aç",
+  "@voiceOpenSettings": {
+    "description": "Button that opens system settings to allow the microphone."
+  },
+  "voiceIssueDenied": "Mikrofon izni verilmedi. Hazır olduğunda yeniden deneyebilirsin.",
+  "@voiceIssueDenied": {
+    "description": "Shown after the user declines the microphone prompt."
+  },
+  "voiceIssueBlocked": "Mikrofon erişimi kapalı. Kayıt almak için tarayıcı ya da cihaz ayarlarından mikrofona izin ver.",
+  "@voiceIssueBlocked": {
+    "description": "Shown when permission is permanently denied."
+  },
+  "voiceIssueUnsupported": "Bu cihazda ya da tarayıcıda mikrofon kullanılamıyor. Web’de mikrofon için güvenli (https) bağlantı gerekir.",
+  "@voiceIssueUnsupported": {
+    "description": "Shown when no microphone API is available."
+  },
+  "voiceIssueStartFailed": "Mikrofon açılamadı. Başka bir uygulama kullanıyor olabilir; kontrol edip yeniden dene.",
+  "@voiceIssueStartFailed": {
+    "description": "Shown when starting a recording failed."
+  },
+  "voiceIssueCaptureFailed": "Kayıt tamamlanamadı. Mikrofonu kontrol edip yeniden kaydet.",
+  "@voiceIssueCaptureFailed": {
+    "description": "Shown when stopping a recording failed."
+  },
+  "voiceIssueTooShort": "Kayıt çok kısaydı. Biraz daha uzun kaydet.",
+  "@voiceIssueTooShort": {
+    "description": "Shown when a take is under the minimum length."
+  },
+  "voiceOnsetModeVowel": "Yumuşak başlangıç",
+  "@voiceOnsetModeVowel": {
+    "description": "Label of the vowel-onset exercise mode."
+  },
+  "voiceOnsetModeContact": "Hafif dokunuş",
+  "@voiceOnsetModeContact": {
+    "description": "Label of the consonant light-contact exercise mode."
+  },
+  "voiceOnsetStep": "{current} / {total}",
+  "@voiceOnsetStep": {
+    "description": "Progress through the words of an onset exercise.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceOnsetRepetition": "Tekrar {current}/{total}",
+  "@voiceOnsetRepetition": {
+    "description": "Repetition counter for the current word.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceOnsetHowVowel": "Önce nefesi hafifçe ver, sonra sesini yavaş yavaş aç. Sesli harfi uzatarak başla.",
+  "@voiceOnsetHowVowel": {
+    "description": "Instruction for the easy-onset mode."
+  },
+  "voiceOnsetHowContact": "Dudaklarını ya da dilini sertçe bastırma; hafifçe değdir ve sesi yumuşakça başlat.",
+  "@voiceOnsetHowContact": {
+    "description": "Instruction for the light-contact mode."
+  },
+  "voiceOnsetMicNote": "Mikrofon yalnızca ses seviyesini ölçer; ses kaydedilmez.",
+  "@voiceOnsetMicNote": {
+    "description": "Privacy note for live onset feedback."
+  },
+  "voiceOnsetReadyHint": "Hazır olduğunda “Dene”ye bas, sonra sözcüğü söyle.",
+  "@voiceOnsetReadyHint": {
+    "description": "Hint before an attempt starts."
+  },
+  "voiceOnsetCalibrating": "Bir an sessiz kal…",
+  "@voiceOnsetCalibrating": {
+    "description": "Shown while the room noise level is measured."
+  },
+  "voiceOnsetSpeakNow": "Şimdi söyle!",
+  "@voiceOnsetSpeakNow": {
+    "description": "Shown when the microphone is ready for the word."
+  },
+  "voiceOnsetListening": "Dinliyorum…",
+  "@voiceOnsetListening": {
+    "description": "Shown while a voice is being measured."
+  },
+  "voiceOnsetTry": "Dene",
+  "@voiceOnsetTry": {
+    "description": "Button that starts a measured attempt."
+  },
+  "voiceOnsetTryAgain": "Tekrar dene",
+  "@voiceOnsetTryAgain": {
+    "description": "Button that repeats the attempt for the same word."
+  },
+  "voiceOnsetNext": "Sıradaki",
+  "@voiceOnsetNext": {
+    "description": "Button that moves to the next word."
+  },
+  "voiceOnsetManual": "Yaptım",
+  "@voiceOnsetManual": {
+    "description": "Button to mark a word as practised without the microphone."
+  },
+  "voiceOnsetManualDone": "Harika, bu sözcüğü çalıştın.",
+  "@voiceOnsetManualDone": {
+    "description": "Confirmation after marking a word as practised by hand."
+  },
+  "voiceOnsetUseMic": "Mikrofonla dene",
+  "@voiceOnsetUseMic": {
+    "description": "Button that returns to measured practice after a microphone problem."
+  },
+  "voiceOnsetNoMic": "Mikrofon kullanılamıyor. Alıştırmayı yine de yapabilirsin: sözcüğü söyle, sonra aşağıdan işaretle.",
+  "@voiceOnsetNoMic": {
+    "description": "Shown when the microphone cannot be used."
+  },
+  "voiceOnsetNoMicMinor": "18 yaş altında mikrofon kapalıdır. Sözcüğü söyle, sonra aşağıdan işaretle.",
+  "@voiceOnsetNoMicMinor": {
+    "description": "Shown to minors, who cannot use the microphone."
+  },
+  "voiceOnsetHistory": "Denemelerin",
+  "@voiceOnsetHistory": {
+    "description": "Heading of the list of attempts."
+  },
+  "voiceOnsetHistorySoft": "Yumuşak",
+  "@voiceOnsetHistorySoft": {
+    "description": "Attempt chip: a soft onset."
+  },
+  "voiceOnsetHistoryHard": "Sert",
+  "@voiceOnsetHistoryHard": {
+    "description": "Attempt chip: an abrupt onset."
+  },
+  "voiceOnsetHistoryUnmeasured": "Ölçülemedi",
+  "@voiceOnsetHistoryUnmeasured": {
+    "description": "Attempt chip: no usable measurement."
+  },
+  "voiceOnsetHistoryManual": "İşaretledim",
+  "@voiceOnsetHistoryManual": {
+    "description": "Attempt chip: marked as practised by hand."
+  },
+  "voiceOnsetSoftTitle": "Yumuşak başlangıç, harika!",
+  "@voiceOnsetSoftTitle": {
+    "description": "Feedback for a gradual onset."
+  },
+  "voiceOnsetHardTitle": "Biraz ani başladı",
+  "@voiceOnsetHardTitle": {
+    "description": "Feedback for an abrupt onset."
+  },
+  "voiceOnsetRise": "Sesin {ms} ms’de yükseldi (hedef en az {target} ms).",
+  "@voiceOnsetRise": {
+    "description": "Measured rise time and target in milliseconds.",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceOnsetHardTipVowel": "Önce nefesi ver, sonra sesi yavaşça aç.",
+  "@voiceOnsetHardTipVowel": {
+    "description": "Tip after an abrupt vowel onset."
+  },
+  "voiceOnsetHardTipContact": "Dudağını ya da dilini daha hafif değdir, sesi yumuşakça başlat.",
+  "@voiceOnsetHardTipContact": {
+    "description": "Tip after an abrupt light-contact onset."
+  },
+  "voiceOnsetNoVoiceTitle": "Ses duyulmadı",
+  "@voiceOnsetNoVoiceTitle": {
+    "description": "Feedback when no voice was detected."
+  },
+  "voiceOnsetNoVoiceBody": "Mikrofona biraz yaklaşıp sözcüğü tekrar söyle.",
+  "@voiceOnsetNoVoiceBody": {
+    "description": "Advice when no voice was detected."
+  },
+  "voiceOnsetTooQuietTitle": "Ses çok hafifti",
+  "@voiceOnsetTooQuietTitle": {
+    "description": "Feedback when the voice was too faint."
+  },
+  "voiceOnsetTooQuietBody": "Biraz daha yüksek sesle ve mikrofona yakın dene.",
+  "@voiceOnsetTooQuietBody": {
+    "description": "Advice when the voice was too faint."
+  },
+  "voiceOnsetNoisyTitle": "Ortam çok gürültülü",
+  "@voiceOnsetNoisyTitle": {
+    "description": "Feedback when background noise is too high."
+  },
+  "voiceOnsetNoisyBody": "Daha sessiz bir yere geçip yeniden dene.",
+  "@voiceOnsetNoisyBody": {
+    "description": "Advice when background noise is too high."
+  },
+  "voiceOnsetClippedTitle": "Ses mikrofonu zorladı",
+  "@voiceOnsetClippedTitle": {
+    "description": "Feedback when the signal clipped."
+  },
+  "voiceOnsetClippedBody": "Mikrofondan biraz uzaklaşıp yeniden dene.",
+  "@voiceOnsetClippedBody": {
+    "description": "Advice when the signal clipped."
+  },
+  "voiceReadingFocus": "Odak: {focus}",
+  "@voiceReadingFocus": {
+    "description": "Chip naming the technique to use while reading.",
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceReadingSmaller": "Yazıyı küçült",
+  "@voiceReadingSmaller": {
+    "description": "Button that decreases the reading text size."
+  },
+  "voiceReadingLarger": "Yazıyı büyüt",
+  "@voiceReadingLarger": {
+    "description": "Button that increases the reading text size."
+  },
+  "voiceReadingLineMode": "Satır satır",
+  "@voiceReadingLineMode": {
+    "description": "Chip that turns on line-by-line highlighting."
+  },
+  "voiceReadingPreviousLine": "Önceki",
+  "@voiceReadingPreviousLine": {
+    "description": "Button to highlight the previous line."
+  },
+  "voiceReadingNextLine": "Sonraki",
+  "@voiceReadingNextLine": {
+    "description": "Button to highlight the next line."
+  },
+  "voiceReadingLineCounter": "Satır {current} / {total}",
+  "@voiceReadingLineCounter": {
+    "description": "Position of the highlighted line.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceTechniqueSteps": "Adımlar",
+  "@voiceTechniqueSteps": {
+    "description": "Heading above the numbered technique steps."
+  },
+  "voiceTechniquePractise": "Şimdi çalış",
+  "@voiceTechniquePractise": {
+    "description": "Heading above the practice items."
+  },
+  "voiceTechniqueProgress": "{done} / {total} çalışıldı",
+  "@voiceTechniqueProgress": {
+    "description": "Number of practice items ticked off.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceTechniqueMark": "Çalıştığında işaretle",
+  "@voiceTechniqueMark": {
+    "description": "Hint under each practice item."
   }
 }

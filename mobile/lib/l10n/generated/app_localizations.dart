@@ -119,6 +119,498 @@ abstract class AppLocalizations {
   /// **'Ayarlar'**
   String get appTabSettings;
 
+  /// Title of the baseline assessment screens.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç değerlendirmesi'**
+  String get assessmentBaselineTitle;
+
+  /// Spoken step counter of the baseline flow.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current}. adım, toplam {total}'**
+  String assessmentStepLabel(int current, int total);
+
+  /// Title of the error note.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı'**
+  String get assessmentErrorTitle;
+
+  /// Small label above the busy heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir an bekle'**
+  String get assessmentBusyLabel;
+
+  /// Heading while the microphone or result is prepared.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem sürüyor'**
+  String get assessmentBusyTitle;
+
+  /// Body while busy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon ya da sonuç hazırlanıyor.'**
+  String get assessmentBusyBody;
+
+  /// Small label above the recording heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt alınıyor'**
+  String get assessmentRecordingLabel;
+
+  /// Heading while recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi hızında konuş'**
+  String get assessmentRecordingTitle;
+
+  /// Explains the automatic stop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır olduğunda durdur. Kayıt {seconds} saniye sonra kendiliğinden durur.'**
+  String assessmentRecordingBody(int seconds);
+
+  /// Small label above the preview heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt önizlemesi'**
+  String get assessmentPreviewLabel;
+
+  /// Heading of the preview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses örneğini dinle'**
+  String get assessmentPreviewTitle;
+
+  /// Body of the preview.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen kaydını dinle ya da yeniden al. Kaydı saklamak zorunda değilsin.'**
+  String get assessmentPreviewBody;
+
+  /// Button that discards the preview recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı sil'**
+  String get assessmentDiscard;
+
+  /// Title of the preview privacy note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt ve gizlilik'**
+  String get assessmentPrivacyTitle;
+
+  /// Preview privacy when analysis is available.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kayda özel onay vermedikçe ses cihazından çıkmaz.'**
+  String get assessmentPreviewPrivacyAnalysis;
+
+  /// Preview privacy without analysis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses cihazından çıkmaz; örnek sonuç konuşmanı analiz etmez.'**
+  String get assessmentPreviewPrivacyLocal;
+
+  /// Preview note when local storage is allowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu açtığında kayıt cihazında saklanır.'**
+  String get assessmentRetainOn;
+
+  /// Preview note when local storage is off.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saklama izni kapalı; önizlemedeki ses geçicidir.'**
+  String get assessmentRetainOff;
+
+  /// Label for the optional baseline recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsteğe bağlı'**
+  String get assessmentOptionalLabel;
+
+  /// Label for practice recordings and results.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma pratiği'**
+  String get assessmentPracticeLabel;
+
+  /// Heading of the baseline intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir ses örneği ver'**
+  String get assessmentBaselineIntroTitle;
+
+  /// Body of the baseline intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen aşağıdaki cümleyi kendi hızında oku. Kayıt vermeden de örnek sonucu görebilirsin.'**
+  String get assessmentBaselineIntroBody;
+
+  /// Heading of the practice intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir kayıt al'**
+  String get assessmentPracticeIntroTitle;
+
+  /// Body of the practice intro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi hızında oku ya da bir konu hakkında konuş. Hazır hissettiğinde kayda başla.'**
+  String get assessmentPracticeIntroBody;
+
+  /// Label of the reading prompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okuma örneği'**
+  String get assessmentPromptBaselineLabel;
+
+  /// Label of the recording tip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt ipucu'**
+  String get assessmentPromptTipLabel;
+
+  /// Sample sentence to read aloud.
+  ///
+  /// In tr, this message translates to:
+  /// **'“Merhaba, yarın için bir randevu almak istiyorum.”'**
+  String get assessmentPromptBaseline;
+
+  /// Encouraging tip before a practice recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir cümleyle başla. Duraklaman sorun değil.'**
+  String get assessmentPromptTip;
+
+  /// Title of the pre-recording privacy note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon ve gizlilik'**
+  String get assessmentMicPrivacyTitle;
+
+  /// Pre-recording privacy with analysis.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin yalnızca kayıt başlatırken istenir. Ses ancak bu kayda özel onayınla analiz için gönderilir.'**
+  String get assessmentMicPrivacyAnalysis;
+
+  /// Pre-recording privacy without analysis.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin yalnızca kayıt başlatırken istenir. Ses cihazında kalır; örnek sonuç konuşmanı analiz etmez.'**
+  String get assessmentMicPrivacyLocal;
+
+  /// Button that starts the assessment recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayda başla'**
+  String get assessmentStart;
+
+  /// Button that skips the optional baseline recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt olmadan devam et'**
+  String get assessmentSkip;
+
+  /// Button that asks to analyse the recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek analizi seç'**
+  String get assessmentRealAnalysis;
+
+  /// Button that shows the fixed example result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek sonucu gör'**
+  String get assessmentExampleResult;
+
+  /// Title of the analysis consent dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ses kaydı gönderilsin mi?'**
+  String get assessmentSendTitle;
+
+  /// Consent text; host is the analysis server.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız bu kayıt, analiz için {host} sunucusuna HTTPS üzerinden gönderilir. Örnek sonuç için ses gönderilmez. Sonuç cihazında saklanır. Kaydın kalıcı olarak saklanması, ayrı ses saklama iznine bağlıdır.'**
+  String assessmentSendBody(String host);
+
+  /// Confirm button of the analysis consent dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder ve analiz et'**
+  String get assessmentSendConfirm;
+
+  /// Error: permission declined.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon izni verilmedi. İstersen tekrar dene.'**
+  String get assessmentIssuePermissionDenied;
+
+  /// Error: permission blocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon izni kapalı. Kayıt almak için uygulama ya da tarayıcı ayarlarından izin ver.'**
+  String get assessmentIssuePermissionBlocked;
+
+  /// Error: no microphone support.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazda ya da tarayıcıda mikrofon kullanılamıyor. Web’de mikrofon için güvenli (https) bağlantı gerekir.'**
+  String get assessmentIssueUnsupported;
+
+  /// Error: start failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt başlatılamadı. Mikrofonu kontrol edip tekrar dene.'**
+  String get assessmentIssueStartFailed;
+
+  /// Error: stop failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt tamamlanamadı. Mikrofonu kontrol edip yeniden kaydet.'**
+  String get assessmentIssueRecordingFailed;
+
+  /// Error: too short.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt çok kısaydı. Biraz daha uzun kaydet.'**
+  String get assessmentIssueTooShort;
+
+  /// Error: discard failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt silinemedi. Yeniden dene.'**
+  String get assessmentIssueDiscardFailed;
+
+  /// Error: saving the result failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç kaydedilemedi. Kaydın cihazında; tekrar dene.'**
+  String get assessmentIssueSaveFailed;
+
+  /// Error: draft cleanup failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçici ses kaydı silinemedi. Kaydı silmeyi yeniden dene.'**
+  String get assessmentIssueDraftCleanupFailed;
+
+  /// Error: settings cannot be opened.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar açılamadı. Mikrofon iznini cihaz ya da tarayıcı ayarlarından açabilirsin.'**
+  String get assessmentIssueSettingsUnavailable;
+
+  /// Analysis error: nothing sent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses gönderilmedi. Gerçek analiz için geçerli izin ve bir kayıt gerekli.'**
+  String get assessmentAnalysisNotSent;
+
+  /// Analysis error: unreadable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses kaydı okunamadı. Yeni bir kayıt alıp tekrar dene.'**
+  String get assessmentAnalysisUnreadable;
+
+  /// Analysis error: consent changed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin değiştiği için ses gönderilmedi.'**
+  String get assessmentAnalysisConsentChanged;
+
+  /// Analysis error: timeout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Analiz zamanında yanıt vermedi. Kaydın cihazında; tekrar deneyebilirsin.'**
+  String get assessmentAnalysisTimeout;
+
+  /// Analysis error: invalid reply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Analiz yanıtı doğrulanamadı. Tekrar deneyebilirsin.'**
+  String get assessmentAnalysisBadResponse;
+
+  /// Analysis error: unreachable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Analiz hizmetine ulaşılamadı. Bağlantını kontrol edip tekrar dene.'**
+  String get assessmentAnalysisUnreachable;
+
+  /// Analysis error: rejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Analiz hizmeti bu kaydı işleyemedi. Tekrar deneyebilirsin.'**
+  String get assessmentAnalysisRejected;
+
+  /// Label above the example result heading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek geri bildirim'**
+  String get assessmentExampleLabel;
+
+  /// Heading of the example result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek sonuç'**
+  String get assessmentExampleTitle;
+
+  /// Body of the example result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek puanlar sonucun nasıl görüneceğini gösterir. Performansını ölçmez.'**
+  String get assessmentExampleBody;
+
+  /// Heading of a real result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Analiz sonucu'**
+  String get assessmentResultTitle;
+
+  /// Body of a real result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu geri bildirim yalnızca bu ses örneğine aittir.'**
+  String get assessmentResultBody;
+
+  /// Title of the example note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek sonuç · konuşman analiz edilmedi'**
+  String get assessmentExampleNoteTitle;
+
+  /// Body of the example note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gösterilen puanlar sabittir; sesin kullanılmadığı için güven düzeyi yoktur.'**
+  String get assessmentExampleNoteBody;
+
+  /// Title of the low-confidence note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güven düzeyi düşük'**
+  String get assessmentLowConfidenceTitle;
+
+  /// Body of the low-confidence note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puan gösterilmiyor. Daha sessiz bir yerde mikrofonu yaklaştır, birkaç cümle söyle ve yeniden dene.'**
+  String get assessmentLowConfidenceBody;
+
+  /// Confidence percentage of a real analysis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Analizin güven düzeyi: %{percent}'**
+  String assessmentConfidence(int percent);
+
+  /// Label of the example overall score.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek puan'**
+  String get assessmentScoreExample;
+
+  /// Label of the overall score.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel puan'**
+  String get assessmentScoreOverall;
+
+  /// Rating label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıcılık'**
+  String get assessmentFluency;
+
+  /// Rating label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma temposu'**
+  String get assessmentPace;
+
+  /// Rating label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklamalar'**
+  String get assessmentPauses;
+
+  /// A rating out of one hundred.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rating} / 100'**
+  String assessmentRatingOutOf(int rating);
+
+  /// Disclaimer under results.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir pratik geri bildirimidir; seviye tespiti veya tıbbi tanı değildir.'**
+  String get assessmentDisclaimer;
+
+  /// Storage note on phones.
+  ///
+  /// In tr, this message translates to:
+  /// **'söz. sonucu ve varsa ses kaydını cihazında saklar. İstediğin zaman ikisini de silebilirsin.'**
+  String get assessmentStoredNote;
+
+  /// Storage note on web.
+  ///
+  /// In tr, this message translates to:
+  /// **'söz. sonucu cihazında saklar; ses kaydı bu sekme kapanana kadar tutulur. İstediğin zaman ikisini de silebilirsin.'**
+  String get assessmentStoredNoteTab;
+
+  /// Button that deletes a result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu sil'**
+  String get assessmentDeleteResult;
+
+  /// Button that deletes both.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı ve sonucu sil'**
+  String get assessmentDeleteRecordingAndResult;
+
+  /// Dialog title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu oturum silinsin mi?'**
+  String get assessmentDeleteTitle;
+
+  /// Dialog body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsa ses kaydı ve bu sonuç cihazından silinir.'**
+  String get assessmentDeleteBody;
+
+  /// Spoken label of the deletion progress bar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum siliniyor'**
+  String get assessmentDeleting;
+
+  /// Error title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum silinemedi'**
+  String get assessmentDeleteFailedTitle;
+
+  /// Error body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silme işlemini yeniden dene.'**
+  String get assessmentDeleteFailedBody;
+
+  /// Button that closes the result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu kapat'**
+  String get assessmentCloseResult;
+
   /// Name of the "cafe" practice scenario.
   ///
   /// In tr, this message translates to:
@@ -4103,6 +4595,114 @@ abstract class AppLocalizations {
   /// **'Hedef okunamadı. Dokunarak tekrar dene.'**
   String get progressTargetLoadError;
 
+  /// App bar title of the recordings screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses kayıtları'**
+  String get recordingsTitle;
+
+  /// Heading of the recordings screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt ve sonuçlar'**
+  String get recordingsHeading;
+
+  /// Intro of the recordings screen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sakladığın kayıt ve sonuçları buradan dinleyebilir, açabilir ve silebilirsin.'**
+  String get recordingsIntro;
+
+  /// Notice shown on web.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarayıcıda kayıtlar yalnızca bu sekme açıkken saklanır; sekmeyi kapatınca silinir.'**
+  String get recordingsWebNotice;
+
+  /// Empty state title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kayıt yok'**
+  String get recordingsEmptyTitle;
+
+  /// Empty state body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alıştırmalarda ya da yeni bir kayıtla aldığın sesler burada görünür.'**
+  String get recordingsEmptyBody;
+
+  /// Fallback title of a take.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses kaydı'**
+  String get recordingsGenericTake;
+
+  /// Kind of a stored result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek sonuç'**
+  String get recordingsKindExample;
+
+  /// Kind of a stored result.
+  ///
+  /// In tr, this message translates to:
+  /// **'Analiz sonucu'**
+  String get recordingsKindAnalysis;
+
+  /// Tooltip of the open-result button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu aç'**
+  String get recordingsOpenResult;
+
+  /// Tooltip of the per-item delete button.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get recordingsDeleteOne;
+
+  /// Dialog title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kayıt silinsin mi?'**
+  String get recordingsDeleteTitle;
+
+  /// Dialog body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt ve varsa sonucu cihazından kalıcı olarak silinir.'**
+  String get recordingsDeleteBody;
+
+  /// Button that deletes everything.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümünü sil'**
+  String get recordingsDeleteAll;
+
+  /// Dialog title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm kayıtlar silinsin mi?'**
+  String get recordingsDeleteAllTitle;
+
+  /// Dialog body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm ses kayıtları ve değerlendirme sonuçları bu cihazdan kalıcı olarak silinir.'**
+  String get recordingsDeleteAllBody;
+
+  /// Snackbar after a failed deletion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silinemedi. Yeniden dene.'**
+  String get recordingsDeleteFailed;
+
+  /// Button that opens the baseline recorder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni başlangıç kaydı'**
+  String get recordingsNewBaseline;
+
   /// Heading of the settings page.
   ///
   /// In tr, this message translates to:
@@ -4420,6 +5020,504 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye\'de 112\'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.'**
   String get settingsSafetyCrisisBody;
+
+  /// Title of the recording panel used inside exercises.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli deneme'**
+  String get voiceTitle;
+
+  /// Play button label for a recorded take.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı dinle'**
+  String get voicePlay;
+
+  /// Pause button label while a take plays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get voicePause;
+
+  /// Spoken playback position, for example "0:03 of 0:10".
+  ///
+  /// In tr, this message translates to:
+  /// **'{position} / {total}'**
+  String voicePlaybackClock(String position, String total);
+
+  /// Shown when a stored take was removed while the player was open.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kayıt artık bulunamıyor.'**
+  String get voicePlaybackMissing;
+
+  /// Shown when audio playback fails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt çalınamadı. Yeniden dene.'**
+  String get voicePlaybackFailed;
+
+  /// Button that starts a microphone recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayda başla'**
+  String get voiceRecordStart;
+
+  /// Button that stops the running recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı durdur'**
+  String get voiceRecordStop;
+
+  /// Button that replaces a take with a new recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden kaydet'**
+  String get voiceRecordAgain;
+
+  /// Button that deletes a take.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı sil'**
+  String get voiceDelete;
+
+  /// Title of the delete-take confirmation dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kayıt silinsin mi?'**
+  String get voiceDeleteTitle;
+
+  /// Body of the delete-take confirmation dialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt bu cihazdan kalıcı olarak silinir.'**
+  String get voiceDeleteBody;
+
+  /// Error after a failed deletion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt silinemedi. Yeniden dene.'**
+  String get voiceDeleteFailed;
+
+  /// Error after a failed save of a take.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt saklanamadı. Yeniden kaydetmeyi dene.'**
+  String get voiceSaveFailed;
+
+  /// Hint above the record button. maxLength is a clock like 3:00.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır olduğunda kaydet, sonra kendi sesini dinle. En fazla {maxLength} kayıt alınır.'**
+  String voiceIdleHint(String maxLength);
+
+  /// Shown while the microphone permission prompt is open.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon izni bekleniyor…'**
+  String get voiceRequesting;
+
+  /// Shown briefly after stopping a recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt saklanıyor…'**
+  String get voiceSaving;
+
+  /// Spoken status while recording; seconds is the elapsed time.
+  ///
+  /// In tr, this message translates to:
+  /// **'{seconds, plural, =1{Kayıt alınıyor, 1 saniye} other{Kayıt alınıyor, {seconds} saniye}}'**
+  String voiceRecordingStatus(int seconds);
+
+  /// Spoken label of the live microphone level meter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses seviyesi'**
+  String get voiceMeterLabel;
+
+  /// Heading above the player once a take exists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydın hazır'**
+  String get voiceReadyTitle;
+
+  /// Privacy note under the recording panel on phones.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlar yalnızca bu cihazda saklanır.'**
+  String get voiceStoredOnDevice;
+
+  /// Privacy note on web, where takes live in memory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlar bu sekme kapanana kadar saklanır; sonra silinir.'**
+  String get voiceStoredInTab;
+
+  /// Heading when local audio storage is not allowed yet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt için izin gerekli'**
+  String get voiceConsentTitle;
+
+  /// Explains local audio consent before recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtların yalnızca bu cihazda tutulur ve hiçbir yere gönderilmez. İzni istediğin zaman Ayarlar’dan kapatabilirsin.'**
+  String get voiceConsentBody;
+
+  /// Button that turns on local audio storage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazda kaydetmeye izin ver'**
+  String get voiceConsentEnable;
+
+  /// Error after failing to turn on local audio storage.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin kaydedilemedi. Yeniden dene.'**
+  String get voiceConsentFailed;
+
+  /// Heading shown to profiles under 18.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses kaydı kapalı'**
+  String get voiceMinorTitle;
+
+  /// Explains why recording is disabled for minors.
+  ///
+  /// In tr, this message translates to:
+  /// **'18 yaş altında ses kaydı kullanılamaz. Alıştırmayı yine de yapabilirsin; sesini kendi kulağınla takip et.'**
+  String get voiceMinorBody;
+
+  /// Button that opens system settings to allow the microphone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarları aç'**
+  String get voiceOpenSettings;
+
+  /// Shown after the user declines the microphone prompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon izni verilmedi. Hazır olduğunda yeniden deneyebilirsin.'**
+  String get voiceIssueDenied;
+
+  /// Shown when permission is permanently denied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon erişimi kapalı. Kayıt almak için tarayıcı ya da cihaz ayarlarından mikrofona izin ver.'**
+  String get voiceIssueBlocked;
+
+  /// Shown when no microphone API is available.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazda ya da tarayıcıda mikrofon kullanılamıyor. Web’de mikrofon için güvenli (https) bağlantı gerekir.'**
+  String get voiceIssueUnsupported;
+
+  /// Shown when starting a recording failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon açılamadı. Başka bir uygulama kullanıyor olabilir; kontrol edip yeniden dene.'**
+  String get voiceIssueStartFailed;
+
+  /// Shown when stopping a recording failed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt tamamlanamadı. Mikrofonu kontrol edip yeniden kaydet.'**
+  String get voiceIssueCaptureFailed;
+
+  /// Shown when a take is under the minimum length.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt çok kısaydı. Biraz daha uzun kaydet.'**
+  String get voiceIssueTooShort;
+
+  /// Label of the vowel-onset exercise mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak başlangıç'**
+  String get voiceOnsetModeVowel;
+
+  /// Label of the consonant light-contact exercise mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif dokunuş'**
+  String get voiceOnsetModeContact;
+
+  /// Progress through the words of an onset exercise.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current} / {total}'**
+  String voiceOnsetStep(int current, int total);
+
+  /// Repetition counter for the current word.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar {current}/{total}'**
+  String voiceOnsetRepetition(int current, int total);
+
+  /// Instruction for the easy-onset mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce nefesi hafifçe ver, sonra sesini yavaş yavaş aç. Sesli harfi uzatarak başla.'**
+  String get voiceOnsetHowVowel;
+
+  /// Instruction for the light-contact mode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dudaklarını ya da dilini sertçe bastırma; hafifçe değdir ve sesi yumuşakça başlat.'**
+  String get voiceOnsetHowContact;
+
+  /// Privacy note for live onset feedback.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon yalnızca ses seviyesini ölçer; ses kaydedilmez.'**
+  String get voiceOnsetMicNote;
+
+  /// Hint before an attempt starts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır olduğunda “Dene”ye bas, sonra sözcüğü söyle.'**
+  String get voiceOnsetReadyHint;
+
+  /// Shown while the room noise level is measured.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir an sessiz kal…'**
+  String get voiceOnsetCalibrating;
+
+  /// Shown when the microphone is ready for the word.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi söyle!'**
+  String get voiceOnsetSpeakNow;
+
+  /// Shown while a voice is being measured.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinliyorum…'**
+  String get voiceOnsetListening;
+
+  /// Button that starts a measured attempt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dene'**
+  String get voiceOnsetTry;
+
+  /// Button that repeats the attempt for the same word.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get voiceOnsetTryAgain;
+
+  /// Button that moves to the next word.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki'**
+  String get voiceOnsetNext;
+
+  /// Button to mark a word as practised without the microphone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptım'**
+  String get voiceOnsetManual;
+
+  /// Confirmation after marking a word as practised by hand.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harika, bu sözcüğü çalıştın.'**
+  String get voiceOnsetManualDone;
+
+  /// Button that returns to measured practice after a microphone problem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofonla dene'**
+  String get voiceOnsetUseMic;
+
+  /// Shown when the microphone cannot be used.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon kullanılamıyor. Alıştırmayı yine de yapabilirsin: sözcüğü söyle, sonra aşağıdan işaretle.'**
+  String get voiceOnsetNoMic;
+
+  /// Shown to minors, who cannot use the microphone.
+  ///
+  /// In tr, this message translates to:
+  /// **'18 yaş altında mikrofon kapalıdır. Sözcüğü söyle, sonra aşağıdan işaretle.'**
+  String get voiceOnsetNoMicMinor;
+
+  /// Heading of the list of attempts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Denemelerin'**
+  String get voiceOnsetHistory;
+
+  /// Attempt chip: a soft onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak'**
+  String get voiceOnsetHistorySoft;
+
+  /// Attempt chip: an abrupt onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sert'**
+  String get voiceOnsetHistoryHard;
+
+  /// Attempt chip: no usable measurement.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçülemedi'**
+  String get voiceOnsetHistoryUnmeasured;
+
+  /// Attempt chip: marked as practised by hand.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşaretledim'**
+  String get voiceOnsetHistoryManual;
+
+  /// Feedback for a gradual onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak başlangıç, harika!'**
+  String get voiceOnsetSoftTitle;
+
+  /// Feedback for an abrupt onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz ani başladı'**
+  String get voiceOnsetHardTitle;
+
+  /// Measured rise time and target in milliseconds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesin {ms} ms’de yükseldi (hedef en az {target} ms).'**
+  String voiceOnsetRise(int ms, int target);
+
+  /// Tip after an abrupt vowel onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce nefesi ver, sonra sesi yavaşça aç.'**
+  String get voiceOnsetHardTipVowel;
+
+  /// Tip after an abrupt light-contact onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dudağını ya da dilini daha hafif değdir, sesi yumuşakça başlat.'**
+  String get voiceOnsetHardTipContact;
+
+  /// Feedback when no voice was detected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses duyulmadı'**
+  String get voiceOnsetNoVoiceTitle;
+
+  /// Advice when no voice was detected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofona biraz yaklaşıp sözcüğü tekrar söyle.'**
+  String get voiceOnsetNoVoiceBody;
+
+  /// Feedback when the voice was too faint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses çok hafifti'**
+  String get voiceOnsetTooQuietTitle;
+
+  /// Advice when the voice was too faint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz daha yüksek sesle ve mikrofona yakın dene.'**
+  String get voiceOnsetTooQuietBody;
+
+  /// Feedback when background noise is too high.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortam çok gürültülü'**
+  String get voiceOnsetNoisyTitle;
+
+  /// Advice when background noise is too high.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha sessiz bir yere geçip yeniden dene.'**
+  String get voiceOnsetNoisyBody;
+
+  /// Feedback when the signal clipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses mikrofonu zorladı'**
+  String get voiceOnsetClippedTitle;
+
+  /// Advice when the signal clipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofondan biraz uzaklaşıp yeniden dene.'**
+  String get voiceOnsetClippedBody;
+
+  /// Chip naming the technique to use while reading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak: {focus}'**
+  String voiceReadingFocus(String focus);
+
+  /// Button that decreases the reading text size.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıyı küçült'**
+  String get voiceReadingSmaller;
+
+  /// Button that increases the reading text size.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıyı büyüt'**
+  String get voiceReadingLarger;
+
+  /// Chip that turns on line-by-line highlighting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır satır'**
+  String get voiceReadingLineMode;
+
+  /// Button to highlight the previous line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki'**
+  String get voiceReadingPreviousLine;
+
+  /// Button to highlight the next line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki'**
+  String get voiceReadingNextLine;
+
+  /// Position of the highlighted line.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {current} / {total}'**
+  String voiceReadingLineCounter(int current, int total);
+
+  /// Heading above the numbered technique steps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adımlar'**
+  String get voiceTechniqueSteps;
+
+  /// Heading above the practice items.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi çalış'**
+  String get voiceTechniquePractise;
+
+  /// Number of practice items ticked off.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} çalışıldı'**
+  String voiceTechniqueProgress(int done, int total);
+
+  /// Hint under each practice item.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalıştığında işaretle'**
+  String get voiceTechniqueMark;
 }
 
 class _AppLocalizationsDelegate

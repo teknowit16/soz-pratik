@@ -22,6 +22,297 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTabSettings => 'Ayarlar';
 
   @override
+  String get assessmentBaselineTitle => 'Başlangıç değerlendirmesi';
+
+  @override
+  String assessmentStepLabel(int current, int total) {
+    return '$current. adım, toplam $total';
+  }
+
+  @override
+  String get assessmentErrorTitle => 'İşlem tamamlanamadı';
+
+  @override
+  String get assessmentBusyLabel => 'Bir an bekle';
+
+  @override
+  String get assessmentBusyTitle => 'İşlem sürüyor';
+
+  @override
+  String get assessmentBusyBody => 'Mikrofon ya da sonuç hazırlanıyor.';
+
+  @override
+  String get assessmentRecordingLabel => 'Kayıt alınıyor';
+
+  @override
+  String get assessmentRecordingTitle => 'Kendi hızında konuş';
+
+  @override
+  String assessmentRecordingBody(int seconds) {
+    return 'Hazır olduğunda durdur. Kayıt $seconds saniye sonra kendiliğinden durur.';
+  }
+
+  @override
+  String get assessmentPreviewLabel => 'Kayıt önizlemesi';
+
+  @override
+  String get assessmentPreviewTitle => 'Ses örneğini dinle';
+
+  @override
+  String get assessmentPreviewBody =>
+      'İstersen kaydını dinle ya da yeniden al. Kaydı saklamak zorunda değilsin.';
+
+  @override
+  String get assessmentDiscard => 'Kaydı sil';
+
+  @override
+  String get assessmentPrivacyTitle => 'Kayıt ve gizlilik';
+
+  @override
+  String get assessmentPreviewPrivacyAnalysis =>
+      'Bu kayda özel onay vermedikçe ses cihazından çıkmaz.';
+
+  @override
+  String get assessmentPreviewPrivacyLocal =>
+      'Ses cihazından çıkmaz; örnek sonuç konuşmanı analiz etmez.';
+
+  @override
+  String get assessmentRetainOn => 'Sonucu açtığında kayıt cihazında saklanır.';
+
+  @override
+  String get assessmentRetainOff =>
+      'Saklama izni kapalı; önizlemedeki ses geçicidir.';
+
+  @override
+  String get assessmentOptionalLabel => 'İsteğe bağlı';
+
+  @override
+  String get assessmentPracticeLabel => 'Konuşma pratiği';
+
+  @override
+  String get assessmentBaselineIntroTitle => 'Kısa bir ses örneği ver';
+
+  @override
+  String get assessmentBaselineIntroBody =>
+      'İstersen aşağıdaki cümleyi kendi hızında oku. Kayıt vermeden de örnek sonucu görebilirsin.';
+
+  @override
+  String get assessmentPracticeIntroTitle => 'Kısa bir kayıt al';
+
+  @override
+  String get assessmentPracticeIntroBody =>
+      'Kendi hızında oku ya da bir konu hakkında konuş. Hazır hissettiğinde kayda başla.';
+
+  @override
+  String get assessmentPromptBaselineLabel => 'Okuma örneği';
+
+  @override
+  String get assessmentPromptTipLabel => 'Kayıt ipucu';
+
+  @override
+  String get assessmentPromptBaseline =>
+      '“Merhaba, yarın için bir randevu almak istiyorum.”';
+
+  @override
+  String get assessmentPromptTip =>
+      'Bir cümleyle başla. Duraklaman sorun değil.';
+
+  @override
+  String get assessmentMicPrivacyTitle => 'Mikrofon ve gizlilik';
+
+  @override
+  String get assessmentMicPrivacyAnalysis =>
+      'İzin yalnızca kayıt başlatırken istenir. Ses ancak bu kayda özel onayınla analiz için gönderilir.';
+
+  @override
+  String get assessmentMicPrivacyLocal =>
+      'İzin yalnızca kayıt başlatırken istenir. Ses cihazında kalır; örnek sonuç konuşmanı analiz etmez.';
+
+  @override
+  String get assessmentStart => 'Kayda başla';
+
+  @override
+  String get assessmentSkip => 'Kayıt olmadan devam et';
+
+  @override
+  String get assessmentRealAnalysis => 'Gerçek analizi seç';
+
+  @override
+  String get assessmentExampleResult => 'Örnek sonucu gör';
+
+  @override
+  String get assessmentSendTitle => 'Bu ses kaydı gönderilsin mi?';
+
+  @override
+  String assessmentSendBody(String host) {
+    return 'Yalnız bu kayıt, analiz için $host sunucusuna HTTPS üzerinden gönderilir. Örnek sonuç için ses gönderilmez. Sonuç cihazında saklanır. Kaydın kalıcı olarak saklanması, ayrı ses saklama iznine bağlıdır.';
+  }
+
+  @override
+  String get assessmentSendConfirm => 'Gönder ve analiz et';
+
+  @override
+  String get assessmentIssuePermissionDenied =>
+      'Mikrofon izni verilmedi. İstersen tekrar dene.';
+
+  @override
+  String get assessmentIssuePermissionBlocked =>
+      'Mikrofon izni kapalı. Kayıt almak için uygulama ya da tarayıcı ayarlarından izin ver.';
+
+  @override
+  String get assessmentIssueUnsupported =>
+      'Bu cihazda ya da tarayıcıda mikrofon kullanılamıyor. Web’de mikrofon için güvenli (https) bağlantı gerekir.';
+
+  @override
+  String get assessmentIssueStartFailed =>
+      'Kayıt başlatılamadı. Mikrofonu kontrol edip tekrar dene.';
+
+  @override
+  String get assessmentIssueRecordingFailed =>
+      'Kayıt tamamlanamadı. Mikrofonu kontrol edip yeniden kaydet.';
+
+  @override
+  String get assessmentIssueTooShort =>
+      'Kayıt çok kısaydı. Biraz daha uzun kaydet.';
+
+  @override
+  String get assessmentIssueDiscardFailed => 'Kayıt silinemedi. Yeniden dene.';
+
+  @override
+  String get assessmentIssueSaveFailed =>
+      'Sonuç kaydedilemedi. Kaydın cihazında; tekrar dene.';
+
+  @override
+  String get assessmentIssueDraftCleanupFailed =>
+      'Geçici ses kaydı silinemedi. Kaydı silmeyi yeniden dene.';
+
+  @override
+  String get assessmentIssueSettingsUnavailable =>
+      'Ayarlar açılamadı. Mikrofon iznini cihaz ya da tarayıcı ayarlarından açabilirsin.';
+
+  @override
+  String get assessmentAnalysisNotSent =>
+      'Ses gönderilmedi. Gerçek analiz için geçerli izin ve bir kayıt gerekli.';
+
+  @override
+  String get assessmentAnalysisUnreadable =>
+      'Ses kaydı okunamadı. Yeni bir kayıt alıp tekrar dene.';
+
+  @override
+  String get assessmentAnalysisConsentChanged =>
+      'İzin değiştiği için ses gönderilmedi.';
+
+  @override
+  String get assessmentAnalysisTimeout =>
+      'Analiz zamanında yanıt vermedi. Kaydın cihazında; tekrar deneyebilirsin.';
+
+  @override
+  String get assessmentAnalysisBadResponse =>
+      'Analiz yanıtı doğrulanamadı. Tekrar deneyebilirsin.';
+
+  @override
+  String get assessmentAnalysisUnreachable =>
+      'Analiz hizmetine ulaşılamadı. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get assessmentAnalysisRejected =>
+      'Analiz hizmeti bu kaydı işleyemedi. Tekrar deneyebilirsin.';
+
+  @override
+  String get assessmentExampleLabel => 'Örnek geri bildirim';
+
+  @override
+  String get assessmentExampleTitle => 'Örnek sonuç';
+
+  @override
+  String get assessmentExampleBody =>
+      'Örnek puanlar sonucun nasıl görüneceğini gösterir. Performansını ölçmez.';
+
+  @override
+  String get assessmentResultTitle => 'Analiz sonucu';
+
+  @override
+  String get assessmentResultBody =>
+      'Bu geri bildirim yalnızca bu ses örneğine aittir.';
+
+  @override
+  String get assessmentExampleNoteTitle =>
+      'Örnek sonuç · konuşman analiz edilmedi';
+
+  @override
+  String get assessmentExampleNoteBody =>
+      'Gösterilen puanlar sabittir; sesin kullanılmadığı için güven düzeyi yoktur.';
+
+  @override
+  String get assessmentLowConfidenceTitle => 'Güven düzeyi düşük';
+
+  @override
+  String get assessmentLowConfidenceBody =>
+      'Puan gösterilmiyor. Daha sessiz bir yerde mikrofonu yaklaştır, birkaç cümle söyle ve yeniden dene.';
+
+  @override
+  String assessmentConfidence(int percent) {
+    return 'Analizin güven düzeyi: %$percent';
+  }
+
+  @override
+  String get assessmentScoreExample => 'Örnek puan';
+
+  @override
+  String get assessmentScoreOverall => 'Genel puan';
+
+  @override
+  String get assessmentFluency => 'Akıcılık';
+
+  @override
+  String get assessmentPace => 'Konuşma temposu';
+
+  @override
+  String get assessmentPauses => 'Duraklamalar';
+
+  @override
+  String assessmentRatingOutOf(int rating) {
+    return '$rating / 100';
+  }
+
+  @override
+  String get assessmentDisclaimer =>
+      'Bu bir pratik geri bildirimidir; seviye tespiti veya tıbbi tanı değildir.';
+
+  @override
+  String get assessmentStoredNote =>
+      'söz. sonucu ve varsa ses kaydını cihazında saklar. İstediğin zaman ikisini de silebilirsin.';
+
+  @override
+  String get assessmentStoredNoteTab =>
+      'söz. sonucu cihazında saklar; ses kaydı bu sekme kapanana kadar tutulur. İstediğin zaman ikisini de silebilirsin.';
+
+  @override
+  String get assessmentDeleteResult => 'Sonucu sil';
+
+  @override
+  String get assessmentDeleteRecordingAndResult => 'Kaydı ve sonucu sil';
+
+  @override
+  String get assessmentDeleteTitle => 'Bu oturum silinsin mi?';
+
+  @override
+  String get assessmentDeleteBody =>
+      'Varsa ses kaydı ve bu sonuç cihazından silinir.';
+
+  @override
+  String get assessmentDeleting => 'Oturum siliniyor';
+
+  @override
+  String get assessmentDeleteFailedTitle => 'Oturum silinemedi';
+
+  @override
+  String get assessmentDeleteFailedBody => 'Silme işlemini yeniden dene.';
+
+  @override
+  String get assessmentCloseResult => 'Sonucu kapat';
+
+  @override
   String get coachScenarioCafeTitle => 'Kafede sipariş';
 
   @override
@@ -2419,6 +2710,65 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hedef okunamadı. Dokunarak tekrar dene.';
 
   @override
+  String get recordingsTitle => 'Ses kayıtları';
+
+  @override
+  String get recordingsHeading => 'Kayıt ve sonuçlar';
+
+  @override
+  String get recordingsIntro =>
+      'Sakladığın kayıt ve sonuçları buradan dinleyebilir, açabilir ve silebilirsin.';
+
+  @override
+  String get recordingsWebNotice =>
+      'Tarayıcıda kayıtlar yalnızca bu sekme açıkken saklanır; sekmeyi kapatınca silinir.';
+
+  @override
+  String get recordingsEmptyTitle => 'Henüz kayıt yok';
+
+  @override
+  String get recordingsEmptyBody =>
+      'Alıştırmalarda ya da yeni bir kayıtla aldığın sesler burada görünür.';
+
+  @override
+  String get recordingsGenericTake => 'Ses kaydı';
+
+  @override
+  String get recordingsKindExample => 'Örnek sonuç';
+
+  @override
+  String get recordingsKindAnalysis => 'Analiz sonucu';
+
+  @override
+  String get recordingsOpenResult => 'Sonucu aç';
+
+  @override
+  String get recordingsDeleteOne => 'Sil';
+
+  @override
+  String get recordingsDeleteTitle => 'Bu kayıt silinsin mi?';
+
+  @override
+  String get recordingsDeleteBody =>
+      'Kayıt ve varsa sonucu cihazından kalıcı olarak silinir.';
+
+  @override
+  String get recordingsDeleteAll => 'Tümünü sil';
+
+  @override
+  String get recordingsDeleteAllTitle => 'Tüm kayıtlar silinsin mi?';
+
+  @override
+  String get recordingsDeleteAllBody =>
+      'Tüm ses kayıtları ve değerlendirme sonuçları bu cihazdan kalıcı olarak silinir.';
+
+  @override
+  String get recordingsDeleteFailed => 'Silinemedi. Yeniden dene.';
+
+  @override
+  String get recordingsNewBaseline => 'Yeni başlangıç kaydı';
+
+  @override
   String get settingsTitle => 'Ayarlar';
 
   @override
@@ -2610,4 +2960,296 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsSafetyCrisisBody =>
       'Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye\'de 112\'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.';
+
+  @override
+  String get voiceTitle => 'Sesli deneme';
+
+  @override
+  String get voicePlay => 'Kaydı dinle';
+
+  @override
+  String get voicePause => 'Duraklat';
+
+  @override
+  String voicePlaybackClock(String position, String total) {
+    return '$position / $total';
+  }
+
+  @override
+  String get voicePlaybackMissing => 'Bu kayıt artık bulunamıyor.';
+
+  @override
+  String get voicePlaybackFailed => 'Kayıt çalınamadı. Yeniden dene.';
+
+  @override
+  String get voiceRecordStart => 'Kayda başla';
+
+  @override
+  String get voiceRecordStop => 'Kaydı durdur';
+
+  @override
+  String get voiceRecordAgain => 'Yeniden kaydet';
+
+  @override
+  String get voiceDelete => 'Kaydı sil';
+
+  @override
+  String get voiceDeleteTitle => 'Bu kayıt silinsin mi?';
+
+  @override
+  String get voiceDeleteBody => 'Kayıt bu cihazdan kalıcı olarak silinir.';
+
+  @override
+  String get voiceDeleteFailed => 'Kayıt silinemedi. Yeniden dene.';
+
+  @override
+  String get voiceSaveFailed => 'Kayıt saklanamadı. Yeniden kaydetmeyi dene.';
+
+  @override
+  String voiceIdleHint(String maxLength) {
+    return 'Hazır olduğunda kaydet, sonra kendi sesini dinle. En fazla $maxLength kayıt alınır.';
+  }
+
+  @override
+  String get voiceRequesting => 'Mikrofon izni bekleniyor…';
+
+  @override
+  String get voiceSaving => 'Kayıt saklanıyor…';
+
+  @override
+  String voiceRecordingStatus(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Kayıt alınıyor, $seconds saniye',
+      one: 'Kayıt alınıyor, 1 saniye',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceMeterLabel => 'Ses seviyesi';
+
+  @override
+  String get voiceReadyTitle => 'Kaydın hazır';
+
+  @override
+  String get voiceStoredOnDevice => 'Kayıtlar yalnızca bu cihazda saklanır.';
+
+  @override
+  String get voiceStoredInTab =>
+      'Kayıtlar bu sekme kapanana kadar saklanır; sonra silinir.';
+
+  @override
+  String get voiceConsentTitle => 'Kayıt için izin gerekli';
+
+  @override
+  String get voiceConsentBody =>
+      'Kayıtların yalnızca bu cihazda tutulur ve hiçbir yere gönderilmez. İzni istediğin zaman Ayarlar’dan kapatabilirsin.';
+
+  @override
+  String get voiceConsentEnable => 'Cihazda kaydetmeye izin ver';
+
+  @override
+  String get voiceConsentFailed => 'İzin kaydedilemedi. Yeniden dene.';
+
+  @override
+  String get voiceMinorTitle => 'Ses kaydı kapalı';
+
+  @override
+  String get voiceMinorBody =>
+      '18 yaş altında ses kaydı kullanılamaz. Alıştırmayı yine de yapabilirsin; sesini kendi kulağınla takip et.';
+
+  @override
+  String get voiceOpenSettings => 'Ayarları aç';
+
+  @override
+  String get voiceIssueDenied =>
+      'Mikrofon izni verilmedi. Hazır olduğunda yeniden deneyebilirsin.';
+
+  @override
+  String get voiceIssueBlocked =>
+      'Mikrofon erişimi kapalı. Kayıt almak için tarayıcı ya da cihaz ayarlarından mikrofona izin ver.';
+
+  @override
+  String get voiceIssueUnsupported =>
+      'Bu cihazda ya da tarayıcıda mikrofon kullanılamıyor. Web’de mikrofon için güvenli (https) bağlantı gerekir.';
+
+  @override
+  String get voiceIssueStartFailed =>
+      'Mikrofon açılamadı. Başka bir uygulama kullanıyor olabilir; kontrol edip yeniden dene.';
+
+  @override
+  String get voiceIssueCaptureFailed =>
+      'Kayıt tamamlanamadı. Mikrofonu kontrol edip yeniden kaydet.';
+
+  @override
+  String get voiceIssueTooShort => 'Kayıt çok kısaydı. Biraz daha uzun kaydet.';
+
+  @override
+  String get voiceOnsetModeVowel => 'Yumuşak başlangıç';
+
+  @override
+  String get voiceOnsetModeContact => 'Hafif dokunuş';
+
+  @override
+  String voiceOnsetStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String voiceOnsetRepetition(int current, int total) {
+    return 'Tekrar $current/$total';
+  }
+
+  @override
+  String get voiceOnsetHowVowel =>
+      'Önce nefesi hafifçe ver, sonra sesini yavaş yavaş aç. Sesli harfi uzatarak başla.';
+
+  @override
+  String get voiceOnsetHowContact =>
+      'Dudaklarını ya da dilini sertçe bastırma; hafifçe değdir ve sesi yumuşakça başlat.';
+
+  @override
+  String get voiceOnsetMicNote =>
+      'Mikrofon yalnızca ses seviyesini ölçer; ses kaydedilmez.';
+
+  @override
+  String get voiceOnsetReadyHint =>
+      'Hazır olduğunda “Dene”ye bas, sonra sözcüğü söyle.';
+
+  @override
+  String get voiceOnsetCalibrating => 'Bir an sessiz kal…';
+
+  @override
+  String get voiceOnsetSpeakNow => 'Şimdi söyle!';
+
+  @override
+  String get voiceOnsetListening => 'Dinliyorum…';
+
+  @override
+  String get voiceOnsetTry => 'Dene';
+
+  @override
+  String get voiceOnsetTryAgain => 'Tekrar dene';
+
+  @override
+  String get voiceOnsetNext => 'Sıradaki';
+
+  @override
+  String get voiceOnsetManual => 'Yaptım';
+
+  @override
+  String get voiceOnsetManualDone => 'Harika, bu sözcüğü çalıştın.';
+
+  @override
+  String get voiceOnsetUseMic => 'Mikrofonla dene';
+
+  @override
+  String get voiceOnsetNoMic =>
+      'Mikrofon kullanılamıyor. Alıştırmayı yine de yapabilirsin: sözcüğü söyle, sonra aşağıdan işaretle.';
+
+  @override
+  String get voiceOnsetNoMicMinor =>
+      '18 yaş altında mikrofon kapalıdır. Sözcüğü söyle, sonra aşağıdan işaretle.';
+
+  @override
+  String get voiceOnsetHistory => 'Denemelerin';
+
+  @override
+  String get voiceOnsetHistorySoft => 'Yumuşak';
+
+  @override
+  String get voiceOnsetHistoryHard => 'Sert';
+
+  @override
+  String get voiceOnsetHistoryUnmeasured => 'Ölçülemedi';
+
+  @override
+  String get voiceOnsetHistoryManual => 'İşaretledim';
+
+  @override
+  String get voiceOnsetSoftTitle => 'Yumuşak başlangıç, harika!';
+
+  @override
+  String get voiceOnsetHardTitle => 'Biraz ani başladı';
+
+  @override
+  String voiceOnsetRise(int ms, int target) {
+    return 'Sesin $ms ms’de yükseldi (hedef en az $target ms).';
+  }
+
+  @override
+  String get voiceOnsetHardTipVowel =>
+      'Önce nefesi ver, sonra sesi yavaşça aç.';
+
+  @override
+  String get voiceOnsetHardTipContact =>
+      'Dudağını ya da dilini daha hafif değdir, sesi yumuşakça başlat.';
+
+  @override
+  String get voiceOnsetNoVoiceTitle => 'Ses duyulmadı';
+
+  @override
+  String get voiceOnsetNoVoiceBody =>
+      'Mikrofona biraz yaklaşıp sözcüğü tekrar söyle.';
+
+  @override
+  String get voiceOnsetTooQuietTitle => 'Ses çok hafifti';
+
+  @override
+  String get voiceOnsetTooQuietBody =>
+      'Biraz daha yüksek sesle ve mikrofona yakın dene.';
+
+  @override
+  String get voiceOnsetNoisyTitle => 'Ortam çok gürültülü';
+
+  @override
+  String get voiceOnsetNoisyBody => 'Daha sessiz bir yere geçip yeniden dene.';
+
+  @override
+  String get voiceOnsetClippedTitle => 'Ses mikrofonu zorladı';
+
+  @override
+  String get voiceOnsetClippedBody =>
+      'Mikrofondan biraz uzaklaşıp yeniden dene.';
+
+  @override
+  String voiceReadingFocus(String focus) {
+    return 'Odak: $focus';
+  }
+
+  @override
+  String get voiceReadingSmaller => 'Yazıyı küçült';
+
+  @override
+  String get voiceReadingLarger => 'Yazıyı büyüt';
+
+  @override
+  String get voiceReadingLineMode => 'Satır satır';
+
+  @override
+  String get voiceReadingPreviousLine => 'Önceki';
+
+  @override
+  String get voiceReadingNextLine => 'Sonraki';
+
+  @override
+  String voiceReadingLineCounter(int current, int total) {
+    return 'Satır $current / $total';
+  }
+
+  @override
+  String get voiceTechniqueSteps => 'Adımlar';
+
+  @override
+  String get voiceTechniquePractise => 'Şimdi çalış';
+
+  @override
+  String voiceTechniqueProgress(int done, int total) {
+    return '$done / $total çalışıldı';
+  }
+
+  @override
+  String get voiceTechniqueMark => 'Çalıştığında işaretle';
 }
