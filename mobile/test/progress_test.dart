@@ -70,11 +70,11 @@ void main() {
       repository.add(entry(9)),
       repository.add(entry(10, selfRating: 4)),
       repository.add(entry(10, exerciseId: 'l01-first-rating', minutes: 2)),
-      repository.setWeeklyTarget(15),
+      repository.setWeeklyTarget(50),
     ]);
 
     final loaded = await LocalProgressRepository(database).load();
-    expect(loaded.weeklyTarget, 15);
+    expect(loaded.weeklyTarget, 50);
     expect(loaded.entries, hasLength(3));
     expect(loaded.exerciseCounts, {
       'l01-what-is-stuttering': 2,
@@ -124,5 +124,16 @@ void main() {
       () => LocalProgressRepository(database).setWeeklyTarget(7),
       throwsArgumentError,
     );
+  });
+
+  test('clearing the database removes every feature document', () async {
+    final database = LocalDatabase(NativeDatabase.memory());
+    addTearDown(database.close);
+    await LocalProgressRepository(database).add(entry(9));
+    await database.write('practice.thoughts', '[]');
+    await database.clear();
+    expect(await database.read('progress'), isNull);
+    expect(await database.read('practice.thoughts'), isNull);
+    expect((await LocalProgressRepository(database).load()).entries, isEmpty);
   });
 }

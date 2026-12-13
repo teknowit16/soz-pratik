@@ -62,6 +62,10 @@ class LocalDatabase {
     [key],
   );
 
+  /// Removes every stored document, whichever feature wrote it.
+  Future<void> clear() =>
+      _connection.customStatement('DELETE FROM local_documents');
+
   Future<T> transaction<T>(Future<T> Function() action) =>
       _connection.transaction(action);
 

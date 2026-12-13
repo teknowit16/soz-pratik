@@ -47,11 +47,12 @@ final class PracticeEntry {
 final class PracticeProgress {
   PracticeProgress({
     List<PracticeEntry> entries = const [],
-    this.weeklyTarget = 20,
+    this.weeklyTarget = defaultTarget,
   }) : entries = List.unmodifiable(entries);
 
-  static const targets = [10, 15, 20, 30, 45];
-  static const defaultTarget = 20;
+  /// Weekly minutes; the curriculum recommends 10–15 minutes a day.
+  static const targets = [30, 50, 70, 90, 105];
+  static const defaultTarget = 70;
 
   /// Newest first.
   final List<PracticeEntry> entries;
