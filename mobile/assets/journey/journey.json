@@ -1,5 +1,5 @@
 {
   "schemaVersion": 1,
   "sources": "sources.json",
-  "galaxies": ["galaxy_1.json"]
+  "galaxies": ["galaxy_1.json", "galaxy_2.json"]
 }

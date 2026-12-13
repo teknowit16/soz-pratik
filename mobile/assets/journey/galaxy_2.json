@@ -1,0 +1,569 @@
+{
+  "id": "gentle-breeze",
+  "number": 2,
+  "palette": "mint",
+  "title": {"tr": "Yumuşak Rüzgâr", "en": "Gentle Breeze"},
+  "subtitle": {"tr": "Sesi yumuşak başlat", "en": "Start your voice softly"},
+  "goal": {"tr": "Yumuşak başlangıç, hafif dokunuş ve sürekli sesle konuşmayı yeniden yapılandırmanın temel taşlarını kur.", "en": "Build the foundations of speech restructuring: easy onset, light contact and continuous voicing."},
+  "levels": [
+    {
+      "id": "l06",
+      "number": 6,
+      "title": {"tr": "Yumuşak başlangıç: sesliler", "en": "Easy onset: vowels"},
+      "summary": {"tr": "Sesi birden değil, yavaşça açmayı öğren: önce sesliler, sonra seslilerle biten heceler.", "en": "Learn to open the voice gradually rather than suddenly: first vowels, then vowel syllables."},
+      "planet": {"palette": "mint", "style": "ocean"},
+      "exercises": [
+        {
+          "id": "l06-video-easy-onset",
+          "kind": "video",
+          "title": {"tr": "Yumuşak başlangıcı izle", "en": "Watch the easy onset"},
+          "goal": {"tr": "Sert ve yumuşak başlangıcın farkını görmek, hangisini hedeflediğini netleştirir.", "en": "Seeing the difference between a hard and a soft start makes your target clear."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Videoyu izle: model önce sert, sonra yumuşak başlangıcı gösteriyor.", "en": "Watch the video: the model shows a hard start first, then an easy one."},
+            {"tr": "Ardından aynı yumuşaklıkta kendin dene.", "en": "Then try the same softness yourself."}
+          ],
+          "sources": ["asha-fluency", "cocukla-akademi", "florence-home"],
+          "params": {
+            "technique": "easyOnset",
+            "segments": [
+              {
+                "caption": {"tr": "Rahat bir nefes al.", "en": "Take an easy breath."},
+                "action": "inhale",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Sert başlangıç: ses birden patlar.", "en": "Hard start: the voice bursts out."},
+                "action": "tense",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Bırak. Gerginliği çöz.", "en": "Let go. Release the tension."},
+                "action": "release",
+                "ms": 1800
+              },
+              {
+                "caption": {"tr": "Yumuşak başlangıç: önce hava akar.", "en": "Easy start: the air flows first."},
+                "action": "exhale",
+                "ms": 2000
+              },
+              {
+                "caption": {"tr": "Sonra ses yavaşça yükselir: aaa.", "en": "Then the voice rises slowly: ah."},
+                "action": "softStart",
+                "ms": 4000
+              },
+              {
+                "caption": {"tr": "Ses akıyor, sıkıştırma yok.", "en": "The voice flows, nothing squeezed."},
+                "action": "voiceOn",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Bir sözcükle: anne.", "en": "With a word: orange."},
+                "action": "softStart",
+                "ms": 3500
+              },
+              {
+                "caption": {"tr": "Sesi sözcüğün sonuna kadar taşı.", "en": "Carry the voice to the end of the word."},
+                "action": "link",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Kolayca başladı.", "en": "It started easily."},
+                "action": "smile",
+                "ms": 1500
+              }
+            ],
+            "tryItems": [
+              {"tr": "aaa", "en": "ah"},
+              {"tr": "eee", "en": "eh"},
+              {"tr": "anne", "en": "orange"},
+              {"tr": "elma", "en": "apple"},
+              {"tr": "okul", "en": "open"}
+            ]
+          }
+        },
+        {
+          "id": "l06-onset-vowels",
+          "kind": "onset",
+          "title": {"tr": "Sesliler: yumuşak başla", "en": "Vowels: start softly"},
+          "goal": {"tr": "Her sesliyi hafif başlatmak, ses tellerinin birden sertleşmesini önler.", "en": "Starting each vowel lightly keeps your vocal folds from snapping on suddenly."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Rahat bir nefes al, sonra sesi yavaşça yükselt.", "en": "Take an easy breath, then raise the voice slowly."},
+            {"tr": "Her sesliyi yaklaşık iki saniye uzat; ilk anda sessiz sayılacak kadar hafif başla.", "en": "Stretch each vowel for about two seconds; begin so softly it is almost silent."},
+            {"tr": "Ekrandaki geri bildirimi izle ama asıl ölçü, boğazının gevşek kalması.", "en": "Watch the on-screen feedback, but the real measure is a loose throat."}
+          ],
+          "sources": ["asha-fluency", "cocukla-akademi", "florence-home"],
+          "params": {
+            "mode": "vowel",
+            "items": [
+              {"tr": "a", "en": "ah"},
+              {"tr": "e", "en": "eh"},
+              {"tr": "ı", "en": "ee"},
+              {"tr": "i", "en": "oh"},
+              {"tr": "o", "en": "oo"},
+              {"tr": "ö", "en": "ay"},
+              {"tr": "u", "en": "aw"},
+              {"tr": "ü", "en": "uh"}
+            ],
+            "repetitions": 2
+          }
+        },
+        {
+          "id": "l06-onset-syllables",
+          "kind": "onset",
+          "title": {"tr": "Seslilerle heceler", "en": "Vowel syllables"},
+          "goal": {"tr": "Sesli başlangıcını iki heceli seslere taşımak, yumuşak başlangıcı sözcüğe hazırlar.", "en": "Carrying the easy onset into two-syllable sounds prepares it for real words."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "İlk sesliyi yumuşakça başlat, ikinci heceye kesilmeden geç.", "en": "Start the first vowel softly and slide into the second syllable without a break."},
+            {"tr": "Yavaş ve eşit bir tempoda söyle; acele etme.", "en": "Say each one at a slow, even pace; do not rush."}
+          ],
+          "sources": ["asha-fluency", "cocukla-akademi", "florence-home"],
+          "params": {
+            "mode": "vowel",
+            "items": [
+              {"tr": "ana", "en": "ah-mah"},
+              {"tr": "ela", "en": "eh-leh"},
+              {"tr": "ova", "en": "oh-moh"},
+              {"tr": "ata", "en": "ee-mee"},
+              {"tr": "ini", "en": "oo-moo"},
+              {"tr": "uyu", "en": "ay-may"},
+              {"tr": "ede", "en": "aw-maw"},
+              {"tr": "ağa", "en": "uh-muh"}
+            ],
+            "repetitions": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "l07",
+      "number": 7,
+      "title": {"tr": "Sesliyle başlayan kelimeler", "en": "Vowel-initial words"},
+      "summary": {"tr": "Yumuşak başlangıcı gerçek kelimelere, kısa öbeklere ve bir okuma metnine taşı.", "en": "Carry the easy onset into real words, short phrases and a reading passage."},
+      "planet": {"palette": "mint", "style": "gas"},
+      "exercises": [
+        {
+          "id": "l07-onset-words",
+          "kind": "onset",
+          "title": {"tr": "Sesliyle başlayan kelimeler", "en": "Words that start with a vowel"},
+          "goal": {"tr": "Gerçek kelimelerde yumuşak başlangıç, tekniği günlük konuşmaya yaklaştırır.", "en": "Easy onset on real words moves the technique closer to everyday speech."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Her kelimenin ilk sesini yumuşakça aç.", "en": "Open the first sound of each word softly."},
+            {"tr": "Kelimeyi başından sonuna kesintisiz söyle.", "en": "Say the word from start to finish without a break."},
+            {"tr": "Sert başladığını fark edersen dur, nefes al ve yeniden başla.", "en": "If you notice a hard start, stop, breathe and begin again."}
+          ],
+          "sources": ["asha-fluency", "camperdown-guide", "cocukla-akademi"],
+          "params": {
+            "mode": "vowel",
+            "items": [
+              {"tr": "anne", "en": "apple"},
+              {"tr": "elma", "en": "egg"},
+              {"tr": "ışık", "en": "ice"},
+              {"tr": "ilaç", "en": "orange"},
+              {"tr": "okul", "en": "open"},
+              {"tr": "ördek", "en": "uncle"},
+              {"tr": "uçak", "en": "evening"},
+              {"tr": "ümit", "en": "answer"},
+              {"tr": "ağaç", "en": "island"},
+              {"tr": "eski", "en": "office"},
+              {"tr": "aile", "en": "early"},
+              {"tr": "evde", "en": "idea"}
+            ],
+            "repetitions": 2
+          }
+        },
+        {
+          "id": "l07-onset-phrases",
+          "kind": "onset",
+          "title": {"tr": "Sesliyle başlayan öbekler", "en": "Phrases that start with a vowel"},
+          "goal": {"tr": "Öbeğin başındaki yumuşak başlangıç, tüm cümleyi daha rahat başlatır.", "en": "An easy start at the front of a phrase makes the whole phrase easier to begin."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Yalnızca ilk sesi yumuşak başlat, sonra rahatça devam et.", "en": "Start only the first sound softly, then continue comfortably."},
+            {"tr": "Kelimeleri birbirine bağla ve öbeği tek nefeste söyle.", "en": "Link the words together and say the phrase in one breath."}
+          ],
+          "sources": ["asha-fluency", "camperdown-guide"],
+          "params": {
+            "mode": "vowel",
+            "items": [
+              {"tr": "Evde olacağım.", "en": "I'll be at home."},
+              {"tr": "Akşam seni ararım.", "en": "Every evening I walk."},
+              {"tr": "Önce okula gideceğim.", "en": "Order an iced tea."},
+              {"tr": "Ayşe ile ofise gittik.", "en": "Ann and Ethan are in the office."},
+              {"tr": "Ellerini yıkar mısın?", "en": "Add a little oil."},
+              {"tr": "Uzun bir yol yürüdük.", "en": "Open all the windows."},
+              {"tr": "İki ekmek alacağım.", "en": "I am on an early train."},
+              {"tr": "Ömer eve erken geldi.", "en": "Eat an orange."}
+            ],
+            "repetitions": 2
+          }
+        },
+        {
+          "id": "l07-easy-onset-reading",
+          "kind": "reading",
+          "title": {"tr": "Yumuşak başlangıçla oku", "en": "Read with easy onset"},
+          "goal": {"tr": "Okuma, tekniği içeriği düşünmeden uygulamanın en güvenli yoludur.", "en": "Reading is the safest way to apply a technique without having to think up what to say."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Metni sessizce bir kez oku ve sesli başlayan kelimeleri işaretle.", "en": "Read the text silently once and mark the words that start with a vowel."},
+            {"tr": "Sesle okurken her sesli başlangıcı yumuşakça aç; tempon yavaş ve rahat olsun.", "en": "When reading aloud, open each vowel start softly; keep your pace slow and easy."},
+            {"tr": "Takılırsan durup nefes al ve cümleye yeniden başla.", "en": "If you get stuck, pause, breathe and begin the sentence again."}
+          ],
+          "sources": ["asha-fluency", "camperdown-guide"],
+          "params": {
+            "text": {"tr": "Akşam eve erken geldim. Önce ellerimi yıkadım, sonra mutfağa girip bir çay demledim. Annem aradı; hafta sonu ailece Ankara'ya gitmeyi konuştuk. Ağabeyim arabayı ayarlayacak, ben de yolculuk için atıştırmalıklar alacağım. Eski bir arkadaşımla da orada buluşmak istiyorum, çünkü uzun zamandır görüşmedik. Önümüzdeki günlerde işlerimi toparlayıp rahat bir hafta sonu geçirmeyi umuyorum. Önce yolun nasıl olacağına, sonra da neleri yanımıza almamız gerektiğine birlikte karar vereceğiz.", "en": "I came home early this evening. First I washed my hands, then I went into the kitchen and made a pot of tea. My aunt called, and we talked about driving to the coast as a family next weekend. My older brother will arrange the car and I will pick up a few snacks for the road. I would also like to meet an old friend there, because we have not seen each other for a long time. I hope to finish my errands this week and enjoy an easy weekend. First we will decide together what the road will be like, and then what we need to take with us."},
+            "record": true,
+            "focus": {"tr": "Sesli başlayan her kelimede yumuşak başlangıç.", "en": "Easy onset on every word that starts with a vowel."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08",
+      "number": 8,
+      "title": {"tr": "Hafif dokunuş", "en": "Light contact"},
+      "summary": {"tr": "p, b, t, d, k, g gibi patlamalı seslerde dudak ve dili hafifçe değdirerek başla.", "en": "Start plosive sounds like p, b, t, d, k, g with lips and tongue touching only lightly."},
+      "planet": {"palette": "mint", "style": "ice"},
+      "exercises": [
+        {
+          "id": "l08-video-light-contact",
+          "kind": "video",
+          "title": {"tr": "Hafif dokunuşu izle", "en": "Watch the light contact"},
+          "goal": {"tr": "Sert dokunuş ile hafif dokunuşun farkını görmek, kendi hareketini ayarlamana yardım eder.", "en": "Seeing hard contact next to light contact helps you tune your own movement."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Videoyu izle: model önce sert, sonra hafif dokunuşu gösteriyor.", "en": "Watch the video: the model shows hard contact first, then light contact."},
+            {"tr": "Sonra aynı hafifliği kendin dene.", "en": "Then try the same lightness yourself."}
+          ],
+          "sources": ["asha-fluency", "florence-home", "sfa-self-therapy"],
+          "params": {
+            "technique": "lightContact",
+            "segments": [
+              {
+                "caption": {"tr": "Dudaklarını hafifçe birleştir.", "en": "Let your lips come together lightly."},
+                "action": "lightTouch",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Sert dokunuş: dudaklar sıkılır, basınç birikir.", "en": "Hard contact: lips press and pressure builds."},
+                "action": "tense",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Bırak. Basıncı çöz.", "en": "Let go. Release the pressure."},
+                "action": "release",
+                "ms": 1800
+              },
+              {
+                "caption": {"tr": "Hafif dokunuş: \"p\", tüy gibi.", "en": "Light contact: \"p\", like a feather."},
+                "action": "lightTouch",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Sesi hemen ünlüye akıt: \"pa\".", "en": "Flow straight into the vowel: \"pa\"."},
+                "action": "voiceOn",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Dil ucu damağa hafifçe değer: \"ta\".", "en": "Tongue tip touches lightly: \"ta\"."},
+                "action": "lightTouch",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Dokunuştan ünlüye kesintisiz geç.", "en": "Move from touch to vowel without a break."},
+                "action": "link",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Bir sözcükte: \"kapı\".", "en": "In a word: \"coffee\"."},
+                "action": "speak",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Basınç yok, akış var.", "en": "No pressure, just flow."},
+                "action": "smile",
+                "ms": 1500
+              }
+            ],
+            "tryItems": [
+              {"tr": "pa", "en": "pa"},
+              {"tr": "ta", "en": "ta"},
+              {"tr": "ka", "en": "ka"},
+              {"tr": "para", "en": "pen"},
+              {"tr": "tarak", "en": "table"},
+              {"tr": "kapı", "en": "coffee"}
+            ]
+          }
+        },
+        {
+          "id": "l08-contact-words",
+          "kind": "onset",
+          "title": {"tr": "Hafif dokunuşlu kelimeler", "en": "Words with light contact"},
+          "goal": {"tr": "Patlamalı seslerde basıncı azaltmak, takılma ve blok riskini düşürmeyi hedefler.", "en": "Reducing pressure on plosives targets the sounds where blocks most often start."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "İlk sesi söylerken dudak ya da dili yalnızca değdir; bastırma.", "en": "On the first sound, only touch with lips or tongue; do not press."},
+            {"tr": "Sesi hemen ardından gelen ünlüye akıt.", "en": "Flow straight into the vowel that follows."},
+            {"tr": "Dokunuşun gerginliğini fark edersen dur, gevşet ve yeniden dene.", "en": "If you feel tension in the contact, stop, loosen and try again."}
+          ],
+          "sources": ["asha-fluency", "florence-home", "sfa-self-therapy"],
+          "params": {
+            "mode": "contact",
+            "items": [
+              {"tr": "para", "en": "pen"},
+              {"tr": "balon", "en": "ball"},
+              {"tr": "tarak", "en": "table"},
+              {"tr": "dede", "en": "door"},
+              {"tr": "kapı", "en": "key"},
+              {"tr": "gül", "en": "goat"},
+              {"tr": "çay", "en": "chair"},
+              {"tr": "can", "en": "jam"},
+              {"tr": "kitap", "en": "paper"},
+              {"tr": "bardak", "en": "button"},
+              {"tr": "tabak", "en": "doctor"},
+              {"tr": "güneş", "en": "coffee"}
+            ],
+            "repetitions": 2
+          }
+        },
+        {
+          "id": "l08-contact-phrases",
+          "kind": "onset",
+          "title": {"tr": "Hafif dokunuşlu öbekler", "en": "Phrases with light contact"},
+          "goal": {"tr": "Öbek başında hafif dokunuş, konuşmanın en zor anı olan başlangıcı kolaylaştırır.", "en": "Light contact at the start of a phrase eases the hardest moment of speaking: the beginning."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Öbeğin ilk sesinde hafif dokunuş yap, sonra kelimeleri bağlayarak devam et.", "en": "Make light contact on the first sound, then link the words as you continue."},
+            {"tr": "Yavaş ve rahat bir tempoda söyle.", "en": "Say each phrase at a slow, easy pace."}
+          ],
+          "sources": ["asha-fluency", "florence-home"],
+          "params": {
+            "mode": "contact",
+            "items": [
+              {"tr": "Pazara gittik.", "en": "Please pass the pepper."},
+              {"tr": "Bir bardak çay.", "en": "Big blue bag."},
+              {"tr": "Tabağı getir.", "en": "Tea for two."},
+              {"tr": "Kapıyı kapat.", "en": "Don't drop the dish."},
+              {"tr": "Cuma günü gelirim.", "en": "Come get the cake."},
+              {"tr": "Dün dolmuşa bindim.", "en": "Good game today."},
+              {"tr": "Çok güzel cevap.", "en": "Check the chicken."},
+              {"tr": "Bir kitap aldım.", "en": "Just a jar of jam."}
+            ],
+            "repetitions": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09",
+      "number": 9,
+      "title": {"tr": "Sürekli ses", "en": "Continuous voicing"},
+      "summary": {"tr": "Sesi kelimeler arasında kesmeden akıt; kelimeleri bağla, duraklamayı öbek sonuna bırak.", "en": "Keep the voice flowing between words: link words and save pauses for the ends of phrases."},
+      "planet": {"palette": "mint", "style": "crystal"},
+      "exercises": [
+        {
+          "id": "l09-video-continuous",
+          "kind": "video",
+          "title": {"tr": "Sürekli sesi izle", "en": "Watch continuous voicing"},
+          "goal": {"tr": "Kopuk ve bağlı konuşmayı yan yana görmek, hedef akışı netleştirir.", "en": "Seeing broken and linked speech side by side makes the target flow clear."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Videoyu izle: ses kesildiğinde ve bağlandığında ne değişiyor?", "en": "Watch the video: what changes when the voice breaks and when it links?"},
+            {"tr": "Sonra kendin bağlı konuşmayı dene.", "en": "Then try linked speech yourself."}
+          ],
+          "sources": ["asha-fluency", "camperdown-guide", "florence-home"],
+          "params": {
+            "technique": "continuousPhonation",
+            "segments": [
+              {
+                "caption": {"tr": "Rahat bir nefes al.", "en": "Take an easy breath."},
+                "action": "inhale",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Yumuşak başla.", "en": "Start softly."},
+                "action": "softStart",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Sesi kesmeden sürdür: mmm-aaa-nnn-aaa.", "en": "Keep the voice going: mmm-ah-nnn-ah."},
+                "action": "voiceOn",
+                "ms": 4000
+              },
+              {
+                "caption": {"tr": "Kopuk konuşma: kelimeler arasında ses kesilir.", "en": "Broken speech: the voice cuts between words."},
+                "action": "pause",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Bağlı konuşma: kelimeler birbirine yapışır.", "en": "Linked speech: words join together."},
+                "action": "link",
+                "ms": 4000
+              },
+              {
+                "caption": {"tr": "\"Ben eve geldim\" tek akışta.", "en": "\"I came home early\" in one flow."},
+                "action": "speak",
+                "ms": 4000
+              },
+              {
+                "caption": {"tr": "Cümle bitince dur ve nefes al.", "en": "When the sentence ends, stop and breathe."},
+                "action": "pause",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Rahat bir nefes.", "en": "An easy breath."},
+                "action": "inhale",
+                "ms": 2000
+              }
+            ],
+            "tryItems": [
+              {"tr": "mmm-aaa-nnn-aaa", "en": "mmm-ah-nnn-ah"},
+              {"tr": "ben eve geldim", "en": "I came home early"},
+              {"tr": "akşam anneme gittim", "en": "we're going home now"},
+              {"tr": "bugün hava çok güzel", "en": "the weather is lovely"}
+            ]
+          }
+        },
+        {
+          "id": "l09-linking",
+          "kind": "pacing",
+          "title": {"tr": "Kelimeleri bağla", "en": "Link your words"},
+          "goal": {"tr": "Hecelere eşit zaman vermek ve kelimeleri bağlamak, sesin kesilmemesini sağlar.", "en": "Giving each syllable equal time and linking words keeps the voice from breaking."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Her heceyi çubuk ilerlerken eşit uzunlukta söyle; heceler arasında boşluk bırakma.", "en": "Say each syllable for an equal length as the bar moves; leave no gaps between syllables."},
+            {"tr": "Kelimeler arasında da sesi kesme; sonraki kelimenin ilk hecesi öncekine yapışsın.", "en": "Do not cut the voice between words either; the next word's first syllable should glue onto the last."},
+            {"tr": "Tempo yavaş: ses akıyorsa doğru yoldasın.", "en": "The tempo is slow: if the voice keeps flowing you are on track."}
+          ],
+          "sources": ["asha-fluency", "camperdown-guide"],
+          "params": {
+            "style": "stretch",
+            "syllablesPerMinute": 70,
+            "items": [
+              {"tr": "ak·şam e·ve ge·lir·sin", "en": "I'll e·mail you to·day"},
+              {"tr": "a·ra·ba·yı al·dım", "en": "we're go·ing home"},
+              {"tr": "ka·pı·yı ya·vaş·ça ka·pat", "en": "a ver·y good day"},
+              {"tr": "bu·gün ha·va çok gü·zel", "en": "it's a love·ly morn·ing"},
+              {"tr": "ye·ni bir ha·ber duy·dum", "en": "call me when you ar·rive"},
+              {"tr": "sa·bah er·ken kalk·tım", "en": "he's read·ing the news"}
+            ]
+          }
+        },
+        {
+          "id": "l09-linking-phrasing",
+          "kind": "phrasing",
+          "title": {"tr": "Öbek sonunda dur", "en": "Pause at phrase ends"},
+          "goal": {"tr": "Duraklamaları öbek sonlarına yerleştirmek, öbek içinde sesin kesintisiz akmasını kolaylaştırır.", "en": "Placing pauses at phrase ends makes it easier for the voice to flow unbroken inside each phrase."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Öbeğin içinde sesi kesme; kelimeleri bağlayarak oku.", "en": "Do not cut the voice inside a phrase; read the words linked."},
+            {"tr": "Dikey çizgide dur, rahat bir nefes al ve bir sonraki öbeği yumuşak başlat.", "en": "Stop at the vertical bar, take an easy breath and start the next phrase softly."}
+          ],
+          "sources": ["asha-fluency", "camperdown-guide"],
+          "params": {
+            "text": {"tr": "Akşam eve gelince | önce ellerimi yıkarım | ve bir çay koyarım. | Sonra bir arkadaşımı ararım | ve günümü anlatırım. | Konuşurken acele etmem | çünkü dinleyecek zamanımız vardır.", "en": "When I get home in the evening | I wash my hands first | and put the kettle on. | Then I call a friend | and tell them about my day. | I do not rush when I talk | because we have time to listen."},
+            "pauseMs": 900
+          }
+        }
+      ]
+    },
+    {
+      "id": "l10",
+      "number": 10,
+      "title": {"tr": "Kelimeden cümleye", "en": "From words to sentences"},
+      "summary": {"tr": "Tek kelimeden beş kelimeye basamak basamak çık, resmi anlat ve yumuşak başlangıcını puanla.", "en": "Climb step by step from one word to five, describe a picture and rate your easy onset."},
+      "planet": {"palette": "mint", "style": "lava"},
+      "exercises": [
+        {
+          "id": "l10-word-ladder",
+          "kind": "pacing",
+          "title": {"tr": "Kelime merdiveni", "en": "Word ladder"},
+          "goal": {"tr": "Kısa kelimeden uzun cümleye kademeli çıkmak, akıcılığı kolay basamakta kurmanı sağlar.", "en": "Climbing gradually from a short word to a longer sentence builds fluency on easy steps first."},
+          "minutes": 5,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Her merdiven tek kelimeyle başlar ve her basamakta bir kelime eklenir.", "en": "Each ladder starts with one word and adds one more word per step."},
+            {"tr": "Bir basamağı rahat söyleyebildiğinde bir sonrakine çık.", "en": "Move up only when the current step feels easy."},
+            {"tr": "Zorlanırsan bir basamak aşağı in; geri adım atmak başarısızlık değildir.", "en": "If it gets hard, step down one rung; going back is not failure."}
+          ],
+          "sources": ["cocukla-akademi", "asha-fluency", "camperdown-guide"],
+          "params": {
+            "style": "stretch",
+            "syllablesPerMinute": 90,
+            "items": [
+              {"tr": "çay", "en": "tea"},
+              {"tr": "sı·cak çay", "en": "hot tea"},
+              {"tr": "sı·cak çay is·ti·yo·rum", "en": "hot tea please"},
+              {"tr": "ak·şam sı·cak çay is·ti·yo·rum", "en": "I want hot tea"},
+              {"tr": "ak·şam ev·de sı·cak çay is·ti·yo·rum", "en": "I want hot tea to·night"},
+              {"tr": "yol", "en": "walk"},
+              {"tr": "uzun yol", "en": "long walk"},
+              {"tr": "uzun yol yü·rü·dük", "en": "we walked home"},
+              {"tr": "ak·şam uzun yol yü·rü·dük", "en": "we walked home to·geth·er"},
+              {"tr": "dün ak·şam uzun yol yü·rü·dük", "en": "to·night we walked home to·geth·er"}
+            ]
+          }
+        },
+        {
+          "id": "l10-picture-kitchen",
+          "kind": "picture",
+          "title": {"tr": "Mutfak sahnesini anlat", "en": "Describe the kitchen scene"},
+          "goal": {"tr": "Resim anlatmak, ne söyleyeceğini düşünmeden tekniği serbest konuşmada denemenin güvenli bir yoludur.", "en": "Describing a picture lets you try the technique in free speech without having to invent content."},
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resme bir süre bak, sonra yumuşak başlangıç ve sürekli sesle anlat.", "en": "Look at the picture for a while, then describe it with easy onset and continuous voicing."},
+            {"tr": "Soruları ipucu olarak kullan; hepsine cevap vermek zorunda değilsin.", "en": "Use the prompts as cues; you do not have to answer them all."},
+            {"tr": "Takılırsan dur, nefes al ve cümleyi yumuşakça yeniden başlat.", "en": "If you get stuck, pause, breathe and restart the sentence gently."}
+          ],
+          "sources": ["cocukla-akademi", "asha-fluency", "camperdown-guide"],
+          "params": {
+            "image": "assets/images/scenes/family-kitchen.webp",
+            "alt": {"tr": "Sıcak bir aile mutfağı: dört yetişkin yemek yapıyor ve masayı kuruyor, yaşlı bir kadın çay döküyor, masada meyve kasesi var, masanın altında bir kedi oturuyor.", "en": "A warm family kitchen: four adults cooking and setting the table, an older woman pouring tea, a bowl of fruit on the table and a cat sitting beneath it."},
+            "prompts": [
+              {"tr": "Mutfakta kimler var ve ne yapıyorlar?", "en": "Who is in the kitchen and what are they doing?"},
+              {"tr": "Masada neler görüyorsun?", "en": "What do you see on the table?"},
+              {"tr": "Kedi nerede ve ne yapıyor olabilir?", "en": "Where is the cat and what might it be doing?"},
+              {"tr": "Pencereden dışarıda ne görünüyor?", "en": "What can you see through the window?"},
+              {"tr": "Bu akşam yemeği için nasıl bir plan yapardın?", "en": "How would you plan dinner tonight?"}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": true
+          }
+        },
+        {
+          "id": "l10-rating",
+          "kind": "selfRating",
+          "title": {"tr": "Üçüncü puanın", "en": "Your third rating"},
+          "goal": {"tr": "Aynı ölçekle puan vermek, galaksi boyunca ilerlemeni görünür kılar.", "en": "Rating on the same scale shows how you progress across the galaxy."},
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 = kekemelik yok, 8 = aşırı şiddetli.", "en": "0 = no stuttering, 8 = extremely severe."},
+            {"tr": "Resmi anlatırken yumuşak başlangıç ve sürekli ses kullanırken konuşmanı düşün.", "en": "Think about your speech while you described the picture with easy onset and continuous voicing."}
+          ],
+          "sources": ["camperdown-guide", "asha-fluency"],
+          "params": {
+            "prompt": {"tr": "Resmi anlatırken konuşmanı 0–8 arasında kaç puanla değerlendirirsin? (0 = kekemelik yok, 8 = aşırı şiddetli)", "en": "How would you rate your speech while describing the picture on the 0–8 scale? (0 = no stuttering, 8 = extremely severe)"},
+            "record": false
+          }
+        }
+      ]
+    }
+  ]
+}
