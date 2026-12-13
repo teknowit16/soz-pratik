@@ -12,13 +12,15 @@ import '../domain/calendar_day.dart';
 import '../domain/engagement_memory.dart';
 import '../domain/engagement_view.dart';
 import 'reminder_scheduler.dart';
+import 'reminder_scheduler_factory.dart'
+    if (dart.library.io) 'reminder_scheduler_io.dart';
 
 final engagementRepositoryProvider = Provider<EngagementRepository>(
   (ref) => LocalEngagementRepository(ref.watch(localDatabaseProvider)),
 );
 
 final reminderSchedulerProvider = Provider<PracticeReminderScheduler>(
-  (ref) => const UnavailableReminderScheduler(),
+  (ref) => createReminderScheduler(),
 );
 
 final engagementControllerProvider =

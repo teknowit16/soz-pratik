@@ -47,16 +47,7 @@ class EngagementProgressSection extends ConsumerWidget {
       ),
       _ => Padding(
         padding: EdgeInsets.only(bottom: tokens.space4),
-        child: const SozCard(
-          child: Row(
-            children: [
-              SizedBox.square(
-                dimension: 22,
-                child: CircularProgressIndicator(strokeWidth: 2.5),
-              ),
-            ],
-          ),
-        ),
+        child: SozCard(child: Text(context.l10n.engagementPlanLoading)),
       ),
     };
   }

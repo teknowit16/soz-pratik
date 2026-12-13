@@ -275,6 +275,15 @@ void main() {
       },
     );
   });
+
+  test('this runtime schedules reminders on the device', () {
+    final container = ProviderContainer.test();
+    addTearDown(container.dispose);
+    expect(
+      container.read(reminderSchedulerProvider),
+      isNot(isA<UnavailableReminderScheduler>()),
+    );
+  });
 }
 
 final class _FakeScheduler implements PracticeReminderScheduler {

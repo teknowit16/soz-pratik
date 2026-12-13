@@ -5,6 +5,7 @@ import 'package:soz_pratik/app/app.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
+import 'package:soz_pratik/features/engagement/application/engagement_controller.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
@@ -42,6 +43,10 @@ Future<ProviderContainer> bootApp(
             goal: PracticeGoal.daily,
             acceptLocalProfile: true,
           );
+      // The journey reads engagement during the first frame. Warm it here,
+      // with the other stores, so the frame does not leave a database call
+      // in flight when the test closes the connection.
+      await container.read(engagementControllerProvider.future);
     }
   });
   await tester.pumpWidget(

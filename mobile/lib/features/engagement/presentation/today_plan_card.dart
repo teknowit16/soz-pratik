@@ -58,16 +58,7 @@ class _PlanStatus extends ConsumerWidget {
                 ),
               ],
             )
-          : Row(
-              children: [
-                const SizedBox.square(
-                  dimension: 22,
-                  child: CircularProgressIndicator(strokeWidth: 2.5),
-                ),
-                SizedBox(width: tokens.space3),
-                Expanded(child: Text(l10n.engagementPlanLoading)),
-              ],
-            ),
+          : Text(l10n.engagementPlanLoading),
     );
   }
 }

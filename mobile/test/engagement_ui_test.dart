@@ -454,9 +454,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('journey stays overflow-free and opens the level sheet', (
-    tester,
-  ) async {
+  testWidgets('journey stays overflow-free at 360 px', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -469,7 +467,12 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byKey(const ValueKey('engagement-today')), findsOneWidget);
     expect(find.text('Yıldız tozu'), findsOneWidget);
+  });
 
+  testWidgets('the plan opens the level sheet', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await pumpJourney(
       tester,
       locale: enLocale,

@@ -4,8 +4,8 @@ enum ReminderPermission { granted, denied, unsupported }
 /// Schedules or cancels the single daily practice reminder.
 ///
 /// The mobile implementation lives behind a conditional import so web builds
-/// never compile the notification plugin. This unavailable scheduler is the
-/// stand-in until that implementation is selected, and it is what web uses.
+/// never compile the notification plugin. Web uses this unavailable scheduler,
+/// and the in-app banner covers that case.
 abstract interface class PracticeReminderScheduler {
   Future<ReminderPermission> ensurePermission();
 
