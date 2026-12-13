@@ -34,7 +34,7 @@ biçimde doğrulanır.
   kaydı alınır, her galaksinin sonunda tekrar puanlanır ve en sonda
   başlangıçla karşılaştırılır.
 - **Doz:** Günde 10–15 dakika, kısa ve düzenli çalışma (psikologasimeren.com,
-  Çocukla Akademi). Her seviye 3–4 egzersizden oluşur ve yaklaşık 10–15
+  Çocukla Akademi). Her seviye 3–5 egzersizden oluşur, küçük bir gerçek hayat adımıyla kapanır ve yaklaşık 10–15
   dakika sürer.
 - **Yıldızlar tekrarı ödüllendirir.** Bir seviyedeki tüm egzersizler tamamlanınca
   1 yıldız verilir. Seviye baştan sona yeniden oynandıkça 3 yıldıza kadar çıkar.
@@ -75,11 +75,11 @@ bağlantısını kurmak.
 
 | # | Seviye | Egzersizler (`id` · tür) | K |
 | --- | --- | --- | --- |
-| 1 | Merhaba konuşmam / Hello, my speech | `l01-what-is-stuttering` learn (kekemelik nedir, uygulama ne yapar/yapmaz, kanıt, günlük doz + 2 soru) · `l01-baseline-reading` reading, kayıt · `l01-first-rating` selfRating | asha-fluency, nidcd-stuttering, adult-interventions-review-2020, camperdown-guide, asimeren-home |
-| 2 | Nefesin ritmi / Rhythm of breath | `l02-breath-support` learn (nefes destektir, tek başına tedavi değildir) · `l02-belly-breath` breathing 4-2-6 · `l02-sss-exhale` breathing 3-0-8, "sss" | florence-home, asimeren-home, dilgem-exercises, cocukla-akademi |
-| 3 | Gevşek beden / Relaxed body | `l03-muscle-relaxation` guided (PMR) · `l03-speech-muscle-scan` guided (çene, dudak, dil, boğaz) · `l03-yawn-sigh` guided (esneme-iç çekme ile rahat ses) | florence-home, acibadem-stuttering, asha-fluency |
-| 4 | Ses nefese biner / Voice rides the breath | `l04-video-breath-flow` video breathFlow · `l04-voiced-exhale` breathing, "hhh-aaa" · `l04-humming` guided ("mmm" → "mmm-aaa") | florence-home, acibadem-stuttering, asimeren-home |
-| 5 | Konuşmamı tanıyorum / Getting to know my speech | `l05-disfluency-types` learn (tekrar, uzatma, blok, ikincil davranışlar + soru) · `l05-identify-moments` technique, kayıt · `l05-rating` selfRating, kayıt | asha-fluency, sfa-self-therapy, camperdown-guide |
+| 1 | Merhaba konuşmam / Hello, my speech | `l01-what-is-stuttering` learn (kekemelik nedir, uygulama ne yapar/yapmaz, kanıt, günlük doz + 2 soru) · `l01-baseline-reading` reading, kayıt · `l01-first-rating` selfRating · `l01-real-world` technique (gerçek hayat görevi) | asha-fluency, nidcd-stuttering, adult-interventions-review-2020, camperdown-guide, asimeren-home |
+| 2 | Nefesin ritmi / Rhythm of breath | `l02-breath-support` learn (nefes destektir, tek başına tedavi değildir) · `l02-belly-breath` breathing 4-2-6 · `l02-sss-exhale` breathing 3-0-8, "sss" · `l02-real-world` technique (gerçek hayat görevi) | florence-home, asimeren-home, dilgem-exercises, cocukla-akademi |
+| 3 | Gevşek beden / Relaxed body | `l03-muscle-relaxation` guided (PMR) · `l03-speech-muscle-scan` guided (çene, dudak, dil, boğaz) · `l03-yawn-sigh` guided (esneme-iç çekme ile rahat ses) · `l03-real-world` technique (gerçek hayat görevi) | florence-home, acibadem-stuttering, asha-fluency |
+| 4 | Ses nefese biner / Voice rides the breath | `l04-video-breath-flow` video breathFlow · `l04-voiced-exhale` breathing, "hhh-aaa" · `l04-humming` guided ("mmm" → "mmm-aaa") · `l04-real-world` technique (gerçek hayat görevi) | florence-home, acibadem-stuttering, asimeren-home |
+| 5 | Konuşmamı tanıyorum / Getting to know my speech | `l05-disfluency-types` learn (tekrar, uzatma, blok, ikincil davranışlar + soru) · `l05-identify-moments` technique, kayıt · `l05-rating` selfRating, kayıt · `l05-real-world` technique (gerçek hayat görevi) | asha-fluency, sfa-self-therapy, camperdown-guide |
 
 ### Galaksi 2 · Yumuşak Rüzgâr / Gentle Breeze (`mint`)
 
