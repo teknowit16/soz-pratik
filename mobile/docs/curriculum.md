@@ -127,11 +127,11 @@ söyleyebilmek ve korku merdiveninde ilk adımları atmak.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
-| 21 | Kaçınma haritası / Map your avoidance | `l21-avoidance` learn (kelime değiştirme, durumdan kaçma, buzdağı) · `l21-fear-ladder` ladder | kekemeler-duyarsizlasma, nhs-desensitisation, stamma-self-help |
-| 22 | Düşünce kaydı / Thought record | `l22-thoughts-and-feelings` learn (BDT, düşünce hataları) · `l22-thought-record` thoughtRecord · `l22-calming-breath` breathing 4-7-8 (en çok 4 tur, uyarı) | menzies-cbt-2008, mayo-stuttering, asimeren-home, asha-fluency, stamma-self-help |
-| 23 | Kendini açmak / Self-disclosure | `l23-self-disclosure` learn · `l23-video-disclosure` video selfDisclosure · `l23-disclosure-rehearsal` technique, kayıt · `l23-roleplay-introduction` roleplay introduction | stamma-self-help, kekemeler-dernegi, asha-fluency |
-| 24 | Duraklamaya alan aç / Make room for pauses | `l24-video-eye-contact` video eyeContact · `l24-pause-tolerance` guided · `l24-picture-party` picture (birthday-party) | nhs-desensitisation, stamma-self-help, sfa-self-therapy, cocukla-akademi |
-| 25 | İlk basamaklar / First steps | `l25-mindful-minute` guided (farkındalık) · `l25-ladder-steps` ladder · `l25-roleplay-directions` roleplay directions · `l25-rating` selfRating | florence-home, nhs-desensitisation, kekemeler-duyarsizlasma, camperdown-guide |
+| 21 | Kaçınma haritası / Map your avoidance | `l21-avoidance` learn (kelime değiştirme, durumdan kaçma, buzdağı) · `l21-fear-ladder` ladder · `l21-real-world` technique (gerçek hayat görevi) · `l21-avoidance-note` technique (kaçınma notu) | kekemeler-duyarsizlasma, nhs-desensitisation, stamma-self-help |
+| 22 | Düşünce kaydı / Thought record | `l22-thoughts-and-feelings` learn (BDT, düşünce hataları) · `l22-thought-record` thoughtRecord · `l22-calming-breath` breathing 4-7-8 (en çok 4 tur, uyarı) · `l22-real-world` technique (gerçek hayat görevi) | menzies-cbt-2008, mayo-stuttering, asimeren-home, asha-fluency, stamma-self-help |
+| 23 | Kendini açmak / Self-disclosure | `l23-self-disclosure` learn · `l23-video-disclosure` video selfDisclosure · `l23-disclosure-rehearsal` technique, kayıt · `l23-roleplay-introduction` roleplay introduction · `l23-real-world` technique (gerçek hayat görevi) | stamma-self-help, kekemeler-dernegi, asha-fluency |
+| 24 | Duraklamaya alan aç / Make room for pauses | `l24-video-eye-contact` video eyeContact · `l24-pause-tolerance` guided · `l24-picture-party` picture (birthday-party) · `l24-real-world` technique (gerçek hayat görevi) | nhs-desensitisation, stamma-self-help, sfa-self-therapy, cocukla-akademi |
+| 25 | İlk basamaklar / First steps | `l25-mindful-minute` guided (farkındalık) · `l25-ladder-steps` ladder · `l25-roleplay-directions` roleplay directions · `l25-rating` selfRating · `l25-real-world` technique (gerçek hayat görevi) | florence-home, nhs-desensitisation, kekemeler-duyarsizlasma, camperdown-guide |
 
 ### Galaksi 6 · Gerçek Dünya Yörüngesi / Real-World Orbit (`teal`)
 
