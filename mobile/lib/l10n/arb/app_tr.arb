@@ -1496,6 +1496,1199 @@
   "@onboardingLoadErrorBody": {
     "description": "Error body when the profile cannot be loaded."
   },
+  "practicePause": "Duraklat",
+  "@practicePause": {
+    "description": "Pause button on timed exercise players."
+  },
+  "practiceResume": "Devam et",
+  "@practiceResume": {
+    "description": "Resume button on timed exercise players."
+  },
+  "practicePaused": "Duraklatıldı",
+  "@practicePaused": {
+    "description": "Status text shown while an exercise is paused."
+  },
+  "practiceBreathInhale": "Nefes al",
+  "@practiceBreathInhale": {
+    "description": "Breathing phase: breathe in."
+  },
+  "practiceBreathHold": "Tut",
+  "@practiceBreathHold": {
+    "description": "Breathing phase: hold the breath."
+  },
+  "practiceBreathExhale": "Nefes ver",
+  "@practiceBreathExhale": {
+    "description": "Breathing phase: breathe out."
+  },
+  "practiceBreathRest": "Dinlen",
+  "@practiceBreathRest": {
+    "description": "Breathing phase: rest between breaths."
+  },
+  "practiceBreathReady": "Hazır olduğunda başla",
+  "@practiceBreathReady": {
+    "description": "Breathing exercise before it starts."
+  },
+  "practiceBreathDone": "Harika, tamamladın",
+  "@practiceBreathDone": {
+    "description": "Breathing exercise finished."
+  },
+  "practiceBreathAgain": "Tekrar",
+  "@practiceBreathAgain": {
+    "description": "Button to repeat the breathing exercise."
+  },
+  "practiceBreathRound": "Tur {round} / {rounds}",
+  "@practiceBreathRound": {
+    "description": "Round counter of a breathing exercise.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceBreathSay": "Sesle söyle: {sound}",
+  "@practiceBreathSay": {
+    "description": "Screen-reader text for the sound to voice while breathing out.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceBreathAnnounce": "{phase}, {seconds} saniye kaldı",
+  "@practiceBreathAnnounce": {
+    "description": "Screen-reader label with the current phase and seconds left.",
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceBreathPatternItem": "{name} {seconds} sn",
+  "@practiceBreathPatternItem": {
+    "description": "Pill listing one breathing phase and its length in seconds.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceGuidedDone": "Tüm adımlar tamam",
+  "@practiceGuidedDone": {
+    "description": "Guided exercise finished."
+  },
+  "practiceGuidedStep": "Adım {current} / {total}",
+  "@practiceGuidedStep": {
+    "description": "Step counter of a guided exercise.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLearnCardPosition": "Kart {position}/{total}",
+  "@practiceLearnCardPosition": {
+    "description": "Position of a learning card.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLearnToQuiz": "Sorulara geç",
+  "@practiceLearnToQuiz": {
+    "description": "Button after the last card when a quiz follows."
+  },
+  "practiceLearnFinishCards": "Kartları bitir",
+  "@practiceLearnFinishCards": {
+    "description": "Button after the last card when there is no quiz."
+  },
+  "practiceLearnCheck": "Kontrol et",
+  "@practiceLearnCheck": {
+    "description": "Button that checks the selected quiz answer."
+  },
+  "practiceLearnSeeResult": "Sonucu gör",
+  "@practiceLearnSeeResult": {
+    "description": "Button after the final quiz answer."
+  },
+  "practiceLearnReviewCards": "Kartlara dön",
+  "@practiceLearnReviewCards": {
+    "description": "Button to go back and re-read the cards."
+  },
+  "practiceLearnQuestionPosition": "Soru {position}/{total}",
+  "@practiceLearnQuestionPosition": {
+    "description": "Position of a quiz question.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLearnRetryTag": "Tekrar",
+  "@practiceLearnRetryTag": {
+    "description": "Tag on a quiz question that is asked again."
+  },
+  "practiceLearnCorrect": "Doğru!",
+  "@practiceLearnCorrect": {
+    "description": "Feedback for a correct quiz answer."
+  },
+  "practiceLearnIncorrect": "Tam olarak değil",
+  "@practiceLearnIncorrect": {
+    "description": "Feedback for a wrong quiz answer."
+  },
+  "practiceLearnWillReturn": "Bu soru sonda bir kez daha gelecek.",
+  "@practiceLearnWillReturn": {
+    "description": "Note that a missed question comes back later."
+  },
+  "practiceLearnSummaryScore": "{total} sorudan {correct} tanesini ilk denemede bildin",
+  "@practiceLearnSummaryScore": {
+    "description": "Quiz score on the first attempt.",
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLearnSummaryNoQuiz": "Kartları bitirdin",
+  "@practiceLearnSummaryNoQuiz": {
+    "description": "Summary when a lesson has cards only."
+  },
+  "practiceLearnSummaryRetried": "Yanlışları yeniden düşünmek de öğrenmenin parçası.",
+  "@practiceLearnSummaryRetried": {
+    "description": "Encouragement after missing some quiz questions."
+  },
+  "practiceLearnSummaryKeepGoing": "Doğru bilgi, yolculuğun ilk adımı. Devam!",
+  "@practiceLearnSummaryKeepGoing": {
+    "description": "Encouragement at the end of a lesson."
+  },
+  "practiceRating0": "Kekemelik yok",
+  "@practiceRating0": {
+    "description": "Camperdown anchor for score 0."
+  },
+  "practiceRating1": "Son derece hafif",
+  "@practiceRating1": {
+    "description": "Camperdown anchor for score 1."
+  },
+  "practiceRating2": "Çok hafif",
+  "@practiceRating2": {
+    "description": "Camperdown anchor for score 2."
+  },
+  "practiceRating3": "Hafif",
+  "@practiceRating3": {
+    "description": "Camperdown anchor for score 3."
+  },
+  "practiceRating4": "Hafif-orta",
+  "@practiceRating4": {
+    "description": "Camperdown anchor for score 4."
+  },
+  "practiceRating5": "Orta",
+  "@practiceRating5": {
+    "description": "Camperdown anchor for score 5."
+  },
+  "practiceRating6": "Orta-şiddetli",
+  "@practiceRating6": {
+    "description": "Camperdown anchor for score 6."
+  },
+  "practiceRating7": "Şiddetli",
+  "@practiceRating7": {
+    "description": "Camperdown anchor for score 7."
+  },
+  "practiceRating8": "Son derece şiddetli",
+  "@practiceRating8": {
+    "description": "Camperdown anchor for score 8."
+  },
+  "practiceRatingScaleHint": "0 = kekemelik yok, 8 = son derece şiddetli. Doğru ya da yanlış yok; bugünkü konuşmana dürüstçe puan ver.",
+  "@practiceRatingScaleHint": {
+    "description": "Explains the 0-8 self-rating scale."
+  },
+  "practiceRatingChoose": "Bir sayı seç",
+  "@practiceRatingChoose": {
+    "description": "Prompt before a score is chosen."
+  },
+  "practiceRatingSelected": "{score}: {label}",
+  "@practiceRatingSelected": {
+    "description": "Chosen score with its anchor label.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceRatingSave": "Puanımı kaydet",
+  "@practiceRatingSave": {
+    "description": "Button that saves the self-rating."
+  },
+  "practiceRatingRecordTitle": "Önce kısa bir kayıt",
+  "@practiceRatingRecordTitle": {
+    "description": "Heading above the optional recording of a self-rating exercise."
+  },
+  "practiceRatingRecordBody": "İstersen birkaç cümle konuş, kaydet ve dinle. Puanlamana yardımcı olur.",
+  "@practiceRatingRecordBody": {
+    "description": "Explains the optional recording before rating."
+  },
+  "practicePacingTempo": "{count} hece/dk",
+  "@practicePacingTempo": {
+    "description": "Pacing tempo in syllables per minute.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePacingStyleBeat": "Metronom",
+  "@practicePacingStyleBeat": {
+    "description": "Pacing style: visual metronome."
+  },
+  "practicePacingStyleStretch": "Uzatma çubuğu",
+  "@practicePacingStyleStretch": {
+    "description": "Pacing style: stretching bar under each syllable."
+  },
+  "practicePacingItemPosition": "Örnek {current}/{total}",
+  "@practicePacingItemPosition": {
+    "description": "Position of the current pacing item.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePacingProgress": "Tüm örnekleri çalış ({done}/{total})",
+  "@practicePacingProgress": {
+    "description": "Finish button label before every item was practised.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePacingReady": "Hazır olduğunda başlat",
+  "@practicePacingReady": {
+    "description": "Pacing status before starting."
+  },
+  "practicePacingGetReady": "Hazırlan…",
+  "@practicePacingGetReady": {
+    "description": "Pacing status during the count-in."
+  },
+  "practicePacingSpeakWithBar": "Her heceyi çubuğu dolana kadar uzat",
+  "@practicePacingSpeakWithBar": {
+    "description": "Instruction while a stretch-style item plays."
+  },
+  "practicePacingSpeakOnBeat": "Her vuruşta bir hece söyle",
+  "@practicePacingSpeakOnBeat": {
+    "description": "Instruction while a beat-style item plays."
+  },
+  "practicePacingItemDone": "Güzel! Tekrar et ya da sonrakine geç",
+  "@practicePacingItemDone": {
+    "description": "Status when one pacing item is finished."
+  },
+  "practicePacingAgain": "Tekrar",
+  "@practicePacingAgain": {
+    "description": "Button to repeat a pacing item."
+  },
+  "practicePacingPreviousItem": "Önceki örnek",
+  "@practicePacingPreviousItem": {
+    "description": "Tooltip of the previous-item button."
+  },
+  "practicePacingNextItem": "Sonraki örnek",
+  "@practicePacingNextItem": {
+    "description": "Tooltip of the next-item button."
+  },
+  "practicePacingItemLabel": "Söylenecek: {item}",
+  "@practicePacingItemLabel": {
+    "description": "Screen-reader label for the item to say.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "practicePhrasingPause": "Duraklama: {ms} ms",
+  "@practicePhrasingPause": {
+    "description": "Pause length between phrases.",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePhrasingModeGuided": "Rehberli",
+  "@practicePhrasingModeGuided": {
+    "description": "Phrasing mode: guided pass."
+  },
+  "practicePhrasingModeFree": "Serbest",
+  "@practicePhrasingModeFree": {
+    "description": "Phrasing mode: free practice."
+  },
+  "practicePhrasingReady": "Başlatınca ifadeler sırayla yanar",
+  "@practicePhrasingReady": {
+    "description": "Phrasing status before starting."
+  },
+  "practicePhrasingReadNow": "İfade {current}/{total}: sesli oku",
+  "@practicePhrasingReadNow": {
+    "description": "Phrasing status while a phrase is active.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePhrasingPauseNow": "Duraklama: nefes al, sonraki ifadeye hazırlan",
+  "@practicePhrasingPauseNow": {
+    "description": "Phrasing status during a pause."
+  },
+  "practicePhrasingComplete": "Bitti! İstersen serbest çalışabilirsin",
+  "@practicePhrasingComplete": {
+    "description": "Phrasing status after the guided pass."
+  },
+  "practicePhrasingFreeHint": "Kendi hızında ilerle ve her ifadeden sonra bilerek dur",
+  "@practicePhrasingFreeHint": {
+    "description": "Instruction in free practice mode."
+  },
+  "practicePhrasingFree": "Serbest çalış",
+  "@practicePhrasingFree": {
+    "description": "Button to switch to free practice."
+  },
+  "practicePhrasingBackToGuided": "Rehbere dön",
+  "@practicePhrasingBackToGuided": {
+    "description": "Button to return to the guided pass."
+  },
+  "practicePhrasingNextPhrase": "Sonraki ifade",
+  "@practicePhrasingNextPhrase": {
+    "description": "Button for the next phrase in free practice."
+  },
+  "practicePhrasingPrevious": "Önceki ifade",
+  "@practicePhrasingPrevious": {
+    "description": "Tooltip of the previous-phrase button."
+  },
+  "practicePhrasingRestart": "Baştan",
+  "@practicePhrasingRestart": {
+    "description": "Button to restart the guided pass."
+  },
+  "practicePhrasingAgain": "Tekrar oku",
+  "@practicePhrasingAgain": {
+    "description": "Button to play the guided pass again."
+  },
+  "practicePhrasingPauseBar": "Duraklama çubuğu",
+  "@practicePhrasingPauseBar": {
+    "description": "Screen-reader label of the pause progress bar."
+  },
+  "practiceRunnerGoal": "Neden önemli?",
+  "@practiceRunnerGoal": {
+    "description": "Heading of the goal card on the exercise intro."
+  },
+  "practiceRunnerHowTo": "Nasıl yapılır",
+  "@practiceRunnerHowTo": {
+    "description": "Heading of the numbered instructions on the exercise intro."
+  },
+  "practiceRunnerCaution": "Dikkat",
+  "@practiceRunnerCaution": {
+    "description": "Heading of the safety note on the exercise intro."
+  },
+  "practiceRunnerSourcesCount": "Kaynaklar ({count})",
+  "@practiceRunnerSourcesCount": {
+    "description": "Chip that opens the sources of an exercise.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceRunnerSourcesNote": "Bu egzersizin dayandığı kaynaklar. Bağlantıyı kopyalayıp tarayıcında açabilirsin.",
+  "@practiceRunnerSourcesNote": {
+    "description": "Explains the sources sheet."
+  },
+  "practiceRunnerPhaseIntro": "Giriş",
+  "@practiceRunnerPhaseIntro": {
+    "description": "Runner progress label: intro phase."
+  },
+  "practiceRunnerPhasePlay": "Egzersiz",
+  "@practiceRunnerPhasePlay": {
+    "description": "Runner progress label: the exercise itself."
+  },
+  "practiceRunnerPhaseDone": "Sonuç",
+  "@practiceRunnerPhaseDone": {
+    "description": "Runner progress label: result phase."
+  },
+  "practiceRunnerPhaseAnnounce": "Aşama {step}/{total}: {label}",
+  "@practiceRunnerPhaseAnnounce": {
+    "description": "Screen-reader label of the runner phase.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceRunnerCompleteTitle": "Egzersiz tamam!",
+  "@practiceRunnerCompleteTitle": {
+    "description": "Headline on the result screen."
+  },
+  "practiceRunnerXpGain": "+{count} XP",
+  "@practiceRunnerXpGain": {
+    "description": "Animated XP counter on the result screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceRunnerXpEarned": "{count} XP kazandın",
+  "@practiceRunnerXpEarned": {
+    "description": "Screen-reader label for earned XP.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceRunnerSaving": "Kaydediliyor…",
+  "@practiceRunnerSaving": {
+    "description": "Shown while the result is being saved."
+  },
+  "practiceRunnerSaved": "İlerlemen kaydedildi",
+  "@practiceRunnerSaved": {
+    "description": "Shown when the result is saved."
+  },
+  "practiceRunnerSaveFailed": "İlerlemen kaydedilemedi. Sonucun burada duruyor, tekrar dene.",
+  "@practiceRunnerSaveFailed": {
+    "description": "Shown when saving failed; the result is kept."
+  },
+  "practiceRunnerRetrySave": "Tekrar kaydet",
+  "@practiceRunnerRetrySave": {
+    "description": "Button to retry saving."
+  },
+  "practiceRunnerLevelComplete": "Seviye tamamlandı!",
+  "@practiceRunnerLevelComplete": {
+    "description": "Shown when the level is finished."
+  },
+  "practiceRunnerLevelProgress": "Bu seviyede {done}/{total} egzersiz tamam",
+  "@practiceRunnerLevelProgress": {
+    "description": "Exercises done in the level.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceRunnerLevelHint": "Seviyedeki tüm egzersizleri bitirince yıldız kazanırsın",
+  "@practiceRunnerLevelHint": {
+    "description": "Hint on how to earn the level star."
+  },
+  "practiceRunnerRatingSummary": "Öz değerlendirmen: {score}/{max} ({label})",
+  "@practiceRunnerRatingSummary": {
+    "description": "Self-rating summary on the result screen.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceRunnerLeaveTitle": "Egzersizden çıkılsın mı?",
+  "@practiceRunnerLeaveTitle": {
+    "description": "Dialog title when leaving a running exercise."
+  },
+  "practiceRunnerLeaveBody": "Şimdi çıkarsan bu egzersizdeki ilerlemen kaydedilmez.",
+  "@practiceRunnerLeaveBody": {
+    "description": "Dialog body when leaving a running exercise."
+  },
+  "practiceRunnerLeaveUnsavedTitle": "Sonuç henüz kaydedilmedi",
+  "@practiceRunnerLeaveUnsavedTitle": {
+    "description": "Dialog title when leaving before the result is saved."
+  },
+  "practiceRunnerLeaveUnsavedBody": "Şimdi çıkarsan bu egzersizin sonucu kaybolur.",
+  "@practiceRunnerLeaveUnsavedBody": {
+    "description": "Dialog body when leaving before the result is saved."
+  },
+  "practiceRunnerStay": "Burada kal",
+  "@practiceRunnerStay": {
+    "description": "Dialog button to stay in the exercise."
+  },
+  "practiceRunnerLeave": "Çık",
+  "@practiceRunnerLeave": {
+    "description": "Dialog button to leave the exercise."
+  },
+  "practiceLadderIntro": "Zorlandığın konuşma durumlarını en kolaydan en zora doğru sıralayacaksın. Her basamağa 0–100 arası bir SUDS (sıkıntı) puanı ver: 0 hiç sıkıntı yok, 100 dayanılmaz.",
+  "@practiceLadderIntro": {
+    "description": "Intro of the fear-ladder builder."
+  },
+  "practiceLadderSuggestions": "Önerilerden seç",
+  "@practiceLadderSuggestions": {
+    "description": "Heading of suggested ladder steps."
+  },
+  "practiceLadderCustom": "Kendi basamağını ekle",
+  "@practiceLadderCustom": {
+    "description": "Heading of the custom step field."
+  },
+  "practiceLadderCustomHint": "Örn. Markette fiyat sormak",
+  "@practiceLadderCustomHint": {
+    "description": "Hint text of the custom step field."
+  },
+  "practiceLadderAdd": "Ekle",
+  "@practiceLadderAdd": {
+    "description": "Tooltip of the add-step button."
+  },
+  "practiceLadderAddEmpty": "Önce bir şeyler yaz.",
+  "@practiceLadderAddEmpty": {
+    "description": "Error when the custom step is empty."
+  },
+  "practiceLadderAddTooLong": "En fazla {max} karakter.",
+  "@practiceLadderAddTooLong": {
+    "description": "Error when the custom step is too long.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLadderAddDuplicate": "Bu basamak zaten var.",
+  "@practiceLadderAddDuplicate": {
+    "description": "Error when the step already exists."
+  },
+  "practiceLadderAddFull": "En fazla {max} basamak ekleyebilirsin.",
+  "@practiceLadderAddFull": {
+    "description": "Error when the ladder is full.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLadderYourSteps": "Basamakların ({count}, en az {min})",
+  "@practiceLadderYourSteps": {
+    "description": "Heading of the steps list with the minimum.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLadderSort": "Kolaydan zora sırala",
+  "@practiceLadderSort": {
+    "description": "Button that sorts the steps from easiest to hardest."
+  },
+  "practiceLadderEmpty": "Henüz basamak yok. Bir öneri seç ya da kendin yaz.",
+  "@practiceLadderEmpty": {
+    "description": "Empty state of the steps list."
+  },
+  "practiceLadderRateMe": "Puanla",
+  "@practiceLadderRateMe": {
+    "description": "Pill on a step that has no SUDS score yet."
+  },
+  "practiceLadderRateStep": "{step} için SUDS puanı",
+  "@practiceLadderRateStep": {
+    "description": "Screen-reader label of a SUDS slider.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceLadderSuds": "SUDS {value}",
+  "@practiceLadderSuds": {
+    "description": "SUDS score value.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLadderUnrated": "Puanlanmadı",
+  "@practiceLadderUnrated": {
+    "description": "Screen-reader label of an unrated step."
+  },
+  "practiceLadderSudsScale": "0 rahat · 100 çok zor",
+  "@practiceLadderSudsScale": {
+    "description": "Hint under a SUDS slider."
+  },
+  "practiceLadderMoveUp": "Yukarı taşı",
+  "@practiceLadderMoveUp": {
+    "description": "Tooltip to move a step up."
+  },
+  "practiceLadderMoveDown": "Aşağı taşı",
+  "@practiceLadderMoveDown": {
+    "description": "Tooltip to move a step down."
+  },
+  "practiceLadderNeedMore": "{count, plural, =1{1 basamak daha ekle} other{{count} basamak daha ekle}}",
+  "@practiceLadderNeedMore": {
+    "description": "Hint: how many more steps are needed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLadderNeedRatings": "{count, plural, =1{1 basamağı daha puanla} other{{count} basamağı daha puanla}}",
+  "@practiceLadderNeedRatings": {
+    "description": "Hint: how many steps still need a SUDS score.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLadderSave": "Merdiveni kaydet",
+  "@practiceLadderSave": {
+    "description": "Button that saves the ladder."
+  },
+  "practiceLadderSaveFailed": "Merdiven kaydedilemedi. Tekrar dene.",
+  "@practiceLadderSaveFailed": {
+    "description": "Error when the ladder could not be saved."
+  },
+  "practiceLadderSavedTitle": "Korku merdivenin",
+  "@practiceLadderSavedTitle": {
+    "description": "Heading of the saved ladder."
+  },
+  "practiceLadderSavedBody": "Kolaydan zora sıralı. Sıradaki basamağı gerçek hayatta dene, sonra tamamlandı olarak işaretle.",
+  "@practiceLadderSavedBody": {
+    "description": "Explains how to use the saved ladder."
+  },
+  "practiceLadderAllDone": "Tüm basamakları tamamladın. Harika!",
+  "@practiceLadderAllDone": {
+    "description": "Shown when every ladder step is done."
+  },
+  "practiceLadderDoneCount": "{done}/{total} tamam",
+  "@practiceLadderDoneCount": {
+    "description": "Number of ladder steps done.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceLadderNextStep": "Sıradaki",
+  "@practiceLadderNextStep": {
+    "description": "Pill on the next ladder step to try."
+  },
+  "practiceLadderMarkDone": "{step} basamağını tamamlandı olarak işaretle",
+  "@practiceLadderMarkDone": {
+    "description": "Screen-reader label to mark a step done.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceLadderMarkDoneShort": "Tamamlandı olarak işaretle",
+  "@practiceLadderMarkDoneShort": {
+    "description": "Tooltip to mark a step done."
+  },
+  "practiceLadderMarkUndone": "İşareti kaldır",
+  "@practiceLadderMarkUndone": {
+    "description": "Tooltip to undo a done mark."
+  },
+  "practiceLadderDoneFailed": "İşaret kaydedilemedi. Tekrar dene.",
+  "@practiceLadderDoneFailed": {
+    "description": "Error when a done mark could not be saved."
+  },
+  "practiceLadderEdit": "Düzenle",
+  "@practiceLadderEdit": {
+    "description": "Button to edit the saved ladder."
+  },
+  "practiceThoughtSituation": "Durum",
+  "@practiceThoughtSituation": {
+    "description": "Thought record field: situation."
+  },
+  "practiceThoughtAutomatic": "Otomatik düşünce",
+  "@practiceThoughtAutomatic": {
+    "description": "Thought record field: automatic thought."
+  },
+  "practiceThoughtBalanced": "Dengeli düşünce",
+  "@practiceThoughtBalanced": {
+    "description": "Thought record field: balanced thought."
+  },
+  "practiceThoughtEvidenceFor": "Düşünceyi destekleyen kanıtlar",
+  "@practiceThoughtEvidenceFor": {
+    "description": "Thought record field: evidence for the thought."
+  },
+  "practiceThoughtEvidenceAgainst": "Düşünceye karşı kanıtlar",
+  "@practiceThoughtEvidenceAgainst": {
+    "description": "Thought record field: evidence against the thought."
+  },
+  "practiceThoughtExampleTitle": "Örnek bir düşünce kaydı",
+  "@practiceThoughtExampleTitle": {
+    "description": "Heading of the worked example."
+  },
+  "practiceThoughtExampleIntro": "Önce örneğe bak: aynı olay, dengeli bir bakışla nasıl değişiyor?",
+  "@practiceThoughtExampleIntro": {
+    "description": "Intro of the worked example."
+  },
+  "practiceThoughtStart": "Kendi kaydımı başlat",
+  "@practiceThoughtStart": {
+    "description": "Button that starts a new thought record."
+  },
+  "practiceThoughtNew": "Yeni kayıt",
+  "@practiceThoughtNew": {
+    "description": "Button that starts another thought record."
+  },
+  "practiceThoughtPrivacy": "Kayıtların yalnızca bu cihazda saklanır.",
+  "@practiceThoughtPrivacy": {
+    "description": "Privacy note under the thought record."
+  },
+  "practiceThoughtLoadFailed": "Önceki kayıtların okunamadı.",
+  "@practiceThoughtLoadFailed": {
+    "description": "Error when earlier records could not be read."
+  },
+  "practiceThoughtStepPosition": "Adım {step}/{total}",
+  "@practiceThoughtStepPosition": {
+    "description": "Step counter of the thought record form.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceThoughtStepSituation": "Ne oldu?",
+  "@practiceThoughtStepSituation": {
+    "description": "Form step title: situation."
+  },
+  "practiceThoughtStepThought": "Aklından ne geçti?",
+  "@practiceThoughtStepThought": {
+    "description": "Form step title: automatic thought."
+  },
+  "practiceThoughtStepFeelings": "Ne hissettin?",
+  "@practiceThoughtStepFeelings": {
+    "description": "Form step title: feelings."
+  },
+  "practiceThoughtStepEvidence": "Kanıtlara bak",
+  "@practiceThoughtStepEvidence": {
+    "description": "Form step title: evidence."
+  },
+  "practiceThoughtStepBalanced": "Daha dengeli bir düşünce",
+  "@practiceThoughtStepBalanced": {
+    "description": "Form step title: balanced thought."
+  },
+  "practiceThoughtStepRerate": "Şimdi nasıl hissediyorsun?",
+  "@practiceThoughtStepRerate": {
+    "description": "Form step title: re-rating."
+  },
+  "practiceThoughtHintSituation": "Kısaca anlat: nerede, kiminle, ne yapıyordun?",
+  "@practiceThoughtHintSituation": {
+    "description": "Form hint: situation."
+  },
+  "practiceThoughtHintThought": "O anda aklına gelen ilk düşünceyi olduğu gibi yaz.",
+  "@practiceThoughtHintThought": {
+    "description": "Form hint: automatic thought."
+  },
+  "practiceThoughtHintFeelings": "Bir ya da birkaç duygu seç, sonra ne kadar yoğun olduğunu işaretle.",
+  "@practiceThoughtHintFeelings": {
+    "description": "Form hint: feelings."
+  },
+  "practiceThoughtHintEvidence": "Düşünceyi destekleyen ve ona karşı çıkan gerçekleri yaz. En az birini doldur.",
+  "@practiceThoughtHintEvidence": {
+    "description": "Form hint: evidence."
+  },
+  "practiceThoughtHintBalanced": "Kanıtlara bakınca daha gerçekçi ve nazik bir düşünce ne olurdu?",
+  "@practiceThoughtHintBalanced": {
+    "description": "Form hint: balanced thought."
+  },
+  "practiceThoughtHintRerate": "Dengeli düşünceyi okuyup duygunun yoğunluğunu yeniden değerlendir.",
+  "@practiceThoughtHintRerate": {
+    "description": "Form hint: re-rating."
+  },
+  "practiceThoughtPlaceholderSituation": "Örn. Kafede sipariş vermem gerekiyordu",
+  "@practiceThoughtPlaceholderSituation": {
+    "description": "Placeholder: situation."
+  },
+  "practiceThoughtPlaceholderThought": "Örn. Takılırsam herkes bana gülecek",
+  "@practiceThoughtPlaceholderThought": {
+    "description": "Placeholder: automatic thought."
+  },
+  "practiceThoughtPlaceholderEvidenceFor": "Örn. Bir keresinde biri gülümsedi",
+  "@practiceThoughtPlaceholderEvidenceFor": {
+    "description": "Placeholder: evidence for."
+  },
+  "practiceThoughtPlaceholderEvidenceAgainst": "Örn. Çoğu insan sabırla bekliyor",
+  "@practiceThoughtPlaceholderEvidenceAgainst": {
+    "description": "Placeholder: evidence against."
+  },
+  "practiceThoughtPlaceholderBalanced": "Örn. Takılsam da çoğu kişi beni dinler",
+  "@practiceThoughtPlaceholderBalanced": {
+    "description": "Placeholder: balanced thought."
+  },
+  "practiceThoughtIntensityBefore": "Duygu o an ne kadar yoğundu?",
+  "@practiceThoughtIntensityBefore": {
+    "description": "Slider label: intensity at the time."
+  },
+  "practiceThoughtIntensityAfter": "Şimdi ne kadar yoğun?",
+  "@practiceThoughtIntensityAfter": {
+    "description": "Slider label: intensity now."
+  },
+  "practiceThoughtIntensityValue": "Yoğunluk {value} / 100",
+  "@practiceThoughtIntensityValue": {
+    "description": "Screen-reader value of an intensity slider.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceThoughtWasIntensity": "Başlangıçtaki yoğunluk: {value}/100",
+  "@practiceThoughtWasIntensity": {
+    "description": "Reminder of the earlier intensity.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceThoughtLower": "Yoğunluk {count} puan azaldı.",
+  "@practiceThoughtLower": {
+    "description": "Feedback when intensity went down.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceThoughtHigher": "Yoğunluk {count} puan arttı. Bu da olabilir; dengeli düşünceyi biraz daha sorgulamayı dene.",
+  "@practiceThoughtHigher": {
+    "description": "Feedback when intensity went up.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceThoughtSame": "Yoğunluk aynı kaldı. Dengeli düşünceyi birkaç kez yinelemek yardımcı olabilir.",
+  "@practiceThoughtSame": {
+    "description": "Feedback when intensity stayed the same."
+  },
+  "practiceThoughtSaved": "Düşünce kaydın kaydedildi.",
+  "@practiceThoughtSaved": {
+    "description": "Confirmation after saving a record."
+  },
+  "practiceThoughtSaveFailed": "Kayıt kaydedilemedi. Tekrar dene.",
+  "@practiceThoughtSaveFailed": {
+    "description": "Error when a record could not be saved."
+  },
+  "practiceThoughtHistoryTitle": "Önceki kayıtlarım",
+  "@practiceThoughtHistoryTitle": {
+    "description": "Heading of earlier records."
+  },
+  "practiceThoughtHistoryButton": "Önceki kayıtlarım ({count})",
+  "@practiceThoughtHistoryButton": {
+    "description": "Button that opens earlier records.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceThoughtHistoryEmpty": "Henüz kaydın yok.",
+  "@practiceThoughtHistoryEmpty": {
+    "description": "Empty state of earlier records."
+  },
+  "practiceThoughtIntensityChange": "{before} → {after}",
+  "@practiceThoughtIntensityChange": {
+    "description": "Intensity before and after on a record card.",
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceThoughtDeleteTitle": "Kayıt silinsin mi?",
+  "@practiceThoughtDeleteTitle": {
+    "description": "Dialog title to delete a record."
+  },
+  "practiceThoughtDeleteBody": "Bu düşünce kaydı cihazından kalıcı olarak silinir.",
+  "@practiceThoughtDeleteBody": {
+    "description": "Dialog body to delete a record."
+  },
+  "practiceThoughtDeleteFailed": "Kayıt silinemedi. Tekrar dene.",
+  "@practiceThoughtDeleteFailed": {
+    "description": "Error when a record could not be deleted."
+  },
+  "practiceFeelingAnxious": "Kaygılı",
+  "@practiceFeelingAnxious": {
+    "description": "Feeling: anxious."
+  },
+  "practiceFeelingEmbarrassed": "Utanmış",
+  "@practiceFeelingEmbarrassed": {
+    "description": "Feeling: embarrassed."
+  },
+  "practiceFeelingFrustrated": "Hayal kırıklığı",
+  "@practiceFeelingFrustrated": {
+    "description": "Feeling: frustrated."
+  },
+  "practiceFeelingSad": "Üzgün",
+  "@practiceFeelingSad": {
+    "description": "Feeling: sad."
+  },
+  "practiceFeelingAngry": "Öfkeli",
+  "@practiceFeelingAngry": {
+    "description": "Feeling: angry."
+  },
+  "practiceFeelingTense": "Gergin",
+  "@practiceFeelingTense": {
+    "description": "Feeling: tense."
+  },
+  "practiceVideoPlay": "Oynat",
+  "@practiceVideoPlay": {
+    "description": "Play button of the video lesson."
+  },
+  "practiceVideoReplay": "Yeniden oynat",
+  "@practiceVideoReplay": {
+    "description": "Replay button of the video lesson."
+  },
+  "practiceVideoNowYouTry": "Şimdi sen dene",
+  "@practiceVideoNowYouTry": {
+    "description": "Heading and button of the practice step after the video."
+  },
+  "practiceVideoSkip": "Videoyu atla",
+  "@practiceVideoSkip": {
+    "description": "Button that skips the video."
+  },
+  "practiceVideoPreviousSegment": "Önceki bölüm",
+  "@practiceVideoPreviousSegment": {
+    "description": "Tooltip: previous video segment."
+  },
+  "practiceVideoNextSegment": "Sonraki bölüm",
+  "@practiceVideoNextSegment": {
+    "description": "Tooltip: next video segment."
+  },
+  "practiceVideoTimeline": "Video zaman çizelgesi",
+  "@practiceVideoTimeline": {
+    "description": "Screen-reader label of the video timeline."
+  },
+  "practiceVideoTimePosition": "{position} / {total}",
+  "@practiceVideoTimePosition": {
+    "description": "Playback position and total length.",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceVideoSpeedSlow": "0,75×",
+  "@practiceVideoSpeedSlow": {
+    "description": "Slow playback speed option."
+  },
+  "practiceVideoSpeedNormal": "1×",
+  "@practiceVideoSpeedNormal": {
+    "description": "Normal playback speed option."
+  },
+  "practiceVideoStageLabel": "{technique} videosu. Şu an: {action}",
+  "@practiceVideoStageLabel": {
+    "description": "Screen-reader label of the animated speaker.",
+    "placeholders": {
+      "technique": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceVideoRecap": "Hatırla",
+  "@practiceVideoRecap": {
+    "description": "Heading of the recap list after the video."
+  },
+  "practiceVideoTryItems": "Dene",
+  "@practiceVideoTryItems": {
+    "description": "Heading of the try-it items."
+  },
+  "practiceVideoTryFree": "Tekniği kendi cümlelerinle dene: bir cümle seç ve şimdi söyle.",
+  "@practiceVideoTryFree": {
+    "description": "Instruction when a video lesson has no try-it items."
+  },
+  "practiceVideoTriedProgress": "Hepsini dene ({tried}/{total})",
+  "@practiceVideoTriedProgress": {
+    "description": "Finish button label before all try-it items are done.",
+    "placeholders": {
+      "tried": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceVideoWatchAgain": "Tekrar izle",
+  "@practiceVideoWatchAgain": {
+    "description": "Button to watch the video again."
+  },
+  "practiceVideoTechniqueBreathFlow": "Nefesle akan ses",
+  "@practiceVideoTechniqueBreathFlow": {
+    "description": "Name of a video technique: Voice on the breath."
+  },
+  "practiceVideoTechniqueEasyOnset": "Yumuşak başlangıç",
+  "@practiceVideoTechniqueEasyOnset": {
+    "description": "Name of a video technique: Easy onset."
+  },
+  "practiceVideoTechniqueLightContact": "Hafif dokunuş",
+  "@practiceVideoTechniqueLightContact": {
+    "description": "Name of a video technique: Light contact."
+  },
+  "practiceVideoTechniqueContinuousPhonation": "Sürekli seslendirme",
+  "@practiceVideoTechniqueContinuousPhonation": {
+    "description": "Name of a video technique: Continuous voicing."
+  },
+  "practiceVideoTechniqueProlongedSpeech": "Uzatılmış konuşma",
+  "@practiceVideoTechniqueProlongedSpeech": {
+    "description": "Name of a video technique: Prolonged speech."
+  },
+  "practiceVideoTechniquePausing": "Duraklama",
+  "@practiceVideoTechniquePausing": {
+    "description": "Name of a video technique: Pausing."
+  },
+  "practiceVideoTechniqueIdentification": "Takılma anını tanıma",
+  "@practiceVideoTechniqueIdentification": {
+    "description": "Name of a video technique: Identifying the moment."
+  },
+  "practiceVideoTechniqueVoluntaryStuttering": "Gönüllü kekeleme",
+  "@practiceVideoTechniqueVoluntaryStuttering": {
+    "description": "Name of a video technique: Voluntary stuttering."
+  },
+  "practiceVideoTechniqueCancellation": "İptal",
+  "@practiceVideoTechniqueCancellation": {
+    "description": "Name of a video technique: Cancellation."
+  },
+  "practiceVideoTechniquePullOut": "Bloktan sıyrılma",
+  "@practiceVideoTechniquePullOut": {
+    "description": "Name of a video technique: Pull-out."
+  },
+  "practiceVideoTechniquePreparatorySet": "Hazırlık",
+  "@practiceVideoTechniquePreparatorySet": {
+    "description": "Name of a video technique: Preparatory set."
+  },
+  "practiceVideoTechniqueEyeContact": "Göz teması",
+  "@practiceVideoTechniqueEyeContact": {
+    "description": "Name of a video technique: Eye contact."
+  },
+  "practiceVideoTechniqueSelfDisclosure": "Kendini açma",
+  "@practiceVideoTechniqueSelfDisclosure": {
+    "description": "Name of a video technique: Self-disclosure."
+  },
+  "practiceVideoActionInhale": "Nefes al",
+  "@practiceVideoActionInhale": {
+    "description": "Name of a video action: Breathe in."
+  },
+  "practiceVideoActionExhale": "Nefes ver",
+  "@practiceVideoActionExhale": {
+    "description": "Name of a video action: Breathe out."
+  },
+  "practiceVideoActionHum": "Mırıldan",
+  "@practiceVideoActionHum": {
+    "description": "Name of a video action: Hum."
+  },
+  "practiceVideoActionVoiceOn": "Sesi aç",
+  "@practiceVideoActionVoiceOn": {
+    "description": "Name of a video action: Voice on."
+  },
+  "practiceVideoActionSoftStart": "Yumuşak başla",
+  "@practiceVideoActionSoftStart": {
+    "description": "Name of a video action: Soft start."
+  },
+  "practiceVideoActionLightTouch": "Hafif dokun",
+  "@practiceVideoActionLightTouch": {
+    "description": "Name of a video action: Light touch."
+  },
+  "practiceVideoActionStretch": "Uzat",
+  "@practiceVideoActionStretch": {
+    "description": "Name of a video action: Stretch."
+  },
+  "practiceVideoActionLink": "Bağla",
+  "@practiceVideoActionLink": {
+    "description": "Name of a video action: Link."
+  },
+  "practiceVideoActionPause": "Duraklama",
+  "@practiceVideoActionPause": {
+    "description": "Name of a video action: Pause."
+  },
+  "practiceVideoActionTense": "Gerginlik",
+  "@practiceVideoActionTense": {
+    "description": "Name of a video action: Tension."
+  },
+  "practiceVideoActionFreeze": "Dondur",
+  "@practiceVideoActionFreeze": {
+    "description": "Name of a video action: Freeze."
+  },
+  "practiceVideoActionRelease": "Bırak",
+  "@practiceVideoActionRelease": {
+    "description": "Name of a video action: Release."
+  },
+  "practiceVideoActionSlide": "Kaydır",
+  "@practiceVideoActionSlide": {
+    "description": "Name of a video action: Slide out."
+  },
+  "practiceVideoActionRepeat": "Tekrar",
+  "@practiceVideoActionRepeat": {
+    "description": "Name of a video action: Repeat."
+  },
+  "practiceVideoActionSpeak": "Konuş",
+  "@practiceVideoActionSpeak": {
+    "description": "Name of a video action: Speak."
+  },
+  "practiceVideoActionSmile": "Gülümse",
+  "@practiceVideoActionSmile": {
+    "description": "Name of a video action: Smile."
+  },
+  "practiceVideoActionLook": "Göz teması",
+  "@practiceVideoActionLook": {
+    "description": "Name of a video action: Look up."
+  },
   "profileTitle": "Profil ve gizlilik",
   "@profileTitle": {
     "description": "Heading of the profile and privacy page."

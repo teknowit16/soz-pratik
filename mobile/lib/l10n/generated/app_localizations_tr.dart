@@ -1109,6 +1109,823 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.';
 
   @override
+  String get practicePause => 'Duraklat';
+
+  @override
+  String get practiceResume => 'Devam et';
+
+  @override
+  String get practicePaused => 'Duraklatıldı';
+
+  @override
+  String get practiceBreathInhale => 'Nefes al';
+
+  @override
+  String get practiceBreathHold => 'Tut';
+
+  @override
+  String get practiceBreathExhale => 'Nefes ver';
+
+  @override
+  String get practiceBreathRest => 'Dinlen';
+
+  @override
+  String get practiceBreathReady => 'Hazır olduğunda başla';
+
+  @override
+  String get practiceBreathDone => 'Harika, tamamladın';
+
+  @override
+  String get practiceBreathAgain => 'Tekrar';
+
+  @override
+  String practiceBreathRound(int round, int rounds) {
+    return 'Tur $round / $rounds';
+  }
+
+  @override
+  String practiceBreathSay(String sound) {
+    return 'Sesle söyle: $sound';
+  }
+
+  @override
+  String practiceBreathAnnounce(String phase, int seconds) {
+    return '$phase, $seconds saniye kaldı';
+  }
+
+  @override
+  String practiceBreathPatternItem(String name, int seconds) {
+    return '$name $seconds sn';
+  }
+
+  @override
+  String get practiceGuidedDone => 'Tüm adımlar tamam';
+
+  @override
+  String practiceGuidedStep(int current, int total) {
+    return 'Adım $current / $total';
+  }
+
+  @override
+  String practiceLearnCardPosition(int position, int total) {
+    return 'Kart $position/$total';
+  }
+
+  @override
+  String get practiceLearnToQuiz => 'Sorulara geç';
+
+  @override
+  String get practiceLearnFinishCards => 'Kartları bitir';
+
+  @override
+  String get practiceLearnCheck => 'Kontrol et';
+
+  @override
+  String get practiceLearnSeeResult => 'Sonucu gör';
+
+  @override
+  String get practiceLearnReviewCards => 'Kartlara dön';
+
+  @override
+  String practiceLearnQuestionPosition(int position, int total) {
+    return 'Soru $position/$total';
+  }
+
+  @override
+  String get practiceLearnRetryTag => 'Tekrar';
+
+  @override
+  String get practiceLearnCorrect => 'Doğru!';
+
+  @override
+  String get practiceLearnIncorrect => 'Tam olarak değil';
+
+  @override
+  String get practiceLearnWillReturn => 'Bu soru sonda bir kez daha gelecek.';
+
+  @override
+  String practiceLearnSummaryScore(int correct, int total) {
+    return '$total sorudan $correct tanesini ilk denemede bildin';
+  }
+
+  @override
+  String get practiceLearnSummaryNoQuiz => 'Kartları bitirdin';
+
+  @override
+  String get practiceLearnSummaryRetried =>
+      'Yanlışları yeniden düşünmek de öğrenmenin parçası.';
+
+  @override
+  String get practiceLearnSummaryKeepGoing =>
+      'Doğru bilgi, yolculuğun ilk adımı. Devam!';
+
+  @override
+  String get practiceRating0 => 'Kekemelik yok';
+
+  @override
+  String get practiceRating1 => 'Son derece hafif';
+
+  @override
+  String get practiceRating2 => 'Çok hafif';
+
+  @override
+  String get practiceRating3 => 'Hafif';
+
+  @override
+  String get practiceRating4 => 'Hafif-orta';
+
+  @override
+  String get practiceRating5 => 'Orta';
+
+  @override
+  String get practiceRating6 => 'Orta-şiddetli';
+
+  @override
+  String get practiceRating7 => 'Şiddetli';
+
+  @override
+  String get practiceRating8 => 'Son derece şiddetli';
+
+  @override
+  String get practiceRatingScaleHint =>
+      '0 = kekemelik yok, 8 = son derece şiddetli. Doğru ya da yanlış yok; bugünkü konuşmana dürüstçe puan ver.';
+
+  @override
+  String get practiceRatingChoose => 'Bir sayı seç';
+
+  @override
+  String practiceRatingSelected(int score, String label) {
+    return '$score: $label';
+  }
+
+  @override
+  String get practiceRatingSave => 'Puanımı kaydet';
+
+  @override
+  String get practiceRatingRecordTitle => 'Önce kısa bir kayıt';
+
+  @override
+  String get practiceRatingRecordBody =>
+      'İstersen birkaç cümle konuş, kaydet ve dinle. Puanlamana yardımcı olur.';
+
+  @override
+  String practicePacingTempo(int count) {
+    return '$count hece/dk';
+  }
+
+  @override
+  String get practicePacingStyleBeat => 'Metronom';
+
+  @override
+  String get practicePacingStyleStretch => 'Uzatma çubuğu';
+
+  @override
+  String practicePacingItemPosition(int current, int total) {
+    return 'Örnek $current/$total';
+  }
+
+  @override
+  String practicePacingProgress(int done, int total) {
+    return 'Tüm örnekleri çalış ($done/$total)';
+  }
+
+  @override
+  String get practicePacingReady => 'Hazır olduğunda başlat';
+
+  @override
+  String get practicePacingGetReady => 'Hazırlan…';
+
+  @override
+  String get practicePacingSpeakWithBar =>
+      'Her heceyi çubuğu dolana kadar uzat';
+
+  @override
+  String get practicePacingSpeakOnBeat => 'Her vuruşta bir hece söyle';
+
+  @override
+  String get practicePacingItemDone => 'Güzel! Tekrar et ya da sonrakine geç';
+
+  @override
+  String get practicePacingAgain => 'Tekrar';
+
+  @override
+  String get practicePacingPreviousItem => 'Önceki örnek';
+
+  @override
+  String get practicePacingNextItem => 'Sonraki örnek';
+
+  @override
+  String practicePacingItemLabel(String item) {
+    return 'Söylenecek: $item';
+  }
+
+  @override
+  String practicePhrasingPause(int ms) {
+    return 'Duraklama: $ms ms';
+  }
+
+  @override
+  String get practicePhrasingModeGuided => 'Rehberli';
+
+  @override
+  String get practicePhrasingModeFree => 'Serbest';
+
+  @override
+  String get practicePhrasingReady => 'Başlatınca ifadeler sırayla yanar';
+
+  @override
+  String practicePhrasingReadNow(int current, int total) {
+    return 'İfade $current/$total: sesli oku';
+  }
+
+  @override
+  String get practicePhrasingPauseNow =>
+      'Duraklama: nefes al, sonraki ifadeye hazırlan';
+
+  @override
+  String get practicePhrasingComplete =>
+      'Bitti! İstersen serbest çalışabilirsin';
+
+  @override
+  String get practicePhrasingFreeHint =>
+      'Kendi hızında ilerle ve her ifadeden sonra bilerek dur';
+
+  @override
+  String get practicePhrasingFree => 'Serbest çalış';
+
+  @override
+  String get practicePhrasingBackToGuided => 'Rehbere dön';
+
+  @override
+  String get practicePhrasingNextPhrase => 'Sonraki ifade';
+
+  @override
+  String get practicePhrasingPrevious => 'Önceki ifade';
+
+  @override
+  String get practicePhrasingRestart => 'Baştan';
+
+  @override
+  String get practicePhrasingAgain => 'Tekrar oku';
+
+  @override
+  String get practicePhrasingPauseBar => 'Duraklama çubuğu';
+
+  @override
+  String get practiceRunnerGoal => 'Neden önemli?';
+
+  @override
+  String get practiceRunnerHowTo => 'Nasıl yapılır';
+
+  @override
+  String get practiceRunnerCaution => 'Dikkat';
+
+  @override
+  String practiceRunnerSourcesCount(int count) {
+    return 'Kaynaklar ($count)';
+  }
+
+  @override
+  String get practiceRunnerSourcesNote =>
+      'Bu egzersizin dayandığı kaynaklar. Bağlantıyı kopyalayıp tarayıcında açabilirsin.';
+
+  @override
+  String get practiceRunnerPhaseIntro => 'Giriş';
+
+  @override
+  String get practiceRunnerPhasePlay => 'Egzersiz';
+
+  @override
+  String get practiceRunnerPhaseDone => 'Sonuç';
+
+  @override
+  String practiceRunnerPhaseAnnounce(int step, int total, String label) {
+    return 'Aşama $step/$total: $label';
+  }
+
+  @override
+  String get practiceRunnerCompleteTitle => 'Egzersiz tamam!';
+
+  @override
+  String practiceRunnerXpGain(int count) {
+    return '+$count XP';
+  }
+
+  @override
+  String practiceRunnerXpEarned(int count) {
+    return '$count XP kazandın';
+  }
+
+  @override
+  String get practiceRunnerSaving => 'Kaydediliyor…';
+
+  @override
+  String get practiceRunnerSaved => 'İlerlemen kaydedildi';
+
+  @override
+  String get practiceRunnerSaveFailed =>
+      'İlerlemen kaydedilemedi. Sonucun burada duruyor, tekrar dene.';
+
+  @override
+  String get practiceRunnerRetrySave => 'Tekrar kaydet';
+
+  @override
+  String get practiceRunnerLevelComplete => 'Seviye tamamlandı!';
+
+  @override
+  String practiceRunnerLevelProgress(int done, int total) {
+    return 'Bu seviyede $done/$total egzersiz tamam';
+  }
+
+  @override
+  String get practiceRunnerLevelHint =>
+      'Seviyedeki tüm egzersizleri bitirince yıldız kazanırsın';
+
+  @override
+  String practiceRunnerRatingSummary(int score, int max, String label) {
+    return 'Öz değerlendirmen: $score/$max ($label)';
+  }
+
+  @override
+  String get practiceRunnerLeaveTitle => 'Egzersizden çıkılsın mı?';
+
+  @override
+  String get practiceRunnerLeaveBody =>
+      'Şimdi çıkarsan bu egzersizdeki ilerlemen kaydedilmez.';
+
+  @override
+  String get practiceRunnerLeaveUnsavedTitle => 'Sonuç henüz kaydedilmedi';
+
+  @override
+  String get practiceRunnerLeaveUnsavedBody =>
+      'Şimdi çıkarsan bu egzersizin sonucu kaybolur.';
+
+  @override
+  String get practiceRunnerStay => 'Burada kal';
+
+  @override
+  String get practiceRunnerLeave => 'Çık';
+
+  @override
+  String get practiceLadderIntro =>
+      'Zorlandığın konuşma durumlarını en kolaydan en zora doğru sıralayacaksın. Her basamağa 0–100 arası bir SUDS (sıkıntı) puanı ver: 0 hiç sıkıntı yok, 100 dayanılmaz.';
+
+  @override
+  String get practiceLadderSuggestions => 'Önerilerden seç';
+
+  @override
+  String get practiceLadderCustom => 'Kendi basamağını ekle';
+
+  @override
+  String get practiceLadderCustomHint => 'Örn. Markette fiyat sormak';
+
+  @override
+  String get practiceLadderAdd => 'Ekle';
+
+  @override
+  String get practiceLadderAddEmpty => 'Önce bir şeyler yaz.';
+
+  @override
+  String practiceLadderAddTooLong(int max) {
+    return 'En fazla $max karakter.';
+  }
+
+  @override
+  String get practiceLadderAddDuplicate => 'Bu basamak zaten var.';
+
+  @override
+  String practiceLadderAddFull(int max) {
+    return 'En fazla $max basamak ekleyebilirsin.';
+  }
+
+  @override
+  String practiceLadderYourSteps(int count, int min) {
+    return 'Basamakların ($count, en az $min)';
+  }
+
+  @override
+  String get practiceLadderSort => 'Kolaydan zora sırala';
+
+  @override
+  String get practiceLadderEmpty =>
+      'Henüz basamak yok. Bir öneri seç ya da kendin yaz.';
+
+  @override
+  String get practiceLadderRateMe => 'Puanla';
+
+  @override
+  String practiceLadderRateStep(String step) {
+    return '$step için SUDS puanı';
+  }
+
+  @override
+  String practiceLadderSuds(int value) {
+    return 'SUDS $value';
+  }
+
+  @override
+  String get practiceLadderUnrated => 'Puanlanmadı';
+
+  @override
+  String get practiceLadderSudsScale => '0 rahat · 100 çok zor';
+
+  @override
+  String get practiceLadderMoveUp => 'Yukarı taşı';
+
+  @override
+  String get practiceLadderMoveDown => 'Aşağı taşı';
+
+  @override
+  String practiceLadderNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count basamak daha ekle',
+      one: '1 basamak daha ekle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String practiceLadderNeedRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count basamağı daha puanla',
+      one: '1 basamağı daha puanla',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practiceLadderSave => 'Merdiveni kaydet';
+
+  @override
+  String get practiceLadderSaveFailed => 'Merdiven kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get practiceLadderSavedTitle => 'Korku merdivenin';
+
+  @override
+  String get practiceLadderSavedBody =>
+      'Kolaydan zora sıralı. Sıradaki basamağı gerçek hayatta dene, sonra tamamlandı olarak işaretle.';
+
+  @override
+  String get practiceLadderAllDone => 'Tüm basamakları tamamladın. Harika!';
+
+  @override
+  String practiceLadderDoneCount(int done, int total) {
+    return '$done/$total tamam';
+  }
+
+  @override
+  String get practiceLadderNextStep => 'Sıradaki';
+
+  @override
+  String practiceLadderMarkDone(String step) {
+    return '$step basamağını tamamlandı olarak işaretle';
+  }
+
+  @override
+  String get practiceLadderMarkDoneShort => 'Tamamlandı olarak işaretle';
+
+  @override
+  String get practiceLadderMarkUndone => 'İşareti kaldır';
+
+  @override
+  String get practiceLadderDoneFailed => 'İşaret kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get practiceLadderEdit => 'Düzenle';
+
+  @override
+  String get practiceThoughtSituation => 'Durum';
+
+  @override
+  String get practiceThoughtAutomatic => 'Otomatik düşünce';
+
+  @override
+  String get practiceThoughtBalanced => 'Dengeli düşünce';
+
+  @override
+  String get practiceThoughtEvidenceFor => 'Düşünceyi destekleyen kanıtlar';
+
+  @override
+  String get practiceThoughtEvidenceAgainst => 'Düşünceye karşı kanıtlar';
+
+  @override
+  String get practiceThoughtExampleTitle => 'Örnek bir düşünce kaydı';
+
+  @override
+  String get practiceThoughtExampleIntro =>
+      'Önce örneğe bak: aynı olay, dengeli bir bakışla nasıl değişiyor?';
+
+  @override
+  String get practiceThoughtStart => 'Kendi kaydımı başlat';
+
+  @override
+  String get practiceThoughtNew => 'Yeni kayıt';
+
+  @override
+  String get practiceThoughtPrivacy =>
+      'Kayıtların yalnızca bu cihazda saklanır.';
+
+  @override
+  String get practiceThoughtLoadFailed => 'Önceki kayıtların okunamadı.';
+
+  @override
+  String practiceThoughtStepPosition(int step, int total) {
+    return 'Adım $step/$total';
+  }
+
+  @override
+  String get practiceThoughtStepSituation => 'Ne oldu?';
+
+  @override
+  String get practiceThoughtStepThought => 'Aklından ne geçti?';
+
+  @override
+  String get practiceThoughtStepFeelings => 'Ne hissettin?';
+
+  @override
+  String get practiceThoughtStepEvidence => 'Kanıtlara bak';
+
+  @override
+  String get practiceThoughtStepBalanced => 'Daha dengeli bir düşünce';
+
+  @override
+  String get practiceThoughtStepRerate => 'Şimdi nasıl hissediyorsun?';
+
+  @override
+  String get practiceThoughtHintSituation =>
+      'Kısaca anlat: nerede, kiminle, ne yapıyordun?';
+
+  @override
+  String get practiceThoughtHintThought =>
+      'O anda aklına gelen ilk düşünceyi olduğu gibi yaz.';
+
+  @override
+  String get practiceThoughtHintFeelings =>
+      'Bir ya da birkaç duygu seç, sonra ne kadar yoğun olduğunu işaretle.';
+
+  @override
+  String get practiceThoughtHintEvidence =>
+      'Düşünceyi destekleyen ve ona karşı çıkan gerçekleri yaz. En az birini doldur.';
+
+  @override
+  String get practiceThoughtHintBalanced =>
+      'Kanıtlara bakınca daha gerçekçi ve nazik bir düşünce ne olurdu?';
+
+  @override
+  String get practiceThoughtHintRerate =>
+      'Dengeli düşünceyi okuyup duygunun yoğunluğunu yeniden değerlendir.';
+
+  @override
+  String get practiceThoughtPlaceholderSituation =>
+      'Örn. Kafede sipariş vermem gerekiyordu';
+
+  @override
+  String get practiceThoughtPlaceholderThought =>
+      'Örn. Takılırsam herkes bana gülecek';
+
+  @override
+  String get practiceThoughtPlaceholderEvidenceFor =>
+      'Örn. Bir keresinde biri gülümsedi';
+
+  @override
+  String get practiceThoughtPlaceholderEvidenceAgainst =>
+      'Örn. Çoğu insan sabırla bekliyor';
+
+  @override
+  String get practiceThoughtPlaceholderBalanced =>
+      'Örn. Takılsam da çoğu kişi beni dinler';
+
+  @override
+  String get practiceThoughtIntensityBefore => 'Duygu o an ne kadar yoğundu?';
+
+  @override
+  String get practiceThoughtIntensityAfter => 'Şimdi ne kadar yoğun?';
+
+  @override
+  String practiceThoughtIntensityValue(int value) {
+    return 'Yoğunluk $value / 100';
+  }
+
+  @override
+  String practiceThoughtWasIntensity(int value) {
+    return 'Başlangıçtaki yoğunluk: $value/100';
+  }
+
+  @override
+  String practiceThoughtLower(int count) {
+    return 'Yoğunluk $count puan azaldı.';
+  }
+
+  @override
+  String practiceThoughtHigher(int count) {
+    return 'Yoğunluk $count puan arttı. Bu da olabilir; dengeli düşünceyi biraz daha sorgulamayı dene.';
+  }
+
+  @override
+  String get practiceThoughtSame =>
+      'Yoğunluk aynı kaldı. Dengeli düşünceyi birkaç kez yinelemek yardımcı olabilir.';
+
+  @override
+  String get practiceThoughtSaved => 'Düşünce kaydın kaydedildi.';
+
+  @override
+  String get practiceThoughtSaveFailed => 'Kayıt kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get practiceThoughtHistoryTitle => 'Önceki kayıtlarım';
+
+  @override
+  String practiceThoughtHistoryButton(int count) {
+    return 'Önceki kayıtlarım ($count)';
+  }
+
+  @override
+  String get practiceThoughtHistoryEmpty => 'Henüz kaydın yok.';
+
+  @override
+  String practiceThoughtIntensityChange(int before, int after) {
+    return '$before → $after';
+  }
+
+  @override
+  String get practiceThoughtDeleteTitle => 'Kayıt silinsin mi?';
+
+  @override
+  String get practiceThoughtDeleteBody =>
+      'Bu düşünce kaydı cihazından kalıcı olarak silinir.';
+
+  @override
+  String get practiceThoughtDeleteFailed => 'Kayıt silinemedi. Tekrar dene.';
+
+  @override
+  String get practiceFeelingAnxious => 'Kaygılı';
+
+  @override
+  String get practiceFeelingEmbarrassed => 'Utanmış';
+
+  @override
+  String get practiceFeelingFrustrated => 'Hayal kırıklığı';
+
+  @override
+  String get practiceFeelingSad => 'Üzgün';
+
+  @override
+  String get practiceFeelingAngry => 'Öfkeli';
+
+  @override
+  String get practiceFeelingTense => 'Gergin';
+
+  @override
+  String get practiceVideoPlay => 'Oynat';
+
+  @override
+  String get practiceVideoReplay => 'Yeniden oynat';
+
+  @override
+  String get practiceVideoNowYouTry => 'Şimdi sen dene';
+
+  @override
+  String get practiceVideoSkip => 'Videoyu atla';
+
+  @override
+  String get practiceVideoPreviousSegment => 'Önceki bölüm';
+
+  @override
+  String get practiceVideoNextSegment => 'Sonraki bölüm';
+
+  @override
+  String get practiceVideoTimeline => 'Video zaman çizelgesi';
+
+  @override
+  String practiceVideoTimePosition(String position, String total) {
+    return '$position / $total';
+  }
+
+  @override
+  String get practiceVideoSpeedSlow => '0,75×';
+
+  @override
+  String get practiceVideoSpeedNormal => '1×';
+
+  @override
+  String practiceVideoStageLabel(String technique, String action) {
+    return '$technique videosu. Şu an: $action';
+  }
+
+  @override
+  String get practiceVideoRecap => 'Hatırla';
+
+  @override
+  String get practiceVideoTryItems => 'Dene';
+
+  @override
+  String get practiceVideoTryFree =>
+      'Tekniği kendi cümlelerinle dene: bir cümle seç ve şimdi söyle.';
+
+  @override
+  String practiceVideoTriedProgress(int tried, int total) {
+    return 'Hepsini dene ($tried/$total)';
+  }
+
+  @override
+  String get practiceVideoWatchAgain => 'Tekrar izle';
+
+  @override
+  String get practiceVideoTechniqueBreathFlow => 'Nefesle akan ses';
+
+  @override
+  String get practiceVideoTechniqueEasyOnset => 'Yumuşak başlangıç';
+
+  @override
+  String get practiceVideoTechniqueLightContact => 'Hafif dokunuş';
+
+  @override
+  String get practiceVideoTechniqueContinuousPhonation => 'Sürekli seslendirme';
+
+  @override
+  String get practiceVideoTechniqueProlongedSpeech => 'Uzatılmış konuşma';
+
+  @override
+  String get practiceVideoTechniquePausing => 'Duraklama';
+
+  @override
+  String get practiceVideoTechniqueIdentification => 'Takılma anını tanıma';
+
+  @override
+  String get practiceVideoTechniqueVoluntaryStuttering => 'Gönüllü kekeleme';
+
+  @override
+  String get practiceVideoTechniqueCancellation => 'İptal';
+
+  @override
+  String get practiceVideoTechniquePullOut => 'Bloktan sıyrılma';
+
+  @override
+  String get practiceVideoTechniquePreparatorySet => 'Hazırlık';
+
+  @override
+  String get practiceVideoTechniqueEyeContact => 'Göz teması';
+
+  @override
+  String get practiceVideoTechniqueSelfDisclosure => 'Kendini açma';
+
+  @override
+  String get practiceVideoActionInhale => 'Nefes al';
+
+  @override
+  String get practiceVideoActionExhale => 'Nefes ver';
+
+  @override
+  String get practiceVideoActionHum => 'Mırıldan';
+
+  @override
+  String get practiceVideoActionVoiceOn => 'Sesi aç';
+
+  @override
+  String get practiceVideoActionSoftStart => 'Yumuşak başla';
+
+  @override
+  String get practiceVideoActionLightTouch => 'Hafif dokun';
+
+  @override
+  String get practiceVideoActionStretch => 'Uzat';
+
+  @override
+  String get practiceVideoActionLink => 'Bağla';
+
+  @override
+  String get practiceVideoActionPause => 'Duraklama';
+
+  @override
+  String get practiceVideoActionTense => 'Gerginlik';
+
+  @override
+  String get practiceVideoActionFreeze => 'Dondur';
+
+  @override
+  String get practiceVideoActionRelease => 'Bırak';
+
+  @override
+  String get practiceVideoActionSlide => 'Kaydır';
+
+  @override
+  String get practiceVideoActionRepeat => 'Tekrar';
+
+  @override
+  String get practiceVideoActionSpeak => 'Konuş';
+
+  @override
+  String get practiceVideoActionSmile => 'Gülümse';
+
+  @override
+  String get practiceVideoActionLook => 'Göz teması';
+
+  @override
   String get profileTitle => 'Profil ve gizlilik';
 
   @override

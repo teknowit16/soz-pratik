@@ -1148,6 +1148,839 @@ class AppLocalizationsEn extends AppLocalizations {
       'The profile on this device couldn\'t be read. You can try again.';
 
   @override
+  String get practicePause => 'Pause';
+
+  @override
+  String get practiceResume => 'Resume';
+
+  @override
+  String get practicePaused => 'Paused';
+
+  @override
+  String get practiceBreathInhale => 'Breathe in';
+
+  @override
+  String get practiceBreathHold => 'Hold';
+
+  @override
+  String get practiceBreathExhale => 'Breathe out';
+
+  @override
+  String get practiceBreathRest => 'Rest';
+
+  @override
+  String get practiceBreathReady => 'Start when you are ready';
+
+  @override
+  String get practiceBreathDone => 'Well done, you are finished';
+
+  @override
+  String get practiceBreathAgain => 'Again';
+
+  @override
+  String practiceBreathRound(int round, int rounds) {
+    return 'Round $round of $rounds';
+  }
+
+  @override
+  String practiceBreathSay(String sound) {
+    return 'Say: $sound';
+  }
+
+  @override
+  String practiceBreathAnnounce(String phase, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return '$phase, $_temp0 left';
+  }
+
+  @override
+  String practiceBreathPatternItem(String name, int seconds) {
+    return '$name $seconds s';
+  }
+
+  @override
+  String get practiceGuidedDone => 'All steps done';
+
+  @override
+  String practiceGuidedStep(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String practiceLearnCardPosition(int position, int total) {
+    return 'Card $position/$total';
+  }
+
+  @override
+  String get practiceLearnToQuiz => 'On to the quiz';
+
+  @override
+  String get practiceLearnFinishCards => 'Finish the cards';
+
+  @override
+  String get practiceLearnCheck => 'Check';
+
+  @override
+  String get practiceLearnSeeResult => 'See result';
+
+  @override
+  String get practiceLearnReviewCards => 'Back to the cards';
+
+  @override
+  String practiceLearnQuestionPosition(int position, int total) {
+    return 'Question $position/$total';
+  }
+
+  @override
+  String get practiceLearnRetryTag => 'Second try';
+
+  @override
+  String get practiceLearnCorrect => 'Correct!';
+
+  @override
+  String get practiceLearnIncorrect => 'Not quite';
+
+  @override
+  String get practiceLearnWillReturn =>
+      'This question will come back once more at the end.';
+
+  @override
+  String practiceLearnSummaryScore(int correct, int total) {
+    return 'You got $correct of $total right on the first try';
+  }
+
+  @override
+  String get practiceLearnSummaryNoQuiz => 'You finished the cards';
+
+  @override
+  String get practiceLearnSummaryRetried =>
+      'Rethinking the misses is part of learning.';
+
+  @override
+  String get practiceLearnSummaryKeepGoing =>
+      'Good information is the first step of the journey. Keep going!';
+
+  @override
+  String get practiceRating0 => 'No stuttering';
+
+  @override
+  String get practiceRating1 => 'Extremely mild';
+
+  @override
+  String get practiceRating2 => 'Very mild';
+
+  @override
+  String get practiceRating3 => 'Mild';
+
+  @override
+  String get practiceRating4 => 'Mild to moderate';
+
+  @override
+  String get practiceRating5 => 'Moderate';
+
+  @override
+  String get practiceRating6 => 'Moderately severe';
+
+  @override
+  String get practiceRating7 => 'Severe';
+
+  @override
+  String get practiceRating8 => 'Extremely severe';
+
+  @override
+  String get practiceRatingScaleHint =>
+      '0 = no stuttering, 8 = extremely severe. There is no right or wrong answer; rate your speech today honestly.';
+
+  @override
+  String get practiceRatingChoose => 'Pick a number';
+
+  @override
+  String practiceRatingSelected(int score, String label) {
+    return '$score: $label';
+  }
+
+  @override
+  String get practiceRatingSave => 'Save my rating';
+
+  @override
+  String get practiceRatingRecordTitle => 'A short recording first';
+
+  @override
+  String get practiceRatingRecordBody =>
+      'If you like, speak a few sentences, record them and listen back. It helps you rate.';
+
+  @override
+  String practicePacingTempo(int count) {
+    return '$count syll/min';
+  }
+
+  @override
+  String get practicePacingStyleBeat => 'Metronome';
+
+  @override
+  String get practicePacingStyleStretch => 'Stretch bar';
+
+  @override
+  String practicePacingItemPosition(int current, int total) {
+    return 'Item $current/$total';
+  }
+
+  @override
+  String practicePacingProgress(int done, int total) {
+    return 'Practise every item ($done/$total)';
+  }
+
+  @override
+  String get practicePacingReady => 'Press start when you are ready';
+
+  @override
+  String get practicePacingGetReady => 'Get ready…';
+
+  @override
+  String get practicePacingSpeakWithBar =>
+      'Stretch each syllable until its bar fills';
+
+  @override
+  String get practicePacingSpeakOnBeat => 'Say one syllable on every beat';
+
+  @override
+  String get practicePacingItemDone => 'Nice! Repeat it or move on';
+
+  @override
+  String get practicePacingAgain => 'Again';
+
+  @override
+  String get practicePacingPreviousItem => 'Previous item';
+
+  @override
+  String get practicePacingNextItem => 'Next item';
+
+  @override
+  String practicePacingItemLabel(String item) {
+    return 'To say: $item';
+  }
+
+  @override
+  String practicePhrasingPause(int ms) {
+    return 'Pause: $ms ms';
+  }
+
+  @override
+  String get practicePhrasingModeGuided => 'Guided';
+
+  @override
+  String get practicePhrasingModeFree => 'Free practice';
+
+  @override
+  String get practicePhrasingReady =>
+      'Phrases light up one by one when you start';
+
+  @override
+  String practicePhrasingReadNow(int current, int total) {
+    return 'Phrase $current of $total: read it aloud';
+  }
+
+  @override
+  String get practicePhrasingPauseNow =>
+      'Pause: breathe and get ready for the next phrase';
+
+  @override
+  String get practicePhrasingComplete =>
+      'Done! You can practise freely if you like';
+
+  @override
+  String get practicePhrasingFreeHint =>
+      'Go at your own pace and pause on purpose after each phrase';
+
+  @override
+  String get practicePhrasingFree => 'Practise freely';
+
+  @override
+  String get practicePhrasingBackToGuided => 'Back to guided';
+
+  @override
+  String get practicePhrasingNextPhrase => 'Next phrase';
+
+  @override
+  String get practicePhrasingPrevious => 'Previous phrase';
+
+  @override
+  String get practicePhrasingRestart => 'Restart';
+
+  @override
+  String get practicePhrasingAgain => 'Read again';
+
+  @override
+  String get practicePhrasingPauseBar => 'Pause bar';
+
+  @override
+  String get practiceRunnerGoal => 'Why it matters';
+
+  @override
+  String get practiceRunnerHowTo => 'How to do it';
+
+  @override
+  String get practiceRunnerCaution => 'Take care';
+
+  @override
+  String practiceRunnerSourcesCount(int count) {
+    return 'Sources ($count)';
+  }
+
+  @override
+  String get practiceRunnerSourcesNote =>
+      'The references this exercise is based on. Copy a link to open it in your browser.';
+
+  @override
+  String get practiceRunnerPhaseIntro => 'Intro';
+
+  @override
+  String get practiceRunnerPhasePlay => 'Exercise';
+
+  @override
+  String get practiceRunnerPhaseDone => 'Result';
+
+  @override
+  String practiceRunnerPhaseAnnounce(int step, int total, String label) {
+    return 'Step $step of $total: $label';
+  }
+
+  @override
+  String get practiceRunnerCompleteTitle => 'Exercise complete!';
+
+  @override
+  String practiceRunnerXpGain(int count) {
+    return '+$count XP';
+  }
+
+  @override
+  String practiceRunnerXpEarned(int count) {
+    return 'You earned $count XP';
+  }
+
+  @override
+  String get practiceRunnerSaving => 'Saving…';
+
+  @override
+  String get practiceRunnerSaved => 'Your progress is saved';
+
+  @override
+  String get practiceRunnerSaveFailed =>
+      'We could not save your progress. Your result is still here, try again.';
+
+  @override
+  String get practiceRunnerRetrySave => 'Try saving again';
+
+  @override
+  String get practiceRunnerLevelComplete => 'Level complete!';
+
+  @override
+  String practiceRunnerLevelProgress(int done, int total) {
+    return '$done of $total exercises done in this level';
+  }
+
+  @override
+  String get practiceRunnerLevelHint =>
+      'Finish every exercise in the level to earn a star';
+
+  @override
+  String practiceRunnerRatingSummary(int score, int max, String label) {
+    return 'Your rating: $score/$max ($label)';
+  }
+
+  @override
+  String get practiceRunnerLeaveTitle => 'Leave this exercise?';
+
+  @override
+  String get practiceRunnerLeaveBody =>
+      'If you leave now, your progress in this exercise will not be saved.';
+
+  @override
+  String get practiceRunnerLeaveUnsavedTitle => 'Result not saved yet';
+
+  @override
+  String get practiceRunnerLeaveUnsavedBody =>
+      'If you leave now, the result of this exercise will be lost.';
+
+  @override
+  String get practiceRunnerStay => 'Stay';
+
+  @override
+  String get practiceRunnerLeave => 'Leave';
+
+  @override
+  String get practiceLadderIntro =>
+      'You will order the speaking situations you find hard from easiest to hardest. Give every step a SUDS (distress) score from 0 to 100: 0 is no distress, 100 is unbearable.';
+
+  @override
+  String get practiceLadderSuggestions => 'Pick from suggestions';
+
+  @override
+  String get practiceLadderCustom => 'Add your own step';
+
+  @override
+  String get practiceLadderCustomHint => 'e.g. Asking a price in a shop';
+
+  @override
+  String get practiceLadderAdd => 'Add';
+
+  @override
+  String get practiceLadderAddEmpty => 'Write something first.';
+
+  @override
+  String practiceLadderAddTooLong(int max) {
+    return 'At most $max characters.';
+  }
+
+  @override
+  String get practiceLadderAddDuplicate =>
+      'This step is already on your ladder.';
+
+  @override
+  String practiceLadderAddFull(int max) {
+    return 'You can add up to $max steps.';
+  }
+
+  @override
+  String practiceLadderYourSteps(int count, int min) {
+    return 'Your steps ($count, at least $min)';
+  }
+
+  @override
+  String get practiceLadderSort => 'Sort easiest first';
+
+  @override
+  String get practiceLadderEmpty =>
+      'No steps yet. Pick a suggestion or write your own.';
+
+  @override
+  String get practiceLadderRateMe => 'Rate me';
+
+  @override
+  String practiceLadderRateStep(String step) {
+    return 'SUDS score for $step';
+  }
+
+  @override
+  String practiceLadderSuds(int value) {
+    return 'SUDS $value';
+  }
+
+  @override
+  String get practiceLadderUnrated => 'Not rated';
+
+  @override
+  String get practiceLadderSudsScale => '0 calm · 100 very hard';
+
+  @override
+  String get practiceLadderMoveUp => 'Move up';
+
+  @override
+  String get practiceLadderMoveDown => 'Move down';
+
+  @override
+  String practiceLadderNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count more steps',
+      one: 'Add 1 more step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String practiceLadderNeedRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rate $count more steps',
+      one: 'Rate 1 more step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practiceLadderSave => 'Save my ladder';
+
+  @override
+  String get practiceLadderSaveFailed =>
+      'The ladder could not be saved. Try again.';
+
+  @override
+  String get practiceLadderSavedTitle => 'Your fear ladder';
+
+  @override
+  String get practiceLadderSavedBody =>
+      'Ordered from easiest to hardest. Try the next step in real life, then mark it done.';
+
+  @override
+  String get practiceLadderAllDone => 'You completed every step. Wonderful!';
+
+  @override
+  String practiceLadderDoneCount(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get practiceLadderNextStep => 'Next';
+
+  @override
+  String practiceLadderMarkDone(String step) {
+    return 'Mark $step as done';
+  }
+
+  @override
+  String get practiceLadderMarkDoneShort => 'Mark done';
+
+  @override
+  String get practiceLadderMarkUndone => 'Remove the mark';
+
+  @override
+  String get practiceLadderDoneFailed =>
+      'The mark could not be saved. Try again.';
+
+  @override
+  String get practiceLadderEdit => 'Edit';
+
+  @override
+  String get practiceThoughtSituation => 'Situation';
+
+  @override
+  String get practiceThoughtAutomatic => 'Automatic thought';
+
+  @override
+  String get practiceThoughtBalanced => 'Balanced thought';
+
+  @override
+  String get practiceThoughtEvidenceFor => 'Evidence for the thought';
+
+  @override
+  String get practiceThoughtEvidenceAgainst => 'Evidence against the thought';
+
+  @override
+  String get practiceThoughtExampleTitle => 'A worked example';
+
+  @override
+  String get practiceThoughtExampleIntro =>
+      'Look at the example first: how does the same event look with a balanced view?';
+
+  @override
+  String get practiceThoughtStart => 'Start my own record';
+
+  @override
+  String get practiceThoughtNew => 'New record';
+
+  @override
+  String get practiceThoughtPrivacy =>
+      'Your records are stored on this device only.';
+
+  @override
+  String get practiceThoughtLoadFailed =>
+      'Your earlier records could not be read.';
+
+  @override
+  String practiceThoughtStepPosition(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get practiceThoughtStepSituation => 'What happened?';
+
+  @override
+  String get practiceThoughtStepThought => 'What went through your mind?';
+
+  @override
+  String get practiceThoughtStepFeelings => 'How did you feel?';
+
+  @override
+  String get practiceThoughtStepEvidence => 'Look at the evidence';
+
+  @override
+  String get practiceThoughtStepBalanced => 'A more balanced thought';
+
+  @override
+  String get practiceThoughtStepRerate => 'How do you feel now?';
+
+  @override
+  String get practiceThoughtHintSituation =>
+      'Describe it briefly: where, with whom, what were you doing?';
+
+  @override
+  String get practiceThoughtHintThought =>
+      'Write the first thought that came to mind, just as it came.';
+
+  @override
+  String get practiceThoughtHintFeelings =>
+      'Pick one or more feelings, then mark how intense they were.';
+
+  @override
+  String get practiceThoughtHintEvidence =>
+      'Write the facts that support the thought and those that argue against it. Fill in at least one.';
+
+  @override
+  String get practiceThoughtHintBalanced =>
+      'Given the evidence, what would a more realistic and kind thought be?';
+
+  @override
+  String get practiceThoughtHintRerate =>
+      'Read the balanced thought and rate the intensity of the feeling again.';
+
+  @override
+  String get practiceThoughtPlaceholderSituation =>
+      'e.g. I had to order at a café';
+
+  @override
+  String get practiceThoughtPlaceholderThought =>
+      'e.g. If I get stuck everyone will laugh at me';
+
+  @override
+  String get practiceThoughtPlaceholderEvidenceFor =>
+      'e.g. Once someone smiled';
+
+  @override
+  String get practiceThoughtPlaceholderEvidenceAgainst =>
+      'e.g. Most people wait patiently';
+
+  @override
+  String get practiceThoughtPlaceholderBalanced =>
+      'e.g. Even if I get stuck, most people will listen';
+
+  @override
+  String get practiceThoughtIntensityBefore =>
+      'How intense was the feeling then?';
+
+  @override
+  String get practiceThoughtIntensityAfter => 'How intense is it now?';
+
+  @override
+  String practiceThoughtIntensityValue(int value) {
+    return 'Intensity $value out of 100';
+  }
+
+  @override
+  String practiceThoughtWasIntensity(int value) {
+    return 'Intensity at the start: $value/100';
+  }
+
+  @override
+  String practiceThoughtLower(int count) {
+    return 'The intensity dropped by $count points.';
+  }
+
+  @override
+  String practiceThoughtHigher(int count) {
+    return 'The intensity rose by $count points. That can happen; try questioning the balanced thought a little more.';
+  }
+
+  @override
+  String get practiceThoughtSame =>
+      'The intensity stayed the same. Repeating the balanced thought a few times can help.';
+
+  @override
+  String get practiceThoughtSaved => 'Your thought record is saved.';
+
+  @override
+  String get practiceThoughtSaveFailed =>
+      'The record could not be saved. Try again.';
+
+  @override
+  String get practiceThoughtHistoryTitle => 'My earlier records';
+
+  @override
+  String practiceThoughtHistoryButton(int count) {
+    return 'My earlier records ($count)';
+  }
+
+  @override
+  String get practiceThoughtHistoryEmpty => 'You have no records yet.';
+
+  @override
+  String practiceThoughtIntensityChange(int before, int after) {
+    return '$before → $after';
+  }
+
+  @override
+  String get practiceThoughtDeleteTitle => 'Delete this record?';
+
+  @override
+  String get practiceThoughtDeleteBody =>
+      'This thought record will be permanently deleted from your device.';
+
+  @override
+  String get practiceThoughtDeleteFailed =>
+      'The record could not be deleted. Try again.';
+
+  @override
+  String get practiceFeelingAnxious => 'Anxious';
+
+  @override
+  String get practiceFeelingEmbarrassed => 'Embarrassed';
+
+  @override
+  String get practiceFeelingFrustrated => 'Frustrated';
+
+  @override
+  String get practiceFeelingSad => 'Sad';
+
+  @override
+  String get practiceFeelingAngry => 'Angry';
+
+  @override
+  String get practiceFeelingTense => 'Tense';
+
+  @override
+  String get practiceVideoPlay => 'Play';
+
+  @override
+  String get practiceVideoReplay => 'Replay';
+
+  @override
+  String get practiceVideoNowYouTry => 'Now you try';
+
+  @override
+  String get practiceVideoSkip => 'Skip the video';
+
+  @override
+  String get practiceVideoPreviousSegment => 'Previous part';
+
+  @override
+  String get practiceVideoNextSegment => 'Next part';
+
+  @override
+  String get practiceVideoTimeline => 'Video timeline';
+
+  @override
+  String practiceVideoTimePosition(String position, String total) {
+    return '$position / $total';
+  }
+
+  @override
+  String get practiceVideoSpeedSlow => '0.75×';
+
+  @override
+  String get practiceVideoSpeedNormal => '1×';
+
+  @override
+  String practiceVideoStageLabel(String technique, String action) {
+    return '$technique video. Now: $action';
+  }
+
+  @override
+  String get practiceVideoRecap => 'Remember';
+
+  @override
+  String get practiceVideoTryItems => 'Try it';
+
+  @override
+  String get practiceVideoTryFree =>
+      'Try the technique with your own sentences: pick one and say it now.';
+
+  @override
+  String practiceVideoTriedProgress(int tried, int total) {
+    return 'Try them all ($tried/$total)';
+  }
+
+  @override
+  String get practiceVideoWatchAgain => 'Watch again';
+
+  @override
+  String get practiceVideoTechniqueBreathFlow => 'Voice on the breath';
+
+  @override
+  String get practiceVideoTechniqueEasyOnset => 'Easy onset';
+
+  @override
+  String get practiceVideoTechniqueLightContact => 'Light contact';
+
+  @override
+  String get practiceVideoTechniqueContinuousPhonation => 'Continuous voicing';
+
+  @override
+  String get practiceVideoTechniqueProlongedSpeech => 'Prolonged speech';
+
+  @override
+  String get practiceVideoTechniquePausing => 'Pausing';
+
+  @override
+  String get practiceVideoTechniqueIdentification => 'Identifying the moment';
+
+  @override
+  String get practiceVideoTechniqueVoluntaryStuttering =>
+      'Voluntary stuttering';
+
+  @override
+  String get practiceVideoTechniqueCancellation => 'Cancellation';
+
+  @override
+  String get practiceVideoTechniquePullOut => 'Pull-out';
+
+  @override
+  String get practiceVideoTechniquePreparatorySet => 'Preparatory set';
+
+  @override
+  String get practiceVideoTechniqueEyeContact => 'Eye contact';
+
+  @override
+  String get practiceVideoTechniqueSelfDisclosure => 'Self-disclosure';
+
+  @override
+  String get practiceVideoActionInhale => 'Breathe in';
+
+  @override
+  String get practiceVideoActionExhale => 'Breathe out';
+
+  @override
+  String get practiceVideoActionHum => 'Hum';
+
+  @override
+  String get practiceVideoActionVoiceOn => 'Voice on';
+
+  @override
+  String get practiceVideoActionSoftStart => 'Soft start';
+
+  @override
+  String get practiceVideoActionLightTouch => 'Light touch';
+
+  @override
+  String get practiceVideoActionStretch => 'Stretch';
+
+  @override
+  String get practiceVideoActionLink => 'Link';
+
+  @override
+  String get practiceVideoActionPause => 'Pause';
+
+  @override
+  String get practiceVideoActionTense => 'Tension';
+
+  @override
+  String get practiceVideoActionFreeze => 'Freeze';
+
+  @override
+  String get practiceVideoActionRelease => 'Release';
+
+  @override
+  String get practiceVideoActionSlide => 'Slide out';
+
+  @override
+  String get practiceVideoActionRepeat => 'Repeat';
+
+  @override
+  String get practiceVideoActionSpeak => 'Speak';
+
+  @override
+  String get practiceVideoActionSmile => 'Smile';
+
+  @override
+  String get practiceVideoActionLook => 'Look up';
+
+  @override
   String get profileTitle => 'Profile & privacy';
 
   @override
