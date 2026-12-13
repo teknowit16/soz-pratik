@@ -22,6 +22,614 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTabSettings => 'Settings';
 
   @override
+  String get coachScenarioCafeTitle => 'Ordering at a café';
+
+  @override
+  String get coachScenarioCafeBlurb => 'Order a drink and a snack, then pay.';
+
+  @override
+  String get coachScenarioCafePartner => 'Barista';
+
+  @override
+  String get coachScenarioCafeOpening => 'Hi, welcome! What can I get you?';
+
+  @override
+  String get coachScenarioCafeGoal => 'Order a drink and a snack';
+
+  @override
+  String get coachOfflineCafe =>
+      'Sure, coming right up. Would you like it hot or iced, and in a small, medium or large?\nGreat choice. We have fresh cookies and carrot cake today; would you like something with it?\nGot it. Is that for here or to go?\nAll right, that\'s 6.50 in total. Would you like to pay by card or cash?\nYour order will be ready in a moment. By the way, how do you usually take your coffee?';
+
+  @override
+  String get coachScenarioPhoneTitle => 'Booking by phone';
+
+  @override
+  String get coachScenarioPhoneBlurb =>
+      'Call a clinic and agree on a day and time.';
+
+  @override
+  String get coachScenarioPhonePartner => 'Receptionist';
+
+  @override
+  String get coachScenarioPhoneOpening =>
+      'Hello, good morning! How can I help you?';
+
+  @override
+  String get coachScenarioPhoneGoal =>
+      'Book an appointment and agree on the day and time';
+
+  @override
+  String get coachOfflinePhone =>
+      'Of course, I can help with that. Which department or doctor would you like the appointment with?\nLet me check. Thursday at 10:30 or Friday at 3 pm are free this week; which one works better for you?\nI\'ve noted your appointment. Would you like a text reminder the day before?\nYou\'re all set. Is there anything else you\'d like to ask before your visit?';
+
+  @override
+  String get coachScenarioInterviewTitle => 'Job interview';
+
+  @override
+  String get coachScenarioInterviewBlurb =>
+      'Introduce yourself and talk about your experience.';
+
+  @override
+  String get coachScenarioInterviewPartner => 'Hiring manager';
+
+  @override
+  String get coachScenarioInterviewOpening =>
+      'Hello, welcome. Shall we get started?';
+
+  @override
+  String get coachScenarioInterviewGoal =>
+      'Talk about your experience and motivation';
+
+  @override
+  String get coachOfflineInterview =>
+      'Thank you, nice to meet you. Could you tell me a little about yourself and your current role?\nInteresting. What made you apply for this position?\nI see. Can you describe a difficult situation at work and how you handled it?\nThat\'s a good example. What role do you usually take on in a team?\nFinally, is there anything you\'d like to ask us?';
+
+  @override
+  String get coachScenarioIntroductionTitle => 'Introducing yourself';
+
+  @override
+  String get coachScenarioIntroductionBlurb => 'Meet a new colleague.';
+
+  @override
+  String get coachScenarioIntroductionPartner => 'New colleague';
+
+  @override
+  String get coachScenarioIntroductionOpening =>
+      'Hi! I\'m Deniz, I just joined the team today. And you are?';
+
+  @override
+  String get coachScenarioIntroductionGoal =>
+      'Introduce yourself and get to know the other person';
+
+  @override
+  String get coachOfflineIntroduction =>
+      'Nice to meet you! I\'m Deniz from the marketing team. Which team are you on?\nOh, nice. What were you doing before you started here?\nThat sounds interesting. What do you like to do outside of work?\nGreat! How about grabbing a coffee together at lunch?';
+
+  @override
+  String get coachScenarioDirectionsTitle => 'Asking for directions';
+
+  @override
+  String get coachScenarioDirectionsBlurb =>
+      'Ask a passer-by how to get somewhere.';
+
+  @override
+  String get coachScenarioDirectionsPartner => 'Passer-by';
+
+  @override
+  String get coachScenarioDirectionsOpening =>
+      'Hello! Are you looking for something?';
+
+  @override
+  String get coachScenarioDirectionsGoal =>
+      'Ask for a place and understand the directions';
+
+  @override
+  String get coachOfflineDirections =>
+      'Sure, happy to help. Where exactly are you trying to go?\nIt\'s about ten minutes from here. Are you walking or taking the bus?\nThen go straight down this street and turn right at the second traffic light. Would you like me to explain the rest of the way?\nYou\'ll see a big pharmacy on the corner; the place is right next to it. Is there anywhere else you\'re looking for?';
+
+  @override
+  String get coachScenarioPresentationTitle => 'Questions after a talk';
+
+  @override
+  String get coachScenarioPresentationBlurb =>
+      'Answer the audience after a short talk.';
+
+  @override
+  String get coachScenarioPresentationPartner => 'Audience member';
+
+  @override
+  String get coachScenarioPresentationOpening =>
+      'Thanks for the talk! May I ask a few questions?';
+
+  @override
+  String get coachScenarioPresentationGoal =>
+      'Answer the questions calmly and clearly';
+
+  @override
+  String get coachOfflinePresentation =>
+      'Thank you, that was a clear introduction. Why did you choose this topic?\nCould you say a bit more about your second point?\nCould you give an example of how this works in everyday life?\nVery useful. If the audience remembered just one thing from your talk, what should it be?';
+
+  @override
+  String get coachScenarioDoctorTitle => 'Doctor appointment';
+
+  @override
+  String get coachScenarioDoctorBlurb =>
+      'Describe a minor complaint and answer questions.';
+
+  @override
+  String get coachScenarioDoctorPartner => 'Doctor';
+
+  @override
+  String get coachScenarioDoctorOpening =>
+      'Hello, please take a seat. I\'m listening, what brings you in today?';
+
+  @override
+  String get coachScenarioDoctorGoal =>
+      'Describe your complaint and answer the questions';
+
+  @override
+  String get coachOfflineDoctor =>
+      'I\'m sorry to hear that. How long has this been going on?\nI see. When do you notice it most during the day, in the morning or in the evening?\nAnd is it affecting your daily routine or your sleep?\nI\'ve made a note of that. Is there anything else you\'d like to ask me before the examination?';
+
+  @override
+  String get coachScenarioSmallTalkTitle => 'Small talk';
+
+  @override
+  String get coachScenarioSmallTalkBlurb =>
+      'Relaxed chat about weekends, hobbies and films.';
+
+  @override
+  String get coachScenarioSmallTalkPartner => 'Acquaintance';
+
+  @override
+  String get coachScenarioSmallTalkOpening =>
+      'Hey! It\'s been a while, how are you?';
+
+  @override
+  String get coachScenarioSmallTalkGoal =>
+      'Keep the conversation going for a few turns';
+
+  @override
+  String get coachOfflineSmallTalk =>
+      'Nice! What are you planning to do this weekend?\nSounds fun. What\'s the last good thing you watched or read?\nI\'ll note that one! Is there a place you\'ve never been to but would love to visit?\nGreat choice. What would you do first if you went there?';
+
+  @override
+  String get coachScenarioShoppingTitle => 'Shopping';
+
+  @override
+  String get coachScenarioShoppingBlurb =>
+      'Ask about a product, size and colour in a shop.';
+
+  @override
+  String get coachScenarioShoppingPartner => 'Shop assistant';
+
+  @override
+  String get coachScenarioShoppingOpening =>
+      'Welcome! Can I help you with anything?';
+
+  @override
+  String get coachScenarioShoppingGoal => 'Ask for what you want and decide';
+
+  @override
+  String get coachOfflineShopping =>
+      'Welcome! What are you looking for today, something for yourself or a gift?\nI see. Which colours or styles do you usually like?\nWe have a few models on this rack that might suit you. Which size would you like to try?\nThe fitting rooms are just over there. Could you let me know how it fits after you try it?';
+
+  @override
+  String get coachScenarioComplaintTitle => 'Making a complaint';
+
+  @override
+  String get coachScenarioComplaintBlurb =>
+      'Politely ask for a replacement or refund.';
+
+  @override
+  String get coachScenarioComplaintPartner => 'Customer service agent';
+
+  @override
+  String get coachScenarioComplaintOpening =>
+      'Hello, customer service. How can I help you?';
+
+  @override
+  String get coachScenarioComplaintGoal =>
+      'Explain the problem and ask for a replacement or refund';
+
+  @override
+  String get coachOfflineComplaint =>
+      'I\'m sorry about the trouble, let\'s sort it out. When did you buy the product, and what exactly is wrong?\nI understand, that\'s really frustrating. When did the problem first start?\nThanks for the details. Would you prefer a replacement or a refund?\nI\'ve logged your request and we\'ll get back to you soon. Is there anything else I can help you with?';
+
+  @override
+  String get coachOfflineFreeChat =>
+      'That\'s good to hear. Could you tell me a bit more about how it started?\nInteresting point of view. What do you enjoy most about it?\nI see. Did anything small make you smile today?\nNice. Will you have some time for yourself this week, and what would you like to do with it?';
+
+  @override
+  String get coachOfflineSceneQuestions =>
+      'What might the people in this scene be saying to each other? Can you make up their conversation?\nWhat might have happened just before this moment? Tell the story from the beginning.\nIf you were in this scene, what would you do and how would you feel?\nPick one person in the picture: who might they be, and what kind of day are they having?\nWhat will have changed an hour after this scene? Describe it in detail.\nWhich memory from your own life does this place remind you of? Tell me about it.';
+
+  @override
+  String get coachOfflineSceneLead =>
+      'Here are three new questions about the picture. Pick one and answer it out loud.';
+
+  @override
+  String get coachTabTitle => 'Conversation coach';
+
+  @override
+  String get coachTabSubtitle =>
+      'Rehearse real conversations with an AI practice partner. No rush: type when you are ready.';
+
+  @override
+  String get coachPickScenario => 'Pick a scenario';
+
+  @override
+  String get coachFreeChatTitle => 'Free chat';
+
+  @override
+  String get coachFreeChatBlurb =>
+      'Talk about your day, hobbies or any light topic that comes to mind.';
+
+  @override
+  String get coachFreeChatPartner => 'Coach';
+
+  @override
+  String get coachFreeChatOpening =>
+      'Hi! How is your day going? Feel free to talk about anything you like.';
+
+  @override
+  String get coachDifficultyEasy => 'Easy';
+
+  @override
+  String get coachDifficultyMedium => 'Medium';
+
+  @override
+  String get coachDifficultyHard => 'Hard';
+
+  @override
+  String coachDifficultyLabel(String level) {
+    return 'Difficulty: $level';
+  }
+
+  @override
+  String get coachAiLabel => 'AI-generated';
+
+  @override
+  String get coachSourceGrok => 'Grok';
+
+  @override
+  String get coachSourceDemo => 'Demo';
+
+  @override
+  String get coachSourceOffline => 'Scripted';
+
+  @override
+  String get coachAiStatusOnTitle => 'AI is on';
+
+  @override
+  String get coachAiStatusOnBody =>
+      'What you type is sent to the söz. server and xAI Grok to write replies.';
+
+  @override
+  String get coachAiStatusOffTitle => 'Practising with scripted replies';
+
+  @override
+  String get coachAiStatusOffBody =>
+      'Nothing leaves your device. You can turn on AI replies any time.';
+
+  @override
+  String get coachAiStatusUndecidedTitle => 'AI practice partner';
+
+  @override
+  String get coachAiStatusUndecidedBody =>
+      'Before your first message we will explain how it works and ask for your permission.';
+
+  @override
+  String get coachAiManage => 'AI settings';
+
+  @override
+  String get coachBack => 'Back to scenarios';
+
+  @override
+  String get coachMenu => 'More';
+
+  @override
+  String get coachYou => 'You';
+
+  @override
+  String coachBubbleYouSays(String text) {
+    return 'You: $text';
+  }
+
+  @override
+  String coachBubblePartnerSays(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String coachPartnerTyping(String name) {
+    return '$name is typing…';
+  }
+
+  @override
+  String get coachInputLabel => 'Your reply';
+
+  @override
+  String get coachInputHint => 'Say it out loud first, then type…';
+
+  @override
+  String get coachSend => 'Send';
+
+  @override
+  String coachCharCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get coachSpeakAloudTip =>
+      'Tip: say your reply out loud first, then type it. Speaking is the real practice.';
+
+  @override
+  String coachFocusChipLabel(String focus) {
+    return 'Focus: $focus';
+  }
+
+  @override
+  String get coachFocusChipNone => 'Choose a focus';
+
+  @override
+  String get coachFocusPickerTitle =>
+      'Which technique do you want to focus on?';
+
+  @override
+  String get coachFocusNone => 'No focus';
+
+  @override
+  String get coachFocusEasyOnset => 'Easy onset on the first words';
+
+  @override
+  String get coachFocusSlowPace => 'Slow, relaxed pace';
+
+  @override
+  String get coachFocusPausing => 'Pausing between phrases';
+
+  @override
+  String get coachFocusLightContact => 'Light contact on the first sound';
+
+  @override
+  String get coachClear => 'Clear conversation';
+
+  @override
+  String get coachClearTitle => 'Clear this conversation?';
+
+  @override
+  String get coachClearBody =>
+      'Messages are removed and the conversation starts over.';
+
+  @override
+  String get coachFinishSession => 'Finish session';
+
+  @override
+  String get coachFinishTitle => 'Finish this session?';
+
+  @override
+  String get coachFinishBody => 'Your practice time is saved to your progress.';
+
+  @override
+  String get coachFinishSave => 'Save and finish';
+
+  @override
+  String get coachFinishDiscard => 'Leave without saving';
+
+  @override
+  String get coachKeepGoing => 'Keep going';
+
+  @override
+  String get coachSessionSaved => 'Session saved. Nice work!';
+
+  @override
+  String get coachSessionSaveFailed => 'Could not save the session. Try again.';
+
+  @override
+  String get coachErrorNetwork =>
+      'Could not reach the coach. Check your connection and retry, or continue with scripted replies.';
+
+  @override
+  String coachErrorRateLimited(int seconds) {
+    return 'We are going a bit fast. Try again in $seconds s.';
+  }
+
+  @override
+  String get coachErrorInvalid =>
+      'This message could not be sent. Try a shorter one.';
+
+  @override
+  String get coachContinueOffline => 'Continue with a scripted reply';
+
+  @override
+  String get coachCrisisReply =>
+      'Thank you for telling me. You may be going through something really hard, and you don\'t have to face it alone. This app can\'t provide emergency help. If you might hurt yourself or you are not safe, call 112 in Türkiye or your local emergency number right now. If you can, reach out to someone you trust.';
+
+  @override
+  String get coachCrisisCardTitle => 'Get support now';
+
+  @override
+  String get coachCrisisCardBody =>
+      'In an emergency call 112 in Türkiye, or your local emergency number elsewhere.';
+
+  @override
+  String get coachConsentTitle => 'Practise with the AI partner';
+
+  @override
+  String get coachConsentIntro =>
+      'The coach is an AI model that replies to what you type. Before you use it, please know:';
+
+  @override
+  String get coachConsentSent =>
+      'What is sent: the messages you type and the scenario you chose. Your voice recordings are never sent.';
+
+  @override
+  String get coachConsentRecipient =>
+      'Who receives it: the söz. server and xAI Grok, which writes the reply.';
+
+  @override
+  String get coachConsentStorage =>
+      'söz. does not store what you type. The conversation only lives on your device while this screen is open.';
+
+  @override
+  String get coachConsentPersonal =>
+      'Do not share personal data: no real name, address, phone number, ID or health details.';
+
+  @override
+  String get coachConsentMistakes =>
+      'AI can be wrong and may say incorrect or odd things.';
+
+  @override
+  String get coachConsentNotTherapy =>
+      'This is not therapy and does not replace a speech and language therapist.';
+
+  @override
+  String get coachConsentAllow => 'Allow AI replies';
+
+  @override
+  String get coachConsentDecline => 'Continue with scripted replies';
+
+  @override
+  String get coachConsentWithdraw => 'Withdraw my permission';
+
+  @override
+  String get coachConsentOfflineNote =>
+      'If you do not allow it, practice still works with scripted replies on your device.';
+
+  @override
+  String get coachConsentGrantedNote =>
+      'You have allowed AI replies. You can withdraw this any time.';
+
+  @override
+  String get coachConsentSaveFailed =>
+      'Your choice could not be saved. Try again.';
+
+  @override
+  String coachRoleplayGoal(String goal) {
+    return 'Goal: $goal';
+  }
+
+  @override
+  String coachRoleplayTurnProgress(int done, int total) {
+    return 'Turn $done of $total';
+  }
+
+  @override
+  String get coachRoleplayWrapTitle => 'Great job!';
+
+  @override
+  String coachRoleplayWrapSummary(int count) {
+    return 'You completed a conversation of $count turns.';
+  }
+
+  @override
+  String get coachRoleplayWrapWell => 'What went well';
+
+  @override
+  String get coachRoleplayWrapWell1 =>
+      'You kept the conversation going from start to finish.';
+
+  @override
+  String get coachRoleplayWrapWell2 =>
+      'You rehearsed a real situation in a safe space.';
+
+  @override
+  String get coachRoleplayWrapWell3 =>
+      'You went at your own pace in every turn.';
+
+  @override
+  String coachRoleplayWrapReminder(String focus) {
+    return 'Technique reminder: $focus';
+  }
+
+  @override
+  String get coachRoleplayWrapNext =>
+      'Next time, try it in a real conversation too.';
+
+  @override
+  String get coachRoleplayFinish => 'Finish exercise';
+
+  @override
+  String get coachPictureImageFallback => 'The picture could not be loaded';
+
+  @override
+  String coachPicturePromptCounter(int current, int total) {
+    return 'Prompt $current of $total';
+  }
+
+  @override
+  String get coachPicturePrev => 'Previous prompt';
+
+  @override
+  String get coachPictureNext => 'Next prompt';
+
+  @override
+  String get coachPictureAiBadge => 'New from the coach';
+
+  @override
+  String get coachPictureAsk => 'Ask the coach for new questions';
+
+  @override
+  String get coachPictureAsking => 'The coach is preparing questions…';
+
+  @override
+  String get coachPictureAsked => 'New questions added. Swipe to see them.';
+
+  @override
+  String get coachPictureAskOfflineNote =>
+      'AI is off; built-in questions were added.';
+
+  @override
+  String get coachPictureAskLimit =>
+      'That is plenty of questions. Talk about these first!';
+
+  @override
+  String coachPictureTimerLabel(String time) {
+    return 'Speaking time $time';
+  }
+
+  @override
+  String coachPictureTarget(int seconds) {
+    return 'Goal: $seconds s';
+  }
+
+  @override
+  String get coachPictureStart => 'Start speaking';
+
+  @override
+  String get coachPicturePause => 'Pause';
+
+  @override
+  String get coachPictureResume => 'Resume';
+
+  @override
+  String get coachPictureReset => 'Reset';
+
+  @override
+  String get coachPictureReached =>
+      'You reached the goal! Finish whenever you are ready.';
+
+  @override
+  String get coachPictureFinish => 'Finish exercise';
+
+  @override
+  String get coachPictureEarlyTitle => 'You haven\'t reached the goal yet';
+
+  @override
+  String get coachPictureEarlyBody =>
+      'Would you like to talk a little longer, or finish now?';
+
+  @override
+  String get coachPictureEarlyFinish => 'Finish now';
+
+  @override
+  String get coachPictureEarlyContinue => 'Keep talking';
+
+  @override
+  String get coachPictureHint =>
+      'Look at the picture, then describe it out loud. Use the recorder below if you want to listen back.';
+
+  @override
   String get commonAppName => 'söz.';
 
   @override
