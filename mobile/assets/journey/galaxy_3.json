@@ -1,0 +1,515 @@
+{
+  "id": "flow-ring",
+  "number": 3,
+  "palette": "sun",
+  "title": {"tr": "Akış Halkası", "en": "Flow Ring"},
+  "subtitle": {"tr": "Yavaş başla, doğala yaklaş", "en": "Start slow, move towards natural"},
+  "goal": {"tr": "Uzatılmış konuşmayla başla, hızı adım adım doğal konuşmaya yaklaştır ve duraklamayı bir araç olarak kullan.", "en": "Begin with prolonged speech, raise the speed step by step towards natural speech and use pausing as a tool."},
+  "levels": [
+    {
+      "id": "l11",
+      "number": 11,
+      "title": {"tr": "Uzatılmış konuşma", "en": "Prolonged speech"},
+      "summary": {"tr": "Yavaş ve abartılı konuşmayı bir kontrol aracı olarak öğren; hızı sonra adım adım artıracaksın.", "en": "Learn slow, exaggerated speech as a control tool; you will raise the speed step by step later."},
+      "planet": {"palette": "sun", "style": "ringed"},
+      "exercises": [
+        {
+          "id": "l11-prolonged-speech",
+          "kind": "learn",
+          "title": {"tr": "Uzatılmış konuşma nedir?", "en": "What is prolonged speech?"},
+          "goal": {"tr": "Tekniğin mantığını bilmek, ilk başta yapay gelen konuşmayı sabırla sürdürmeni kolaylaştırır.", "en": "Knowing the logic of the technique makes it easier to stay patient with speech that first sounds unnatural."},
+          "minutes": 5,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku ve mantığı kendi cümlelerinle düşün.", "en": "Read the cards and think through the logic in your own words."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["camperdown-guide", "asha-fluency", "adult-interventions-review-2020"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Ne yapıyoruz?", "en": "What are we doing?"},
+                "body": {"tr": "Uzatılmış konuşmada heceleri ve sesleri uzatır, yumuşak başlar ve sesi kesmeden akıtırsın. Camperdown Programı, yavaş ve abartılı konuşan bir \"eğitim modelini\" taklit etmeye dayanır.", "en": "In prolonged speech you stretch syllables and sounds, start softly and keep the voice flowing. The Camperdown Program is built on imitating a \"training model\" who speaks slowly and in an exaggerated way."}
+              },
+              {
+                "title": {"tr": "Neden yavaş başlıyoruz?", "en": "Why start slow?"},
+                "body": {"tr": "Çok yavaş ve abartılı konuşurken takılmalar çoğu zaman kontrol altına girer. Önce bu kontrol hissini yaşarsın; sonra hızı kademeli artırıp doğal sese yaklaşırsın.", "en": "When you speak very slowly and with exaggeration, stuttering often comes under control. You first experience that feeling of control, then raise the speed gradually towards natural speech."}
+              },
+              {
+                "title": {"tr": "Yapay gelmesi normal", "en": "Feeling unnatural is normal"},
+                "body": {"tr": "Başlangıçta konuşman yapay duyulacak ve bu bilerek böyle. Hedef sonsuza dek bu kadar yavaş konuşmak değil; kontrolü bulup sonra tekniği azaltmaktır. Camperdown'a göre mümkün olduğunca az teknik, kontrol sürdükçe en iyisidir.", "en": "At first your speech will sound unnatural, and that is deliberate. The goal is not to talk this slowly forever; it is to find control and then reduce the technique. In Camperdown, the least technique that still keeps control is best."}
+              },
+              {
+                "title": {"tr": "Kanıt ne diyor?", "en": "What does the evidence say?"},
+                "body": {"tr": "Bir sistematik derlemeye göre, konuşmayı yeniden yapılandıran programlar yetişkinlerde kekemelik sıklığını ortalama %50–57 azalttı. Hiçbiri akıcı konuşanların düzeyine inmedi; sonuçlar kişiden kişiye değişiyor.", "en": "According to a systematic review, speech-restructuring programmes cut stuttering frequency in adults by 50–57% on average. None reached the level of fluent speakers, and results vary from person to person."}
+              },
+              {
+                "title": {"tr": "Terapistle birlikte", "en": "Together with a therapist"},
+                "body": {"tr": "Camperdown kılavuzu, terapist eşliğinde kullanılmak üzere yazılmıştır. söz. bu fikirlerden esinlenen bir pratik alanıdır ve terapinin yerini tutmaz. Mümkünse bir dil ve konuşma terapistiyle ilerle.", "en": "The Camperdown guide is written for use with a clinician. söz. is a practice space inspired by these ideas and does not replace therapy. If you can, work with a speech-language therapist."}
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Uzatılmış konuşmaya neden çok yavaş başlanır?", "en": "Why does prolonged speech start very slowly?"},
+                "options": [
+                  {"tr": "Konuşma sonsuza dek bu kadar yavaş kalsın diye", "en": "So that speech stays this slow forever"},
+                  {"tr": "Önce kontrol hissini yaşayıp sonra hızı kademeli artırmak için", "en": "To feel control first and then raise the speed gradually"},
+                  {"tr": "Yavaş konuşmanın kekemeliği tamamen iyileştirdiği için", "en": "Because slow speech completely cures stuttering"}
+                ],
+                "answer": 1,
+                "explanation": {"tr": "Yavaş başlamak kontrolü kurar; sonra hız ve doğallık adım adım geri kazanılır.", "en": "Starting slowly establishes control; speed and naturalness are then regained step by step."}
+              },
+              {
+                "question": {"tr": "Başlangıçta konuşman yapay geliyorsa ne düşünmelisin?", "en": "What should you think if your speech feels unnatural at first?"},
+                "options": [
+                  {"tr": "Bir şeyi yanlış yapıyorum, bırakmalıyım", "en": "I am doing something wrong and should stop"},
+                  {"tr": "Bu beklenen bir durum; ilerledikçe doğallaşacak", "en": "This is expected; it will get more natural as I progress"},
+                  {"tr": "Daha da yapay konuşmalıyım", "en": "I should sound even more unnatural"}
+                ],
+                "answer": 1,
+                "explanation": {"tr": "Yapaylık, öğrenmenin ilk aşamasının bir parçasıdır ve zamanla azalır.", "en": "Unnaturalness is part of the first stage of learning and fades over time."}
+              }
+            ]
+          }
+        },
+        {
+          "id": "l11-video-prolonged",
+          "kind": "video",
+          "title": {"tr": "Uzatılmış konuşmayı izle", "en": "Watch prolonged speech"},
+          "goal": {"tr": "Modeli izlemek, hedef ses ve temponun nasıl olduğunu kulağına ve gözüne yerleştirir.", "en": "Watching the model fixes the target sound and tempo in your ear and eye."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Videoyu izle ve modelin sesini, heceleri nasıl uzattığını dinle.", "en": "Watch the video and listen to how the model stretches syllables."},
+            {"tr": "Sonra modelle birlikte, ardından tek başına dene.", "en": "Then try along with the model, and afterwards on your own."}
+          ],
+          "sources": ["camperdown-guide", "asha-fluency"],
+          "params": {
+            "technique": "prolongedSpeech",
+            "segments": [
+              {
+                "caption": {"tr": "Rahat bir nefes al.", "en": "Take an easy breath."},
+                "action": "inhale",
+                "ms": 2000
+              },
+              {
+                "caption": {"tr": "Yumuşak başla.", "en": "Start softly."},
+                "action": "softStart",
+                "ms": 2000
+              },
+              {
+                "caption": {"tr": "Heceyi uzat: aaa-raaa-baaa.", "en": "Stretch the syllables: ah-raaa-baaa."},
+                "action": "stretch",
+                "ms": 5000
+              },
+              {
+                "caption": {"tr": "Sesleri birbirine bağla.", "en": "Link the sounds together."},
+                "action": "link",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Yavaş cümle: bu-gün ha-va çok gü-zel.", "en": "Slow sentence: to-day the wea-ther is nice."},
+                "action": "stretch",
+                "ms": 7000
+              },
+              {
+                "caption": {"tr": "Cümle sonunda dur.", "en": "Stop at the end of the sentence."},
+                "action": "pause",
+                "ms": 2000
+              },
+              {
+                "caption": {"tr": "Rahat bir nefes.", "en": "An easy breath."},
+                "action": "inhale",
+                "ms": 1800
+              },
+              {
+                "caption": {"tr": "Sonra hızı artıracağız.", "en": "We will speed up later."},
+                "action": "look",
+                "ms": 1800
+              },
+              {
+                "caption": {"tr": "Kontrol sende.", "en": "You are in control."},
+                "action": "smile",
+                "ms": 1500
+              }
+            ],
+            "tryItems": [
+              {"tr": "araba", "en": "easy"},
+              {"tr": "bugün hava güzel", "en": "today is nice"},
+              {"tr": "akşam eve geldim", "en": "I came home early"},
+              {"tr": "bir bardak çay lütfen", "en": "a cup of tea please"}
+            ]
+          }
+        },
+        {
+          "id": "l11-slow-motion",
+          "kind": "pacing",
+          "title": {"tr": "Ağır çekim", "en": "Slow motion"},
+          "goal": {"tr": "Çok yavaş tempoda eşit uzunlukta heceler, kontrol hissini en güvenli yerde kurar.", "en": "Equal-length syllables at a very slow tempo build the feeling of control in the safest place."},
+          "minutes": 5,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Her heceyi çubuk ilerlerken yaklaşık bir buçuk saniye uzat.", "en": "Stretch each syllable for about a second and a half as the bar moves."},
+            {"tr": "Sesi kesmeden, heceleri birbirine bağlayarak söyle.", "en": "Keep the voice going and link the syllables."},
+            {"tr": "Takılırsan durup nefes al, hecenin başına yumuşakça dön.", "en": "If you stall, pause, breathe and gently return to the start of the syllable."}
+          ],
+          "sources": ["camperdown-guide", "asha-fluency", "adult-interventions-review-2020"],
+          "params": {
+            "style": "stretch",
+            "syllablesPerMinute": 40,
+            "items": [
+              {"tr": "a·na", "en": "mo·ment"},
+              {"tr": "bu·gün", "en": "to·day"},
+              {"tr": "ya·vaş·ça", "en": "slow·ly"},
+              {"tr": "ev·de mi·sin", "en": "I'm at home"},
+              {"tr": "çok gü·zel", "en": "ver·y good"},
+              {"tr": "ha·va gü·zel", "en": "thank you ver·y much"},
+              {"tr": "te·şek·kür e·de·rim", "en": "the weath·er is nice"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12",
+      "number": 12,
+      "title": {"tr": "Hız basamakları", "en": "Rate steps"},
+      "summary": {"tr": "Metronomla ritmi yakala, sonra hızı 80 ve 120 hece/dakikaya basamak basamak artır.", "en": "Catch the rhythm with a beat, then raise the speed step by step to 80 and 120 syllables a minute."},
+      "planet": {"palette": "sun", "style": "lava"},
+      "exercises": [
+        {
+          "id": "l12-metronome",
+          "kind": "pacing",
+          "title": {"tr": "Metronom vuruşu", "en": "Metronome beat"},
+          "goal": {"tr": "Dışarıdan bir vuruşla konuşmak, ritmi kendiliğinden tutturmanı kolaylaştırır.", "en": "Speaking to an outside beat makes it easier to hold a steady rhythm."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Her vuruşa bir hece söyle; vuruşu önce sessizce dinle, sonra katıl.", "en": "Say one syllable on each beat; listen to the beat silently first, then join in."},
+            {"tr": "Heceleri vuruşa tam oturtmaya çalış, sesi kesme.", "en": "Try to land each syllable on the beat without breaking the voice."},
+            {"tr": "Ritim kayarsa durup yeniden başla; mükemmel olmak şart değil.", "en": "If the rhythm slips, stop and begin again; it does not have to be perfect."}
+          ],
+          "sources": ["asimeren-home", "asha-fluency", "camperdown-guide"],
+          "params": {
+            "style": "beat",
+            "syllablesPerMinute": 60,
+            "items": [
+              {"tr": "bir çay is·ter mi·sin", "en": "I'll call you to·night"},
+              {"tr": "ya·rın ge·lir mi·sin", "en": "the bus is ear·ly"},
+              {"tr": "bu·gün i·şe git·tim", "en": "we met at noon"},
+              {"tr": "ak·şam a·ra·rım", "en": "please sit down here"},
+              {"tr": "ka·pı·yı ka·pat", "en": "I like ap·ple pie"},
+              {"tr": "ha·va çok gü·zel", "en": "come back to·mor·row"}
+            ]
+          }
+        },
+        {
+          "id": "l12-stretch-80",
+          "kind": "pacing",
+          "title": {"tr": "Basamak 80", "en": "Step 80"},
+          "goal": {"tr": "Hızı kontrol kaybetmeden artırmak, uzatılmış konuşmadan doğala giden yolun ilk adımıdır.", "en": "Raising the speed without losing control is the first step from prolonged speech towards natural speech."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Hecelerin boyunu biraz kısalt ama ses akışını koru.", "en": "Shorten the syllables a little but keep the voice flowing."},
+            {"tr": "Zorlanırsan bir basamak geri dön; kontrol hızdan önce gelir.", "en": "If it gets hard, drop back a step; control comes before speed."},
+            {"tr": "Cümle içinde kelimeleri bağla, cümle sonunda kısa dur.", "en": "Link the words inside a sentence and pause briefly at the end."}
+          ],
+          "sources": ["asimeren-home", "asha-fluency", "camperdown-guide"],
+          "params": {
+            "style": "stretch",
+            "syllablesPerMinute": 80,
+            "items": [
+              {"tr": "Sa·bah er·ken kalk·tım", "en": "I got up ear·ly to·day"},
+              {"tr": "Ar·ka·da·şım ak·şam ge·le·cek", "en": "My friend is com·ing to·night"},
+              {"tr": "Bu·gün ha·va ol·duk·ça gü·zel", "en": "The weath·er is love·ly to·day"},
+              {"tr": "Mar·ket·ten ek·mek al·dım", "en": "I bought bread at the mar·ket"},
+              {"tr": "Ya·rın top·lan·tı sa·at on·da", "en": "The meet·ing is at ten to·mor·row"},
+              {"tr": "Çay·ı ben ya·pa·rım", "en": "I'll make the tea"}
+            ]
+          }
+        },
+        {
+          "id": "l12-stretch-120",
+          "kind": "pacing",
+          "title": {"tr": "Basamak 120", "en": "Step 120"},
+          "goal": {"tr": "Doğal konuşmaya yakın bir hızda kontrolü korumak, tekniği günlük hayata taşımanın temelidir.", "en": "Keeping control at a near-natural speed is the basis for carrying the technique into daily life."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Bu hız doğala yakındır; kısa, günlük cümlelerle çalış.", "en": "This speed is close to natural; work with short, everyday sentences."},
+            {"tr": "Camperdown'un teknik ölçeğinde 0 \"hiç teknik yok\", 8 ise \"eğitim modeli kadar abartılı\" demektir. Sen ölçeğin alt yarısına doğru iniyorsun.", "en": "On the Camperdown technique scale, 0 means \"no technique\" and 8 \"as exaggerated as the training model\". You are moving towards the lower half of the scale."},
+            {"tr": "Takılma olursa hızı hemen bir basamak düşür; bu bir başarısızlık değil, ayardır.", "en": "If you stutter, drop the speed one step right away; that is not failure, it is adjustment."}
+          ],
+          "sources": ["asimeren-home", "asha-fluency", "camperdown-guide"],
+          "params": {
+            "style": "stretch",
+            "syllablesPerMinute": 120,
+            "items": [
+              {"tr": "Bir çay a·la·bi·lir mi·yim", "en": "Can you help me for a min·ute"},
+              {"tr": "Sa·at ka·çı gös·te·rir mi·sin", "en": "Are you free to·mor·row eve·ning"},
+              {"tr": "Yar·dım e·de·bi·lir mi·sin", "en": "I'd like a cof·fee please"},
+              {"tr": "Ya·rın ak·şam mü·sait mi·sin", "en": "Could you re·peat that please"},
+              {"tr": "Bu yo·lu bi·li·yor mu·sun", "en": "Din·ner is read·y"},
+              {"tr": "Ak·şam ye·me·ği ha·zır", "en": "What time does the bus leave to·day"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l13",
+      "number": 13,
+      "title": {"tr": "Duraklamalar", "en": "Pausing and phrasing"},
+      "summary": {"tr": "Duraklamayı bir araç olarak kullan: konuşmayı anlam öbeklerine böl ve duraklarken nefes al.", "en": "Use pausing as a tool: split speech into meaning groups and breathe during the pauses."},
+      "planet": {"palette": "sun", "style": "ocean"},
+      "exercises": [
+        {
+          "id": "l13-video-pausing",
+          "kind": "video",
+          "title": {"tr": "Duraklamayı izle", "en": "Watch pausing"},
+          "goal": {"tr": "Duraklamanın konuşmayı yavaşlatmadan kolaylaştırdığını görmek, onu doğal bir araç yapar.", "en": "Seeing that pausing eases speech without slowing it too much makes it a natural tool."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Videoyu izle: model cümleyi öbeklere bölüp öbek aralarında duruyor.", "en": "Watch the video: the model splits the sentence into groups and pauses between them."},
+            {"tr": "Sonra aynı yerlerde durarak dene.", "en": "Then try pausing in the same places."}
+          ],
+          "sources": ["dilgem-exercises", "florence-home", "asha-fluency"],
+          "params": {
+            "technique": "pausing",
+            "segments": [
+              {
+                "caption": {"tr": "Cümleyi parçalara böl.", "en": "Split the sentence into parts."},
+                "action": "look",
+                "ms": 2000
+              },
+              {
+                "caption": {"tr": "Sabah erkenden", "en": "Early in the morning"},
+                "action": "speak",
+                "ms": 2200
+              },
+              {
+                "caption": {"tr": "Kısa bir duraklama.", "en": "A short pause."},
+                "action": "pause",
+                "ms": 1800
+              },
+              {
+                "caption": {"tr": "yola çıktık.", "en": "we set off."},
+                "action": "speak",
+                "ms": 2200
+              },
+              {
+                "caption": {"tr": "Duraklarken nefes al.", "en": "Breathe while you pause."},
+                "action": "inhale",
+                "ms": 2000
+              },
+              {
+                "caption": {"tr": "Şimdi iki üç kelimelik öbekler.", "en": "Now groups of two or three words."},
+                "action": "speak",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Duraklama bir araçtır, zayıflık değil.", "en": "A pause is a tool, not a weakness."},
+                "action": "pause",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Rahatça sürdür.", "en": "Carry on comfortably."},
+                "action": "smile",
+                "ms": 1500
+              }
+            ],
+            "tryItems": [
+              {"tr": "Sabah erkenden, yola çıktık.", "en": "Early this morning, we set off."},
+              {"tr": "Bugün hava güzel, parka gidelim.", "en": "It is a nice day, let's go to the park."},
+              {"tr": "Çayı demledim, sen de gel.", "en": "I made the tea, come and join me."}
+            ]
+          }
+        },
+        {
+          "id": "l13-phrasing-short",
+          "kind": "phrasing",
+          "title": {"tr": "Kısa öbekler", "en": "Short groups"},
+          "goal": {"tr": "Her iki üç kelimede bir durmak, duraklamayı alışkanlık hâline getirir.", "en": "Pausing after every two or three words turns pausing into a habit."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Dikey çizgiye gelince dur, rahat bir nefes al.", "en": "At each vertical bar, stop and take an easy breath."},
+            {"tr": "Duraklama süresi kısa ama net olsun.", "en": "Keep the pause short but clear."},
+            {"tr": "Öbeğin içinde kelimeleri bağla; yumuşak başla.", "en": "Link the words inside a group and start softly."}
+          ],
+          "sources": ["dilgem-exercises", "florence-home", "asha-fluency"],
+          "params": {
+            "text": {"tr": "Bu akşam | eve geldim. | Bir çay | demledim. | Pencereyi açtım | ve biraz | dinlendim. | Sonra | annemi aradım. | Hafta sonu | buluşacağız.", "en": "This evening | I got home. | I made | a pot of tea. | I opened | the window | and rested | a little. | Then I called | my mother. | We will meet | at the weekend."},
+            "pauseMs": 900
+          }
+        },
+        {
+          "id": "l13-phrasing-natural",
+          "kind": "phrasing",
+          "title": {"tr": "Anlam öbekleri", "en": "Meaning groups"},
+          "goal": {"tr": "Duraklamayı anlam sınırlarına koymak, hem akıcılığı hem de dinleyicinin anlamasını kolaylaştırır.", "en": "Putting pauses at meaning boundaries helps both your fluency and the listener's understanding."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Duraklamalar cümlenin anlam öbeklerinin sonunda: nereye, ne zaman, kiminle gibi.", "en": "The pauses fall at the end of meaning groups: where, when, with whom."},
+            {"tr": "Öbeklerin boyu değişir; sen sadece çizgide dur ve nefes al.", "en": "The groups vary in length; just stop at the bar and breathe."}
+          ],
+          "sources": ["dilgem-exercises", "florence-home", "asha-fluency"],
+          "params": {
+            "text": {"tr": "Geçen hafta | arkadaşlarımla birlikte | şehrin kenarındaki | küçük bir göle gittik. | Yolda | uzun uzun sohbet ettik | ve gölün kenarında | öğle yemeğimizi yedik. | Hava kararmadan | güneş batarken | eve döndük.", "en": "Last week | my friends and I | went to a small lake | on the edge of the city. | On the way | we talked for a long time | and by the water | we had our lunch. | Before it got dark | while the sun was setting | we drove home."},
+            "pauseMs": 700
+          }
+        }
+      ]
+    },
+    {
+      "id": "l14",
+      "number": 14,
+      "title": {"tr": "Sesli okuma", "en": "Reading aloud"},
+      "summary": {"tr": "Tüm tekniklerini bir paragrafta birleştir; okuyup kaydet, dinle ve puan ver.", "en": "Combine your techniques in a paragraph; read, record, listen back and rate."},
+      "planet": {"palette": "sun", "style": "gas"},
+      "exercises": [
+        {
+          "id": "l14-phrasing-reading",
+          "kind": "phrasing",
+          "title": {"tr": "Paragrafı öbek öbek oku", "en": "Read the paragraph in groups"},
+          "goal": {"tr": "Uzun metinde duraklamaları planlamak, okurken nefesin ve temponun yönetilmesini kolaylaştırır.", "en": "Planning pauses in a longer text makes it easier to manage breath and tempo while reading."},
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Her çizgide dur ve rahat nefes al.", "en": "Stop at each bar and take an easy breath."},
+            {"tr": "Öbek içinde yumuşak başla ve kelimeleri bağla.", "en": "Start softly inside each group and link the words."},
+            {"tr": "Hızını düşük tut; acele etme.", "en": "Keep your pace low; do not rush."}
+          ],
+          "sources": ["acibadem-stuttering", "camperdown-guide", "dilgem-exercises"],
+          "params": {
+            "text": {"tr": "Şehir kütüphanesi | her sabah dokuzda | kapılarını açar. | Dün | ödünç aldığım kitapları iade etmeye gittim. | Görevli | bana yeni gelen kitapları gösterdi. | Birkaç tanesine göz attım | ve ikisini ödünç aldım. | Çıkarken | hava hâlâ güzeldi, | bu yüzden | eve yürüyerek döndüm.", "en": "The city library | opens its doors | at nine every morning. | Yesterday | I went to return the books I had borrowed. | The librarian | showed me the new arrivals. | I looked through a few | and borrowed two. | When I left | the weather was still lovely, | so | I walked home."},
+            "pauseMs": 800
+          }
+        },
+        {
+          "id": "l14-reading-record",
+          "kind": "reading",
+          "title": {"tr": "Oku ve kaydet", "en": "Read and record"},
+          "goal": {"tr": "Okumayı kaydedip dinlemek, hangi tekniğin iyi çalıştığını objektif görmeni sağlar.", "en": "Recording and listening back to your reading shows objectively which technique works well."},
+          "minutes": 5,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Önce metni sessizce oku; öbekleri aklında böl.", "en": "First read the text silently and split it into groups in your mind."},
+            {"tr": "Yumuşak başlangıç, sürekli ses ve duraklamayla, yavaş ve rahat oku.", "en": "Read slowly and comfortably with easy onset, continuous voicing and pauses."},
+            {"tr": "Kaydı dinle: nerede akıp nerede zorlandığını fark et.", "en": "Listen back: notice where it flowed and where it was hard."}
+          ],
+          "sources": ["acibadem-stuttering", "camperdown-guide"],
+          "params": {
+            "text": {"tr": "Cumartesi sabahları mahallemizde küçük bir pazar kurulur. Tezgâhlar taze sebze, meyve ve peynirle dolar. Genellikle erkenden gider, önce domates ve salatalık alırım. Sonra tanıdığım manavla biraz sohbet eder, çocuklarının okulda nasıl olduğunu sorarım. Alışverişim bitince yakındaki fırından sıcak bir ekmek alıp eve dönerim. Kahvaltıyı hazırlarken bütün evin kokusu ekmeğe karışır. Hafta içi ne kadar yoğun olursam olayım, bu küçük alışkanlık bana iyi gelir.", "en": "On Saturday mornings a small market sets up in our neighbourhood. The stalls fill with fresh vegetables, fruit and cheese. I usually go early and buy tomatoes and cucumbers first. Then I chat for a while with the grocer I know and ask how his children are doing at school. When I finish shopping I pick up a warm loaf from the bakery nearby and walk home. While I prepare breakfast, the smell of bread fills the whole house. However busy my week is, this small habit does me good."},
+            "record": true,
+            "focus": {"tr": "Yumuşak başlangıç, bağlı ses ve öbek sonlarında kısa duraklama.", "en": "Easy onset, linked voicing and a short pause at the end of each group."}
+          }
+        },
+        {
+          "id": "l14-rating",
+          "kind": "selfRating",
+          "title": {"tr": "Dördüncü puanın", "en": "Your fourth rating"},
+          "goal": {"tr": "Okuma kaydını puanlamak, teknik düzeyini ve takılmaları gerçekçi değerlendirmeni sağlar.", "en": "Rating your reading helps you judge your technique level and stuttering realistically."},
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 = kekemelik yok, 8 = aşırı şiddetli.", "en": "0 = no stuttering, 8 = extremely severe."},
+            {"tr": "Puanı önce kaydı dinlemeden, sonra dinledikten sonra düşün.", "en": "Think of the score before and after you listen to the recording."}
+          ],
+          "sources": ["acibadem-stuttering", "camperdown-guide"],
+          "params": {
+            "prompt": {"tr": "Az önce okuduğun metinde konuşmanı 0–8 arasında kaç puanla değerlendirirsin? (0 = kekemelik yok, 8 = aşırı şiddetli)", "en": "How would you rate your speech in the passage you just read on the 0–8 scale? (0 = no stuttering, 8 = extremely severe)"},
+            "record": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "l15",
+      "number": 15,
+      "title": {"tr": "Resimleri anlat", "en": "Describe the pictures"},
+      "summary": {"tr": "Serbest konuşmada tekniklerini dene: pikniği anlat, bir dakikalık konuşma yap ve galaksiyi puanla.", "en": "Try your techniques in free speech: describe the picnic, give a one-minute talk and rate the galaxy."},
+      "planet": {"palette": "sun", "style": "crystal"},
+      "exercises": [
+        {
+          "id": "l15-picture-park",
+          "kind": "picture",
+          "title": {"tr": "Parktaki pikniği anlat", "en": "Describe the park picnic"},
+          "goal": {"tr": "Resim anlatmak, düşünmeden önce kurulan teknikle serbest konuşmanın arasındaki köprüdür.", "en": "Describing a picture is the bridge between technique practised in advance and free speech."},
+          "minutes": 6,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resme bir süre bak, sonra yavaş ve rahat tempoda anlat.", "en": "Look at the picture for a while, then describe it at a slow, easy pace."},
+            {"tr": "Sorular ipucudur; seç, sırayla bağla, hepsini yanıtlaman gerekmiyor.", "en": "The prompts are cues; pick some and link them, you do not need to answer all."},
+            {"tr": "Yumuşak başlangıç ve sürekli sesle başla, öbek sonlarında dur ve nefes al.", "en": "Begin with easy onset and continuous voicing, and pause and breathe at phrase ends."}
+          ],
+          "sources": ["cocukla-akademi", "camperdown-guide", "asha-fluency"],
+          "params": {
+            "image": "assets/images/scenes/park-picnic.webp",
+            "alt": {"tr": "Güneşli bir parkta arkadaşlar kareli bir battaniyede oturuyor; sandviçler ve limonata var. Yanlarında topla oynayan bir köpek, gökyüzünde bir uçurtma, yoldan geçen bir bisikletli, ördekli bir gölet ve arkada şehrin silueti görünüyor.", "en": "A sunny park picnic: friends sit on a checkered blanket with sandwiches and lemonade. A dog plays with a ball nearby, a kite flies in the sky, a cyclist rides past, ducks swim in a pond, and a city skyline rises behind."},
+            "prompts": [
+              {"tr": "Pikniktekiler kimler ve ne yapıyorlar?", "en": "Who is at the picnic and what are they doing?"},
+              {"tr": "Battaniyenin üzerinde neler var?", "en": "What is on the blanket?"},
+              {"tr": "Köpek, uçurtma ve bisikletli ne yapıyor?", "en": "What are the dog, the kite and the cyclist doing?"},
+              {"tr": "Gölette ve arka planda neler görüyorsun?", "en": "What do you see on the pond and in the background?"},
+              {"tr": "Böyle bir günde sen ne yapmak isterdin?", "en": "What would you like to do on a day like this?"}
+            ],
+            "minSeconds": 60,
+            "aiFeedback": true
+          }
+        },
+        {
+          "id": "l15-one-minute-talk",
+          "kind": "technique",
+          "title": {"tr": "Bir dakikalık konuşma", "en": "One-minute talk"},
+          "goal": {"tr": "Hazırlıksız bir konuya kısa bir konuşma yapmak, teknikleri gerçek konuşmaya taşımanın provasıdır.", "en": "A short talk on a topic you have not rehearsed is practice for carrying the technique into real speech."},
+          "minutes": 6,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Aşağıdaki konulardan birini seç; üç kısa not al.", "en": "Pick one of the topics below and jot down three short notes."},
+            {"tr": "Bir dakika konuş ve kaydet. Teknik düzeyini 0–8 arasında seç (0 = hiç teknik yok, 8 = en abartılı).", "en": "Talk for one minute and record it. Choose your technique level from 0 to 8 (0 = no technique, 8 = most exaggerated)."},
+            {"tr": "Kaydı dinle, takılma anlarını yargılamadan not et ve bir sonraki sefer için bir hedef koy.", "en": "Listen back, note stuttering moments without judgement and set one goal for next time."}
+          ],
+          "sources": ["camperdown-guide", "cocukla-akademi"],
+          "params": {
+            "steps": [
+              {"tr": "Bir konu seç ve üç madde not al.", "en": "Pick a topic and jot down three points."},
+              {"tr": "Teknik düzeyini seç; hedef: kontrol sürerken mümkün olduğunca az teknik.", "en": "Choose your technique level; the aim is as little technique as keeps control."},
+              {"tr": "Bir dakika konuş ve kaydet; öbek sonlarında dur.", "en": "Talk for one minute and record; pause at phrase ends."},
+              {"tr": "Dinle ve puanla; takılma olduysa türünü ve yerini kısaca yaz.", "en": "Listen and rate; if you stuttered, jot down the type and where it happened."},
+              {"tr": "Aynı konuyu bir basamak daha doğal bir teknikle tekrar dene.", "en": "Try the same topic again with a technique one step more natural."}
+            ],
+            "items": [
+              {"tr": "Geçen hafta sonunu anlat.", "en": "Tell me about last weekend."},
+              {"tr": "En sevdiğin yemeği nasıl yaptığını anlat.", "en": "Explain how you make your favourite meal."},
+              {"tr": "Unutamadığın bir yolculuğu anlat.", "en": "Describe a trip you will never forget."},
+              {"tr": "İş ya da okul gününün nasıl geçtiğini anlat.", "en": "Describe how a typical work or school day goes."},
+              {"tr": "Hayalindeki tatili anlat.", "en": "Describe your dream holiday."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l15-rating",
+          "kind": "selfRating",
+          "title": {"tr": "Beşinci puanın", "en": "Your fifth rating"},
+          "goal": {"tr": "Galaksiyi kapatırken puan vermek, Keşif Bulutsusu'ndaki ilk puanınla kıyaslamanı sağlar.", "en": "Rating at the end of the galaxy lets you compare with your first rating in the Discovery Nebula."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 = kekemelik yok, 8 = aşırı şiddetli.", "en": "0 = no stuttering, 8 = extremely severe."},
+            {"tr": "Bir dakikalık konuşmanı düşün ve hem puanı hem de ne kadar teknik kullandığını değerlendir.", "en": "Think about your one-minute talk and judge both the score and how much technique you used."}
+          ],
+          "sources": ["camperdown-guide", "cocukla-akademi"],
+          "params": {
+            "prompt": {"tr": "Az önceki bir dakikalık konuşmanı 0–8 arasında kaç puanla değerlendirirsin? (0 = kekemelik yok, 8 = aşırı şiddetli)", "en": "How would you rate your one-minute talk on the 0–8 scale? (0 = no stuttering, 8 = extremely severe)"},
+            "record": true
+          }
+        }
+      ]
+    }
+  ]
+}
