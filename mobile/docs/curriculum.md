@@ -101,11 +101,11 @@ kadar basamaklı yükseltmek, duraklamayı bir araç olarak kullanmak.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
-| 11 | Uzatılmış konuşma / Prolonged speech | `l11-prolonged-speech` learn (model, doğallık, neden yavaş başlıyoruz) · `l11-video-prolonged` video prolongedSpeech · `l11-slow-motion` pacing stretch 40 | camperdown-guide, asha-fluency, adult-interventions-review-2020 |
-| 12 | Hız basamakları / Rate steps | `l12-metronome` pacing beat 60 · `l12-stretch-80` pacing stretch 80 · `l12-stretch-120` pacing stretch 120 | asimeren-home, asha-fluency, camperdown-guide |
-| 13 | Duraklamalar / Pausing and phrasing | `l13-video-pausing` video pausing · `l13-phrasing-short` phrasing (2–3 kelimede bir) · `l13-phrasing-natural` phrasing (anlam öbekleri) | dilgem-exercises, florence-home, asha-fluency |
-| 14 | Sesli okuma / Reading aloud | `l14-phrasing-reading` phrasing (paragraf) · `l14-reading-record` reading, kayıt · `l14-rating` selfRating | acibadem-stuttering, camperdown-guide |
-| 15 | Resimleri anlat / Describe the pictures | `l15-picture-park` picture (park-picnic, yapay zekâ geri bildirimi) · `l15-one-minute-talk` technique, kayıt · `l15-rating` selfRating, kayıt | cocukla-akademi, camperdown-guide |
+| 11 | Uzatılmış konuşma / Prolonged speech | `l11-prolonged-speech` learn (model, doğallık, neden yavaş başlıyoruz) · `l11-video-prolonged` video prolongedSpeech · `l11-slow-motion` pacing stretch 40 · `l11-real-world` technique (gerçek hayat görevi) | camperdown-guide, asha-fluency, adult-interventions-review-2020 |
+| 12 | Hız basamakları / Rate steps | `l12-metronome` pacing beat 60 · `l12-stretch-80` pacing stretch 80 · `l12-stretch-120` pacing stretch 120 · `l12-real-world` technique (gerçek hayat görevi) | asimeren-home, asha-fluency, camperdown-guide |
+| 13 | Duraklamalar / Pausing and phrasing | `l13-video-pausing` video pausing · `l13-phrasing-short` phrasing (2–3 kelimede bir) · `l13-phrasing-natural` phrasing (anlam öbekleri) · `l13-real-world` technique (gerçek hayat görevi) | dilgem-exercises, florence-home, asha-fluency |
+| 14 | Sesli okuma / Reading aloud | `l14-phrasing-reading` phrasing (paragraf) · `l14-reading-record` reading, kayıt · `l14-rating` selfRating · `l14-real-world` technique (gerçek hayat görevi) | acibadem-stuttering, camperdown-guide |
+| 15 | Resimleri anlat / Describe the pictures | `l15-picture-park` picture (park-picnic, yapay zekâ geri bildirimi) · `l15-one-minute-talk` technique, kayıt · `l15-rating` selfRating, kayıt · `l15-real-world` technique (gerçek hayat görevi) | cocukla-akademi, camperdown-guide |
 
 ### Galaksi 4 · Değişim Gezegenleri / Modification Planets (`coral`)
 
