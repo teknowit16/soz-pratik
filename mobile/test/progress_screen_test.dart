@@ -223,10 +223,9 @@ void main() {
           now: _now,
         );
         await tester.runAsync(
-          () => container.read(coachInsightsProvider.notifier).record(
-            situation: SpeakingSituation.block,
-            place: 'freeChat',
-          ),
+          () => container
+              .read(coachInsightsProvider.notifier)
+              .record(situation: SpeakingSituation.block, place: 'freeChat'),
         );
         await tester.pumpAndSettle();
 

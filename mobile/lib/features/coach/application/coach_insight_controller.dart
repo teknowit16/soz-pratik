@@ -50,9 +50,7 @@ class CoachInsightController extends AsyncNotifier<List<CoachInsight>> {
         ),
       );
     }
-    final saved = await ref
-        .read(coachInsightRepositoryProvider)
-        .save(next);
+    final saved = await ref.read(coachInsightRepositoryProvider).save(next);
     if (ref.mounted) state = AsyncData(saved);
   }
 
@@ -60,8 +58,6 @@ class CoachInsightController extends AsyncNotifier<List<CoachInsight>> {
     final value = focus?.trim();
     if (value == null || value.isEmpty) return null;
     final runes = value.runes.toList();
-    return runes.length <= 80
-        ? value
-        : String.fromCharCodes(runes.take(80));
+    return runes.length <= 80 ? value : String.fromCharCodes(runes.take(80));
   }
 }
