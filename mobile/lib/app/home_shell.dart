@@ -8,6 +8,17 @@ import 'package:soz_pratik/features/practice/practice.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/features/settings/settings.dart';
 
+/// Width from which the shell switches from a bottom bar to a side rail.
+const double shellWideBreakpoint = 840;
+
+/// Widest column the non-journey tabs use on large screens.
+const double shellContentMaxWidth = 720;
+
+enum ShellTab { journey, coach, progress, settings }
+
+/// Four-destination app shell. Each tab is built on first visit and kept
+/// alive afterwards, so the map keeps its scroll position and the coach its
+/// conversation while the learner moves around.
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
@@ -16,10 +27,13 @@ class HomeShell extends ConsumerStatefulWidget {
 }
 
 class _HomeShellState extends ConsumerState<HomeShell> {
-  int _tab = 0;
+  ShellTab _tab = ShellTab.journey;
+  final _visited = <ShellTab>{ShellTab.journey};
 
-  void _open(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+  void _select(ShellTab tab) => setState(() {
+    _tab = tab;
+    _visited.add(tab);
+  });
 
   String _describe(BuildContext context, PracticeEntry entry) {
     final catalog = ref.read(journeyCatalogProvider).value;
@@ -28,98 +42,130 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     return entry.legacyTitle ?? entry.activityId;
   }
 
+  Widget _page(ShellTab tab) {
+    if (!_visited.contains(tab)) return const SizedBox.shrink();
+    return switch (tab) {
+      ShellTab.journey => JourneyScreen(
+        exercisePage: (exercise, level) =>
+            ExerciseRunnerScreen(exercise: exercise, level: level),
+      ),
+      ShellTab.coach => const _ContentColumn(child: PracticeRoomScreen()),
+      ShellTab.progress => _ContentColumn(
+        child: ProgressScreen(
+          onOpenDaily: () => _select(ShellTab.journey),
+          describeEntry: _describe,
+        ),
+      ),
+      ShellTab.settings => const _ContentColumn(child: SettingsScreen()),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.watch(guestSessionProvider);
-    final l10n = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: switch (_tab) {
-              0 => _JourneyList(
-                onOpenExercise: (exercise, level) => _open(
-                  ExerciseRunnerScreen(exercise: exercise, level: level),
-                ),
+    final wide = MediaQuery.sizeOf(context).width >= shellWideBreakpoint;
+    final body = IndexedStack(
+      index: _tab.index,
+      children: [for (final tab in ShellTab.values) _page(tab)],
+    );
+    final destinations = _Destinations(context.l10n);
+
+    if (wide) {
+      return Scaffold(
+        body: Row(
+          children: [
+            SafeArea(
+              child: NavigationRail(
+                selectedIndex: _tab.index,
+                onDestinationSelected: (i) => _select(ShellTab.values[i]),
+                labelType: NavigationRailLabelType.all,
+                destinations: [
+                  for (final d in destinations.items)
+                    NavigationRailDestination(
+                      icon: Icon(d.icon),
+                      selectedIcon: Icon(d.selectedIcon),
+                      label: Text(d.label),
+                    ),
+                ],
               ),
-              1 => const PracticeRoomScreen(),
-              2 => ProgressScreen(
-                onOpenDaily: () => setState(() => _tab = 0),
-                describeEntry: _describe,
-              ),
-              _ => const SettingsScreen(),
-            },
-          ),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
         ),
-      ),
+      );
+    }
+    return Scaffold(
+      body: body,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (tab) => setState(() => _tab = tab),
+        selectedIndex: _tab.index,
+        onDestinationSelected: (i) => _select(ShellTab.values[i]),
         destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.rocket_launch_outlined),
-            selectedIcon: const Icon(Icons.rocket_launch),
-            label: l10n.appTabJourney,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.forum_outlined),
-            selectedIcon: const Icon(Icons.forum),
-            label: l10n.appTabCoach,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.insights_outlined),
-            selectedIcon: const Icon(Icons.insights),
-            label: l10n.appTabProgress,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.tune_outlined),
-            selectedIcon: const Icon(Icons.tune),
-            label: l10n.appTabSettings,
-          ),
+          for (final d in destinations.items)
+            NavigationDestination(
+              icon: Icon(d.icon),
+              selectedIcon: Icon(d.selectedIcon),
+              label: d.label,
+            ),
         ],
       ),
     );
   }
 }
 
-class _JourneyList extends ConsumerWidget {
-  const _JourneyList({required this.onOpenExercise});
+class _Destination {
+  const _Destination(this.icon, this.selectedIcon, this.label);
 
-  final void Function(JourneyExercise, JourneyLevel) onOpenExercise;
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
+}
+
+class _Destinations {
+  _Destinations(AppLocalizations l10n)
+    : items = [
+        for (final tab in ShellTab.values)
+          switch (tab) {
+            ShellTab.journey => _Destination(
+              Icons.rocket_launch_outlined,
+              Icons.rocket_launch,
+              l10n.appTabJourney,
+            ),
+            ShellTab.coach => _Destination(
+              Icons.forum_outlined,
+              Icons.forum,
+              l10n.appTabCoach,
+            ),
+            ShellTab.progress => _Destination(
+              Icons.insights_outlined,
+              Icons.insights,
+              l10n.appTabProgress,
+            ),
+            ShellTab.settings => _Destination(
+              Icons.tune_outlined,
+              Icons.tune,
+              l10n.appTabSettings,
+            ),
+          },
+      ];
+
+  final List<_Destination> items;
+}
+
+/// Centres a light content tab in a readable column on wide screens.
+class _ContentColumn extends StatelessWidget {
+  const _ContentColumn({required this.child});
+
+  final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final progress = ref.watch(journeyProgressProvider);
-    return progress.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, _) => Center(child: Text(context.l10n.commonErrorTitle)),
-      data: (journey) => ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          for (final galaxy in journey.catalog.galaxies) ...[
-            Text(
-              context.localized(galaxy.title),
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            for (final level in galaxy.levels)
-              ExpansionTile(
-                enabled: journey.of(level).isPlayable,
-                title: Text(context.localized(level.title)),
-                subtitle: Text(context.l10n.commonLevelNumber(level.number)),
-                children: [
-                  for (final exercise in level.exercises)
-                    ListTile(
-                      title: Text(context.localized(exercise.title)),
-                      trailing: Text(context.l10n.commonXp(exercise.xp)),
-                      onTap: () => onOpenExercise(exercise, level),
-                    ),
-                ],
-              ),
-          ],
-        ],
+  Widget build(BuildContext context) => SafeArea(
+    bottom: false,
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: shellContentMaxWidth),
+        child: child,
       ),
-    );
-  }
+    ),
+  );
 }
