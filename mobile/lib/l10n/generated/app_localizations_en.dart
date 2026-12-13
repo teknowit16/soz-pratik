@@ -118,6 +118,296 @@ class AppLocalizationsEn extends AppLocalizations {
       'söz. is not a treatment and does not replace a speech-language therapist.';
 
   @override
+  String get journeyMapLabel => 'Galaxy map';
+
+  @override
+  String get journeyLoading => 'Preparing your galaxy map…';
+
+  @override
+  String get journeyErrorTitle => 'The map couldn\'t load';
+
+  @override
+  String get journeyErrorBody =>
+      'Something went wrong while reading the journey content. Trying again usually helps.';
+
+  @override
+  String get journeyEmptyTitle => 'No planets yet';
+
+  @override
+  String get journeyEmptyBody =>
+      'The journey content looks empty right now. Update the app and try again.';
+
+  @override
+  String journeyGalaxyPlanets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count planets',
+      one: '1 planet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journeyGalaxyProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String journeyGalaxyProgressSemantics(int done, int total) {
+    return '$done of $total planets complete';
+  }
+
+  @override
+  String get journeyGalaxyGoal => 'Goal';
+
+  @override
+  String journeyGalaxyLocked(int number) {
+    return 'Complete level $number to unlock';
+  }
+
+  @override
+  String get journeyGalaxyCompleted => 'Galaxy complete';
+
+  @override
+  String get journeyBubbleStart => 'Start';
+
+  @override
+  String get journeyBubbleContinue => 'Continue';
+
+  @override
+  String get journeyMarkerHere => 'You are here';
+
+  @override
+  String journeyLevelSemantics(int number, String title, String status) {
+    return 'Level $number, $title, $status';
+  }
+
+  @override
+  String get journeyStatusLocked => 'locked';
+
+  @override
+  String get journeyStatusAvailable => 'ready to start';
+
+  @override
+  String journeyStatusInProgress(int done, int total) {
+    return 'in progress, $done of $total exercises done';
+  }
+
+  @override
+  String journeyStatusCompleted(int stars, int max) {
+    return 'completed, $stars of $max stars';
+  }
+
+  @override
+  String get journeyJumpToCurrent => 'Back to my planet';
+
+  @override
+  String get journeyFinishPending => 'Final stop: complete every planet';
+
+  @override
+  String get journeyFinishDone => 'Journey complete!';
+
+  @override
+  String journeyHeaderStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journeyHeaderStreakLabel => 'Streak';
+
+  @override
+  String journeyHeaderXp(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString XP';
+  }
+
+  @override
+  String journeyHeaderXpSemantics(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString XP in total';
+  }
+
+  @override
+  String get journeyHeaderXpLabel => 'Total';
+
+  @override
+  String journeyHeaderWeek(int minutes, int target) {
+    return '$minutes/$target min';
+  }
+
+  @override
+  String journeyHeaderWeekSemantics(int minutes, int target) {
+    return 'Weekly goal: $minutes of $target minutes done';
+  }
+
+  @override
+  String get journeyHeaderWeekLabel => 'This week';
+
+  @override
+  String get journeySheetExercises => 'Exercises';
+
+  @override
+  String journeySheetProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get journeySheetStartLevel => 'Start level';
+
+  @override
+  String get journeySheetStartNext => 'Start next exercise';
+
+  @override
+  String get journeySheetReplay => 'Play the level again';
+
+  @override
+  String journeySheetNextUp(String title) {
+    return 'Next up: $title';
+  }
+
+  @override
+  String journeySheetReplayHint(int max) {
+    return 'Each full replay of the level earns another star (up to $max).';
+  }
+
+  @override
+  String get journeySheetAllStars =>
+      'You\'ve collected every star. Replays keep your skills fresh.';
+
+  @override
+  String journeySheetDoneCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journeySheetLockedTitle => 'This planet is still locked';
+
+  @override
+  String journeySheetLockedBody(int number) {
+    return 'It opens once you complete level $number. Levels unlock in order so each skill builds on the one before.';
+  }
+
+  @override
+  String journeyExerciseSemantics(
+    String title,
+    String kind,
+    int minutes,
+    int xp,
+    String status,
+  ) {
+    return '$title, $kind, $minutes minutes, $xp XP, $status';
+  }
+
+  @override
+  String journeyExerciseDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'completed $count times',
+      one: 'completed once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journeyExerciseTodo => 'not done yet';
+
+  @override
+  String get journeyKindLearn => 'Learn';
+
+  @override
+  String get journeyKindSelfRating => 'Self-rating';
+
+  @override
+  String get journeyKindBreathing => 'Breathing';
+
+  @override
+  String get journeyKindGuided => 'Guided practice';
+
+  @override
+  String get journeyKindOnset => 'Voice onset';
+
+  @override
+  String get journeyKindPacing => 'Pacing';
+
+  @override
+  String get journeyKindPhrasing => 'Phrasing';
+
+  @override
+  String get journeyKindReading => 'Reading aloud';
+
+  @override
+  String get journeyKindPicture => 'Picture talk';
+
+  @override
+  String get journeyKindVideo => 'Video model';
+
+  @override
+  String get journeyKindTechnique => 'Technique';
+
+  @override
+  String get journeyKindLadder => 'Fear ladder';
+
+  @override
+  String get journeyKindThoughtRecord => 'Thought record';
+
+  @override
+  String get journeyKindRoleplay => 'Role-play';
+
+  @override
+  String get journeyCelebrateComplete => 'Planet complete!';
+
+  @override
+  String get journeyCelebrateNewStar => 'You earned a new star!';
+
+  @override
+  String get journeyCelebrateAllStars => 'All three stars are yours!';
+
+  @override
+  String journeyCelebrateXp(int count) {
+    return '+$count XP';
+  }
+
+  @override
+  String journeyCelebrateStars(int stars, int max) {
+    return '$stars of $max stars';
+  }
+
+  @override
+  String get journeyCelebrateUnlockedPlanet => 'New planet unlocked';
+
+  @override
+  String journeyCelebrateUnlockedGalaxy(String title) {
+    return 'New galaxy unlocked: $title';
+  }
+
+  @override
+  String get journeyCelebrateJourneyDone =>
+      'You finished the whole journey! Come back to any planet to keep your skills fresh.';
+
+  @override
+  String get journeyCelebrateFlyNext => 'Fly to the next planet';
+
+  @override
   String onboardingStepLabel(int current, int total) {
     return 'Step $current of $total';
   }
