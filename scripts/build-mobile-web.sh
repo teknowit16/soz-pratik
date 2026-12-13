@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Builds the Flutter app for the web and places it in public/app, where
+# Next.js serves it at /app next to the /api/coach route.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root/mobile"
+
+flutter pub get
+dart run tool/merge_arb.dart --check
+flutter build web --release \
+  --base-href /app/ \
+  --no-web-resources-cdn \
+  --web-content-hash \
+  --no-source-maps
+
+rm -rf "$root/public/app"
+mkdir -p "$root/public"
+cp -R build/web "$root/public/app"
+cd "$root/public/app"
+# The build targets dart2js + CanvasKit only, so the Wasm renderers, debug
+# symbols and the deprecated service worker are never loaded.
+rm -f .last_build_id flutter.js.map flutter_service_worker.js
+rm -f canvaskit/skwasm* canvaskit/wimp*
+find canvaskit -name '*.symbols' -delete
+echo "Flutter web build copied to public/app ($(du -sh "$root/public/app" | cut -f1))."

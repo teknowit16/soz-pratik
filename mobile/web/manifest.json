@@ -1,12 +1,14 @@
 {
-    "name": "soz_pratik",
-    "short_name": "soz_pratik",
+    "name": "söz. · Akıcı konuşma yolculuğu",
+    "short_name": "söz.",
+    "description": "Yetişkinler için kanıta dayalı, iki dilli akıcı konuşma yolculuğu.",
+    "lang": "tr",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#16123F",
+    "theme_color": "#16123F",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
