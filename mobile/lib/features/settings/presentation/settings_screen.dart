@@ -7,6 +7,7 @@ import 'package:soz_pratik/features/coach/application/coach_code_controller.dart
 import 'package:soz_pratik/features/coach/presentation/coach_code_dialog.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
+import 'package:soz_pratik/features/engagement/presentation/reminder_settings_tile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/routes/recordings_screen.dart';
 
@@ -57,6 +58,8 @@ class SettingsScreen extends ConsumerWidget {
         const _CoachCodeCard(),
         SizedBox(height: tokens.space3),
         const WeeklyTargetTile(),
+        SizedBox(height: tokens.space3),
+        const ReminderSettingsTile(),
         SizedBox(height: tokens.space3),
         SettingsNavTile(
           key: const ValueKey('settings-profile'),
@@ -269,7 +272,10 @@ class _CoachCodeCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.coachCodeTitle, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            l10n.coachCodeTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           SizedBox(height: tokens.space2),
           Text(saved == null ? l10n.coachCodeBody : l10n.coachCodeSaved),
           SizedBox(height: tokens.space3),

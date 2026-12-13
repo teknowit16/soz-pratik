@@ -1049,6 +1049,368 @@ class AppLocalizationsEn extends AppLocalizations {
       'söz. is not a treatment and does not replace a speech-language therapist.';
 
   @override
+  String get engagementPlanLoading => 'The plan is getting ready.';
+
+  @override
+  String get engagementPlanError =>
+      'The plan could not be read. Your practice is safe.';
+
+  @override
+  String get engagementPlanRetry => 'Refresh the plan';
+
+  @override
+  String get engagementTodayTitle => 'Today\'s plan';
+
+  @override
+  String engagementDoseLabel(int done, int goal) {
+    return '$done / $goal min';
+  }
+
+  @override
+  String engagementDoseSemantics(int done, int goal) {
+    return 'Today $done minutes, daily share $goal minutes.';
+  }
+
+  @override
+  String get engagementDoseMet => 'Today\'s share is done. That is enough.';
+
+  @override
+  String engagementNextExercise(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get engagementJourneyReplay =>
+      'Every open level is complete. Replaying keeps the skill warm.';
+
+  @override
+  String get engagementNoExercise =>
+      'There is no open exercise on the map yet.';
+
+  @override
+  String get engagementOpenPractice => 'Open this step';
+
+  @override
+  String get engagementRestartAction => 'A short restart';
+
+  @override
+  String get engagementGentleRestart =>
+      'A short session is a kind way to begin again.';
+
+  @override
+  String engagementFreezeReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count streak freezes ready',
+      one: '1 streak freeze ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get engagementFreezeUsed =>
+      'A freeze covered yesterday. Your streak is still here.';
+
+  @override
+  String get engagementWelcomeTitle => 'Welcome back';
+
+  @override
+  String get engagementWelcomeBody =>
+      'A pause is part of this path. A few minutes is plenty.';
+
+  @override
+  String get engagementWelcomeDismiss => 'Good to be back';
+
+  @override
+  String engagementCoachSuggestion(String scenario) {
+    return 'Coach idea: $scenario';
+  }
+
+  @override
+  String engagementRankSemantics(String name) {
+    return 'Rank: $name';
+  }
+
+  @override
+  String engagementRankNext(String name, int xp) {
+    return '$xp XP toward $name';
+  }
+
+  @override
+  String get engagementRankMax => 'The highest rank. It stays with you.';
+
+  @override
+  String get engagementRankHeading => 'Rank';
+
+  @override
+  String get engagementRankStardust => 'Stardust';
+
+  @override
+  String get engagementRankObserver => 'Observer';
+
+  @override
+  String get engagementRankScout => 'Scout';
+
+  @override
+  String get engagementRankWayfinder => 'Wayfinder';
+
+  @override
+  String get engagementRankPilot => 'Pilot';
+
+  @override
+  String get engagementRankCaptain => 'Captain';
+
+  @override
+  String get engagementRankExplorer => 'Explorer';
+
+  @override
+  String get engagementRankVoyager => 'Voyager';
+
+  @override
+  String get engagementRankConstellation => 'Constellation';
+
+  @override
+  String get engagementRankLightyear => 'Light-year';
+
+  @override
+  String get engagementBadgeHeading => 'Badges';
+
+  @override
+  String engagementBadgeProgress(int unlocked, int total) {
+    return '$unlocked / $total';
+  }
+
+  @override
+  String engagementBadgeLocked(String title, String body) {
+    return '$title. Not yet. $body';
+  }
+
+  @override
+  String engagementBadgeUnlocked(String title, String body) {
+    return '$title. Unlocked. $body';
+  }
+
+  @override
+  String get engagementBadgeFirstSessionTitle => 'First step';
+
+  @override
+  String get engagementBadgeFirstSessionBody =>
+      'You finished a first exercise. The journey has started.';
+
+  @override
+  String get engagementBadgeFirstRecordingTitle => 'First recording';
+
+  @override
+  String get engagementBadgeFirstRecordingBody =>
+      'You saved your voice. Listening is noticing, not judging.';
+
+  @override
+  String get engagementBadgeFirstRealWorldTitle => 'First real-world step';
+
+  @override
+  String get engagementBadgeFirstRealWorldBody =>
+      'You marked a real-world step on your fear ladder.';
+
+  @override
+  String get engagementBadgeWeekStreakTitle => 'Seven days';
+
+  @override
+  String get engagementBadgeWeekStreakBody =>
+      'Seven days of practice. Rest days belong on this path too.';
+
+  @override
+  String get engagementBadgeMonthStreakTitle => 'Thirty days';
+
+  @override
+  String get engagementBadgeMonthStreakBody =>
+      'Thirty days. This is steadiness, not speed.';
+
+  @override
+  String get engagementBadgeFirstGalaxyTitle => 'First galaxy';
+
+  @override
+  String get engagementBadgeFirstGalaxyBody =>
+      'Every level of a galaxy is complete.';
+
+  @override
+  String get engagementBadgeThreeGalaxiesTitle => 'Three galaxies';
+
+  @override
+  String get engagementBadgeThreeGalaxiesBody =>
+      'Three galaxies are done. The map is widening.';
+
+  @override
+  String get engagementBadgeHalfwayJourneyTitle => 'Halfway there';
+
+  @override
+  String get engagementBadgeHalfwayJourneyBody =>
+      'Half the levels are behind you. The rest can wait for your pace.';
+
+  @override
+  String get engagementBadgeFirstCoachTitle => 'First coach scene';
+
+  @override
+  String get engagementBadgeFirstCoachBody =>
+      'You tried a first scene with the coach.';
+
+  @override
+  String get engagementBadgeFirstThoughtTitle => 'First thought record';
+
+  @override
+  String get engagementBadgeFirstThoughtBody =>
+      'You kept a thought record. A thought is not a fact.';
+
+  @override
+  String get engagementBadgeVoluntaryRepsTitle => 'Ten voluntary reps';
+
+  @override
+  String get engagementBadgeVoluntaryRepsBody =>
+      'Ten voluntary-stuttering reps. You stayed in charge.';
+
+  @override
+  String get engagementBadgeTenSessionsTitle => 'Ten exercises';
+
+  @override
+  String get engagementBadgeTenSessionsBody =>
+      'Ten exercises. Short repeats are how a skill settles.';
+
+  @override
+  String get engagementBadgeHourOfPracticeTitle => 'One hour';
+
+  @override
+  String get engagementBadgeHourOfPracticeBody =>
+      'One hour in total. The minutes added up.';
+
+  @override
+  String get engagementBadgeComebackTitle => 'You came back';
+
+  @override
+  String get engagementBadgeComebackBody =>
+      'You paused and came back. Coming back is enough.';
+
+  @override
+  String get engagementBadgeThreeStarsTitle => 'Three stars';
+
+  @override
+  String get engagementBadgeThreeStarsBody =>
+      'Three stars on a level. Repetition is what makes it stick.';
+
+  @override
+  String get engagementCelebrateHeading => 'A new badge';
+
+  @override
+  String get engagementCelebrateAction => 'I\'ll keep it';
+
+  @override
+  String get engagementRecapHeading => 'This week';
+
+  @override
+  String engagementRecapMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String engagementRecapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days of practice',
+      one: '1 day of practice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String engagementRecapExercises(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '1 exercise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String engagementRecapLevels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count levels finished',
+      one: '1 level finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get engagementRecapOpen =>
+      'The week is open. Even a short session starts it.';
+
+  @override
+  String get engagementRecapEasier =>
+      'Speaking felt easier to you this week. A good sign.';
+
+  @override
+  String get engagementRecapHarder =>
+      'This week felt a bit harder. Hard weeks happen; short, gentle practice still counts.';
+
+  @override
+  String get engagementRecapGoal =>
+      'The weekly time is in. Keeping the rhythm is enough.';
+
+  @override
+  String get engagementRecapCoach =>
+      'You have shown up on two days. A short coach scene can be a good next step.';
+
+  @override
+  String get engagementRecapSteady =>
+      'Small steps are adding up. The same pace is plenty.';
+
+  @override
+  String get engagementReminderHeading => 'Daily reminder';
+
+  @override
+  String get engagementReminderBody =>
+      'A short invitation at the time you choose. Nothing is sent while this is off.';
+
+  @override
+  String get engagementReminderSwitch => 'Turn the reminder on';
+
+  @override
+  String engagementReminderTime(String time) {
+    return 'Time $time';
+  }
+
+  @override
+  String get engagementReminderFallback =>
+      'If system notifications are off, a short note appears here after your chosen time while söz. is open.';
+
+  @override
+  String get engagementReminderSaveError =>
+      'The reminder could not be saved. You can try again.';
+
+  @override
+  String get engagementBannerHeading => 'A good moment for a short practice';
+
+  @override
+  String get engagementBannerBody =>
+      'Today\'s share is still open. A few minutes is enough.';
+
+  @override
+  String get engagementBannerDismiss => 'Later';
+
+  @override
+  String get engagementBannerAction => 'Start now';
+
+  @override
+  String get engagementNotifyTitle => 'A short practice';
+
+  @override
+  String get engagementNotifyBody =>
+      'A few minutes is enough. söz. is here when you are ready.';
+
+  @override
   String get journeyMapLabel => 'Galaxy map';
 
   @override

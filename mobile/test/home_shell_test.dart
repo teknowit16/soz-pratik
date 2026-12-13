@@ -32,8 +32,8 @@ Future<void> pumpShell(
     counts: counts,
     locale: locale,
     size: size,
+    database: database,
     overrides: [
-      localDatabaseProvider.overrideWithValue(database),
       guestSessionProvider.overrideWithValue(const AsyncData('guest-test')),
       adultProfileProvider.overrideWithValue(false),
     ],

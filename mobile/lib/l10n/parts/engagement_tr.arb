@@ -1,0 +1,463 @@
+{
+  "engagementPlanLoading": "Plan hazırlanıyor.",
+  "@engagementPlanLoading": {
+    "description": "Status while today's plan is loading."
+  },
+  "engagementPlanError": "Plan okunamadı. Pratiğin duruyor.",
+  "@engagementPlanError": {
+    "description": "Error shown when engagement data cannot be read."
+  },
+  "engagementPlanRetry": "Planı yenile",
+  "@engagementPlanRetry": {
+    "description": "Button that retries loading the engagement plan."
+  },
+  "engagementTodayTitle": "Bugünün planı",
+  "@engagementTodayTitle": {
+    "description": "Heading of the daily plan card on the journey."
+  },
+  "engagementDoseLabel": "{done} / {goal} dk",
+  "@engagementDoseLabel": {
+    "description": "Short today-versus-daily-share label.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementDoseSemantics": "Bugün {done} dakika, günlük pay {goal} dakika.",
+  "@engagementDoseSemantics": {
+    "description": "Screen reader label for today's practice dose.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementDoseMet": "Bugünkü pay tamam. Bu kadar yeter.",
+  "@engagementDoseMet": {
+    "description": "Shown when today's minutes reach the daily share."
+  },
+  "engagementNextExercise": "Sıradaki: {title}",
+  "@engagementNextExercise": {
+    "description": "Names the exercise the plan suggests.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "engagementJourneyReplay": "Açık seviyelerin hepsi tamam. Tekrar etmek beceriyi sıcak tutar.",
+  "@engagementJourneyReplay": {
+    "description": "Shown when the plan suggests replaying a finished level."
+  },
+  "engagementNoExercise": "Haritada açık bir egzersiz yok.",
+  "@engagementNoExercise": {
+    "description": "Shown when the catalog has no exercise to suggest."
+  },
+  "engagementOpenPractice": "Bu adıma geç",
+  "@engagementOpenPractice": {
+    "description": "Button that opens the suggested exercise."
+  },
+  "engagementRestartAction": "Kısa bir başlangıç",
+  "@engagementRestartAction": {
+    "description": "Button label when the streak has paused and a gentle restart is offered."
+  },
+  "engagementGentleRestart": "Kısa bir seans, yeniden başlamanın nazik yolu.",
+  "@engagementGentleRestart": {
+    "description": "Supportive line when a streak has ended."
+  },
+  "engagementFreezeReady": "{count, plural, =1{1 seri koruması hazır} other{{count} seri koruması hazır}}",
+  "@engagementFreezeReady": {
+    "description": "How many streak freezes are banked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementFreezeUsed": "Dünkü boşluğu bir koruma kapattı. Serin duruyor.",
+  "@engagementFreezeUsed": {
+    "description": "Shown when a freeze kept the streak across one missed day."
+  },
+  "engagementWelcomeTitle": "Tekrar hoş geldin",
+  "@engagementWelcomeTitle": {
+    "description": "Heading after three or more days away."
+  },
+  "engagementWelcomeBody": "Ara vermek bu yolun parçası. Birkaç dakika fazlasıyla yeter.",
+  "@engagementWelcomeBody": {
+    "description": "Welcome-back message with no guilt."
+  },
+  "engagementWelcomeDismiss": "Tamam, buradayım",
+  "@engagementWelcomeDismiss": {
+    "description": "Dismisses the welcome-back note."
+  },
+  "engagementCoachSuggestion": "Koç fikri: {scenario}",
+  "@engagementCoachSuggestion": {
+    "description": "Suggests one coach role-play scenario.",
+    "placeholders": {
+      "scenario": {
+        "type": "String"
+      }
+    }
+  },
+  "engagementRankSemantics": "Rütbe: {name}",
+  "@engagementRankSemantics": {
+    "description": "Screen reader label for the explorer rank.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "engagementRankNext": "{name} için {xp} XP",
+  "@engagementRankNext": {
+    "description": "XP remaining until the next rank.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementRankMax": "En yüksek rütbe. Sende kalır.",
+  "@engagementRankMax": {
+    "description": "Shown at the top explorer rank."
+  },
+  "engagementRankHeading": "Rütbe",
+  "@engagementRankHeading": {
+    "description": "Heading of the rank card on the progress screen."
+  },
+  "engagementRankStardust": "Yıldız tozu",
+  "@engagementRankStardust": {
+    "description": "Explorer rank at the start."
+  },
+  "engagementRankObserver": "Gözlemci",
+  "@engagementRankObserver": {
+    "description": "Explorer rank after the first XP threshold."
+  },
+  "engagementRankScout": "İzci",
+  "@engagementRankScout": {
+    "description": "Explorer rank."
+  },
+  "engagementRankWayfinder": "Yol bulan",
+  "@engagementRankWayfinder": {
+    "description": "Explorer rank."
+  },
+  "engagementRankPilot": "Pilot",
+  "@engagementRankPilot": {
+    "description": "Explorer rank."
+  },
+  "engagementRankCaptain": "Kaptan",
+  "@engagementRankCaptain": {
+    "description": "Explorer rank."
+  },
+  "engagementRankExplorer": "Kaşif",
+  "@engagementRankExplorer": {
+    "description": "Explorer rank."
+  },
+  "engagementRankVoyager": "Yolcu",
+  "@engagementRankVoyager": {
+    "description": "Explorer rank."
+  },
+  "engagementRankConstellation": "Takımyıldız",
+  "@engagementRankConstellation": {
+    "description": "Explorer rank."
+  },
+  "engagementRankLightyear": "Işık yılı",
+  "@engagementRankLightyear": {
+    "description": "Highest explorer rank."
+  },
+  "engagementBadgeHeading": "Rozetler",
+  "@engagementBadgeHeading": {
+    "description": "Heading of the badge collection."
+  },
+  "engagementBadgeProgress": "{unlocked} / {total}",
+  "@engagementBadgeProgress": {
+    "description": "How many badges are unlocked.",
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementBadgeLocked": "{title}. Henüz değil. {body}",
+  "@engagementBadgeLocked": {
+    "description": "Screen reader label for a locked badge.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "engagementBadgeUnlocked": "{title}. Açıldı. {body}",
+  "@engagementBadgeUnlocked": {
+    "description": "Screen reader label for an unlocked badge.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "engagementBadgeFirstSessionTitle": "İlk adım",
+  "@engagementBadgeFirstSessionTitle": {
+    "description": "Badge title for the first finished exercise."
+  },
+  "engagementBadgeFirstSessionBody": "İlk egzersizi bitirdin. Yolculuk başladı.",
+  "@engagementBadgeFirstSessionBody": {
+    "description": "Badge description for the first finished exercise."
+  },
+  "engagementBadgeFirstRecordingTitle": "İlk kayıt",
+  "@engagementBadgeFirstRecordingTitle": {
+    "description": "Badge title for the first saved recording."
+  },
+  "engagementBadgeFirstRecordingBody": "Sesini kaydettin. Dinlemek, yargılamak değil fark etmektir.",
+  "@engagementBadgeFirstRecordingBody": {
+    "description": "Badge description for the first recording."
+  },
+  "engagementBadgeFirstRealWorldTitle": "İlk gerçek adım",
+  "@engagementBadgeFirstRealWorldTitle": {
+    "description": "Badge title for the first completed fear-ladder step."
+  },
+  "engagementBadgeFirstRealWorldBody": "Korku merdiveninde gerçek bir adımı işaretledin.",
+  "@engagementBadgeFirstRealWorldBody": {
+    "description": "Badge description for the first fear-ladder step."
+  },
+  "engagementBadgeWeekStreakTitle": "Yedi gün",
+  "@engagementBadgeWeekStreakTitle": {
+    "description": "Badge title for a seven-day practice run."
+  },
+  "engagementBadgeWeekStreakBody": "Yedi gün pratik. Ara günler de bu yolun parçası.",
+  "@engagementBadgeWeekStreakBody": {
+    "description": "Badge description for a seven-day run."
+  },
+  "engagementBadgeMonthStreakTitle": "Otuz gün",
+  "@engagementBadgeMonthStreakTitle": {
+    "description": "Badge title for a thirty-day practice run."
+  },
+  "engagementBadgeMonthStreakBody": "Otuz gün. Bu, hız değil devamlılık.",
+  "@engagementBadgeMonthStreakBody": {
+    "description": "Badge description for a thirty-day run."
+  },
+  "engagementBadgeFirstGalaxyTitle": "İlk galaksi",
+  "@engagementBadgeFirstGalaxyTitle": {
+    "description": "Badge title for completing one galaxy."
+  },
+  "engagementBadgeFirstGalaxyBody": "Bir galaksinin bütün seviyeleri tamam.",
+  "@engagementBadgeFirstGalaxyBody": {
+    "description": "Badge description for the first finished galaxy."
+  },
+  "engagementBadgeThreeGalaxiesTitle": "Üç galaksi",
+  "@engagementBadgeThreeGalaxiesTitle": {
+    "description": "Badge title for completing three galaxies."
+  },
+  "engagementBadgeThreeGalaxiesBody": "Üç galaksi bitti. Harita genişliyor.",
+  "@engagementBadgeThreeGalaxiesBody": {
+    "description": "Badge description for three finished galaxies."
+  },
+  "engagementBadgeHalfwayJourneyTitle": "Yolun yarısı",
+  "@engagementBadgeHalfwayJourneyTitle": {
+    "description": "Badge title for finishing half the levels."
+  },
+  "engagementBadgeHalfwayJourneyBody": "Seviyelerin yarısı geride. Kalanı da kendi hızında.",
+  "@engagementBadgeHalfwayJourneyBody": {
+    "description": "Badge description for the halfway mark."
+  },
+  "engagementBadgeFirstCoachTitle": "İlk koç sahnesi",
+  "@engagementBadgeFirstCoachTitle": {
+    "description": "Badge title for the first saved coach session."
+  },
+  "engagementBadgeFirstCoachBody": "Koçla ilk sahneyi denedin.",
+  "@engagementBadgeFirstCoachBody": {
+    "description": "Badge description for the first coach session."
+  },
+  "engagementBadgeFirstThoughtTitle": "İlk düşünce kaydı",
+  "@engagementBadgeFirstThoughtTitle": {
+    "description": "Badge title for the first thought record."
+  },
+  "engagementBadgeFirstThoughtBody": "Bir düşünce kaydı tuttun. Düşünce, gerçek değil.",
+  "@engagementBadgeFirstThoughtBody": {
+    "description": "Badge description for the first thought record."
+  },
+  "engagementBadgeVoluntaryRepsTitle": "On gönüllü tekrar",
+  "@engagementBadgeVoluntaryRepsTitle": {
+    "description": "Badge title for ten voluntary-stuttering reps."
+  },
+  "engagementBadgeVoluntaryRepsBody": "On gönüllü kekemelik tekrarı. Kontrol sende.",
+  "@engagementBadgeVoluntaryRepsBody": {
+    "description": "Badge description for voluntary stuttering reps."
+  },
+  "engagementBadgeTenSessionsTitle": "On egzersiz",
+  "@engagementBadgeTenSessionsTitle": {
+    "description": "Badge title for ten finished exercises."
+  },
+  "engagementBadgeTenSessionsBody": "On egzersiz. Kısa tekrarlar beceriyi yerleştirir.",
+  "@engagementBadgeTenSessionsBody": {
+    "description": "Badge description for ten exercises."
+  },
+  "engagementBadgeHourOfPracticeTitle": "Bir saat",
+  "@engagementBadgeHourOfPracticeTitle": {
+    "description": "Badge title for sixty minutes of practice."
+  },
+  "engagementBadgeHourOfPracticeBody": "Toplam bir saat. Dakikalar birikti.",
+  "@engagementBadgeHourOfPracticeBody": {
+    "description": "Badge description for one hour of practice."
+  },
+  "engagementBadgeComebackTitle": "Geri dönüş",
+  "@engagementBadgeComebackTitle": {
+    "description": "Badge title for practising again after a pause."
+  },
+  "engagementBadgeComebackBody": "Ara verdin ve döndün. Dönmek yeter.",
+  "@engagementBadgeComebackBody": {
+    "description": "Badge description for returning after a gap."
+  },
+  "engagementBadgeThreeStarsTitle": "Üç yıldız",
+  "@engagementBadgeThreeStarsTitle": {
+    "description": "Badge title for earning three stars on a level."
+  },
+  "engagementBadgeThreeStarsBody": "Bir seviyede üç yıldız. Tekrar, pekiştirir.",
+  "@engagementBadgeThreeStarsBody": {
+    "description": "Badge description for three stars."
+  },
+  "engagementCelebrateHeading": "Yeni bir rozet",
+  "@engagementCelebrateHeading": {
+    "description": "Heading of the badge celebration."
+  },
+  "engagementCelebrateAction": "Bunu saklıyorum",
+  "@engagementCelebrateAction": {
+    "description": "Button that dismisses the badge celebration."
+  },
+  "engagementRecapHeading": "Bu hafta",
+  "@engagementRecapHeading": {
+    "description": "Heading of the weekly recap card."
+  },
+  "engagementRecapMinutes": "{minutes} dk",
+  "@engagementRecapMinutes": {
+    "description": "Minutes practised this week.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementRecapDays": "{count, plural, =1{1 gün pratik} other{{count} gün pratik}}",
+  "@engagementRecapDays": {
+    "description": "Active days in the current week.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementRecapExercises": "{count, plural, =1{1 egzersiz} other{{count} egzersiz}}",
+  "@engagementRecapExercises": {
+    "description": "Exercises finished this week.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementRecapLevels": "{count, plural, =1{1 seviye bitti} other{{count} seviye bitti}}",
+  "@engagementRecapLevels": {
+    "description": "Levels finished for the first time this week.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engagementRecapOpen": "Hafta yeni. Kısa bir seans bile bu haftayı başlatır.",
+  "@engagementRecapOpen": {
+    "description": "Encouragement when this week has no practice yet."
+  },
+  "engagementRecapEasier": "Bu hafta konuşman sana daha kolay gelmiş. Güzel bir iz.",
+  "@engagementRecapEasier": {
+    "description": "Encouragement when self-ratings moved toward easier."
+  },
+  "engagementRecapHarder": "Bu hafta biraz daha zor gelmiş. Zor haftalar olur; kısa ve yumuşak pratik de sayılır.",
+  "@engagementRecapHarder": {
+    "description": "Supportive note when self-ratings moved toward harder."
+  },
+  "engagementRecapGoal": "Haftalık süre doldu. Ritmi bozmadan devam etmek yeterli.",
+  "@engagementRecapGoal": {
+    "description": "Encouragement when the weekly minute target is met."
+  },
+  "engagementRecapCoach": "İki gündür buradasın. Koçla kısa bir sahne iyi bir sonraki adım olabilir.",
+  "@engagementRecapCoach": {
+    "description": "Suggests a coach scene after a couple of active days."
+  },
+  "engagementRecapSteady": "Küçük adımlar birikiyor. Aynı tempo yeterli.",
+  "@engagementRecapSteady": {
+    "description": "Encouragement for a steady week that has not hit another milestone."
+  },
+  "engagementReminderHeading": "Günlük hatırlatma",
+  "@engagementReminderHeading": {
+    "description": "Heading of the reminder setting."
+  },
+  "engagementReminderBody": "İstediğin saatte kısa bir davet. Kapalıyken hiçbir bildirim gitmez.",
+  "@engagementReminderBody": {
+    "description": "Explains the optional daily reminder."
+  },
+  "engagementReminderSwitch": "Hatırlatmayı aç",
+  "@engagementReminderSwitch": {
+    "description": "Label of the reminder switch."
+  },
+  "engagementReminderTime": "Saat {time}",
+  "@engagementReminderTime": {
+    "description": "Button that shows and edits the reminder time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "engagementReminderFallback": "Sistem bildirimi kapalıysa söz. açıkken, seçtiğin saatten sonra kısa bir not görünür.",
+  "@engagementReminderFallback": {
+    "description": "Explains the in-app fallback when notifications are unavailable."
+  },
+  "engagementReminderSaveError": "Hatırlatma kaydedilemedi. Tekrar deneyebilirsin.",
+  "@engagementReminderSaveError": {
+    "description": "Shown when saving the reminder fails."
+  },
+  "engagementBannerHeading": "Kısa bir pratik için iyi bir an",
+  "@engagementBannerHeading": {
+    "description": "Heading of the in-app reminder banner."
+  },
+  "engagementBannerBody": "Bugünkü pay henüz duruyor. Birkaç dakika yeter.",
+  "@engagementBannerBody": {
+    "description": "Body of the in-app reminder banner."
+  },
+  "engagementBannerDismiss": "Sonra",
+  "@engagementBannerDismiss": {
+    "description": "Dismisses the in-app reminder banner for today."
+  },
+  "engagementBannerAction": "Şimdi başla",
+  "@engagementBannerAction": {
+    "description": "Button on the reminder banner that opens today's exercise."
+  },
+  "engagementNotifyTitle": "Kısa bir pratik",
+  "@engagementNotifyTitle": {
+    "description": "Title of the scheduled local notification."
+  },
+  "engagementNotifyBody": "Birkaç dakika yeterli. Hazır olduğunda söz. burada.",
+  "@engagementNotifyBody": {
+    "description": "Body of the scheduled local notification."
+  }
+}
