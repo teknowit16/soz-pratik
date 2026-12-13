@@ -1,0 +1,716 @@
+{
+  "id": "courage-constellation",
+  "number": 5,
+  "palette": "violet",
+  "title": {"tr": "Cesaret Takımyıldızı", "en": "Courage Constellation"},
+  "subtitle": {"tr": "Kaçınmayı azalt, korkuya adım adım yaklaş", "en": "Reduce avoidance, approach fear step by step"},
+  "goal": {
+    "tr": "Kaçınmanı haritala, kaygı yaratan düşünceleri sına, kekemeliğini gerektiğinde açıkça söyle ve korku merdiveninde ilk adımları at.",
+    "en": "Map your avoidance, test anxious thoughts, say that you stutter when you choose to, and take the first steps up your fear ladder."
+  },
+  "levels": [
+    {
+      "id": "l21",
+      "number": 21,
+      "title": {"tr": "Kaçınma haritası", "en": "Map your avoidance"},
+      "summary": {
+        "tr": "Hangi sözcüklerden ve durumlardan kaçındığını gör; kendi korku merdivenini oluştur.",
+        "en": "See which words and situations you avoid and build your own fear ladder."
+      },
+      "planet": {"palette": "violet", "style": "ice"},
+      "exercises": [
+        {
+          "id": "l21-avoidance",
+          "kind": "learn",
+          "title": {"tr": "Kaçınma nasıl çalışır?", "en": "How avoidance works"},
+          "goal": {
+            "tr": "Kaçınmanın seni neden kısa vadede rahatlatıp uzun vadede küçülttüğünü anlamak, değişimin ilk adımıdır.",
+            "en": "Understanding why avoidance relieves you in the short run but shrinks your life in the long run is the first step toward change."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku ve kendi hayatında hangi örnekleri tanıdığını düşün.", "en": "Read the cards and think about which examples you recognise in your own life."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["kekemeler-duyarsizlasma", "nhs-desensitisation", "stamma-self-help"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Kaçınma nedir?", "en": "What is avoidance?"},
+                "body": {
+                  "tr": "Kaçınma, takılmayı saklamak için yaptığın her şeydir: zor sözcüğü başka bir sözcükle değiştirmek, \"şey\" diyerek zaman kazanmak, telefonu açmamak, soru sormamak, sipariş yerine menüyü göstermek. Çoğu zaman kimse fark etmez; ama sen bunun bedelini bilirsin.",
+                  "en": "Avoidance is anything you do to hide a stutter: swapping a hard word, stalling with \"um\", not picking up the phone, not asking a question, pointing at the menu instead of ordering. Often nobody notices, but you know the cost."
+                }
+              },
+              {
+                "title": {"tr": "Neden işe yaramıyor?", "en": "Why it backfires"},
+                "body": {
+                  "tr": "Kaçındığında kaygı hemen düşer; beynin \"kaçınmak işe yarıyor\" diye öğrenir. Ama korku sınanmadığı için küçülmez, çoğu zaman büyür. Kaçınma çabası da konuşmadaki gerginliği artırabilir.",
+                  "en": "When you avoid, anxiety drops right away, so your brain learns that avoiding works. But the fear is never tested, so it rarely shrinks and often grows. The effort of avoiding can also add tension to speech."
+                }
+              },
+              {
+                "title": {"tr": "Gizli kekemelik", "en": "Covert stuttering"},
+                "body": {
+                  "tr": "Bazı insanlar kaçınmada o kadar ustalaşır ki konuşmaları dışarıdan akıcı görünür. Buna gizli (içe dönük) kekemelik denir. Akıcı görünmek, rahat konuşmak anlamına gelmez; çoğu zaman çok yorucudur.",
+                  "en": "Some people get so good at avoiding that they sound fluent from the outside. This is called covert (interiorised) stuttering. Sounding fluent does not mean speaking comfortably; it is often exhausting."
+                }
+              },
+              {
+                "title": {"tr": "Kendini yargılama", "en": "No self-blame"},
+                "body": {
+                  "tr": "Kaçınmak bir zayıflık değil, akıllıca bir başa çıkma çabasıdır. Soru şudur: kaçınma, yapmak istediğin şeylere engel oluyor mu? Evetse, onu kendi hızında ve gönüllü olarak, adım adım azaltabilirsin.",
+                  "en": "Avoiding is not weakness; it is a clever coping attempt. The question is whether it stops you from doing what you want. If so, you can reduce it voluntarily, step by step, at your own pace."
+                }
+              },
+              {
+                "title": {"tr": "Korku merdiveni", "en": "The fear ladder"},
+                "body": {
+                  "tr": "Duyarsızlaşma çalışmaları, korkulan durumlara kolaydan zora doğru güvenli biçimde yaklaşmaktır. Her adıma 0–100 arası bir sıkıntı puanı (SUDS) verirsin ve puanı düşük olan adımlardan başlarsın. Terapist ya da öz yardım grubu bu süreci kolaylaştırır.",
+                  "en": "Desensitisation means approaching feared situations safely, from easy to hard. You give each step a 0–100 distress score (SUDS) and start with the lowest. A therapist or self-help group makes this easier."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Kaçınmanın uzun vadedeki en yaygın sonucu nedir?", "en": "What is the most common long-term result of avoidance?"},
+                "options": [
+                  {"tr": "Korku zamanla kendiliğinden kaybolur", "en": "The fear fades by itself"},
+                  {"tr": "Korku sınanmadığı için sürer ya da büyür", "en": "The fear stays or grows because it is never tested"},
+                  {"tr": "Konuşma her zaman akıcı olur", "en": "Speech always becomes fluent"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Kaçınma anlık rahatlama verir ama korkunun gerçekten tehlikeli olup olmadığını öğrenmeni engeller.",
+                  "en": "Avoidance gives instant relief but stops you learning whether the feared outcome really happens."
+                }
+              },
+              {
+                "question": {"tr": "SUDS puanı neyi ölçer?", "en": "What does a SUDS score measure?"},
+                "options": [
+                  {"tr": "Konuşmanın şiddetini", "en": "How severe the stutter is"},
+                  {"tr": "Bir durumda hissettiğin sıkıntıyı (0–100)", "en": "The distress you feel in a situation (0–100)"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "SUDS, durumun sende yarattığı sıkıntıyı ölçer; konuşmanın nasıl duyulduğunu değil.",
+                  "en": "SUDS rates how distressing the situation feels to you, not how your speech sounds."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l21-fear-ladder",
+          "kind": "ladder",
+          "title": {"tr": "Kendi korku merdivenin", "en": "Your own fear ladder"},
+          "goal": {
+            "tr": "Kaçındığın durumları sıralamak, onları küçük ve yapılabilir adımlara böler.",
+            "en": "Ranking the situations you avoid breaks them into small, doable steps."
+          },
+          "minutes": 8,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Önerilerden seç ya da kendi durumlarını ekle; en az üç adım belirle.", "en": "Choose from the suggestions or add your own situations; set at least three steps."},
+            {"tr": "Her adıma 0–100 arası bir SUDS puanı ver: 0 hiç sıkıntı yok, 100 dayanılmaz.", "en": "Give each step a SUDS score from 0 to 100: 0 is no distress, 100 is unbearable."},
+            {"tr": "Merdiveni düşükten yükseğe sırala. Hemen yapmak zorunda değilsin; bu sadece harita.", "en": "Order the ladder from low to high. You do not have to do any of it yet; this is just a map."}
+          ],
+          "sources": ["kekemeler-duyarsizlasma", "nhs-desensitisation", "stamma-self-help"],
+          "caution": {
+            "tr": "Çok yoğun kaygı ya da panik yaşıyorsan bir psikolog ya da dil ve konuşma terapistiyle çalış. Merdiveni yalnızca kendi hazır olduğun hızda tırman.",
+            "en": "If you feel intense anxiety or panic, work with a psychologist or speech-language therapist. Climb the ladder only at the speed you are ready for."
+          },
+          "params": {
+            "suggestions": [
+              {"tr": "Kendi adımı aynada sesli söylemek", "en": "Saying my own name aloud in the mirror"},
+              {"tr": "Zor bir sözcüğü evde yüksek sesle on kez söylemek", "en": "Saying a hard word aloud ten times at home"},
+              {"tr": "Yakın bir arkadaşıma telefon etmek", "en": "Calling a close friend"},
+              {"tr": "Bir yabancıya saati sormak", "en": "Asking a stranger the time"},
+              {"tr": "Kafede istediğim şeyi gerçekten söyleyerek sipariş vermek", "en": "Ordering in a café exactly what I want"},
+              {"tr": "Bir yere yol sormak", "en": "Asking someone for directions"},
+              {"tr": "Bir ofisi arayıp bilgi almak", "en": "Phoning an office to ask for information"},
+              {"tr": "Yeni tanıştığım birine kendimi tanıtmak", "en": "Introducing myself to someone new"},
+              {"tr": "Bir toplantıda söz alıp görüşümü söylemek", "en": "Speaking up with my opinion in a meeting"},
+              {"tr": "Birine kekelediğimi açıkça söylemek", "en": "Telling someone that I stutter"}
+            ],
+            "minSteps": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "l22",
+      "number": 22,
+      "title": {"tr": "Düşünce kaydı", "en": "Thought record"},
+      "summary": {
+        "tr": "Kaygı yaratan düşünceleri yakala, kanıtlarını incele ve daha dengeli bir bakış kur.",
+        "en": "Catch anxious thoughts, examine the evidence and build a more balanced view."
+      },
+      "planet": {"palette": "violet", "style": "gas"},
+      "exercises": [
+        {
+          "id": "l22-thoughts-and-feelings",
+          "kind": "learn",
+          "title": {"tr": "Düşünce, duygu, davranış", "en": "Thoughts, feelings, behaviour"},
+          "goal": {
+            "tr": "Durum, düşünce, duygu ve davranış arasındaki bağı görmek, otomatik düşünceleri sınamanın temelidir.",
+            "en": "Seeing the link between situation, thought, feeling and behaviour is the basis for testing automatic thoughts."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku ve kendi \"otomatik düşünceni\" bulmaya çalış.", "en": "Read the cards and try to spot your own automatic thought."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["menzies-cbt-2008", "mayo-stuttering", "asimeren-home"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Bilişsel-davranışçı çalışma", "en": "Cognitive-behavioural work"},
+                "body": {
+                  "tr": "Bilişsel-davranışçı terapi (BDT), düşüncelerinin duygularını ve davranışlarını nasıl yönlendirdiğine bakar. Kekemelikte amaç akıcılığı değiştirmek değil; kaygıyı, kaçınmayı ve utancı azaltmaktır.",
+                  "en": "Cognitive-behavioural therapy (CBT) looks at how your thoughts steer your feelings and behaviour. With stuttering, the aim is not to change fluency; it is to reduce anxiety, avoidance and shame."
+                }
+              },
+              {
+                "title": {"tr": "Araştırma ne diyor?", "en": "What does the research say?"},
+                "body": {
+                  "tr": "2008'de 32 yetişkinle yapılan bir deneyde, katılımcıların yaklaşık yüzde 60'ı sosyal kaygı bozukluğu ölçütlerini karşılıyordu. BDT alan grupta kaygı ve kaçınma 12 ay sonra belirgin biçimde azaldı; ancak konuşmanın akıcılığı değişmedi. Yani BDT konuşmanın yerine değil, yanına konur.",
+                  "en": "In a 2008 trial of 32 adults, about 60 percent met criteria for social anxiety disorder. The group that received CBT showed clearly less anxiety and avoidance at 12 months, but their fluency did not change. CBT sits beside speech work, not in place of it."
+                }
+              },
+              {
+                "title": {"tr": "Otomatik düşünceler", "en": "Automatic thoughts"},
+                "body": {
+                  "tr": "Bir duruma girmeden önce zihnine hızla gelen cümlelerdir: \"Herkes gülecek\", \"Beni aptal sanacak\". Gerçek gibi hissettirirler ama sadece tahmindir. Düşünce olmak, gerçek olmak demek değildir.",
+                  "en": "These are the quick sentences that flash up before a situation: \"Everyone will laugh\", \"They'll think I'm stupid\". They feel true but they are predictions. A thought is not a fact."
+                }
+              },
+              {
+                "title": {"tr": "Yaygın düşünce tuzakları", "en": "Common thinking traps"},
+                "body": {
+                  "tr": "Zihin okuma (\"ne düşündüğünü biliyorum\"), kehanet (\"kesin rezil olacağım\"), felaketleştirme (\"her şey mahvolacak\"), ya hep ya hiç (\"takıldıysam başarısızım\"), duygusal çıkarım (\"korkuyorsam tehlikelidir\"). Adını koymak onları zayıflatır.",
+                  "en": "Mind reading (\"I know what they think\"), fortune telling (\"I'll definitely embarrass myself\"), catastrophising (\"everything will fall apart\"), all-or-nothing (\"if I stutter I failed\"), emotional reasoning (\"if I feel afraid it must be dangerous\"). Naming a trap weakens it."
+                }
+              },
+              {
+                "title": {"tr": "Gerekirse destek al", "en": "Get support if you need it"},
+                "body": {
+                  "tr": "Kaygın günlük hayatını ciddi biçimde sınırlıyorsa, BDT deneyimli bir psikolog ya da psikiyatristle birlikte yürütmek çok daha etkilidir. Bu uygulama tek başına terapi değildir.",
+                  "en": "If anxiety limits your daily life, CBT is much more effective with an experienced psychologist or psychiatrist. This app is not therapy on its own."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Menzies ve arkadaşlarının 2008 çalışmasında BDT neyi değiştirdi?", "en": "In the 2008 Menzies trial, what did CBT change?"},
+                "options": [
+                  {"tr": "Kaygıyı ve kaçınmayı azalttı", "en": "It reduced anxiety and avoidance"},
+                  {"tr": "Kekemeliği tamamen ortadan kaldırdı", "en": "It removed stuttering completely"},
+                  {"tr": "Konuşma hızını artırdı", "en": "It made speech faster"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "BDT psikolojik işleyişi iyileştirdi; konuşmanın akıcılığında bir fark yaratmadı.",
+                  "en": "CBT improved psychological functioning; it made no difference to fluency."
+                }
+              },
+              {
+                "question": {"tr": "\"Herkes beni aptal sanacak\" hangi düşünce tuzağına örnektir?", "en": "\"Everyone will think I'm stupid\" is an example of which thinking trap?"},
+                "options": [
+                  {"tr": "Zihin okuma", "en": "Mind reading"},
+                  {"tr": "Gerçek bir gözlem", "en": "A true observation"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Başkalarının ne düşündüğünü bildiğini varsaymak zihin okumadır; kanıtı yoktur.",
+                  "en": "Assuming you know what others think is mind reading; there is no evidence for it."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l22-thought-record",
+          "kind": "thoughtRecord",
+          "title": {"tr": "Düşünce kaydı tut", "en": "Fill in a thought record"},
+          "goal": {
+            "tr": "Düşünceyi yazıp kanıtlarını tartmak, onu \"gerçek\"ten \"bir olasılık\"a dönüştürür.",
+            "en": "Writing a thought down and weighing the evidence turns it from \"fact\" into \"one possibility\"."
+          },
+          "minutes": 6,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Önce örneği oku.", "en": "Read the worked example first."},
+            {"tr": "Sonra yakın zamanda yaşadığın ya da yaşamaktan korktuğun bir konuşma durumunu yaz.", "en": "Then write down a recent speaking situation, or one you fear."},
+            {"tr": "Otomatik düşünceni, lehinde ve aleyhindeki kanıtları ve daha dengeli düşünceni yaz.", "en": "Write your automatic thought, the evidence for and against it, and a more balanced thought."}
+          ],
+          "sources": ["menzies-cbt-2008", "mayo-stuttering", "asha-fluency"],
+          "params": {
+            "example": {
+              "situation": {
+                "tr": "Kafede sipariş verirken \"latte\" sözcüğünde takıldım ve barista birkaç saniye bekledi.",
+                "en": "While ordering at a café I got stuck on \"latte\" and the barista waited a few seconds."
+              },
+              "thought": {
+                "tr": "\"Beni aptal sandı, arkadaki herkes sinirlendi. Bir daha asla kafede sipariş vermeyeceğim.\"",
+                "en": "\"They think I'm stupid and everyone in the line is annoyed. I'll never order in a café again.\""
+              },
+              "balanced": {
+                "tr": "\"Takıldım, ama sipariş alındı ve barista gülümsedi. Sıradakiler muhtemelen kendi telefonlarına bakıyordu. Başkalarının ne düşündüğünü bilemem; bu sadece benim tahminim. Bir sonraki sefer yine deneyebilirim.\"",
+                "en": "\"I stuck, but my order was taken and the barista smiled. The people behind me were probably looking at their phones. I can't know what others think; it is only my guess. I can try again next time.\""
+              }
+            }
+          }
+        },
+        {
+          "id": "l22-calming-breath",
+          "kind": "breathing",
+          "title": {"tr": "Sakinleştirici nefes (4-7-8)", "en": "Calming breath (4-7-8)"},
+          "goal": {
+            "tr": "Kaygı bedeninde yükseldiğinde yavaş, uzun bir nefes verme, sakinleşmene yardım edebilir.",
+            "en": "When anxiety rises in your body, a slow, long out-breath can help you settle."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Rahat otur. Burnundan 4 saniye nefes al, 7 saniye tut, 8 saniyede ağzından yavaşça ver.", "en": "Sit comfortably. Breathe in through the nose for 4 seconds, hold for 7, breathe out slowly through the mouth for 8."},
+            {"tr": "En fazla 4 tur yap. Bu bir konuşma tekniği değil, kaygı için bir sakinleşme aracıdır.", "en": "Do at most 4 rounds. This is not a speech technique; it is a calming tool for anxiety."},
+            {"tr": "Konuşmadan önce \"derin nefes al, sonra konuş\" ritüeli yapmak zorunda değilsin.", "en": "You do not need a \"deep breath, then speak\" ritual before talking."}
+          ],
+          "sources": ["asimeren-home", "mayo-stuttering", "stamma-self-help"],
+          "caution": {
+            "tr": "Baş dönmesi, nefes darlığı ya da rahatsızlık hissedersen hemen normal nefese dön. Tutma süresini kısaltabilirsin. Akciğer ya da kalp rahatsızlığın varsa önce doktoruna danış. Araç kullanırken yapma.",
+            "en": "If you feel dizzy, short of breath or uncomfortable, return to normal breathing at once. You can shorten the hold. If you have a lung or heart condition, check with your doctor first. Do not do this while driving."
+          },
+          "params": {
+            "inhale": 4,
+            "hold": 7,
+            "exhale": 8,
+            "rest": 0,
+            "rounds": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "l23",
+      "number": 23,
+      "title": {"tr": "Kendini açmak", "en": "Self-disclosure"},
+      "summary": {
+        "tr": "Kekelediğini kısa, rahat ve özür dilemeden söylemeyi dene; baskıyı paylaş.",
+        "en": "Try saying that you stutter in a short, relaxed way, without apologising, and share the pressure."
+      },
+      "planet": {"palette": "violet", "style": "rocky"},
+      "exercises": [
+        {
+          "id": "l23-self-disclosure",
+          "kind": "learn",
+          "title": {"tr": "Kekelediğini söylemek", "en": "Telling people you stutter"},
+          "goal": {
+            "tr": "Kendini açmanın ne zaman ve nasıl yardımcı olabileceğini anlamak, seçimi sana bırakır.",
+            "en": "Knowing when and how disclosure can help leaves the choice with you."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku ve hangi seçeneğin sana yakın geldiğini düşün.", "en": "Read the cards and consider which option feels close to you."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["stamma-self-help", "kekemeler-dernegi", "asha-fluency"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Kendini açmak nedir?", "en": "What is self-disclosure?"},
+                "body": {
+                  "tr": "Kekeleyen biri olduğunu karşındakine söylemektir; kekemelik camiasında buna \"duyurma\" (advertising) denir. Örneğin: \"Bu arada kekeliyorum, bazen biraz zaman alabilirim.\"",
+                  "en": "It means telling the listener that you stutter; in the stuttering community this is called advertising. For example: \"By the way, I stutter, so I may sometimes take a little time.\""
+                }
+              },
+              {
+                "title": {"tr": "Neye yarar?", "en": "What can it do?"},
+                "body": {
+                  "tr": "Gizlemeye çalışmak yerine açık olmak baskıyı azaltabilir: takılırsan nasıl tepki verecekleri belli olur, sen de gizleme çabasından kurtulursun. Bazı araştırmalarda dinleyicilerin, kekeleyen kişiyi kendini açtığında daha olumlu algıladığı görülmüştür.",
+                  "en": "Being open instead of hiding can lower the pressure: listeners know what is happening and you save the effort of hiding. Some studies found that listeners view a speaker who stutters more positively when the speaker discloses."
+                }
+              },
+              {
+                "title": {"tr": "Nasıl söylenir?", "en": "How to say it"},
+                "body": {
+                  "tr": "Kısa, sakin ve özür dilemeden. Bir cümle yeter: durumu söyle, ne istediğini ekle (\"bana biraz zaman verirsen\") ve konuya dön. Gülümseme ve göz teması etkisini artırır.",
+                  "en": "Short, calm and without apology. One sentence is enough: state it, add what you would like (\"if you give me a little time\") and move on. A smile and eye contact help."
+                }
+              },
+              {
+                "title": {"tr": "Tepkiler", "en": "Reactions"},
+                "body": {
+                  "tr": "Çoğu insan anlayışla karşılar: \"Tamam, sorun değil.\" Küçük bir azınlık beceriksiz ya da kaba davranabilir. Onların tepkisi senin sorumluluğun değil; asıl başarı, söyleyebilmiş olmandır.",
+                  "en": "Most people respond kindly: \"Sure, no problem.\" A small minority may react awkwardly or rudely. Their reaction is not your responsibility; the achievement is that you said it."
+                }
+              },
+              {
+                "title": {"tr": "Seçim senin", "en": "It is your choice"},
+                "body": {
+                  "tr": "Her zaman ve herkese söylemek zorunda değilsin. Önce güvendiğin biriyle dene, sonra yeni tanıştığın birine. Kekemeler Derneği de karşındakilerden sözcüklerini tamamlamamalarını, göz teması kurmalarını ve sabırla dinlemelerini istemeni öneriyor.",
+                  "en": "You do not have to tell everyone every time. Try it with someone you trust first, then with someone new. The Turkish Stuttering Association also suggests asking listeners not to finish your words, to be patient and to keep eye contact."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Kekelediğini söylerken en yardımcı olan tutum hangisidir?", "en": "Which approach works best when telling someone you stutter?"},
+                "options": [
+                  {"tr": "Uzun uzun özür dilemek", "en": "Apologising at length"},
+                  {"tr": "Kısa, sakin, özür dilemeden söylemek", "en": "Saying it briefly and calmly, without apology"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Özür dilemek kekemeliği bir suç gibi gösterir; kısa ve sakin bir açıklama dinleyiciyi rahatlatır.",
+                  "en": "Apologising makes stuttering sound like a fault; a short, calm statement puts the listener at ease."
+                }
+              },
+              {
+                "question": {"tr": "Kendini açmak zorunlu mu?", "en": "Is self-disclosure compulsory?"},
+                "options": [
+                  {"tr": "Evet, her konuşmada yapılmalı", "en": "Yes, in every conversation"},
+                  {"tr": "Hayır, ne zaman ve kime söyleyeceğine sen karar verirsin", "en": "No, you decide when and to whom"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Kendini açmak bir araçtır, bir kural değil.",
+                  "en": "Disclosure is a tool, not a rule."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l23-video-disclosure",
+          "kind": "video",
+          "title": {"tr": "İzle: kendini açmak", "en": "Watch: telling someone you stutter"},
+          "goal": {
+            "tr": "Tek bir sakin cümlenin nasıl söylendiğini ve ardından konunun nasıl sürdürüldüğünü gör.",
+            "en": "See how one calm sentence is said, and how the conversation then carries on."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Modelin gülümseyip bakış kurarak kısa bir cümleyle durumu söylemesini izle.", "en": "Watch the model smile, make eye contact and say it in one short sentence."},
+            {"tr": "Sonra kendi sözlerinle dene.", "en": "Then try it in your own words."}
+          ],
+          "sources": ["stamma-self-help", "kekemeler-dernegi"],
+          "params": {
+            "technique": "selfDisclosure",
+            "segments": [
+              {"caption": {"tr": "Gülümse, gözlerine bak", "en": "Smile and look at them"}, "action": "smile", "ms": 2000},
+              {"caption": {"tr": "Rahat bir nefes", "en": "One relaxed breath"}, "action": "exhale", "ms": 1800},
+              {"caption": {"tr": "\"Bu arada, ben kekeliyorum.\"", "en": "\"By the way, I stutter.\""}, "action": "speak", "ms": 3000},
+              {"caption": {"tr": "\"Bana biraz zaman verirsen çok iyi olur.\"", "en": "\"It helps if you give me a little time.\""}, "action": "speak", "ms": 3200},
+              {"caption": {"tr": "Özür yok; kısa duraklama", "en": "No apology; a short pause"}, "action": "pause", "ms": 2000},
+              {"caption": {"tr": "Bakışı koru, gülümse", "en": "Keep eye contact, smile"}, "action": "look", "ms": 2200},
+              {"caption": {"tr": "Konuya dön", "en": "Move on to the topic"}, "action": "speak", "ms": 2400}
+            ],
+            "tryItems": [
+              {"tr": "Bu arada, ben kekeliyorum; bazen biraz zaman alabilirim.", "en": "By the way, I stutter, so I may take a little time."},
+              {"tr": "Kekeleyebilirim; sorun yok, devam edeceğim.", "en": "I might stutter; it's fine, I'll carry on."}
+            ]
+          }
+        },
+        {
+          "id": "l23-disclosure-rehearsal",
+          "kind": "technique",
+          "title": {"tr": "Kendi cümleni hazırla", "en": "Prepare your own sentence"},
+          "goal": {
+            "tr": "Önceden hazırlanmış, kendi sesinle söylenmiş bir cümle, gerçek anda çok daha kolay gelir.",
+            "en": "A sentence prepared ahead and spoken in your own voice comes much more easily in the real moment."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Örneklerden birini seç ve kendi sözlerine uyarla.", "en": "Pick one example and adapt it to your own words."},
+            {"tr": "Yüksek sesle söyle; kaydı dinleyip sesinin sakin ve net çıktığından emin ol.", "en": "Say it aloud; listen to the recording and check that your voice sounds calm and clear."},
+            {"tr": "Gerçek hayatta ne zaman kullanabileceğini düşün; küçük, güvenli bir durumla başla.", "en": "Think about when you could use it in real life; start with a small, safe situation."}
+          ],
+          "sources": ["stamma-self-help", "kekemeler-dernegi", "asha-fluency"],
+          "params": {
+            "steps": [
+              {"tr": "Kısa bir cümle yaz: kim olduğunu ve kekelediğini söyle.", "en": "Write a short sentence: who you are and that you stutter."},
+              {"tr": "Ne istediğini ekle: zaman, sabır ya da sözünü tamamlamamaları.", "en": "Add what you would like: time, patience, or that they do not finish your words."},
+              {"tr": "Özür dileme; sakin, düz bir tonla söyle.", "en": "Do not apologise; say it in a calm, even tone."},
+              {"tr": "Söylerken gülümse ve gözlerine bak.", "en": "Smile and look at them as you say it."},
+              {"tr": "Cümlenin ardından konuya dön.", "en": "After the sentence, move on to the topic."}
+            ],
+            "items": [
+              {"tr": "Merhaba, ben kekeliyorum; bazen biraz zaman alabilirim, sabrın için teşekkürler.", "en": "Hi, I stutter, so I might take a little time. Thanks for your patience."},
+              {"tr": "Bu arada, ben kekeliyorum. Sözümü bitirmene gerek yok; kendim söyleyeceğim.", "en": "By the way, I stutter. You don't need to finish my words; I'll get there."},
+              {"tr": "Telefonda bazen sessizlik olabilir. Hâlâ buradayım, kekeliyorum.", "en": "There may be some silences on the phone. I'm still here, I stutter."},
+              {"tr": "Ben kekeleyen biriyim. Bu beni daha iyi bir dinleyici yaptı; sorularını memnuniyetle yanıtlarım.", "en": "I'm someone who stutters. It has made me a better listener, and I'm happy to answer any questions."},
+              {"tr": "Sunuma başlamadan önce: Ben kekeliyorum; takılırsam sorun değil, devam edeceğim.", "en": "Before I begin: I stutter. If I get stuck, that's fine; I'll carry on."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l23-roleplay-introduction",
+          "kind": "roleplay",
+          "title": {"tr": "Rol oyunu: tanışma", "en": "Role-play: meeting someone"},
+          "goal": {
+            "tr": "Yeni biriyle tanışırken kendini tanıtmak ve istersen kekelediğini kısaca söylemek için güvenli bir prova.",
+            "en": "A safe rehearsal for introducing yourself to someone new and, if you wish, briefly mentioning that you stutter."
+          },
+          "minutes": 4,
+          "xp": 25,
+          "instructions": [
+            {"tr": "Yapay zekâ koçu, yeni bir iş arkadaşı gibi seninle tanışacak.", "en": "The AI coach will meet you like a new colleague."},
+            {"tr": "Adını söyle, ne iş yaptığını anlat ve istersen kekelediğini tek cümleyle belirt.", "en": "Say your name, tell them what you do and, if you like, mention in one sentence that you stutter."},
+            {"tr": "Takılırsan duraksa ve devam et; özür dileme.", "en": "If you stutter, pause and carry on; do not apologise."}
+          ],
+          "sources": ["stamma-self-help", "kekemeler-dernegi"],
+          "params": {
+            "scenario": "introduction",
+            "goal": {
+              "tr": "Yeni bir iş arkadaşıyla tanış, kendini kısaca tanıt ve istersen kekelediğini sakin bir cümleyle söyle.",
+              "en": "Meet a new colleague, introduce yourself briefly and, if you choose, tell them calmly that you stutter."
+            },
+            "opening": {
+              "tr": "Merhaba! Ben Elif, bu hafta takıma yeni katıldım. Sen de burada mı çalışıyorsun? Adını öğrenebilir miyim?",
+              "en": "Hi! I'm Elif, I just joined the team this week. Do you work here too? May I ask your name?"
+            },
+            "turns": 5,
+            "focus": {
+              "tr": "Göz teması, yavaş başlangıç ve özür dilemeden kısa bir kendini açma cümlesi.",
+              "en": "Eye contact, a calm start and a short disclosure sentence without apology."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l24",
+      "number": 24,
+      "title": {"tr": "Duraklamaya alan aç", "en": "Make room for pauses"},
+      "summary": {
+        "tr": "Sessizliğe ve takılma anında göz temasına dayanmayı öğren; duraklamalar konuşmanın doğal bir parçasıdır.",
+        "en": "Learn to tolerate silence and keep eye contact during a stutter; pauses are a natural part of speech."
+      },
+      "planet": {"palette": "violet", "style": "ringed"},
+      "exercises": [
+        {
+          "id": "l24-video-eye-contact",
+          "kind": "video",
+          "title": {"tr": "İzle: göz teması", "en": "Watch: eye contact"},
+          "goal": {
+            "tr": "Takılırken bakışı korumak, kaçma refleksini azaltır ve dinleyicinin seni daha rahat dinlemesini sağlar.",
+            "en": "Keeping your gaze during a stutter weakens the urge to escape and helps listeners stay at ease."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Modelin takılma sırasında bakışını nasıl koruduğunu izle.", "en": "Watch how the model keeps its gaze during a stutter."},
+            {"tr": "Sonra bir aynaya ya da kamera lensine bakarak dene.", "en": "Then try it looking into a mirror or a camera lens."}
+          ],
+          "sources": ["nhs-desensitisation", "stamma-self-help", "sfa-self-therapy"],
+          "params": {
+            "technique": "eyeContact",
+            "segments": [
+              {"caption": {"tr": "Konuşmadan önce 2–3 saniye bak", "en": "Look for 2–3 seconds before you speak"}, "action": "look", "ms": 2800},
+              {"caption": {"tr": "Gülümse, söze başla", "en": "Smile and begin"}, "action": "smile", "ms": 1800},
+              {"caption": {"tr": "Takılma geldi", "en": "A stutter comes"}, "action": "tense", "ms": 2000},
+              {"caption": {"tr": "Bakışı kaçırma", "en": "Do not look away"}, "action": "look", "ms": 2800},
+              {"caption": {"tr": "Sessizliğe izin ver", "en": "Allow the silence"}, "action": "pause", "ms": 2800},
+              {"caption": {"tr": "Gerginliği bırak", "en": "Release the tension"}, "action": "release", "ms": 2400},
+              {"caption": {"tr": "Sözcüğü bitir, bakışla devam et", "en": "Finish the word and carry on"}, "action": "speak", "ms": 2600}
+            ],
+            "tryItems": [
+              {"tr": "Merhaba, bugün nasılsın?", "en": "Hello, how are you today?"},
+              {"tr": "Bana yardımcı olur musun?", "en": "Could you help me?"}
+            ]
+          }
+        },
+        {
+          "id": "l24-pause-tolerance",
+          "kind": "guided",
+          "title": {"tr": "Sessizliğe dayanmak", "en": "Tolerating silence"},
+          "goal": {
+            "tr": "Sessizlik kaygı verir; ona gönüllü olarak kalmak, \"hemen doldurmalıyım\" baskısını gevşetir.",
+            "en": "Silence feels uncomfortable; staying with it on purpose loosens the pressure to fill it at once."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Bir aynaya ya da kendi gözlerine bakacak şekilde otur.", "en": "Sit facing a mirror, or imagine looking someone in the eyes."},
+            {"tr": "Adımları sırayla yap; sessizlikte acele etme.", "en": "Follow the steps in order; do not hurry in the silence."}
+          ],
+          "sources": ["nhs-desensitisation", "stamma-self-help"],
+          "params": {
+            "steps": [
+              {"text": {"tr": "Rahatça otur, omuzlarını bırak ve üç yavaş nefes ver.", "en": "Sit comfortably, drop your shoulders and breathe out slowly three times."}, "seconds": 20},
+              {"text": {"tr": "Aynadaki gözlerine ya da bir noktaya bak ve beş saniye sessiz kal. Ne hissettiğini fark et.", "en": "Look into your eyes in the mirror, or at a point, and stay silent for five seconds. Notice what you feel."}, "seconds": 15},
+              {"text": {"tr": "Kendine kısa bir soru sor (\"Bugün nasıl geçti?\"), cevap vermeden önce üç saniye bekle.", "en": "Ask yourself a short question (\"How was your day?\") and wait three seconds before answering."}, "seconds": 20},
+              {"text": {"tr": "Yanıtını yavaşça söyle; her cümlenin sonunda iki saniye duraksa.", "en": "Answer slowly, pausing for two seconds at the end of each sentence."}, "seconds": 30},
+              {"text": {"tr": "Bilerek bir cümlenin ortasında bir saniye dur, bakışı koru ve devam et.", "en": "Stop deliberately for one second in the middle of a sentence, keep your gaze and continue."}, "seconds": 20},
+              {"text": {"tr": "Bir kez daha, bu kez hafif bir gönüllü takılma yap ve bakışını kaçırma.", "en": "Once more, this time make a light voluntary stutter and do not look away."}, "seconds": 25},
+              {"text": {"tr": "Son bir nefes ver ve sessizliğin korktuğun kadar zor olup olmadığını düşün.", "en": "Take one last breath out and ask yourself whether the silence was as hard as you feared."}, "seconds": 15}
+            ]
+          }
+        },
+        {
+          "id": "l24-picture-party",
+          "kind": "picture",
+          "title": {"tr": "Doğum günü partisi", "en": "The birthday party"},
+          "goal": {
+            "tr": "Anlatırken cümleler arasında bilerek duraksa; sessizliğin akışı bozmadığını fark et.",
+            "en": "Pause on purpose between sentences while describing; notice that silence does not break the flow."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resmi incele ve yüksek sesle anlat.", "en": "Study the picture and describe it aloud."},
+            {"tr": "Her cümleden sonra iki saniye bekle ve dinleyen biri varmış gibi bakışını koru.", "en": "After each sentence wait two seconds and keep your gaze as if someone were listening."},
+            {"tr": "Takılırsan duraksa ve bakışı kaçırmadan devam et.", "en": "If you stutter, pause and carry on without looking away."}
+          ],
+          "sources": ["nhs-desensitisation", "stamma-self-help", "cocukla-akademi"],
+          "params": {
+            "image": "assets/images/scenes/birthday-party.webp",
+            "alt": {
+              "tr": "Bir oturma odasında evde doğum günü partisi: büyük bir pastanın mumlarını üfleyen bir kadın, alkışlayan arkadaşlar, telefonla fotoğraf çeken biri, hediyeler, balonlar, süsler, parti şapkalı bir köpek ve içecek servis eden bir adam.",
+              "en": "A birthday party in a living room: a woman blowing out the candles on a big cake, friends clapping, someone taking a phone photo, gifts, balloons, garlands, a dog in a party hat and a man pouring drinks."
+            },
+            "prompts": [
+              {"tr": "Partide kimler var ve ne yapıyorlar?", "en": "Who is at the party and what are they doing?"},
+              {"tr": "Pasta mumlarını üfleyen kadının hangi dileği tuttuğunu hayal et.", "en": "Imagine the wish the woman blowing out the candles is making."},
+              {"tr": "Bu partiye gitseydin kime ne söylerdin? Kendini nasıl tanıtırdın?", "en": "If you went to this party, what would you say to someone? How would you introduce yourself?"},
+              {"tr": "En son katıldığın bir kutlamayı anlat.", "en": "Tell me about the last celebration you went to."}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "l25",
+      "number": 25,
+      "title": {"tr": "İlk basamaklar", "en": "First steps"},
+      "summary": {
+        "tr": "Merdivenin ilk basamaklarını gerçek hayatta dene: önce farkındalık, sonra küçük adımlar.",
+        "en": "Try the first rungs of the ladder in real life: awareness first, then small steps."
+      },
+      "planet": {"palette": "violet", "style": "crystal"},
+      "exercises": [
+        {
+          "id": "l25-mindful-minute",
+          "kind": "guided",
+          "title": {"tr": "Farkındalık dakikası", "en": "A mindful minute"},
+          "goal": {
+            "tr": "Düşünce, his ve bedene yargısız bakmak, konuşma öncesi kaygıyla savaşmak yerine onunla yan yana durmayı öğretir.",
+            "en": "Noticing thoughts, feelings and body without judging teaches you to stand beside pre-speech anxiety instead of fighting it."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Gözlerini kapat ya da bir noktaya yumuşakça bak.", "en": "Close your eyes or rest your gaze softly on one spot."},
+            {"tr": "Adımları sırayla izle. Düşünceler gelirse onları fark et, kovalamadan bırak.", "en": "Follow the steps in order. If thoughts arrive, notice them and let them go without chasing them."}
+          ],
+          "sources": ["florence-home", "nhs-desensitisation", "kekemeler-duyarsizlasma"],
+          "params": {
+            "steps": [
+              {"text": {"tr": "Rahatça otur. Ayaklarının yere, sırtının sandalyeye değdiğini hisset.", "en": "Sit comfortably. Feel your feet on the floor and your back against the chair."}, "seconds": 20},
+              {"text": {"tr": "Dikkatini nefesine ver: karnın nasıl kalkıp iniyor? Değiştirmeye çalışma.", "en": "Bring your attention to your breath: how does your belly rise and fall? Do not try to change it."}, "seconds": 30},
+              {"text": {"tr": "Yaklaşan bir konuşmayı düşün ve bedeninde ne oluştuğuna bak: göğüs, boğaz, karın.", "en": "Think of an upcoming conversation and notice what appears in your body: chest, throat, stomach."}, "seconds": 30},
+              {"text": {"tr": "Gelen düşünceye \"işte bir düşünce\" de ve onu bir bulut gibi geçmesine izin ver.", "en": "Tell the thought \"here is a thought\" and let it drift by like a cloud."}, "seconds": 30},
+              {"text": {"tr": "Kendine nazik bir cümle söyle: \"Gergin olabilirim ve yine de konuşabilirim.\"", "en": "Say a kind sentence to yourself: \"I can feel nervous and still speak.\""}, "seconds": 15},
+              {"text": {"tr": "Üç yavaş nefes al ve gözlerini açarak odaya dön.", "en": "Take three slow breaths and open your eyes, returning to the room."}, "seconds": 15}
+            ]
+          }
+        },
+        {
+          "id": "l25-ladder-steps",
+          "kind": "ladder",
+          "title": {"tr": "Bu hafta atacağın adımlar", "en": "Steps for this week"},
+          "goal": {
+            "tr": "Merdivenin en alt basamaklarından birkaçını seçip bir plan yapmak, merdiveni gerçek hayata taşır.",
+            "en": "Choosing a few of the lowest rungs and making a plan brings the ladder into real life."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Önerilerden bu hafta yapabileceğin en düşük SUDS puanlı 3–5 adımı seç.", "en": "From the suggestions pick the 3–5 lowest-SUDS steps you could do this week."},
+            {"tr": "Her adım için ne zaman ve nerede yapacağını yaz, öncesinde ve sonrasında SUDS puanını not et.", "en": "For each step write when and where you will do it, and note your SUDS before and after."},
+            {"tr": "Sonuçta \"ne olacağını düşünmüştüm, gerçekte ne oldu?\" sorusuna odaklan; akıcılığa değil.", "en": "Afterwards ask \"what did I predict, what actually happened?\" rather than judging fluency."}
+          ],
+          "sources": ["kekemeler-duyarsizlasma", "florence-home", "nhs-desensitisation"],
+          "params": {
+            "suggestions": [
+              {"tr": "Komşuma ya da kapıdaki görevliye günaydın demek", "en": "Saying good morning to a neighbour or the doorman"},
+              {"tr": "Bir markette bir ürünün fiyatını sormak", "en": "Asking the price of an item in a shop"},
+              {"tr": "Bir kafede ya da fırında tam istediğimi söylemek", "en": "Ordering exactly what I want in a café or bakery"},
+              {"tr": "Otobüs şoförüne ya da bir yabancıya yol sormak", "en": "Asking a bus driver or a stranger for directions"},
+              {"tr": "Bir arkadaşa gönüllü olarak hafif bir takılma göstermek", "en": "Showing a friend a light voluntary stutter"},
+              {"tr": "Telefonda bir yere (eczane, kuaför) saatlerini sormak", "en": "Phoning a place (pharmacy, barber) to ask their opening hours"},
+              {"tr": "İş yerinde bir soru sormak ya da toplantıda bir cümle söylemek", "en": "Asking a question at work or saying one sentence in a meeting"}
+            ],
+            "minSteps": 3
+          }
+        },
+        {
+          "id": "l25-roleplay-directions",
+          "kind": "roleplay",
+          "title": {"tr": "Rol oyunu: yol sormak", "en": "Role-play: asking for directions"},
+          "goal": {
+            "tr": "Bir yabancıdan yol sormak, günlük hayatın en küçük ama en gerçek duyarsızlaşma adımlarından biridir.",
+            "en": "Asking a stranger for directions is one of the smallest yet most real desensitisation steps."
+          },
+          "minutes": 5,
+          "xp": 25,
+          "instructions": [
+            {"tr": "Yapay zekâ koçu sokakta karşılaştığın biri olacak.", "en": "The AI coach will be someone you meet on the street."},
+            {"tr": "Gideceğin yeri sor, cevabı dinle ve gerekirse tekrar sor.", "en": "Ask where you need to go, listen to the answer and ask again if needed."},
+            {"tr": "Takılırsan kısa duraksa; bakışını koru ve bir sonraki cümleye geç.", "en": "If you stutter, pause briefly, keep your gaze and move to the next sentence."}
+          ],
+          "sources": ["kekemeler-duyarsizlasma", "florence-home"],
+          "params": {
+            "scenario": "directions",
+            "goal": {
+              "tr": "Bir yabancıdan bir yer için yol tarif etmesini iste, söylediklerini anladığını doğrula ve teşekkür et.",
+              "en": "Ask a stranger for directions to a place, check you understood and thank them."
+            },
+            "opening": {
+              "tr": "Merhaba, buyurun, bir şey mi soracaktınız?",
+              "en": "Hello, can I help you? Did you want to ask something?"
+            },
+            "turns": 4,
+            "focus": {
+              "tr": "Göz teması ve gerekirse yumuşak başlangıç ya da bloktan sıyrılma; sözcük değiştirmeden konuş.",
+              "en": "Eye contact and, if needed, easy onset or pull-out; speak without swapping words."
+            }
+          }
+        },
+        {
+          "id": "l25-rating",
+          "kind": "selfRating",
+          "title": {"tr": "İlk basamak puanı", "en": "First-steps rating"},
+          "goal": {
+            "tr": "Konuşmanı düzenli puanlamak, ilerlemeni zaman içinde görünür kılar.",
+            "en": "Rating your speech keeps your progress visible over time."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 kekemelik yok, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 8 means extremely severe."},
+            {"tr": "Bugün ve bu hafta gündelik konuşmanı düşün.", "en": "Think about your everyday speech today and this week."}
+          ],
+          "sources": ["camperdown-guide", "kekemeler-duyarsizlasma"],
+          "params": {
+            "prompt": {
+              "tr": "Bu hafta gündelik konuşmanı 0–8 arasında kaç puanlarsın?",
+              "en": "How would you rate your everyday speech this week, from 0 to 8?"
+            },
+            "record": false
+          }
+        }
+      ]
+    }
+  ]
+}
