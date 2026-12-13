@@ -47,7 +47,7 @@ class MemoryConsentRepository implements CoachConsentRepository {
 
   @override
   Future<void> save(CoachConsent consent) async {
-    if (failSave) throw StateError('disk full');
+    if (failSave) throw Exception('disk full');
     value = consent;
   }
 }
@@ -64,7 +64,7 @@ class MemoryProgressRepository implements ProgressRepository {
 
   @override
   Future<PracticeProgress> add(PracticeEntry entry) async {
-    if (failAdd) throw StateError('disk full');
+    if (failAdd) throw Exception('disk full');
     entries.add(entry);
     return load();
   }
