@@ -175,3 +175,25 @@ void expectNoFrameworkError(WidgetTester tester) {
   if (error == null) return;
   fail(error is FlutterError ? error.toStringDeep() : error.toString());
 }
+
+/// Like `fixtureExercise`, with [edit] applied to the exercise `params`.
+({JourneyExercise exercise, JourneyLevel level}) fixtureExerciseWith(
+  ExerciseKind kind,
+  void Function(Map<String, Object?> params) edit,
+) {
+  final files = fixtureJourneyFiles(
+    levels: [
+      [kind, ExerciseKind.learn],
+    ],
+  );
+  final galaxy = jsonDecode(files.files['g.json']!) as Map<String, Object?>;
+  final exercises =
+      ((galaxy['levels']! as List).single as Map)['exercises']! as List;
+  edit((exercises.first as Map)['params']! as Map<String, Object?>);
+  final catalog = JourneyParser.parse(
+    index: files.index,
+    files: {...files.files, 'g.json': jsonEncode(galaxy)},
+  );
+  final level = catalog.levels.single;
+  return (exercise: level.exercises.first, level: level);
+}
