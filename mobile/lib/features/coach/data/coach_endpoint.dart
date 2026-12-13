@@ -11,7 +11,7 @@ const coachApiPath = '/api/coach';
 /// On the web the app is served by the same Next.js server, so the endpoint is
 /// always same-origin and `coachBaseUrl` is ignored. On mobile `coachBaseUrl`
 /// must be an `https` origin (or the full endpoint); an empty or invalid value
-/// returns null and the app uses the scripted offline coach.
+/// returns null and the coach chat is unavailable.
 Uri? resolveCoachEndpoint({
   required bool isWeb,
   required Uri webBase,

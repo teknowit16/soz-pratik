@@ -6,7 +6,7 @@ import 'coach_room.dart';
 import 'scenario_picker.dart';
 
 /// The Coach tab: pick a scenario (or free chat), then practise with the AI
-/// partner. Without AI consent the partner is scripted and works offline.
+/// partner. The partner is always the real AI and needs the learner's consent.
 class PracticeRoomScreen extends ConsumerStatefulWidget {
   const PracticeRoomScreen({super.key});
 
