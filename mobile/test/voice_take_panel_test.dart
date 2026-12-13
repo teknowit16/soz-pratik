@@ -1,4 +1,3 @@
-import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +11,13 @@ import 'audio_wav_fixture.dart';
 import 'support/voice_harness.dart';
 
 const _locales = [Locale('tr'), Locale('en')];
+
+Finder _liveStatus(String label) => find.byWidgetPredicate(
+  (widget) =>
+      widget is Semantics &&
+      (widget.properties.liveRegion ?? false) &&
+      widget.properties.label == label,
+);
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
@@ -129,6 +135,7 @@ void main() {
       testWidgets('records, plays back, re-records and deletes', (
         tester,
       ) async {
+        final semantics = tester.ensureSemantics();
         final harness = VoiceHarness();
         final changes = <bool>[];
         await harness.pump(
@@ -141,10 +148,7 @@ void main() {
         await tapVisible(tester, _key('voice-record'));
         await settle(tester);
         expect(find.text(l10n.voiceRecordStop), findsOneWidget);
-        expect(
-          find.bySemanticsLabel(l10n.voiceRecordingStatus(0)),
-          findsOneWidget,
-        );
+        expect(_liveStatus(l10n.voiceRecordingStatus(0)), findsOneWidget);
         harness.recorder.emitFor(const Duration(milliseconds: 300), -25);
         await tester.pump(const Duration(milliseconds: 1100));
         expect(find.text('0:01'), findsOneWidget);
@@ -193,6 +197,7 @@ void main() {
         expect(await harness.store.find('x1'), isNull);
         expect(_key('voice-record'), findsOneWidget);
         expect(changes, [true, false]);
+        semantics.dispose();
       });
 
       testWidgets('shows an existing take on open without notifying', (
@@ -228,10 +233,7 @@ void main() {
         final harness = VoiceHarness();
         await harness.pump(
           tester,
-          const VoiceTakePanel(
-            takeId: 'x1',
-            maxDuration: Duration(seconds: 2),
-          ),
+          const VoiceTakePanel(takeId: 'x1', maxDuration: Duration(seconds: 2)),
           locale: locale,
         );
         await tapVisible(tester, _key('voice-record'));
@@ -303,21 +305,4 @@ void main() {
       });
     });
   }
-
-  testWidgets('recording status is a live region for screen readers', (
-    tester,
-  ) async {
-    final handle = tester.ensureSemantics();
-    final harness = VoiceHarness();
-    await harness.pump(tester, const VoiceTakePanel(takeId: 'x1'));
-    await tapVisible(tester, _key('voice-record'));
-    await settle(tester);
-    final node = tester.getSemantics(
-      find.bySemanticsLabel(lookupAppLocalizations(const Locale('tr')).voiceRecordingStatus(0)),
-    );
-    expect(node.getSemanticsData().flagsCollection.isLiveRegion, isTrue);
-    await tapVisible(tester, _key('voice-stop'));
-    await settle(tester);
-    handle.dispose();
-  });
 }
