@@ -110,4 +110,823 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get commonNotTherapy =>
       'söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return 'Adım $current / $total';
+  }
+
+  @override
+  String onboardingStepSemantics(int current, int total) {
+    return '$total adımdan $current. adım';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'söz.\'e hoş geldin';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Akıcı konuşma pratiği için kanıta dayalı, adım adım bir yolculuk.';
+
+  @override
+  String get onboardingWelcomeEvidenceTitle => 'Kanıta dayalı';
+
+  @override
+  String get onboardingWelcomeEvidenceBody =>
+      'Egzersizler, kekemelik alanındaki kılavuz ve araştırmalara dayanır. Kaynakları Ayarlar\'da görebilirsin.';
+
+  @override
+  String get onboardingWelcomeNotTherapyTitle => 'Terapi ya da tanı değil';
+
+  @override
+  String get onboardingWelcomeNotTherapyBody =>
+      'söz. bir tedavi değildir ve tanı koymaz. Bir dil ve konuşma terapistinin yerini tutmaz.';
+
+  @override
+  String get onboardingWelcomeSlpTitle => 'Terapistinle birlikte';
+
+  @override
+  String get onboardingWelcomeSlpBody =>
+      'Bir terapistle çalışıyorsan, söz. pratiklerini onun önerileriyle birlikte kullanabilirsin.';
+
+  @override
+  String get onboardingWelcomePaceTitle => 'Kendi hızında';
+
+  @override
+  String get onboardingWelcomePaceBody =>
+      'Günde 10–15 dakika yeterli. Hesap açman gerekmez.';
+
+  @override
+  String get onboardingWelcomeAction => 'Başlayalım';
+
+  @override
+  String get onboardingLanguageTitle => 'Hangi dilde devam edelim?';
+
+  @override
+  String get onboardingLanguageBody =>
+      'Seçimin hemen uygulanır. Ayarlar\'dan istediğin zaman değiştirebilirsin.';
+
+  @override
+  String get onboardingAgeTitle => 'Hangi yaş grubundasın?';
+
+  @override
+  String get onboardingAgeBody =>
+      'söz. 18 yaş ve üzeri yetişkinler için tasarlandı. Doğum tarihini sormuyoruz; yalnızca yaş grubunu seç.';
+
+  @override
+  String get onboardingAgeAdultHint =>
+      'Tüm pratikler; izin verirsen sesli olanlar da';
+
+  @override
+  String get onboardingAgeMinorHint => 'Yalnızca yazılı pratikler';
+
+  @override
+  String get onboardingAgeMinorNotice =>
+      '18 yaş altı seçersen yine devam edebilirsin: ses saklama ve konuşma analizi kapalı kalır. Mümkünse güvendiğin bir yetişkinle ve terapistinle birlikte kullan.';
+
+  @override
+  String get onboardingGoalTitle => 'Önce neyi prova etmek istersin?';
+
+  @override
+  String get onboardingGoalBody =>
+      'Günlük hayatından bir durum seç. İlk önerilerin buna göre şekillenir; sonra değiştirebilirsin.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Verilerin, senin kararın';
+
+  @override
+  String get onboardingPrivacyBody =>
+      'Önce kısa özet. Ayrıntılar gizlilik bildiriminde.';
+
+  @override
+  String get onboardingConsentTitle =>
+      'Profilimin bu cihazda saklanmasını kabul ediyorum';
+
+  @override
+  String get onboardingConsentBody =>
+      'Devam etmek için gerekli. Ses izinlerini kapsamaz.';
+
+  @override
+  String get onboardingConsentRequired =>
+      'Devam etmek için onay kutusunu işaretle.';
+
+  @override
+  String get onboardingOptionalTitle => 'İsteğe bağlı izinler';
+
+  @override
+  String get onboardingOptionalBody =>
+      'Bunları şimdi açmak zorunda değilsin. Ayarlar\'dan istediğin zaman değiştirebilirsin.';
+
+  @override
+  String get onboardingTargetTitle => 'Haftalık hedefin';
+
+  @override
+  String get onboardingTargetBody =>
+      'Kısa ve düzenli pratik en iyisidir. Hedefi sonra değiştirebilirsin.';
+
+  @override
+  String get onboardingFinishAction => 'Yolculuğa başla';
+
+  @override
+  String get onboardingSaveAction => 'Tercihleri kaydet';
+
+  @override
+  String get onboardingSaving => 'Kaydediliyor…';
+
+  @override
+  String get onboardingSaveError =>
+      'Tercihlerin kaydedilemedi. Hiçbir şey kaybolmadı; yeniden deneyebilirsin.';
+
+  @override
+  String get onboardingLoadErrorTitle => 'Profilin açılamadı';
+
+  @override
+  String get onboardingLoadErrorBody =>
+      'Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.';
+
+  @override
+  String get profileTitle => 'Profil ve gizlilik';
+
+  @override
+  String get profileSubtitle =>
+      'Misafir profilini ve izinlerini buradan yönet.';
+
+  @override
+  String get profileGuestName => 'Misafir';
+
+  @override
+  String get profileLoadError => 'Profilin bu cihazdan okunamadı.';
+
+  @override
+  String get profileAgeAdult => '18 yaş ve üzeri';
+
+  @override
+  String get profileAgeMinor => '18 yaş altı';
+
+  @override
+  String get profileGoalPhone => 'Telefon görüşmeleri';
+
+  @override
+  String get profileGoalPhoneHint => 'Aramak ya da gelen çağrıyı yanıtlamak';
+
+  @override
+  String get profileGoalWork => 'İş yerinde konuşmak';
+
+  @override
+  String get profileGoalWorkHint => 'Toplantıda söz almak, fikrini paylaşmak';
+
+  @override
+  String get profileGoalDaily => 'Günlük sohbetler';
+
+  @override
+  String get profileGoalDailyHint =>
+      'Tanışmak, sipariş vermek, sohbet başlatmak';
+
+  @override
+  String get profileNameLabel => 'Ad ya da takma ad';
+
+  @override
+  String get profileNameHelper => 'İsteğe bağlı. Yalnızca bu cihazda saklanır.';
+
+  @override
+  String get profileNameSave => 'Adı kaydet';
+
+  @override
+  String get profileNameEmpty => 'Bir ad ya da takma ad yaz.';
+
+  @override
+  String profileNameTooLong(int max) {
+    return 'En fazla $max karakter yazabilirsin.';
+  }
+
+  @override
+  String get profileNameSaved => 'Adın kaydedildi.';
+
+  @override
+  String get profileNameSaveError =>
+      'Adın kaydedilemedi. Yeniden deneyebilirsin.';
+
+  @override
+  String get profilePrivacyTitle => 'Gizlilik tercihleri';
+
+  @override
+  String get profilePrivacyBody =>
+      'İsteğe bağlı izinleri istediğin zaman açıp kapatabilirsin.';
+
+  @override
+  String get profileMinorNotice =>
+      '18 yaş altında ses saklama ve konuşma analizi kapalıdır. Yazılı pratikleri kullanabilirsin.';
+
+  @override
+  String get profileLocalAudioTitle => 'Ses kayıtlarını cihazda sakla';
+
+  @override
+  String get profileLocalAudioBody =>
+      'Kayıtlarını sonra dinleyebilirsin. Hiçbiri buluta yüklenmez.';
+
+  @override
+  String get profileLocalAudioSaved => 'Ses saklama tercihin güncellendi.';
+
+  @override
+  String get profileLocalAudioError =>
+      'Ses saklama tercihin güncellenemedi. Yeniden dene.';
+
+  @override
+  String get profileAnalysisTitle => 'Konuşma analizine izin ver';
+
+  @override
+  String get profileAnalysisBody =>
+      'Her kayıt için ayrıca onay istenir; yalnızca onayladığın kayıt analiz servisine gönderilir.';
+
+  @override
+  String get profileAnalysisSaved => 'Konuşma analizi tercihin güncellendi.';
+
+  @override
+  String get profileAnalysisError =>
+      'Konuşma analizi tercihin güncellenemedi. Yeniden dene.';
+
+  @override
+  String get profileCloudTitle => 'Bulutta ses sakla';
+
+  @override
+  String get profileCloudBody =>
+      'Kullanılamaz · Bu sürümde bulut depolama yok.';
+
+  @override
+  String get profileUsageLogsTitle => 'Kullanım günlükleri';
+
+  @override
+  String get profileUsageLogsBody =>
+      'Bu sürüm kullanım günlüğü ya da analitik toplamaz.';
+
+  @override
+  String profileConsentRecorded(String date, int version) {
+    return 'Profil onayı: $date · Bildirim sürümü $version';
+  }
+
+  @override
+  String get profileReadNotice => 'Gizlilik bildiriminin tamamını oku';
+
+  @override
+  String get profileSetupMissingTitle => 'Kurulum tamamlanmadı';
+
+  @override
+  String get profileSetupMissingBody =>
+      'Profilini ve izinlerini yönetmek için kısa kurulumu tamamla. Şu an ses saklama ve analiz kapalı.';
+
+  @override
+  String get profileOpenSetup => 'Kurulumu aç';
+
+  @override
+  String get profileWithdrawSectionTitle => 'Profil onayı';
+
+  @override
+  String get profileWithdrawSectionBody =>
+      'Onayını geri alırsan profil bilgilerin silinir ve kurulum ekranına dönersin.';
+
+  @override
+  String get profileWithdrawAction => 'Profil onayını geri al';
+
+  @override
+  String get profileWithdrawTitle => 'Profil onayı geri alınsın mı?';
+
+  @override
+  String get profileWithdrawBody =>
+      'Adın, yaş grubun ve pratik hedefin silinir; ses saklama ve analiz izinlerin kapanır. Ardından kurulum ekranına dönersin. Pratik geçmişin ve ses kayıtların bu cihazda kalır; onları \"Tüm yerel verileri sil\" ile kaldırabilirsin.';
+
+  @override
+  String get profileWithdrawConfirm => 'Onayı geri al';
+
+  @override
+  String get profileWithdrawDone => 'Profil onayın geri alındı.';
+
+  @override
+  String get profileWithdrawError =>
+      'Profil onayın geri alınamadı. Yeniden deneyebilirsin.';
+
+  @override
+  String get profileDeleteAllTitle => 'Tüm yerel verileri sil';
+
+  @override
+  String get profileDeleteAllBody =>
+      'Profilin, izin kararların, pratik geçmişin, ses kayıtların ve dil tercihin bu cihazdan kalıcı olarak silinir.';
+
+  @override
+  String get profileDeleteAllAction => 'Tüm verileri sil';
+
+  @override
+  String get profileDeleteAllConfirmTitle => 'Her şey silinsin mi?';
+
+  @override
+  String get profileDeleteAllConfirmBody =>
+      'Profilin, izin kararların, pratik geçmişin, öz değerlendirme puanların, ses kayıtların ve dil tercihin kalıcı olarak silinecek. Bu işlem geri alınamaz. Ardından söz. ilk açılıştaki gibi başlar.';
+
+  @override
+  String get profileDeleteAllConfirmAction => 'Evet, hepsini sil';
+
+  @override
+  String get profileDeleteAllDone => 'Tüm yerel veriler silindi.';
+
+  @override
+  String get profileDeleteAllError =>
+      'Veriler silinemedi. Hiçbir şey kaybolmadı; yeniden deneyebilirsin.';
+
+  @override
+  String get profileSummaryDeviceTitle => 'Verilerin cihazında kalır';
+
+  @override
+  String get profileSummaryDeviceBody =>
+      'Yaş grubun, hedefin, ilerlemen ve izin kararların yalnızca bu cihazda saklanır. Hesap, e-posta ya da doğum tarihi istemeyiz.';
+
+  @override
+  String get profileSummaryAudioTitle => 'Ses kayıtları senin iznine bağlı';
+
+  @override
+  String get profileSummaryAudioBody =>
+      'Kayıtlar yalnızca izin verirsen cihazında saklanır, buluta yüklenmez. Konuşma analizi ayrı bir izindir.';
+
+  @override
+  String get profileSummaryCoachTitle => 'Yapay zekâ koçu';
+
+  @override
+  String get profileSummaryCoachBody =>
+      'Koça yazdığın metin, yalnızca koç ekranında ayrıca onay verirsen koç servisine gönderilir.';
+
+  @override
+  String get profileSummaryTrackingTitle => 'İzleme yok';
+
+  @override
+  String get profileSummaryTrackingBody =>
+      'Reklam, analitik ya da kullanım günlüğü yok.';
+
+  @override
+  String get profileSummaryControlTitle => 'Kontrol her zaman sende';
+
+  @override
+  String get profileSummaryControlBody =>
+      'İzinlerini Ayarlar\'dan geri alabilir, tüm yerel verilerini istediğin an silebilirsin.';
+
+  @override
+  String get profileNoticeTitle => 'Gizlilik bildirimi (KVKK ve GDPR)';
+
+  @override
+  String get profileNoticeIntro =>
+      'söz. verilerini olabildiğince az ve yalnızca cihazında işler. Bu bildirim, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve AB Genel Veri Koruma Tüzüğü (GDPR) ilkelerine göre hazırlandı.';
+
+  @override
+  String get profileNoticeDataTitle => 'Hangi verileri saklıyoruz?';
+
+  @override
+  String get profileNoticeDataBody =>
+      'Rastgele oluşturulan bir misafir kimliği, yaş grubun (doğum tarihin değil), pratik hedefin, haftalık hedefin, pratik geçmişin ve öz değerlendirme puanların, izin kararların ve istersen eklediğin bir takma ad. Hesap, e-posta ya da telefon numarası istenmez.';
+
+  @override
+  String get profileNoticePurposeTitle => 'Neden?';
+
+  @override
+  String get profileNoticePurposeBody =>
+      'Yolculuğunu, ilerlemeni ve tercihlerini sana gösterebilmek için. Hukuki dayanak, kurulumda verdiğin açık rızadır. Veriler reklam, profilleme ya da satış için kullanılmaz; bu sürüm kullanım günlüğü veya analitik toplamaz.';
+
+  @override
+  String get profileNoticeWhereTitle => 'Nerede ve ne kadar süre?';
+
+  @override
+  String get profileNoticeWhereBody =>
+      'Yalnızca bu cihazda (web\'de bu tarayıcıda) ve sen silene kadar. Ayarlar\'dan tüm yerel verileri silmek ya da uygulamayı kaldırmak hepsini kaldırır.';
+
+  @override
+  String get profileNoticeAudioTitle => 'Ses kayıtları ve konuşma analizi';
+
+  @override
+  String get profileNoticeAudioBody =>
+      'Ses kayıtları yalnızca \"Ses kayıtlarını cihazda sakla\" iznini verirsen saklanır ve buluta yüklenmez. Konuşma analizi ayrı bir izindir: açarsan her kayıt için yeniden onay istenir ve yalnızca onayladığın kayıt analiz servisine gönderilir. Analiz servisi yapılandırılmamışsa hiçbir şey gönderilmez.';
+
+  @override
+  String get profileNoticeCoachTitle => 'Yapay zekâ koçu';
+
+  @override
+  String get profileNoticeCoachBody =>
+      'Koça yazdığın metin, yalnızca koç ekranında ayrıca onay verdiğinde ve yalnızca yanıt üretmek için koç servisine gönderilir. Onay vermezsen yazdıkların cihazından çıkmaz. Koça adını, adresini ya da sağlık bilgilerini yazmamanı öneririz.';
+
+  @override
+  String get profileNoticeMinorsTitle => '18 yaş altı';
+
+  @override
+  String get profileNoticeMinorsBody =>
+      'söz. yetişkinler için tasarlandı. 18 yaş altını seçersen ses saklama ve konuşma analizi kapalı kalır; yazılı pratikleri kullanabilirsin.';
+
+  @override
+  String get profileNoticeRightsTitle => 'Hakların';
+
+  @override
+  String get profileNoticeRightsBody =>
+      'KVKK\'nın 11. maddesi ve GDPR kapsamında verilerine erişme, onları düzeltme, silme ve rızanı geri çekme hakkın var. Veriler cihazında olduğu için bunları doğrudan uygulamadan yaparsın: Ayarlar › Profil ve gizlilik bölümünden izinleri kapatabilir, profil onayını geri alabilir ya da tüm yerel verileri silebilirsin.';
+
+  @override
+  String profileNoticeVersion(int version) {
+    return 'Bildirim sürümü $version';
+  }
+
+  @override
+  String get progressTitle => 'İlerleme';
+
+  @override
+  String get progressSubtitle => 'Kendi hızında attığın adımlar.';
+
+  @override
+  String get progressLoadErrorTitle => 'İlerlemen okunamadı';
+
+  @override
+  String get progressLoadErrorBody =>
+      'Hiçbir şey silinmedi. Tekrar deneyebilirsin.';
+
+  @override
+  String get progressEmptyTitle => 'İlk adımı atmaya hazır mısın?';
+
+  @override
+  String get progressEmptyBody =>
+      'Seviye 1\'i tamamladığında serin, XP\'in ve haftalık dakikaların burada görünür. Kısa ve düzenli pratik, uzun ve nadir pratikten daha etkilidir.';
+
+  @override
+  String get progressEmptyAction => 'Seviye 1\'e başla';
+
+  @override
+  String progressStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count günlük seri',
+      one: '1 günlük seri',
+      zero: 'Seri yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressStreakHint =>
+      'Böyle devam et. Bir gün ara vermek de normal.';
+
+  @override
+  String get progressStreakStart =>
+      'Bugün kısa bir pratikle yeni bir seri başlat.';
+
+  @override
+  String progressXpTotal(int count) {
+    return '$count XP';
+  }
+
+  @override
+  String progressWeekRingLabel(int minutes, int target) {
+    return 'Bu hafta $minutes dakika, hedef $target dakika';
+  }
+
+  @override
+  String get progressLevelsLabel => 'Tamamlanan seviye';
+
+  @override
+  String get progressStarsLabel => 'Toplam yıldız';
+
+  @override
+  String get progressWeekTitle => 'Son 7 gün';
+
+  @override
+  String progressWeekLegend(int minutes) {
+    return 'Kesikli çizgi: günlük payın (yaklaşık $minutes dk)';
+  }
+
+  @override
+  String get progressWeekChartEmpty => 'Son yedi günde pratik yok.';
+
+  @override
+  String progressWeekChartSummary(int total, int days) {
+    return 'Son yedi günde toplam $total dakika, $days günde pratik.';
+  }
+
+  @override
+  String progressWeekChartBest(String day, int minutes) {
+    return 'En çok pratik: $day, $minutes dakika.';
+  }
+
+  @override
+  String progressDayMinutes(String day, int minutes) {
+    return '$day: $minutes dakika.';
+  }
+
+  @override
+  String get progressRatingTitle => 'Konuşma öz değerlendirmen';
+
+  @override
+  String get progressRatingEmpty =>
+      'Henüz öz değerlendirme yok. Yolculukta bir değerlendirme egzersizini tamamlayınca burada görünür.';
+
+  @override
+  String progressRatingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count değerlendirme',
+      one: '1 değerlendirme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressRatingBaseline(int rating) {
+    return 'İlk puan: $rating';
+  }
+
+  @override
+  String progressRatingLatest(int rating) {
+    return 'Son puan: $rating';
+  }
+
+  @override
+  String progressRatingEasier(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puan',
+      one: '1 puan',
+    );
+    return 'İlk puanına göre $_temp0 daha düşük: konuşman sana daha kolay geliyor.';
+  }
+
+  @override
+  String get progressRatingSame =>
+      'İlk puanınla aynı. Dalgalanmalar normaldir.';
+
+  @override
+  String progressRatingHarder(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puan',
+      one: '1 puan',
+    );
+    return 'İlk puanına göre $_temp0 daha yüksek. Zor dönemler olur; sorun değil, yavaş ve kendi hızında devam et.';
+  }
+
+  @override
+  String get progressRatingExplain =>
+      'Camperdown ölçeği 0 ile 8 arasındadır: düşük puan konuşmanın sana daha kolay geldiği anlamına gelir. Bu bir tıbbi puan ya da tanı değil; yalnızca kendi gözlemin.';
+
+  @override
+  String get progressRecentTitle => 'Son etkinlikler';
+
+  @override
+  String get progressEntryCoach => 'Yapay zekâ koçuyla sohbet';
+
+  @override
+  String get progressEntryRecording => 'Ses kaydı';
+
+  @override
+  String get progressKindExercise => 'Egzersiz';
+
+  @override
+  String get progressKindCoach => 'Koç';
+
+  @override
+  String get progressKindRecording => 'Kayıt';
+
+  @override
+  String get progressKindLegacy => 'Önceki pratik';
+
+  @override
+  String get progressToday => 'Bugün';
+
+  @override
+  String get progressYesterday => 'Dün';
+
+  @override
+  String progressDaysAgo(int count) {
+    return '$count gün önce';
+  }
+
+  @override
+  String get progressTargetTitle => 'Haftalık hedef';
+
+  @override
+  String progressTargetValue(int minutes) {
+    return '$minutes dakika';
+  }
+
+  @override
+  String progressTargetPerDay(int minutes) {
+    return 'haftada · günde yaklaşık $minutes dk';
+  }
+
+  @override
+  String progressTargetSummary(int minutes, int perDay) {
+    return 'Haftada $minutes dakika · günde yaklaşık $perDay dk';
+  }
+
+  @override
+  String get progressTargetRecommended => 'Önerilen';
+
+  @override
+  String get progressTargetPickerTitle => 'Haftalık hedefini seç';
+
+  @override
+  String get progressTargetPickerBody =>
+      'Günde 10–15 dakikalık kısa ve düzenli pratik çoğu insan için yeterlidir. Hedefi istediğin zaman değiştirebilirsin.';
+
+  @override
+  String get progressTargetSaveError => 'Hedef kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get progressTargetLoadError =>
+      'Hedef okunamadı. Dokunarak tekrar dene.';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsSubtitle => 'Dil, hedef, gizlilik ve kaynaklar.';
+
+  @override
+  String get settingsLanguageTitle => 'Uygulama dili';
+
+  @override
+  String get settingsLanguageHint =>
+      'Arayüz ve egzersiz metinleri seçtiğin dilde gösterilir.';
+
+  @override
+  String get settingsProfileTitle => 'Profil ve gizlilik';
+
+  @override
+  String get settingsProfileBody =>
+      'İzinler, onay geri alma ve verilerini silme';
+
+  @override
+  String get settingsRecordingsTitle => 'Ses kayıtları';
+
+  @override
+  String get settingsRecordingsBody =>
+      'Kayıtlarını dinle, sonuçları aç ya da sil';
+
+  @override
+  String get settingsRedoTitle => 'Kurulumu yeniden yap';
+
+  @override
+  String get settingsRedoBody => 'Yaş grubunu, hedefini ve izinlerini güncelle';
+
+  @override
+  String get settingsSourcesTitle => 'Kaynaklar ve yöntem';
+
+  @override
+  String get settingsSourcesBody =>
+      'Egzersizlerin dayandığı kılavuzlar ve makaleler';
+
+  @override
+  String get settingsSafetyTitle => 'Güvenlik ve terapi değil';
+
+  @override
+  String get settingsSafetyBody => 'Ne zaman uzmana başvurmalı, acil durumlar';
+
+  @override
+  String get settingsAboutTitle => 'Hakkında';
+
+  @override
+  String settingsAboutVersion(String version) {
+    return 'Sürüm $version';
+  }
+
+  @override
+  String get settingsAboutLicenses => 'Açık kaynak lisansları';
+
+  @override
+  String get settingsAboutLicensesBody =>
+      'Kullandığımız yazı tipi ve yazılım paketleri';
+
+  @override
+  String get settingsAboutLegalese =>
+      'Verilerin bu cihazda kalır. Reklam, analitik ya da izleme yok.';
+
+  @override
+  String get settingsSourcesIntroTitle => 'Yöntemimiz';
+
+  @override
+  String get settingsSourcesIntroLead =>
+      'söz. yalnızca kanıtı olan ya da klinik olarak yaygın kabul gören çalışmaları içerir. Aşağıdaki kaynaklar egzersizlerin dayanağıdır.';
+
+  @override
+  String get settingsMethodRestructuringTitle =>
+      'Konuşmayı yeniden yapılandırma';
+
+  @override
+  String get settingsMethodRestructuringBody =>
+      'Yumuşak başlangıç, hafif dokunuş, sürekli seslendirme, uzatılmış konuşma, hız kontrolü ve duraklama. Yetişkinlerde en güçlü kanıta sahip yaklaşımdır; yolculuğun omurgasını oluşturur.';
+
+  @override
+  String get settingsMethodModificationTitle => 'Kekemeliği değiştirme';
+
+  @override
+  String get settingsMethodModificationBody =>
+      'Takılmayı tanıma, duyarsızlaşma ve daha kolay kekeleme (iptal, bloktan sıyrılma, hazırlık). Bu teknikleri bir terapistle birlikte çalışman önerilir.';
+
+  @override
+  String get settingsMethodCbtTitle => 'Bilişsel-davranışçı çalışma';
+
+  @override
+  String get settingsMethodCbtBody =>
+      'Kaygıyı ve kaçınmayı azaltmaya yardım eder. Akıcılığı doğrudan değiştirmez; bu yüzden konuşma teknikleriyle birlikte verilir.';
+
+  @override
+  String get settingsMethodExcludedTitle => 'Neden dudak-dil egzersizi yok?';
+
+  @override
+  String get settingsMethodExcludedBody =>
+      'Pipetle üfleme, çene ve dil jimnastiği gibi oral-motor egzersizlerin yetişkin kekemeliğinde kanıtı yoktur. Nefes tek başına bir tedavi değildir; yalnızca sesin taşıyıcısı olarak sınırlı kullanılır. Mucize tedavi vaatleri ve elektronik cihaz önerileri kapsam dışıdır.';
+
+  @override
+  String get settingsMethodMeasureTitle => 'İlerlemeyi ölçme';
+
+  @override
+  String get settingsMethodMeasureBody =>
+      'Camperdown 0–8 ölçeğiyle kendi kendini değerlendirirsin. Bu bir tanı ya da tıbbi puan değil, yalnızca senin gözlemin.';
+
+  @override
+  String settingsSourcesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kaynak',
+      one: '1 kaynak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsSourceTypeGuideline => 'Kılavuzlar';
+
+  @override
+  String get settingsSourceTypeResearch => 'Araştırmalar';
+
+  @override
+  String get settingsSourceTypeOrganization => 'Dernekler ve kuruluşlar';
+
+  @override
+  String get settingsSourceTypeClinic => 'Klinikler ve hastaneler';
+
+  @override
+  String get settingsSourceTypeArticle => 'Makaleler';
+
+  @override
+  String get settingsSourceOpen => 'Aç';
+
+  @override
+  String settingsSourceOpenLabel(String title) {
+    return '$title kaynağını tarayıcıda aç';
+  }
+
+  @override
+  String get settingsSourceOpenError =>
+      'Bağlantı açılamadı. Daha sonra tekrar dene.';
+
+  @override
+  String get settingsSourcesLoadErrorTitle => 'Kaynaklar yüklenemedi';
+
+  @override
+  String get settingsSourcesEmpty => 'Henüz kaynak yok.';
+
+  @override
+  String get settingsSafetyLead =>
+      'söz. bir tedavi değildir ve tanı koymaz; dil ve konuşma terapistinin (DKT) yerini tutmaz. Konuşma pratiğini destekleyen bir araçtır.';
+
+  @override
+  String get settingsSafetySlpTitle => 'Ne zaman bir terapiste başvurmalı?';
+
+  @override
+  String get settingsSafetySlpBody1 =>
+      'Kekemelik yetişkinlikte yeni başladıysa ya da birden değiştiyse.';
+
+  @override
+  String get settingsSafetySlpBody2 =>
+      'Konuşman iş, okul ya da ilişkilerini belirgin biçimde etkiliyorsa ya da konuşmaktan kaçınıyorsan.';
+
+  @override
+  String get settingsSafetySlpBody3 =>
+      'Kişisel bir plan, teknikleri doğru uygulama ya da düzenli geri bildirim istiyorsan.';
+
+  @override
+  String get settingsSafetyMedicalTitle =>
+      'Bu belirtilerde hemen tıbbi yardım al';
+
+  @override
+  String get settingsSafetyMedicalBody =>
+      'Konuşma bozulması yüz, kol ya da bacakta güçsüzlük, uyuşma, ani baş ağrısı, görme sorunu ya da baş travması ile birlikte ortaya çıktıysa acil yardım iste.';
+
+  @override
+  String get settingsSafetyStopTitle => 'Egzersiz sırasında';
+
+  @override
+  String get settingsSafetyStopBody =>
+      'Baş dönmesi, ağrı, nefes darlığı ya da belirgin sıkıntı hissedersen egzersizi bırak ve dinlen. Hiçbir egzersiz tamamlanmak zorunda değil.';
+
+  @override
+  String get settingsSafetyCrisisTitle => 'Acil durum ve kriz';
+
+  @override
+  String get settingsSafetyCrisisBody =>
+      'Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye\'de 112\'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.';
 }

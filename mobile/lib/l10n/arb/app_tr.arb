@@ -143,5 +143,1029 @@
   "commonNotTherapy": "söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.",
   "@commonNotTherapy": {
     "description": "Medical disclaimer shown on educational and settings screens."
+  },
+  "onboardingStepLabel": "Adım {current} / {total}",
+  "@onboardingStepLabel": {
+    "description": "Position in the onboarding flow.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStepSemantics": "{total} adımdan {current}. adım",
+  "@onboardingStepSemantics": {
+    "description": "Screen reader label for the progress dots.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWelcomeTitle": "söz.'e hoş geldin",
+  "@onboardingWelcomeTitle": {
+    "description": "Title of the first onboarding step."
+  },
+  "onboardingWelcomeBody": "Akıcı konuşma pratiği için kanıta dayalı, adım adım bir yolculuk.",
+  "@onboardingWelcomeBody": {
+    "description": "Subtitle of the first onboarding step."
+  },
+  "onboardingWelcomeEvidenceTitle": "Kanıta dayalı",
+  "@onboardingWelcomeEvidenceTitle": {
+    "description": "Welcome fact title: evidence."
+  },
+  "onboardingWelcomeEvidenceBody": "Egzersizler, kekemelik alanındaki kılavuz ve araştırmalara dayanır. Kaynakları Ayarlar'da görebilirsin.",
+  "@onboardingWelcomeEvidenceBody": {
+    "description": "Welcome fact body: evidence."
+  },
+  "onboardingWelcomeNotTherapyTitle": "Terapi ya da tanı değil",
+  "@onboardingWelcomeNotTherapyTitle": {
+    "description": "Welcome fact title: not therapy."
+  },
+  "onboardingWelcomeNotTherapyBody": "söz. bir tedavi değildir ve tanı koymaz. Bir dil ve konuşma terapistinin yerini tutmaz.",
+  "@onboardingWelcomeNotTherapyBody": {
+    "description": "Welcome fact body: not therapy."
+  },
+  "onboardingWelcomeSlpTitle": "Terapistinle birlikte",
+  "@onboardingWelcomeSlpTitle": {
+    "description": "Welcome fact title: works with an SLP."
+  },
+  "onboardingWelcomeSlpBody": "Bir terapistle çalışıyorsan, söz. pratiklerini onun önerileriyle birlikte kullanabilirsin.",
+  "@onboardingWelcomeSlpBody": {
+    "description": "Welcome fact body: works with an SLP."
+  },
+  "onboardingWelcomePaceTitle": "Kendi hızında",
+  "@onboardingWelcomePaceTitle": {
+    "description": "Welcome fact title: own pace."
+  },
+  "onboardingWelcomePaceBody": "Günde 10–15 dakika yeterli. Hesap açman gerekmez.",
+  "@onboardingWelcomePaceBody": {
+    "description": "Welcome fact body: own pace."
+  },
+  "onboardingWelcomeAction": "Başlayalım",
+  "@onboardingWelcomeAction": {
+    "description": "Primary button on the welcome step."
+  },
+  "onboardingLanguageTitle": "Hangi dilde devam edelim?",
+  "@onboardingLanguageTitle": {
+    "description": "Title of the language step."
+  },
+  "onboardingLanguageBody": "Seçimin hemen uygulanır. Ayarlar'dan istediğin zaman değiştirebilirsin.",
+  "@onboardingLanguageBody": {
+    "description": "Body of the language step."
+  },
+  "onboardingAgeTitle": "Hangi yaş grubundasın?",
+  "@onboardingAgeTitle": {
+    "description": "Title of the age step."
+  },
+  "onboardingAgeBody": "söz. 18 yaş ve üzeri yetişkinler için tasarlandı. Doğum tarihini sormuyoruz; yalnızca yaş grubunu seç.",
+  "@onboardingAgeBody": {
+    "description": "Body of the age step."
+  },
+  "onboardingAgeAdultHint": "Tüm pratikler; izin verirsen sesli olanlar da",
+  "@onboardingAgeAdultHint": {
+    "description": "Hint under the adult age option."
+  },
+  "onboardingAgeMinorHint": "Yalnızca yazılı pratikler",
+  "@onboardingAgeMinorHint": {
+    "description": "Hint under the under-18 option."
+  },
+  "onboardingAgeMinorNotice": "18 yaş altı seçersen yine devam edebilirsin: ses saklama ve konuşma analizi kapalı kalır. Mümkünse güvendiğin bir yetişkinle ve terapistinle birlikte kullan.",
+  "@onboardingAgeMinorNotice": {
+    "description": "Notice shown when the under-18 option is chosen."
+  },
+  "onboardingGoalTitle": "Önce neyi prova etmek istersin?",
+  "@onboardingGoalTitle": {
+    "description": "Title of the goal step."
+  },
+  "onboardingGoalBody": "Günlük hayatından bir durum seç. İlk önerilerin buna göre şekillenir; sonra değiştirebilirsin.",
+  "@onboardingGoalBody": {
+    "description": "Body of the goal step."
+  },
+  "onboardingPrivacyTitle": "Verilerin, senin kararın",
+  "@onboardingPrivacyTitle": {
+    "description": "Title of the privacy step."
+  },
+  "onboardingPrivacyBody": "Önce kısa özet. Ayrıntılar gizlilik bildiriminde.",
+  "@onboardingPrivacyBody": {
+    "description": "Body of the privacy step."
+  },
+  "onboardingConsentTitle": "Profilimin bu cihazda saklanmasını kabul ediyorum",
+  "@onboardingConsentTitle": {
+    "description": "Required consent checkbox."
+  },
+  "onboardingConsentBody": "Devam etmek için gerekli. Ses izinlerini kapsamaz.",
+  "@onboardingConsentBody": {
+    "description": "Explanation under the required consent checkbox."
+  },
+  "onboardingConsentRequired": "Devam etmek için onay kutusunu işaretle.",
+  "@onboardingConsentRequired": {
+    "description": "Hint while the required consent is not given."
+  },
+  "onboardingOptionalTitle": "İsteğe bağlı izinler",
+  "@onboardingOptionalTitle": {
+    "description": "Heading for the optional permissions."
+  },
+  "onboardingOptionalBody": "Bunları şimdi açmak zorunda değilsin. Ayarlar'dan istediğin zaman değiştirebilirsin.",
+  "@onboardingOptionalBody": {
+    "description": "Explanation of the optional permissions."
+  },
+  "onboardingTargetTitle": "Haftalık hedefin",
+  "@onboardingTargetTitle": {
+    "description": "Title of the weekly target step."
+  },
+  "onboardingTargetBody": "Kısa ve düzenli pratik en iyisidir. Hedefi sonra değiştirebilirsin.",
+  "@onboardingTargetBody": {
+    "description": "Body of the weekly target step."
+  },
+  "onboardingFinishAction": "Yolculuğa başla",
+  "@onboardingFinishAction": {
+    "description": "Final button on first-run onboarding."
+  },
+  "onboardingSaveAction": "Tercihleri kaydet",
+  "@onboardingSaveAction": {
+    "description": "Final button when onboarding is redone from settings."
+  },
+  "onboardingSaving": "Kaydediliyor…",
+  "@onboardingSaving": {
+    "description": "Screen reader label while saving."
+  },
+  "onboardingSaveError": "Tercihlerin kaydedilemedi. Hiçbir şey kaybolmadı; yeniden deneyebilirsin.",
+  "@onboardingSaveError": {
+    "description": "Error when saving onboarding fails."
+  },
+  "onboardingLoadErrorTitle": "Profilin açılamadı",
+  "@onboardingLoadErrorTitle": {
+    "description": "Error title when the profile cannot be loaded."
+  },
+  "onboardingLoadErrorBody": "Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.",
+  "@onboardingLoadErrorBody": {
+    "description": "Error body when the profile cannot be loaded."
+  },
+  "profileTitle": "Profil ve gizlilik",
+  "@profileTitle": {
+    "description": "Heading of the profile and privacy page."
+  },
+  "profileSubtitle": "Misafir profilini ve izinlerini buradan yönet.",
+  "@profileSubtitle": {
+    "description": "Subtitle under the profile and privacy heading."
+  },
+  "profileGuestName": "Misafir",
+  "@profileGuestName": {
+    "description": "Shown instead of a name when the user has not added one."
+  },
+  "profileLoadError": "Profilin bu cihazdan okunamadı.",
+  "@profileLoadError": {
+    "description": "Error when the local profile cannot be read."
+  },
+  "profileAgeAdult": "18 yaş ve üzeri",
+  "@profileAgeAdult": {
+    "description": "Age group label for adults."
+  },
+  "profileAgeMinor": "18 yaş altı",
+  "@profileAgeMinor": {
+    "description": "Age group label for people under 18."
+  },
+  "profileGoalPhone": "Telefon görüşmeleri",
+  "@profileGoalPhone": {
+    "description": "Practice goal: phone calls."
+  },
+  "profileGoalPhoneHint": "Aramak ya da gelen çağrıyı yanıtlamak",
+  "@profileGoalPhoneHint": {
+    "description": "Short description of the phone-call goal."
+  },
+  "profileGoalWork": "İş yerinde konuşmak",
+  "@profileGoalWork": {
+    "description": "Practice goal: speaking at work."
+  },
+  "profileGoalWorkHint": "Toplantıda söz almak, fikrini paylaşmak",
+  "@profileGoalWorkHint": {
+    "description": "Short description of the work goal."
+  },
+  "profileGoalDaily": "Günlük sohbetler",
+  "@profileGoalDaily": {
+    "description": "Practice goal: everyday conversations."
+  },
+  "profileGoalDailyHint": "Tanışmak, sipariş vermek, sohbet başlatmak",
+  "@profileGoalDailyHint": {
+    "description": "Short description of the everyday-conversation goal."
+  },
+  "profileNameLabel": "Ad ya da takma ad",
+  "@profileNameLabel": {
+    "description": "Label of the optional display name field."
+  },
+  "profileNameHelper": "İsteğe bağlı. Yalnızca bu cihazda saklanır.",
+  "@profileNameHelper": {
+    "description": "Helper text under the display name field."
+  },
+  "profileNameSave": "Adı kaydet",
+  "@profileNameSave": {
+    "description": "Button that saves the display name."
+  },
+  "profileNameEmpty": "Bir ad ya da takma ad yaz.",
+  "@profileNameEmpty": {
+    "description": "Validation error for an empty display name."
+  },
+  "profileNameTooLong": "En fazla {max} karakter yazabilirsin.",
+  "@profileNameTooLong": {
+    "description": "Validation error for a display name that is too long.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profileNameSaved": "Adın kaydedildi.",
+  "@profileNameSaved": {
+    "description": "Confirmation after saving the display name."
+  },
+  "profileNameSaveError": "Adın kaydedilemedi. Yeniden deneyebilirsin.",
+  "@profileNameSaveError": {
+    "description": "Error after the display name failed to save."
+  },
+  "profilePrivacyTitle": "Gizlilik tercihleri",
+  "@profilePrivacyTitle": {
+    "description": "Section heading for optional permissions."
+  },
+  "profilePrivacyBody": "İsteğe bağlı izinleri istediğin zaman açıp kapatabilirsin.",
+  "@profilePrivacyBody": {
+    "description": "Explanation above the optional permission switches."
+  },
+  "profileMinorNotice": "18 yaş altında ses saklama ve konuşma analizi kapalıdır. Yazılı pratikleri kullanabilirsin.",
+  "@profileMinorNotice": {
+    "description": "Notice that voice features are disabled for minors."
+  },
+  "profileLocalAudioTitle": "Ses kayıtlarını cihazda sakla",
+  "@profileLocalAudioTitle": {
+    "description": "Switch: keep voice recordings on the device."
+  },
+  "profileLocalAudioBody": "Kayıtlarını sonra dinleyebilirsin. Hiçbiri buluta yüklenmez.",
+  "@profileLocalAudioBody": {
+    "description": "Explanation of the local audio switch."
+  },
+  "profileLocalAudioSaved": "Ses saklama tercihin güncellendi.",
+  "@profileLocalAudioSaved": {
+    "description": "Confirmation after changing the local audio permission."
+  },
+  "profileLocalAudioError": "Ses saklama tercihin güncellenemedi. Yeniden dene.",
+  "@profileLocalAudioError": {
+    "description": "Error after the local audio permission failed to save."
+  },
+  "profileAnalysisTitle": "Konuşma analizine izin ver",
+  "@profileAnalysisTitle": {
+    "description": "Switch: allow speech analysis."
+  },
+  "profileAnalysisBody": "Her kayıt için ayrıca onay istenir; yalnızca onayladığın kayıt analiz servisine gönderilir.",
+  "@profileAnalysisBody": {
+    "description": "Explanation of the speech analysis switch."
+  },
+  "profileAnalysisSaved": "Konuşma analizi tercihin güncellendi.",
+  "@profileAnalysisSaved": {
+    "description": "Confirmation after changing the speech analysis permission."
+  },
+  "profileAnalysisError": "Konuşma analizi tercihin güncellenemedi. Yeniden dene.",
+  "@profileAnalysisError": {
+    "description": "Error after the speech analysis permission failed to save."
+  },
+  "profileCloudTitle": "Bulutta ses sakla",
+  "@profileCloudTitle": {
+    "description": "Disabled switch: cloud audio storage."
+  },
+  "profileCloudBody": "Kullanılamaz · Bu sürümde bulut depolama yok.",
+  "@profileCloudBody": {
+    "description": "Explains that cloud storage does not exist in this version."
+  },
+  "profileUsageLogsTitle": "Kullanım günlükleri",
+  "@profileUsageLogsTitle": {
+    "description": "Disabled switch: usage logs."
+  },
+  "profileUsageLogsBody": "Bu sürüm kullanım günlüğü ya da analitik toplamaz.",
+  "@profileUsageLogsBody": {
+    "description": "Explains that no usage logs or analytics are collected."
+  },
+  "profileConsentRecorded": "Profil onayı: {date} · Bildirim sürümü {version}",
+  "@profileConsentRecorded": {
+    "description": "When the local profile consent was given and which notice version it covers.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "profileReadNotice": "Gizlilik bildiriminin tamamını oku",
+  "@profileReadNotice": {
+    "description": "Link that opens the full privacy notice."
+  },
+  "profileSetupMissingTitle": "Kurulum tamamlanmadı",
+  "@profileSetupMissingTitle": {
+    "description": "Heading when the profile setup is not complete."
+  },
+  "profileSetupMissingBody": "Profilini ve izinlerini yönetmek için kısa kurulumu tamamla. Şu an ses saklama ve analiz kapalı.",
+  "@profileSetupMissingBody": {
+    "description": "Explanation when the profile setup is not complete."
+  },
+  "profileOpenSetup": "Kurulumu aç",
+  "@profileOpenSetup": {
+    "description": "Button that opens the onboarding flow."
+  },
+  "profileWithdrawSectionTitle": "Profil onayı",
+  "@profileWithdrawSectionTitle": {
+    "description": "Heading of the consent withdrawal card."
+  },
+  "profileWithdrawSectionBody": "Onayını geri alırsan profil bilgilerin silinir ve kurulum ekranına dönersin.",
+  "@profileWithdrawSectionBody": {
+    "description": "Explanation on the consent withdrawal card."
+  },
+  "profileWithdrawAction": "Profil onayını geri al",
+  "@profileWithdrawAction": {
+    "description": "Button that starts consent withdrawal."
+  },
+  "profileWithdrawTitle": "Profil onayı geri alınsın mı?",
+  "@profileWithdrawTitle": {
+    "description": "Title of the consent withdrawal confirmation dialog."
+  },
+  "profileWithdrawBody": "Adın, yaş grubun ve pratik hedefin silinir; ses saklama ve analiz izinlerin kapanır. Ardından kurulum ekranına dönersin. Pratik geçmişin ve ses kayıtların bu cihazda kalır; onları \"Tüm yerel verileri sil\" ile kaldırabilirsin.",
+  "@profileWithdrawBody": {
+    "description": "Body of the consent withdrawal dialog; explains what is removed and what stays."
+  },
+  "profileWithdrawConfirm": "Onayı geri al",
+  "@profileWithdrawConfirm": {
+    "description": "Confirm button in the withdrawal dialog."
+  },
+  "profileWithdrawDone": "Profil onayın geri alındı.",
+  "@profileWithdrawDone": {
+    "description": "Confirmation after consent withdrawal."
+  },
+  "profileWithdrawError": "Profil onayın geri alınamadı. Yeniden deneyebilirsin.",
+  "@profileWithdrawError": {
+    "description": "Error after consent withdrawal failed."
+  },
+  "profileDeleteAllTitle": "Tüm yerel verileri sil",
+  "@profileDeleteAllTitle": {
+    "description": "Heading of the delete-everything card."
+  },
+  "profileDeleteAllBody": "Profilin, izin kararların, pratik geçmişin, ses kayıtların ve dil tercihin bu cihazdan kalıcı olarak silinir.",
+  "@profileDeleteAllBody": {
+    "description": "Explains what deleting all local data removes."
+  },
+  "profileDeleteAllAction": "Tüm verileri sil",
+  "@profileDeleteAllAction": {
+    "description": "Button that starts deleting all local data."
+  },
+  "profileDeleteAllConfirmTitle": "Her şey silinsin mi?",
+  "@profileDeleteAllConfirmTitle": {
+    "description": "Title of the delete-all confirmation dialog."
+  },
+  "profileDeleteAllConfirmBody": "Profilin, izin kararların, pratik geçmişin, öz değerlendirme puanların, ses kayıtların ve dil tercihin kalıcı olarak silinecek. Bu işlem geri alınamaz. Ardından söz. ilk açılıştaki gibi başlar.",
+  "@profileDeleteAllConfirmBody": {
+    "description": "Body of the delete-all confirmation dialog."
+  },
+  "profileDeleteAllConfirmAction": "Evet, hepsini sil",
+  "@profileDeleteAllConfirmAction": {
+    "description": "Destructive confirm button in the delete-all dialog."
+  },
+  "profileDeleteAllDone": "Tüm yerel veriler silindi.",
+  "@profileDeleteAllDone": {
+    "description": "Confirmation after all local data was deleted."
+  },
+  "profileDeleteAllError": "Veriler silinemedi. Hiçbir şey kaybolmadı; yeniden deneyebilirsin.",
+  "@profileDeleteAllError": {
+    "description": "Error after deleting all data failed."
+  },
+  "profileSummaryDeviceTitle": "Verilerin cihazında kalır",
+  "@profileSummaryDeviceTitle": {
+    "description": "Privacy summary: data stays on the device (title)."
+  },
+  "profileSummaryDeviceBody": "Yaş grubun, hedefin, ilerlemen ve izin kararların yalnızca bu cihazda saklanır. Hesap, e-posta ya da doğum tarihi istemeyiz.",
+  "@profileSummaryDeviceBody": {
+    "description": "Privacy summary: what is stored and where."
+  },
+  "profileSummaryAudioTitle": "Ses kayıtları senin iznine bağlı",
+  "@profileSummaryAudioTitle": {
+    "description": "Privacy summary: audio (title)."
+  },
+  "profileSummaryAudioBody": "Kayıtlar yalnızca izin verirsen cihazında saklanır, buluta yüklenmez. Konuşma analizi ayrı bir izindir.",
+  "@profileSummaryAudioBody": {
+    "description": "Privacy summary: audio stays local unless the user opts in."
+  },
+  "profileSummaryCoachTitle": "Yapay zekâ koçu",
+  "@profileSummaryCoachTitle": {
+    "description": "Privacy summary: AI coach (title)."
+  },
+  "profileSummaryCoachBody": "Koça yazdığın metin, yalnızca koç ekranında ayrıca onay verirsen koç servisine gönderilir.",
+  "@profileSummaryCoachBody": {
+    "description": "Privacy summary: typed coach text is sent only after separate consent."
+  },
+  "profileSummaryTrackingTitle": "İzleme yok",
+  "@profileSummaryTrackingTitle": {
+    "description": "Privacy summary: no tracking (title)."
+  },
+  "profileSummaryTrackingBody": "Reklam, analitik ya da kullanım günlüğü yok.",
+  "@profileSummaryTrackingBody": {
+    "description": "Privacy summary: no ads, analytics or usage logs."
+  },
+  "profileSummaryControlTitle": "Kontrol her zaman sende",
+  "@profileSummaryControlTitle": {
+    "description": "Privacy summary: withdrawal and deletion (title)."
+  },
+  "profileSummaryControlBody": "İzinlerini Ayarlar'dan geri alabilir, tüm yerel verilerini istediğin an silebilirsin.",
+  "@profileSummaryControlBody": {
+    "description": "Privacy summary: how to withdraw consent and delete data."
+  },
+  "profileNoticeTitle": "Gizlilik bildirimi (KVKK ve GDPR)",
+  "@profileNoticeTitle": {
+    "description": "Title of the full privacy notice."
+  },
+  "profileNoticeIntro": "söz. verilerini olabildiğince az ve yalnızca cihazında işler. Bu bildirim, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve AB Genel Veri Koruma Tüzüğü (GDPR) ilkelerine göre hazırlandı.",
+  "@profileNoticeIntro": {
+    "description": "Introduction of the full privacy notice."
+  },
+  "profileNoticeDataTitle": "Hangi verileri saklıyoruz?",
+  "@profileNoticeDataTitle": {
+    "description": "Privacy notice section title: data stored."
+  },
+  "profileNoticeDataBody": "Rastgele oluşturulan bir misafir kimliği, yaş grubun (doğum tarihin değil), pratik hedefin, haftalık hedefin, pratik geçmişin ve öz değerlendirme puanların, izin kararların ve istersen eklediğin bir takma ad. Hesap, e-posta ya da telefon numarası istenmez.",
+  "@profileNoticeDataBody": {
+    "description": "Privacy notice: list of stored data."
+  },
+  "profileNoticePurposeTitle": "Neden?",
+  "@profileNoticePurposeTitle": {
+    "description": "Privacy notice section title: purpose."
+  },
+  "profileNoticePurposeBody": "Yolculuğunu, ilerlemeni ve tercihlerini sana gösterebilmek için. Hukuki dayanak, kurulumda verdiğin açık rızadır. Veriler reklam, profilleme ya da satış için kullanılmaz; bu sürüm kullanım günlüğü veya analitik toplamaz.",
+  "@profileNoticePurposeBody": {
+    "description": "Privacy notice: purpose and legal basis."
+  },
+  "profileNoticeWhereTitle": "Nerede ve ne kadar süre?",
+  "@profileNoticeWhereTitle": {
+    "description": "Privacy notice section title: storage location and retention."
+  },
+  "profileNoticeWhereBody": "Yalnızca bu cihazda (web'de bu tarayıcıda) ve sen silene kadar. Ayarlar'dan tüm yerel verileri silmek ya da uygulamayı kaldırmak hepsini kaldırır.",
+  "@profileNoticeWhereBody": {
+    "description": "Privacy notice: storage location and retention."
+  },
+  "profileNoticeAudioTitle": "Ses kayıtları ve konuşma analizi",
+  "@profileNoticeAudioTitle": {
+    "description": "Privacy notice section title: audio and analysis."
+  },
+  "profileNoticeAudioBody": "Ses kayıtları yalnızca \"Ses kayıtlarını cihazda sakla\" iznini verirsen saklanır ve buluta yüklenmez. Konuşma analizi ayrı bir izindir: açarsan her kayıt için yeniden onay istenir ve yalnızca onayladığın kayıt analiz servisine gönderilir. Analiz servisi yapılandırılmamışsa hiçbir şey gönderilmez.",
+  "@profileNoticeAudioBody": {
+    "description": "Privacy notice: how audio and speech analysis are handled."
+  },
+  "profileNoticeCoachTitle": "Yapay zekâ koçu",
+  "@profileNoticeCoachTitle": {
+    "description": "Privacy notice section title: AI coach."
+  },
+  "profileNoticeCoachBody": "Koça yazdığın metin, yalnızca koç ekranında ayrıca onay verdiğinde ve yalnızca yanıt üretmek için koç servisine gönderilir. Onay vermezsen yazdıkların cihazından çıkmaz. Koça adını, adresini ya da sağlık bilgilerini yazmamanı öneririz.",
+  "@profileNoticeCoachBody": {
+    "description": "Privacy notice: AI coach data transfer after separate consent."
+  },
+  "profileNoticeMinorsTitle": "18 yaş altı",
+  "@profileNoticeMinorsTitle": {
+    "description": "Privacy notice section title: minors."
+  },
+  "profileNoticeMinorsBody": "söz. yetişkinler için tasarlandı. 18 yaş altını seçersen ses saklama ve konuşma analizi kapalı kalır; yazılı pratikleri kullanabilirsin.",
+  "@profileNoticeMinorsBody": {
+    "description": "Privacy notice: rules for under-18 profiles."
+  },
+  "profileNoticeRightsTitle": "Hakların",
+  "@profileNoticeRightsTitle": {
+    "description": "Privacy notice section title: data subject rights."
+  },
+  "profileNoticeRightsBody": "KVKK'nın 11. maddesi ve GDPR kapsamında verilerine erişme, onları düzeltme, silme ve rızanı geri çekme hakkın var. Veriler cihazında olduğu için bunları doğrudan uygulamadan yaparsın: Ayarlar › Profil ve gizlilik bölümünden izinleri kapatabilir, profil onayını geri alabilir ya da tüm yerel verileri silebilirsin.",
+  "@profileNoticeRightsBody": {
+    "description": "Privacy notice: rights and how to exercise them in the app."
+  },
+  "profileNoticeVersion": "Bildirim sürümü {version}",
+  "@profileNoticeVersion": {
+    "description": "Version number of the privacy notice.",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTitle": "İlerleme",
+  "@progressTitle": {
+    "description": "Heading of the progress dashboard."
+  },
+  "progressSubtitle": "Kendi hızında attığın adımlar.",
+  "@progressSubtitle": {
+    "description": "Subtitle under the progress heading."
+  },
+  "progressLoadErrorTitle": "İlerlemen okunamadı",
+  "@progressLoadErrorTitle": {
+    "description": "Error title when practice history cannot be loaded."
+  },
+  "progressLoadErrorBody": "Hiçbir şey silinmedi. Tekrar deneyebilirsin.",
+  "@progressLoadErrorBody": {
+    "description": "Error body when practice history cannot be loaded."
+  },
+  "progressEmptyTitle": "İlk adımı atmaya hazır mısın?",
+  "@progressEmptyTitle": {
+    "description": "Empty state title on the progress dashboard."
+  },
+  "progressEmptyBody": "Seviye 1'i tamamladığında serin, XP'in ve haftalık dakikaların burada görünür. Kısa ve düzenli pratik, uzun ve nadir pratikten daha etkilidir.",
+  "@progressEmptyBody": {
+    "description": "Empty state body inviting the user to start level 1."
+  },
+  "progressEmptyAction": "Seviye 1'e başla",
+  "@progressEmptyAction": {
+    "description": "Button that returns to the journey."
+  },
+  "progressStreakDays": "{count, plural, =0{Seri yok} =1{1 günlük seri} other{{count} günlük seri}}",
+  "@progressStreakDays": {
+    "description": "Consecutive practice days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStreakHint": "Böyle devam et. Bir gün ara vermek de normal.",
+  "@progressStreakHint": {
+    "description": "Encouragement under an active streak."
+  },
+  "progressStreakStart": "Bugün kısa bir pratikle yeni bir seri başlat.",
+  "@progressStreakStart": {
+    "description": "Encouragement when there is no streak."
+  },
+  "progressXpTotal": "{count} XP",
+  "@progressXpTotal": {
+    "description": "Total experience points.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressWeekRingLabel": "Bu hafta {minutes} dakika, hedef {target} dakika",
+  "@progressWeekRingLabel": {
+    "description": "Screen reader label of the weekly minutes ring.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "progressLevelsLabel": "Tamamlanan seviye",
+  "@progressLevelsLabel": {
+    "description": "Label of the completed levels tile."
+  },
+  "progressStarsLabel": "Toplam yıldız",
+  "@progressStarsLabel": {
+    "description": "Label of the total stars tile."
+  },
+  "progressWeekTitle": "Son 7 gün",
+  "@progressWeekTitle": {
+    "description": "Heading of the weekly minutes chart."
+  },
+  "progressWeekLegend": "Kesikli çizgi: günlük payın (yaklaşık {minutes} dk)",
+  "@progressWeekLegend": {
+    "description": "Legend of the weekly bar chart.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressWeekChartEmpty": "Son yedi günde pratik yok.",
+  "@progressWeekChartEmpty": {
+    "description": "Chart summary for an empty week."
+  },
+  "progressWeekChartSummary": "Son yedi günde toplam {total} dakika, {days} günde pratik.",
+  "@progressWeekChartSummary": {
+    "description": "Chart summary of total minutes and active days.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressWeekChartBest": "En çok pratik: {day}, {minutes} dakika.",
+  "@progressWeekChartBest": {
+    "description": "Chart summary naming the best day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDayMinutes": "{day}: {minutes} dakika.",
+  "@progressDayMinutes": {
+    "description": "Chart summary entry for one day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingTitle": "Konuşma öz değerlendirmen",
+  "@progressRatingTitle": {
+    "description": "Heading of the Camperdown self-rating chart."
+  },
+  "progressRatingEmpty": "Henüz öz değerlendirme yok. Yolculukta bir değerlendirme egzersizini tamamlayınca burada görünür.",
+  "@progressRatingEmpty": {
+    "description": "Empty state of the rating chart."
+  },
+  "progressRatingCount": "{count, plural, =1{1 değerlendirme} other{{count} değerlendirme}}",
+  "@progressRatingCount": {
+    "description": "Number of self-ratings.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingBaseline": "İlk puan: {rating}",
+  "@progressRatingBaseline": {
+    "description": "First self-rating on the 0 to 8 scale.",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingLatest": "Son puan: {rating}",
+  "@progressRatingLatest": {
+    "description": "Latest self-rating on the 0 to 8 scale.",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingEasier": "İlk puanına göre {points, plural, =1{1 puan} other{{points} puan}} daha düşük: konuşman sana daha kolay geliyor.",
+  "@progressRatingEasier": {
+    "description": "Trend text when the latest rating is lower.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingSame": "İlk puanınla aynı. Dalgalanmalar normaldir.",
+  "@progressRatingSame": {
+    "description": "Trend text when the rating did not change."
+  },
+  "progressRatingHarder": "İlk puanına göre {points, plural, =1{1 puan} other{{points} puan}} daha yüksek. Zor dönemler olur; sorun değil, yavaş ve kendi hızında devam et.",
+  "@progressRatingHarder": {
+    "description": "Trend text when the latest rating is higher; reassuring.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRatingExplain": "Camperdown ölçeği 0 ile 8 arasındadır: düşük puan konuşmanın sana daha kolay geldiği anlamına gelir. Bu bir tıbbi puan ya da tanı değil; yalnızca kendi gözlemin.",
+  "@progressRatingExplain": {
+    "description": "Plain-language explanation of the self-rating scale."
+  },
+  "progressRecentTitle": "Son etkinlikler",
+  "@progressRecentTitle": {
+    "description": "Heading of the recent activity list."
+  },
+  "progressEntryCoach": "Yapay zekâ koçuyla sohbet",
+  "@progressEntryCoach": {
+    "description": "Title of a coach session in the activity list."
+  },
+  "progressEntryRecording": "Ses kaydı",
+  "@progressEntryRecording": {
+    "description": "Title of a recording in the activity list."
+  },
+  "progressKindExercise": "Egzersiz",
+  "@progressKindExercise": {
+    "description": "Kind label for a journey exercise."
+  },
+  "progressKindCoach": "Koç",
+  "@progressKindCoach": {
+    "description": "Kind label for a coach session."
+  },
+  "progressKindRecording": "Kayıt",
+  "@progressKindRecording": {
+    "description": "Kind label for a recording."
+  },
+  "progressKindLegacy": "Önceki pratik",
+  "@progressKindLegacy": {
+    "description": "Kind label for entries from before the journey."
+  },
+  "progressToday": "Bugün",
+  "@progressToday": {
+    "description": "Relative date: today."
+  },
+  "progressYesterday": "Dün",
+  "@progressYesterday": {
+    "description": "Relative date: yesterday."
+  },
+  "progressDaysAgo": "{count} gün önce",
+  "@progressDaysAgo": {
+    "description": "Relative date within the last week.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetTitle": "Haftalık hedef",
+  "@progressTargetTitle": {
+    "description": "Title of the weekly target tile."
+  },
+  "progressTargetValue": "{minutes} dakika",
+  "@progressTargetValue": {
+    "description": "Weekly target option in minutes per week.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetPerDay": "haftada · günde yaklaşık {minutes} dk",
+  "@progressTargetPerDay": {
+    "description": "Per-day hint under a weekly target option.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetSummary": "Haftada {minutes} dakika · günde yaklaşık {perDay} dk",
+  "@progressTargetSummary": {
+    "description": "Summary on the weekly target tile.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "perDay": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTargetRecommended": "Önerilen",
+  "@progressTargetRecommended": {
+    "description": "Badge on the recommended weekly target."
+  },
+  "progressTargetPickerTitle": "Haftalık hedefini seç",
+  "@progressTargetPickerTitle": {
+    "description": "Title of the weekly target picker."
+  },
+  "progressTargetPickerBody": "Günde 10–15 dakikalık kısa ve düzenli pratik çoğu insan için yeterlidir. Hedefi istediğin zaman değiştirebilirsin.",
+  "@progressTargetPickerBody": {
+    "description": "Guidance in the weekly target picker."
+  },
+  "progressTargetSaveError": "Hedef kaydedilemedi. Tekrar dene.",
+  "@progressTargetSaveError": {
+    "description": "Snackbar when saving the weekly target failed."
+  },
+  "progressTargetLoadError": "Hedef okunamadı. Dokunarak tekrar dene.",
+  "@progressTargetLoadError": {
+    "description": "Weekly target tile error state."
+  },
+  "settingsTitle": "Ayarlar",
+  "@settingsTitle": {
+    "description": "Heading of the settings page."
+  },
+  "settingsSubtitle": "Dil, hedef, gizlilik ve kaynaklar.",
+  "@settingsSubtitle": {
+    "description": "Subtitle of the settings page."
+  },
+  "settingsLanguageTitle": "Uygulama dili",
+  "@settingsLanguageTitle": {
+    "description": "Settings section title for language."
+  },
+  "settingsLanguageHint": "Arayüz ve egzersiz metinleri seçtiğin dilde gösterilir.",
+  "@settingsLanguageHint": {
+    "description": "Hint under the language selector."
+  },
+  "settingsProfileTitle": "Profil ve gizlilik",
+  "@settingsProfileTitle": {
+    "description": "Settings entry for profile and privacy."
+  },
+  "settingsProfileBody": "İzinler, onay geri alma ve verilerini silme",
+  "@settingsProfileBody": {
+    "description": "Description of the profile and privacy entry."
+  },
+  "settingsRecordingsTitle": "Ses kayıtları",
+  "@settingsRecordingsTitle": {
+    "description": "Settings entry for recordings."
+  },
+  "settingsRecordingsBody": "Kayıtlarını dinle, sonuçları aç ya da sil",
+  "@settingsRecordingsBody": {
+    "description": "Description of the recordings entry."
+  },
+  "settingsRedoTitle": "Kurulumu yeniden yap",
+  "@settingsRedoTitle": {
+    "description": "Settings entry to repeat onboarding."
+  },
+  "settingsRedoBody": "Yaş grubunu, hedefini ve izinlerini güncelle",
+  "@settingsRedoBody": {
+    "description": "Description of the redo onboarding entry."
+  },
+  "settingsSourcesTitle": "Kaynaklar ve yöntem",
+  "@settingsSourcesTitle": {
+    "description": "Settings entry and page title for sources."
+  },
+  "settingsSourcesBody": "Egzersizlerin dayandığı kılavuzlar ve makaleler",
+  "@settingsSourcesBody": {
+    "description": "Description of the sources entry."
+  },
+  "settingsSafetyTitle": "Güvenlik ve terapi değil",
+  "@settingsSafetyTitle": {
+    "description": "Settings entry and page title for safety."
+  },
+  "settingsSafetyBody": "Ne zaman uzmana başvurmalı, acil durumlar",
+  "@settingsSafetyBody": {
+    "description": "Description of the safety entry."
+  },
+  "settingsAboutTitle": "Hakkında",
+  "@settingsAboutTitle": {
+    "description": "Settings section title for about."
+  },
+  "settingsAboutVersion": "Sürüm {version}",
+  "@settingsAboutVersion": {
+    "description": "App version text.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAboutLicenses": "Açık kaynak lisansları",
+  "@settingsAboutLicenses": {
+    "description": "Entry that opens the licence page."
+  },
+  "settingsAboutLicensesBody": "Kullandığımız yazı tipi ve yazılım paketleri",
+  "@settingsAboutLicensesBody": {
+    "description": "Description of the licences entry."
+  },
+  "settingsAboutLegalese": "Verilerin bu cihazda kalır. Reklam, analitik ya da izleme yok.",
+  "@settingsAboutLegalese": {
+    "description": "Short legal line on the licence page."
+  },
+  "settingsSourcesIntroTitle": "Yöntemimiz",
+  "@settingsSourcesIntroTitle": {
+    "description": "Heading of the evidence explanation on the sources page."
+  },
+  "settingsSourcesIntroLead": "söz. yalnızca kanıtı olan ya da klinik olarak yaygın kabul gören çalışmaları içerir. Aşağıdaki kaynaklar egzersizlerin dayanağıdır.",
+  "@settingsSourcesIntroLead": {
+    "description": "Lead sentence of the evidence explanation."
+  },
+  "settingsMethodRestructuringTitle": "Konuşmayı yeniden yapılandırma",
+  "@settingsMethodRestructuringTitle": {
+    "description": "Method title: speech restructuring."
+  },
+  "settingsMethodRestructuringBody": "Yumuşak başlangıç, hafif dokunuş, sürekli seslendirme, uzatılmış konuşma, hız kontrolü ve duraklama. Yetişkinlerde en güçlü kanıta sahip yaklaşımdır; yolculuğun omurgasını oluşturur.",
+  "@settingsMethodRestructuringBody": {
+    "description": "Method description: speech restructuring."
+  },
+  "settingsMethodModificationTitle": "Kekemeliği değiştirme",
+  "@settingsMethodModificationTitle": {
+    "description": "Method title: stuttering modification."
+  },
+  "settingsMethodModificationBody": "Takılmayı tanıma, duyarsızlaşma ve daha kolay kekeleme (iptal, bloktan sıyrılma, hazırlık). Bu teknikleri bir terapistle birlikte çalışman önerilir.",
+  "@settingsMethodModificationBody": {
+    "description": "Method description: stuttering modification."
+  },
+  "settingsMethodCbtTitle": "Bilişsel-davranışçı çalışma",
+  "@settingsMethodCbtTitle": {
+    "description": "Method title: CBT."
+  },
+  "settingsMethodCbtBody": "Kaygıyı ve kaçınmayı azaltmaya yardım eder. Akıcılığı doğrudan değiştirmez; bu yüzden konuşma teknikleriyle birlikte verilir.",
+  "@settingsMethodCbtBody": {
+    "description": "Method description: CBT."
+  },
+  "settingsMethodExcludedTitle": "Neden dudak-dil egzersizi yok?",
+  "@settingsMethodExcludedTitle": {
+    "description": "Method title: excluded practices."
+  },
+  "settingsMethodExcludedBody": "Pipetle üfleme, çene ve dil jimnastiği gibi oral-motor egzersizlerin yetişkin kekemeliğinde kanıtı yoktur. Nefes tek başına bir tedavi değildir; yalnızca sesin taşıyıcısı olarak sınırlı kullanılır. Mucize tedavi vaatleri ve elektronik cihaz önerileri kapsam dışıdır.",
+  "@settingsMethodExcludedBody": {
+    "description": "Method description: why oral-motor drills are excluded."
+  },
+  "settingsMethodMeasureTitle": "İlerlemeyi ölçme",
+  "@settingsMethodMeasureTitle": {
+    "description": "Method title: measurement."
+  },
+  "settingsMethodMeasureBody": "Camperdown 0–8 ölçeğiyle kendi kendini değerlendirirsin. Bu bir tanı ya da tıbbi puan değil, yalnızca senin gözlemin.",
+  "@settingsMethodMeasureBody": {
+    "description": "Method description: measurement."
+  },
+  "settingsSourcesCount": "{count, plural, =1{1 kaynak} other{{count} kaynak}}",
+  "@settingsSourcesCount": {
+    "description": "Number of sources in a group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSourceTypeGuideline": "Kılavuzlar",
+  "@settingsSourceTypeGuideline": {
+    "description": "Source group: guidelines."
+  },
+  "settingsSourceTypeResearch": "Araştırmalar",
+  "@settingsSourceTypeResearch": {
+    "description": "Source group: research."
+  },
+  "settingsSourceTypeOrganization": "Dernekler ve kuruluşlar",
+  "@settingsSourceTypeOrganization": {
+    "description": "Source group: organisations."
+  },
+  "settingsSourceTypeClinic": "Klinikler ve hastaneler",
+  "@settingsSourceTypeClinic": {
+    "description": "Source group: clinics."
+  },
+  "settingsSourceTypeArticle": "Makaleler",
+  "@settingsSourceTypeArticle": {
+    "description": "Source group: articles."
+  },
+  "settingsSourceOpen": "Aç",
+  "@settingsSourceOpen": {
+    "description": "Button that opens a source in the browser."
+  },
+  "settingsSourceOpenLabel": "{title} kaynağını tarayıcıda aç",
+  "@settingsSourceOpenLabel": {
+    "description": "Screen reader label for the open-source button.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSourceOpenError": "Bağlantı açılamadı. Daha sonra tekrar dene.",
+  "@settingsSourceOpenError": {
+    "description": "Snackbar when a source link fails to open."
+  },
+  "settingsSourcesLoadErrorTitle": "Kaynaklar yüklenemedi",
+  "@settingsSourcesLoadErrorTitle": {
+    "description": "Error title on the sources page."
+  },
+  "settingsSourcesEmpty": "Henüz kaynak yok.",
+  "@settingsSourcesEmpty": {
+    "description": "Empty state on the sources page."
+  },
+  "settingsSafetyLead": "söz. bir tedavi değildir ve tanı koymaz; dil ve konuşma terapistinin (DKT) yerini tutmaz. Konuşma pratiğini destekleyen bir araçtır.",
+  "@settingsSafetyLead": {
+    "description": "Lead of the safety page."
+  },
+  "settingsSafetySlpTitle": "Ne zaman bir terapiste başvurmalı?",
+  "@settingsSafetySlpTitle": {
+    "description": "Safety page section title."
+  },
+  "settingsSafetySlpBody1": "Kekemelik yetişkinlikte yeni başladıysa ya da birden değiştiyse.",
+  "@settingsSafetySlpBody1": {
+    "description": "Safety page reason to see an SLP."
+  },
+  "settingsSafetySlpBody2": "Konuşman iş, okul ya da ilişkilerini belirgin biçimde etkiliyorsa ya da konuşmaktan kaçınıyorsan.",
+  "@settingsSafetySlpBody2": {
+    "description": "Safety page reason to see an SLP."
+  },
+  "settingsSafetySlpBody3": "Kişisel bir plan, teknikleri doğru uygulama ya da düzenli geri bildirim istiyorsan.",
+  "@settingsSafetySlpBody3": {
+    "description": "Safety page reason to see an SLP."
+  },
+  "settingsSafetyMedicalTitle": "Bu belirtilerde hemen tıbbi yardım al",
+  "@settingsSafetyMedicalTitle": {
+    "description": "Safety page section title for medical warning signs."
+  },
+  "settingsSafetyMedicalBody": "Konuşma bozulması yüz, kol ya da bacakta güçsüzlük, uyuşma, ani baş ağrısı, görme sorunu ya da baş travması ile birlikte ortaya çıktıysa acil yardım iste.",
+  "@settingsSafetyMedicalBody": {
+    "description": "Safety page warning about neurological signs."
+  },
+  "settingsSafetyStopTitle": "Egzersiz sırasında",
+  "@settingsSafetyStopTitle": {
+    "description": "Safety page section title for stopping exercises."
+  },
+  "settingsSafetyStopBody": "Baş dönmesi, ağrı, nefes darlığı ya da belirgin sıkıntı hissedersen egzersizi bırak ve dinlen. Hiçbir egzersiz tamamlanmak zorunda değil.",
+  "@settingsSafetyStopBody": {
+    "description": "Safety page guidance to stop exercises."
+  },
+  "settingsSafetyCrisisTitle": "Acil durum ve kriz",
+  "@settingsSafetyCrisisTitle": {
+    "description": "Safety page section title for crisis."
+  },
+  "settingsSafetyCrisisBody": "Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye'de 112'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.",
+  "@settingsSafetyCrisisBody": {
+    "description": "Safety page crisis guidance with emergency numbers."
   }
 }
