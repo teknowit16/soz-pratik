@@ -585,13 +585,14 @@ class _PrivacyStep extends StatelessWidget {
           ),
         ),
         SizedBox(height: tokens.space3),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: draft.acceptLocalProfile
-                ? SozPalette.successSoft
-                : SozPalette.card,
+        Material(
+          color: draft.acceptLocalProfile
+              ? SozPalette.successSoft
+              : SozPalette.card,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(tokens.radiusMd),
-            border: Border.all(
+            side: BorderSide(
               color: draft.acceptLocalProfile
                   ? SozPalette.success
                   : SozPalette.line,
@@ -600,9 +601,6 @@ class _PrivacyStep extends StatelessWidget {
           ),
           child: CheckboxListTile(
             key: const ValueKey('onboarding-local-profile-consent'),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(tokens.radiusMd),
-            ),
             controlAffinity: ListTileControlAffinity.leading,
             title: Text(l10n.onboardingConsentTitle),
             subtitle: Text(l10n.onboardingConsentBody),

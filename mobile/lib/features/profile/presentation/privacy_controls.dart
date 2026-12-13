@@ -50,7 +50,7 @@ class PrivacyControls extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
-                _PermissionSwitch(
+                _permissionSwitch(
                   key: const ValueKey('privacy-local-audio'),
                   icon: Icons.mic_rounded,
                   color: SozPalette.mint,
@@ -60,7 +60,7 @@ class PrivacyControls extends StatelessWidget {
                   onChanged: isAdult ? onLocalAudioChanged : null,
                 ),
                 const Divider(height: 1),
-                _PermissionSwitch(
+                _permissionSwitch(
                   key: const ValueKey('privacy-analysis'),
                   icon: Icons.graphic_eq_rounded,
                   color: SozPalette.sky,
@@ -70,7 +70,7 @@ class PrivacyControls extends StatelessWidget {
                   onChanged: isAdult ? onSpeechAnalysisChanged : null,
                 ),
                 const Divider(height: 1),
-                _PermissionSwitch(
+                _permissionSwitch(
                   key: const ValueKey('privacy-cloud'),
                   icon: Icons.cloud_off_rounded,
                   color: SozPalette.muted,
@@ -80,7 +80,7 @@ class PrivacyControls extends StatelessWidget {
                   onChanged: null,
                 ),
                 const Divider(height: 1),
-                _PermissionSwitch(
+                _permissionSwitch(
                   key: const ValueKey('privacy-usage-logs'),
                   icon: Icons.visibility_off_rounded,
                   color: SozPalette.muted,
@@ -98,39 +98,28 @@ class PrivacyControls extends StatelessWidget {
   }
 }
 
-class _PermissionSwitch extends StatelessWidget {
-  const _PermissionSwitch({
-    super.key,
-    required this.icon,
-    required this.color,
-    required this.title,
-    required this.subtitle,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final IconData icon;
-  final Color color;
-  final String title;
-  final String subtitle;
-  final bool value;
-  final ValueChanged<bool>? onChanged;
-
-  @override
-  Widget build(BuildContext context) => SwitchListTile(
-    secondary: DecoratedBox(
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        shape: BoxShape.circle,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Icon(icon, color: color, size: 22),
-      ),
+Widget _permissionSwitch({
+  required Key key,
+  required IconData icon,
+  required Color color,
+  required String title,
+  required String subtitle,
+  required bool value,
+  required ValueChanged<bool>? onChanged,
+}) => SwitchListTile(
+  key: key,
+  secondary: DecoratedBox(
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.15),
+      shape: BoxShape.circle,
     ),
-    title: Text(title),
-    subtitle: Text(subtitle),
-    value: value,
-    onChanged: onChanged,
-  );
-}
+    child: Padding(
+      padding: const EdgeInsets.all(8),
+      child: Icon(icon, color: color, size: 22),
+    ),
+  ),
+  title: Text(title),
+  subtitle: Text(subtitle),
+  value: value,
+  onChanged: onChanged,
+);
