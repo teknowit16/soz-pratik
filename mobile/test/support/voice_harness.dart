@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
@@ -294,4 +295,46 @@ Future<void> settle(WidgetTester tester, [int pumps = 4]) async {
   for (var i = 0; i < pumps; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
+}
+
+/// A [TakeStore] that delegates to [inner] and can be told to fail.
+class FlakyTakeStore implements TakeStore {
+  FlakyTakeStore([TakeStore? inner]) : inner = inner ?? MemoryTakeStore();
+
+  final TakeStore inner;
+  bool failSave = false;
+  bool failDelete = false;
+
+  @override
+  bool get keepsTakesAfterSession => inner.keepsTakesAfterSession;
+
+  @override
+  Stream<void> get changes => inner.changes;
+
+  @override
+  Future<List<TakeInfo>> list() => inner.list();
+
+  @override
+  Future<TakeInfo?> find(String takeId) => inner.find(takeId);
+
+  @override
+  Future<TakeInfo> save(String takeId, Uint8List wav) async {
+    if (failSave) throw StateError('disk full');
+    return inner.save(takeId, wav);
+  }
+
+  @override
+  Future<Uint8List> read(String takeId) => inner.read(takeId);
+
+  @override
+  Future<Uri> playbackUri(String takeId) => inner.playbackUri(takeId);
+
+  @override
+  Future<void> delete(String takeId) async {
+    if (failDelete) throw StateError('locked');
+    return inner.delete(takeId);
+  }
+
+  @override
+  Future<void> deleteAll() => inner.deleteAll();
 }
