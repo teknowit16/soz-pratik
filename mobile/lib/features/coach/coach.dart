@@ -1,3 +1,4 @@
+export 'application/coach_data_eraser.dart';
 export 'application/chat_controller.dart';
 export 'application/coach_providers.dart';
 export 'data/coach_consent_repository.dart';
