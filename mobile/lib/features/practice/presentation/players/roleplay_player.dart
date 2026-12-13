@@ -49,11 +49,6 @@ class _RoleplayPlayerState extends ConsumerState<RoleplayPlayer> {
     await controller.retry();
   }
 
-  Future<void> _enterCode(ChatController controller) async {
-    if (!await showCoachCodeDialog(context, ref) || !mounted) return;
-    await controller.retry();
-  }
-
   void _finish() {
     if (_finishing) return;
     setState(() => _finishing = true);
@@ -128,7 +123,6 @@ class _RoleplayPlayerState extends ConsumerState<RoleplayPlayer> {
             style: style,
             onRetry: () => controller.retry(),
             onAllowAi: () => _allowAi(controller),
-            onEnterCode: () => _enterCode(controller),
             voiceConfig: config,
             trailing: [
               if (state.completedTurns == 0 && state.canType)

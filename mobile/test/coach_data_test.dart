@@ -50,9 +50,11 @@ http.StreamedResponse _json(
 HttpCoachRepository _repository(
   Future<http.StreamedResponse> Function(http.BaseRequest, List<int>) handler, {
   Duration timeout = const Duration(seconds: 5),
+  CoachSessionClient? sessions,
 }) => HttpCoachRepository(
   endpoint: _endpoint,
   timeout: timeout,
+  sessions: sessions,
   createClient: () => MockClient.streaming((request, stream) async {
     final body = await stream.expand((chunk) => chunk).toList();
     return handler(request, body);
@@ -61,6 +63,57 @@ HttpCoachRepository _repository(
 
 void main() {
   group('HttpCoachRepository', () {
+    test('attaches the session and mints again once after 401', () async {
+      final sessions = MemoryCoachSessionClient();
+      final seen = <String>[];
+      var calls = 0;
+      final reply = await _repository((request, _) async {
+        calls += 1;
+        seen.add(request.headers['x-soz-session'] ?? '');
+        if (calls == 1) {
+          return _json({'error': 'session_invalid'}, status: 401);
+        }
+        return _json({'reply': 'Tamam.', 'source': 'grok'});
+      }, sessions: sessions).send(_request());
+
+      expect(reply.text, 'Tamam.');
+      expect(calls, 2);
+      expect(sessions.invalidations, 1);
+      expect(seen, ['test-session', 'test-session-1']);
+    });
+
+    test('a second rejected session is not retried again', () async {
+      final sessions = MemoryCoachSessionClient();
+      var calls = 0;
+      final future = _repository((request, _) async {
+        calls += 1;
+        return _json({'error': 'session_invalid'}, status: 401);
+      }, sessions: sessions).send(_request());
+      await expectLater(future, throwsA(isA<CoachSessionInvalidException>()));
+      expect(calls, 2);
+      expect(sessions.invalidations, 1);
+    });
+
+    test('coach_busy keeps the server retry delay', () async {
+      final future = _repository(
+        (_, _) async => _json(
+          {'error': 'coach_busy'},
+          status: 503,
+          headers: {'retry-after': '12'},
+        ),
+      ).send(_request());
+      await expectLater(
+        future,
+        throwsA(
+          isA<CoachBusyException>().having(
+            (error) => error.retryAfter,
+            'retryAfter',
+            const Duration(seconds: 12),
+          ),
+        ),
+      );
+    });
+
     test('posts the contract body and parses a reply', () async {
       late http.BaseRequest seen;
       late Map<String, Object?> sent;

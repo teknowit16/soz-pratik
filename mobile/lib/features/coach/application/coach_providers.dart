@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 
-import 'coach_code_controller.dart';
 import '../data/coach_consent_repository.dart';
 import '../data/coach_endpoint.dart';
 import '../data/coach_repository.dart';
+import '../data/coach_session_client.dart';
 import '../data/coach_voice_repository.dart';
 import '../data/http_coach_repository.dart';
 import '../domain/coach_models.dart';
@@ -56,15 +56,24 @@ final coachLocalizationsLoaderProvider = Provider<CoachLocalizationsLoader>(
   (ref) => loadCoachLocalizations,
 );
 
+/// One anonymous session shared by chat and speech, so they mint once.
+final coachSessionClientProvider = FutureProvider<CoachSessionClient>((
+  ref,
+) async {
+  final endpoint = await ref.watch(coachEndpointProvider.future);
+  if (endpoint == null) throw const CoachUnavailableException();
+  return HttpCoachSessionClient(
+    endpoint: endpoint.replace(path: '/api/session'),
+  );
+});
+
 /// The server-backed repository; throws [CoachUnavailableException] when this
 /// build has no server to talk to.
 final coachRepositoryProvider = FutureProvider<CoachRepository>((ref) async {
   final endpoint = await ref.watch(coachEndpointProvider.future);
   if (endpoint == null) throw const CoachUnavailableException();
-  return HttpCoachRepository(
-    endpoint: endpoint,
-    readAccessCode: () => ref.read(coachCodeProvider.notifier).current(),
-  );
+  final sessions = await ref.watch(coachSessionClientProvider.future);
+  return HttpCoachRepository(endpoint: endpoint, sessions: sessions);
 });
 
 /// Decides per request whether a message may leave the device.
@@ -96,10 +105,8 @@ final coachVoiceRepositoryProvider = FutureProvider<CoachVoiceRepository>((
 ) async {
   final endpoint = await ref.watch(coachEndpointProvider.future);
   if (endpoint == null) throw const CoachUnavailableException();
-  return HttpCoachVoiceRepository(
-    coachEndpoint: endpoint,
-    readAccessCode: () => ref.read(coachCodeProvider.notifier).current(),
-  );
+  final sessions = await ref.watch(coachSessionClientProvider.future);
+  return HttpCoachVoiceRepository(coachEndpoint: endpoint, sessions: sessions);
 });
 
 /// Whether this build can reach the coach server at all (voice needs it).

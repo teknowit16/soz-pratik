@@ -1637,59 +1637,17 @@ abstract class AppLocalizations {
   /// **'Seni duyamadım. Mikrofona biraz daha yaklaşıp tekrar dene.'**
   String get coachVoiceNoSpeech;
 
-  /// Title of the practice-code dialog and settings card.
+  /// Shown when the shared coach budget or minute ceiling is used up.
   ///
   /// In tr, this message translates to:
-  /// **'Pratik kodu'**
-  String get coachCodeTitle;
+  /// **'Koç şu an meşgul. {seconds} sn sonra tekrar dene.'**
+  String coachErrorBusy(int seconds);
 
-  /// Explains why a practice code is required before paid AI routes run.
+  /// Shown when the anonymous session could not be refreshed.
   ///
   /// In tr, this message translates to:
-  /// **'Koç, sesi yazıya çevirme ve sesli yanıt ücretli bir hizmettir. Bunları kullanmak için sana verilen pratik kodunu gir. Kod bu cihazda kalır ve xAI anahtarı değildir.'**
-  String get coachCodeBody;
-
-  /// Label of the practice-code field.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pratik kodu'**
-  String get coachCodeHint;
-
-  /// Button that stores the practice code on the device.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydet'**
-  String get coachCodeSave;
-
-  /// Settings note shown once a practice code is stored.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pratik kodu bu cihazda kayıtlı. İstediğin zaman değiştirebilirsin.'**
-  String get coachCodeSaved;
-
-  /// Validation message when the practice code is too short or too long.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kod en az 8 karakter olmalı.'**
-  String get coachCodeTooShort;
-
-  /// Button that opens the practice-code dialog.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pratik kodunu gir'**
-  String get coachCodeAction;
-
-  /// Shown when the paid coach refused the request for lack of a practice code.
-  ///
-  /// In tr, this message translates to:
-  /// **'Koçun cevap vermesi için pratik kodu gerekir. Kodu girip tekrar dene.'**
-  String get coachCodeRequired;
-
-  /// Shown when the server has no practice code configured.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pratik kodu sunucuda henüz tanımlı değil. Kod eklenmeden koç ücretli hizmeti çağırmaz.'**
-  String get coachCodeLocked;
+  /// **'Bağlantı kısa bir an koptu. Tekrar dene.'**
+  String get coachErrorSession;
 
   /// Brand name; keep lowercase with the trailing dot.
   ///

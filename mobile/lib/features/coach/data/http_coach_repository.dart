@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../domain/coach_models.dart';
 import 'coach_http_error.dart';
 import 'coach_repository.dart';
+import 'coach_session_client.dart';
 import 'native_origin.dart';
 
 /// Talks to the söz. server's `POST /api/coach` proxy. Strictly validates
@@ -14,7 +15,7 @@ class HttpCoachRepository implements CoachRepository {
   HttpCoachRepository({
     required this.endpoint,
     http.Client Function()? createClient,
-    this.readAccessCode,
+    this.sessions,
     this.timeout = const Duration(seconds: 30),
   }) : _createClient = createClient ?? http.Client.new;
 
@@ -22,9 +23,9 @@ class HttpCoachRepository implements CoachRepository {
   final Duration timeout;
   final http.Client Function() _createClient;
 
-  /// Reads the practice code for each request. Null in tests that talk to a
-  /// stand-in server.
-  final Future<String?> Function()? readAccessCode;
+  /// Mints and attaches the anonymous session. Null only in tests that talk
+  /// to a stand-in server.
+  final CoachSessionClient? sessions;
 
   static const _defaultRetryAfter = Duration(seconds: 30);
   static const _maxRetryAfter = Duration(minutes: 5);
@@ -37,19 +38,26 @@ class HttpCoachRepository implements CoachRepository {
     if (body.length > CoachLimits.maxRequestBytes) {
       throw const CoachInvalidException('request too large');
     }
-    final client = _createClient();
-    try {
-      return await _exchange(client, request, body).timeout(timeout);
-    } on CoachException {
-      rethrow;
-    } on TimeoutException catch (error) {
-      throw CoachNetworkException(error);
-    } on FormatException catch (error) {
-      throw CoachInvalidException(error.message);
-    } on Exception catch (error) {
-      throw CoachNetworkException(error);
-    } finally {
-      client.close();
+    var refreshed = false;
+    while (true) {
+      final client = _createClient();
+      try {
+        return await _exchange(client, request, body).timeout(timeout);
+      } on CoachSessionInvalidException {
+        if (refreshed || sessions == null) rethrow;
+        refreshed = true;
+        await sessions!.invalidate();
+      } on CoachException {
+        rethrow;
+      } on TimeoutException catch (error) {
+        throw CoachNetworkException(error);
+      } on FormatException catch (error) {
+        throw CoachInvalidException(error.message);
+      } on Exception catch (error) {
+        throw CoachNetworkException(error);
+      } finally {
+        client.close();
+      }
     }
   }
 
@@ -63,7 +71,7 @@ class HttpCoachRepository implements CoachRepository {
       ..headers['Accept'] = 'application/json'
       ..bodyBytes = body;
     stampNativeOrigin(outgoing.headers, endpoint);
-    await _stampAccessCode(outgoing.headers);
+    await sessions?.stamp(outgoing.headers);
     final response = await client.send(outgoing);
 
     if (response.statusCode == 429) {
@@ -76,6 +84,7 @@ class HttpCoachRepository implements CoachRepository {
       final failure = await coachExceptionForStatus(
         response.statusCode,
         response.stream,
+        retryAfter: response.headers['retry-after'],
       );
       if (failure != null) throw failure;
       throw response.statusCode >= 500
@@ -104,11 +113,6 @@ class HttpCoachRepository implements CoachRepository {
       bytes.addAll(chunk);
     }
     return parseReply(utf8.decode(bytes), request.mode);
-  }
-
-  Future<void> _stampAccessCode(Map<String, String> headers) async {
-    final code = await readAccessCode?.call();
-    if (code != null && code.isNotEmpty) headers['X-Coach-Code'] = code;
   }
 
   static Duration _retryAfter(String? header) {

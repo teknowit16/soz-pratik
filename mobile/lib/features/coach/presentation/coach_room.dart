@@ -10,7 +10,6 @@ import '../application/chat_controller.dart';
 import '../domain/coach_models.dart';
 import '../domain/coach_safety.dart';
 import '../domain/coach_scenarios.dart';
-import 'coach_code_dialog.dart';
 import 'consent_sheet.dart';
 import 'widgets/coach_composer.dart';
 import 'widgets/coach_avatar.dart';
@@ -66,11 +65,6 @@ class _CoachRoomState extends ConsumerState<CoachRoom> {
     if (!await ensureCoachConsent(context, ref, askAgain: true) || !mounted) {
       return;
     }
-    await controller.retry();
-  }
-
-  Future<void> _enterCode(ChatController controller) async {
-    if (!await showCoachCodeDialog(context, ref) || !mounted) return;
     await controller.retry();
   }
 
@@ -318,7 +312,6 @@ class _CoachRoomState extends ConsumerState<CoachRoom> {
               style: style,
               onRetry: () => controller.retry(),
               onAllowAi: () => _allowAi(controller),
-              onEnterCode: () => _enterCode(controller),
               voiceConfig: config,
               trailing: [
                 if (state.completedTurns == 0 && state.canType)

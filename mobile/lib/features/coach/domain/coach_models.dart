@@ -164,20 +164,22 @@ final class CoachConsentRequiredException extends CoachException {
   String toString() => 'CoachConsentRequiredException()';
 }
 
-/// The paid coach is shut until the learner presents the practice code.
-final class CoachCodeRequiredException extends CoachException {
-  const CoachCodeRequiredException();
+/// The shared minute ceiling or the daily budget is used up.
+final class CoachBusyException extends CoachException {
+  const CoachBusyException(this.retryAfter);
+
+  final Duration retryAfter;
 
   @override
-  String toString() => 'CoachCodeRequiredException()';
+  String toString() => 'CoachBusyException($retryAfter)';
 }
 
-/// The server has no practice code, so it will not call the paid model.
-final class CoachLockedException extends CoachException {
-  const CoachLockedException();
+/// The signed session was missing, forged or expired, even after one remint.
+final class CoachSessionInvalidException extends CoachException {
+  const CoachSessionInvalidException();
 
   @override
-  String toString() => 'CoachLockedException()';
+  String toString() => 'CoachSessionInvalidException()';
 }
 
 /// A voice message contained no recognisable speech.

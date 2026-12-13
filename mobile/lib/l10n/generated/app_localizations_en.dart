@@ -922,35 +922,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'I could not hear you. Move a little closer to the microphone and try again.';
 
   @override
-  String get coachCodeTitle => 'Practice code';
+  String coachErrorBusy(int seconds) {
+    return 'The coach is busy right now. Try again in $seconds s.';
+  }
 
   @override
-  String get coachCodeBody =>
-      'The coach, speech-to-text and spoken replies are a paid service. Enter the practice code you were given to use them. The code stays on this device and is not the xAI key.';
-
-  @override
-  String get coachCodeHint => 'Practice code';
-
-  @override
-  String get coachCodeSave => 'Save';
-
-  @override
-  String get coachCodeSaved =>
-      'A practice code is saved on this device. You can change it whenever you want.';
-
-  @override
-  String get coachCodeTooShort => 'The code needs at least 8 characters.';
-
-  @override
-  String get coachCodeAction => 'Enter the practice code';
-
-  @override
-  String get coachCodeRequired =>
-      'The coach needs the practice code before it can reply. Enter it and try again.';
-
-  @override
-  String get coachCodeLocked =>
-      'No practice code is set on the server yet. Until one is added, the coach will not call the paid service.';
+  String get coachErrorSession =>
+      'The connection dropped for a moment. Try again.';
 
   @override
   String get commonAppName => 'söz.';
