@@ -199,6 +199,94 @@
       "url": "https://stamma.org/get-help/people-who-stammer/work-job-hunting/job-interviews",
       "language": "en",
       "type": "organization"
+    },
+    {
+      "id": "bothe-review-2006",
+      "title": "Stuttering treatment research 1970–2005: I. Systematic review of behavioral, cognitive, and related approaches",
+      "publisher": "Bothe, Davidow, Bramlett and Ingham, American Journal of Speech-Language Pathology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17102144/",
+      "language": "en",
+      "type": "research"
+    },
+    {
+      "id": "menzies-cbt-tutorial-2009",
+      "title": "Cognitive behavior therapy for adults who stutter: a tutorial for speech-language pathologists",
+      "publisher": "Menzies, Onslow, Packman and O'Brian, Journal of Fluency Disorders",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19948272/",
+      "language": "en",
+      "type": "research"
+    },
+    {
+      "id": "healey-disclosure-2007",
+      "title": "The effects of self-disclosure and non self-disclosure of stuttering on listeners' perceptions of a person who stutters",
+      "publisher": "Healey, Gabel, Daniels and Kawai, Journal of Fluency Disorders",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17275902/",
+      "language": "en",
+      "type": "research"
+    },
+    {
+      "id": "byrd-disclosure-2017",
+      "title": "Clinical utility of self-disclosure for adults who stutter: apologetic versus informative statements",
+      "publisher": "Byrd, Croft, Gkalitsiou and Hampton, Journal of Fluency Disorders",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29195623/",
+      "language": "en",
+      "type": "research"
+    },
+    {
+      "id": "tdk-ulama",
+      "title": "ulama",
+      "publisher": "Türk Dil Kurumu, Güncel Türkçe Sözlük",
+      "url": "https://sozluk.gov.tr/kelime/ulama",
+      "language": "tr",
+      "type": "organization"
+    },
+    {
+      "id": "camperdown-guide-2024",
+      "title": "The Camperdown Program Treatment Guide (2024)",
+      "publisher": "Australian Stuttering Research Centre",
+      "url": "https://www.uts.edu.au/globalassets/sites/default/files/2024-07/camperdown-program-treatment-guide-2024-07-09.pdf",
+      "language": "en",
+      "type": "guideline"
+    },
+    {
+      "id": "stamma-gp-access",
+      "title": "Making GP bookings accessible: patient experiences",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/about-us/campaigns/making-gp-bookings-accessible/patient-experiences",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-healthcare",
+      "title": "For healthcare staff",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/healthcare-staff",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-advocacy",
+      "title": "Advocacy service for stammering",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/get-help-now-or-chat-us/advocacy-service",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-work",
+      "title": "Stammering at work",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/people-who-stammer/work-job-hunting/stammering-work",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "andrews-craig-1988",
+      "title": "Prediction of Outcome After Treatment for Stuttering",
+      "publisher": "The British Journal of Psychiatry",
+      "url": "https://doi.org/10.1192/bjp.153.2.236",
+      "language": "en",
+      "type": "research"
     }
   ]
 }

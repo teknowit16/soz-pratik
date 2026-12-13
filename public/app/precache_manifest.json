@@ -2,27 +2,27 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.b33242fb.bin",
-      "hash": "b33242fb",
-      "size": 2212,
+      "url": "assets/AssetManifest.8d65c769.bin",
+      "hash": "8d65c769",
+      "size": 2964,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.b66d3156.json",
-      "hash": "b66d3156",
-      "size": 2954,
+      "url": "assets/AssetManifest.bin.40529a9c.json",
+      "hash": "40529a9c",
+      "size": 3954,
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.4ef98120.json",
-      "hash": "4ef98120",
+      "url": "assets/FontManifest.8e3da801.json",
+      "hash": "8e3da801",
       "size": 516,
       "urlHashed": true
     },
     {
-      "url": "assets/NOTICES.6513f1e0",
-      "hash": "6513f1e0",
-      "size": 1431987,
+      "url": "assets/NOTICES.41d1df6e",
+      "hash": "41d1df6e",
+      "size": 1470450,
       "urlHashed": true
     },
     {
@@ -86,6 +86,18 @@
       "urlHashed": true
     },
     {
+      "url": "assets/assets/images/scenes/dinner-table.4ce6ac7c.webp",
+      "hash": "4ce6ac7c",
+      "size": 76664,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/doctor-reception.db7bf85b.webp",
+      "hash": "db7bf85b",
+      "size": 57962,
+      "urlHashed": true
+    },
+    {
       "url": "assets/assets/images/scenes/family-kitchen.a9ae3228.webp",
       "hash": "a9ae3228",
       "size": 106920,
@@ -110,69 +122,99 @@
       "urlHashed": true
     },
     {
+      "url": "assets/assets/images/scenes/pharmacy-counter.1dc8a4f0.webp",
+      "hash": "1dc8a4f0",
+      "size": 72822,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/service-desk.da70bc78.webp",
+      "hash": "da70bc78",
+      "size": 53454,
+      "urlHashed": true
+    },
+    {
       "url": "assets/assets/images/scenes/train-station.ca2a404d.webp",
       "hash": "ca2a404d",
       "size": 76836,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/galaxy_1.69968670.json",
-      "hash": "69968670",
-      "size": 46624,
+      "url": "assets/assets/journey/galaxy_1.7d9acc0c.json",
+      "hash": "7d9acc0c",
+      "size": 84739,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/galaxy_2.ca6e2f95.json",
-      "hash": "ca6e2f95",
-      "size": 31675,
+      "url": "assets/assets/journey/galaxy_2.25f89328.json",
+      "hash": "25f89328",
+      "size": 63884,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/galaxy_3.cf3f0a7b.json",
-      "hash": "cf3f0a7b",
-      "size": 35157,
+      "url": "assets/assets/journey/galaxy_3.80ecb0fd.json",
+      "hash": "80ecb0fd",
+      "size": 65421,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/galaxy_4.f7fe8568.json",
-      "hash": "f7fe8568",
-      "size": 49750,
+      "url": "assets/assets/journey/galaxy_4.29709373.json",
+      "hash": "29709373",
+      "size": 86184,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/galaxy_5.640c73b1.json",
-      "hash": "640c73b1",
-      "size": 49374,
+      "url": "assets/assets/journey/galaxy_5.c9b7af0a.json",
+      "hash": "c9b7af0a",
+      "size": 85355,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/galaxy_6.770a7409.json",
-      "hash": "770a7409",
-      "size": 47309,
+      "url": "assets/assets/journey/galaxy_6.7b2ade76.json",
+      "hash": "7b2ade76",
+      "size": 76511,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/journey.3e249b6a.json",
-      "hash": "3e249b6a",
-      "size": 200,
+      "url": "assets/assets/journey/galaxy_7.df80ce1e.json",
+      "hash": "df80ce1e",
+      "size": 65049,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/journey/sources.8bac8343.json",
-      "hash": "8bac8343",
-      "size": 7704,
+      "url": "assets/assets/journey/galaxy_8.010d0d4a.json",
+      "hash": "010d0d4a",
+      "size": 60390,
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/MaterialIcons-Regular.6dcc7f03.otf",
-      "hash": "6dcc7f03",
-      "size": 25392,
+      "url": "assets/assets/journey/journey.0edb87c7.json",
+      "hash": "0edb87c7",
+      "size": 242,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/sources.4a969fec.json",
+      "hash": "4a969fec",
+      "size": 11263,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/MaterialIcons-Regular.fe7e9a93.otf",
+      "hash": "fe7e9a93",
+      "size": 26524,
       "urlHashed": true
     },
     {
       "url": "assets/fonts/fallback/Roboto-Regular.79e85140.ttf",
       "hash": "79e85140",
       "size": 171676,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/flutter_local_notifications_web/web/notifications_service_worker.566f47dc.js",
+      "hash": "566f47dc",
+      "size": 3407,
       "urlHashed": true
     },
     {
@@ -291,7 +333,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "6dd5c1ab",
+      "hash": "482c72b8",
       "size": 14626,
       "urlHashed": false
     },
@@ -326,9 +368,9 @@
       "urlHashed": false
     },
     {
-      "url": "main.dart.dfefff3c.js",
-      "hash": "dfefff3c",
-      "size": 4491762,
+      "url": "main.dart.4b7db93d.js",
+      "hash": "4b7db93d",
+      "size": 4822875,
       "urlHashed": true
     },
     {
