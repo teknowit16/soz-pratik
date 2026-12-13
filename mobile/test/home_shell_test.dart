@@ -131,7 +131,12 @@ void main() {
     ) async {
       await pumpShell(tester, size: phone);
       await tapTab(tester, 'İlerleme');
-      await tester.tap(find.text('Günlük pratiğe dön'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ProgressScreen),
+          matching: find.byType(FilledButton),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.byType(JourneyScreen), findsOneWidget);
       final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
