@@ -40,6 +40,8 @@ describe("buildSystemPrompt", () => {
     expect(prompt).toContain("barista");
     expect(prompt).toContain("pause the role and coach one step");
     expect(prompt).toContain("Reply only in natural, everyday English");
+    expect(prompt).toContain("[ordering]");
+    expect(prompt).toContain("Relevant practice cards");
   });
 
   it("leaves picture questions as questions", () => {
