@@ -167,6 +167,38 @@
       "url": "https://www.stammeringresearch.org/articles/VanRiper-block-modification-review.pdf",
       "language": "en",
       "type": "research"
+    },
+    {
+      "id": "stamma-phone-calls",
+      "title": "Using the phone if you stammer",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/help-speaking-situations/using-phone-if-you-stammer",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-cafes-shops",
+      "title": "Stammering in cafés, shops, services, etc",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/help-speaking-situations/stammering-cafes-shops-services-etc",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-presentations",
+      "title": "Presentations & public speaking if you stammer",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/help-speaking-situations/presentations-public-speaking-if-you-stammer",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-job-interviews",
+      "title": "Job interviews & stammering",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/people-who-stammer/work-job-hunting/job-interviews",
+      "language": "en",
+      "type": "organization"
     }
   ]
 }

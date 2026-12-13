@@ -114,11 +114,11 @@ Amaç: Kekemelik anını tanımak, ona yaklaşmak ve daha kolay kekelemeyi
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
-| 16 | Takılmayı yakından tanı / Meet your stutter | `l16-core-and-secondary` learn (çekirdek ve ikincil davranışlar, buzdağı, terapist önerisi) · `l16-video-identification` video identification · `l16-mirror-practice` technique (ayna) · `l16-freeze-and-feel` guided | asha-fluency, sfa-self-therapy, asimeren-home, vanriper-review |
-| 17 | Gönüllü kekeleme / Voluntary stuttering | `l17-video-voluntary` video voluntaryStuttering · `l17-voluntary-alone` technique, kayıt · `l17-voluntary-reading` reading | stamma-self-help, sfa-advice, nhs-desensitisation |
-| 18 | İptal / Cancellation | `l18-video-cancellation` video cancellation · `l18-cancellation` technique, kayıt · `l18-picture-market` picture (city-market) | sfa-self-therapy, asha-fluency |
-| 19 | Bloktan sıyrılma / Pull-out | `l19-video-pull-out` video pullOut · `l19-pull-out` technique, kayıt · `l19-pull-out-sentences` technique | sfa-self-therapy, asha-fluency |
-| 20 | Hazırlık / Preparatory set | `l20-video-preparatory-set` video preparatorySet · `l20-feared-words` technique, kayıt · `l20-picture-station` picture (train-station, yapay zekâ) · `l20-rating` selfRating | sfa-self-therapy, vanriper-review, camperdown-guide |
+| 16 | Takılmayı yakından tanı / Meet your stutter | `l16-core-and-secondary` learn (çekirdek ve ikincil davranışlar, buzdağı, terapist önerisi) · `l16-video-identification` video identification · `l16-mirror-practice` technique (ayna) · `l16-freeze-and-feel` guided | asha-fluency, sfa-self-therapy, asimeren-home, vanriper-review, nhs-desensitisation |
+| 17 | Gönüllü kekeleme / Voluntary stuttering | `l17-video-voluntary` video voluntaryStuttering · `l17-voluntary-alone` technique, kayıt · `l17-voluntary-reading` reading | stamma-self-help, sfa-advice, sfa-self-therapy, nhs-desensitisation |
+| 18 | İptal / Cancellation | `l18-video-cancellation` video cancellation · `l18-cancellation` technique, kayıt · `l18-picture-market` picture (city-market) | sfa-self-therapy, asha-fluency, nhs-desensitisation, vanriper-review, kekemeler-duyarsizlasma |
+| 19 | Bloktan sıyrılma / Pull-out | `l19-video-pull-out` video pullOut · `l19-pull-out` technique, kayıt · `l19-pull-out-sentences` technique | sfa-self-therapy, asha-fluency, vanriper-review |
+| 20 | Hazırlık / Preparatory set | `l20-video-preparatory-set` video preparatorySet · `l20-feared-words` technique, kayıt · `l20-picture-station` picture (train-station, yapay zekâ) · `l20-rating` selfRating | sfa-self-therapy, vanriper-review, asha-fluency, camperdown-guide |
 
 ### Galaksi 5 · Cesaret Takımyıldızı / Courage Constellation (`violet`)
 
@@ -128,10 +128,10 @@ söyleyebilmek ve korku merdiveninde ilk adımları atmak.
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
 | 21 | Kaçınma haritası / Map your avoidance | `l21-avoidance` learn (kelime değiştirme, durumdan kaçma, buzdağı) · `l21-fear-ladder` ladder | kekemeler-duyarsizlasma, nhs-desensitisation, stamma-self-help |
-| 22 | Düşünce kaydı / Thought record | `l22-thoughts-and-feelings` learn (BDT, düşünce hataları) · `l22-thought-record` thoughtRecord · `l22-calming-breath` breathing 4-7-8 (en çok 4 tur, uyarı) | menzies-cbt-2008, mayo-stuttering, asimeren-home |
-| 23 | Kendini açmak / Self-disclosure | `l23-self-disclosure` learn · `l23-video-disclosure` video selfDisclosure · `l23-disclosure-rehearsal` technique, kayıt · `l23-roleplay-introduction` roleplay introduction | stamma-self-help, kekemeler-dernegi |
-| 24 | Duraklamaya alan aç / Make room for pauses | `l24-video-eye-contact` video eyeContact · `l24-pause-tolerance` guided · `l24-picture-party` picture (birthday-party) | nhs-desensitisation, stamma-self-help |
-| 25 | İlk basamaklar / First steps | `l25-mindful-minute` guided (farkındalık) · `l25-ladder-steps` ladder · `l25-roleplay-directions` roleplay directions · `l25-rating` selfRating | florence-home, kekemeler-duyarsizlasma, camperdown-guide |
+| 22 | Düşünce kaydı / Thought record | `l22-thoughts-and-feelings` learn (BDT, düşünce hataları) · `l22-thought-record` thoughtRecord · `l22-calming-breath` breathing 4-7-8 (en çok 4 tur, uyarı) | menzies-cbt-2008, mayo-stuttering, asimeren-home, asha-fluency, stamma-self-help |
+| 23 | Kendini açmak / Self-disclosure | `l23-self-disclosure` learn · `l23-video-disclosure` video selfDisclosure · `l23-disclosure-rehearsal` technique, kayıt · `l23-roleplay-introduction` roleplay introduction | stamma-self-help, kekemeler-dernegi, asha-fluency |
+| 24 | Duraklamaya alan aç / Make room for pauses | `l24-video-eye-contact` video eyeContact · `l24-pause-tolerance` guided · `l24-picture-party` picture (birthday-party) | nhs-desensitisation, stamma-self-help, sfa-self-therapy, cocukla-akademi |
+| 25 | İlk basamaklar / First steps | `l25-mindful-minute` guided (farkındalık) · `l25-ladder-steps` ladder · `l25-roleplay-directions` roleplay directions · `l25-rating` selfRating | florence-home, nhs-desensitisation, kekemeler-duyarsizlasma, camperdown-guide |
 
 ### Galaksi 6 · Gerçek Dünya Yörüngesi / Real-World Orbit (`teal`)
 
@@ -140,10 +140,10 @@ kurmak.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
-| 26 | Kafede / At the café | `l26-picture-cafe` picture (cafe-counter, yapay zekâ) · `l26-order-practice` technique, kayıt · `l26-roleplay-cafe` roleplay cafe | cocukla-akademi, kekemeler-duyarsizlasma |
-| 27 | Telefonda / On the phone | `l27-phone-tips` learn · `l27-phone-openers` technique, kayıt · `l27-roleplay-phone` roleplay phone | nidcd-stuttering, stamma-self-help, kekemeler-duyarsizlasma |
-| 28 | İş görüşmesi / Job interview | `l28-interview-thoughts` thoughtRecord · `l28-elevator-pitch` reading, kayıt · `l28-roleplay-interview` roleplay interview | menzies-cbt-2008, stamma-self-help |
-| 29 | Sunum / Presentation | `l29-phrasing-presentation` phrasing · `l29-picture-office` picture (office-meeting, yapay zekâ) · `l29-roleplay-presentation` roleplay presentation | asha-fluency, kekemeler-duyarsizlasma |
+| 26 | Kafede / At the café | `l26-picture-cafe` picture (cafe-counter, yapay zekâ) · `l26-order-practice` technique, kayıt · `l26-roleplay-cafe` roleplay cafe | cocukla-akademi, kekemeler-duyarsizlasma, stamma-cafes-shops |
+| 27 | Telefonda / On the phone | `l27-phone-tips` learn · `l27-phone-openers` technique, kayıt · `l27-roleplay-phone` roleplay phone | nidcd-stuttering, stamma-self-help, kekemeler-duyarsizlasma, stamma-phone-calls |
+| 28 | İş görüşmesi / Job interview | `l28-interview-thoughts` thoughtRecord · `l28-elevator-pitch` reading, kayıt · `l28-roleplay-interview` roleplay interview | menzies-cbt-2008, stamma-self-help, stamma-job-interviews |
+| 29 | Sunum / Presentation | `l29-phrasing-presentation` phrasing · `l29-picture-office` picture (office-meeting, yapay zekâ) · `l29-roleplay-presentation` roleplay presentation | asha-fluency, kekemeler-duyarsizlasma, stamma-presentations |
 | 30 | Bakım planı / Maintenance plan | `l30-maintenance` learn (günlük rutin, dalgalanma normaldir, destek grupları + soru) · `l30-my-plan` technique · `l30-picture-journey` picture (night-sky-camp, yapay zekâ) · `l30-final-rating` selfRating, kayıt | kekemeler-oz-yardim, nsa-adults, stamma-self-help, camperdown-guide |
 
 ## Görseller
