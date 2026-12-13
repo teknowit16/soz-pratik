@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7B5CFF"/><stop offset="0.55" stop-color="#4B2FD0"/><stop offset="1" stop-color="#16123F"/></linearGradient>
+<linearGradient id="planet" x1="330" y1="270" x2="690" y2="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD25C"/><stop offset="0.5" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF5B6E"/></linearGradient>
+<linearGradient id="ring" x1="130" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3BA8FF"/><stop offset="1" stop-color="#1FCB97"/></linearGradient>
+<radialGradient id="glow" cx="512" cy="500" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC233" stop-opacity="0.35"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
+<g transform="translate(0.0 0.0) scale(1.0)">
+<circle cx="512" cy="500" r="420" fill="url(#glow)"/>
+<g fill="#FFFFFF">
+<circle cx="200" cy="230" r="14"/><circle cx="860" cy="760" r="12" opacity="0.9"/><circle cx="175" cy="800" r="8" opacity="0.7"/><circle cx="300" cy="140" r="6" opacity="0.6"/>
+<path d="M800 170 l16 40 l40 16 l-40 16 l-16 40 l-16 -40 l-40 -16 l40 -16 z" fill="#FFE08A"/>
+</g>
+<g transform="rotate(-18 512 512)">
+<ellipse cx="512" cy="512" rx="380" ry="104" fill="none" stroke="url(#ring)" stroke-width="40" opacity="0.95"/>
+</g>
+<path d="M612 684 L700 806 L560 712 Z" fill="#FF6464"/>
+<circle cx="512" cy="500" r="226" fill="url(#planet)"/>
+<path d="M330 420 C 420 380, 560 440, 700 400" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="26" stroke-linecap="round"/>
+<path d="M300 520 C 430 500, 560 560, 728 520" fill="none" stroke="#C2410C" stroke-opacity="0.18" stroke-width="30" stroke-linecap="round"/>
+<ellipse cx="430" cy="390" rx="70" ry="40" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 430 390)"/>
+<g transform="rotate(-18 512 512)">
+<path d="M132 512 A 380 104 0 0 0 892 512" fill="none" stroke="url(#ring)" stroke-width="40" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
