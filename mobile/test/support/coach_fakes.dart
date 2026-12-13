@@ -1,0 +1,124 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/coach/coach.dart';
+import 'package:soz_pratik/features/progress/progress.dart';
+import 'package:soz_pratik/l10n/generated/app_localizations.dart';
+
+/// Answers each request with [handler] and records what was sent.
+class FakeCoachRepository implements CoachRepository {
+  FakeCoachRepository([FutureOr<CoachReply> Function(CoachRequest)? handler])
+    : handler = handler ?? _echo;
+
+  final FutureOr<CoachReply> Function(CoachRequest) handler;
+  final requests = <CoachRequest>[];
+
+  static CoachReply _echo(CoachRequest request) =>
+      request.mode == CoachMode.sceneQuestions
+      ? CoachReply(
+          text: 'Here are new questions.',
+          source: CoachSource.grok,
+          questions: const ['What is the weather like?', 'Who looks happy?'],
+        )
+      : CoachReply(
+          text: 'Reply ${request.userTurns}',
+          source: CoachSource.grok,
+        );
+
+  @override
+  Future<CoachReply> send(CoachRequest request) async {
+    requests.add(request);
+    return handler(request);
+  }
+}
+
+class MemoryConsentRepository implements CoachConsentRepository {
+  MemoryConsentRepository([this.value]);
+
+  CoachConsent? value;
+  bool failSave = false;
+
+  @override
+  Future<CoachConsent?> load() async => value;
+
+  @override
+  Future<void> save(CoachConsent consent) async {
+    if (failSave) throw StateError('disk full');
+    value = consent;
+  }
+}
+
+CoachConsent grantedConsent({bool granted = true}) =>
+    CoachConsent(granted: granted, decidedAt: DateTime.utc(2026, 12, 1));
+
+class MemoryProgressRepository implements ProgressRepository {
+  final entries = <PracticeEntry>[];
+  bool failAdd = false;
+
+  @override
+  Future<PracticeProgress> load() async => PracticeProgress(entries: entries);
+
+  @override
+  Future<PracticeProgress> add(PracticeEntry entry) async {
+    if (failAdd) throw StateError('disk full');
+    entries.add(entry);
+    return load();
+  }
+
+  @override
+  Future<PracticeProgress> setWeeklyTarget(int minutes) async =>
+      PracticeProgress(entries: entries, weeklyTarget: minutes);
+}
+
+List<Override> coachOverrides({
+  CoachRepository? repository,
+  CoachConsentRepository? consent,
+  ProgressRepository? progress,
+}) => [
+  coachRepositoryProvider.overrideWith(
+    (ref) async => repository ?? FakeCoachRepository(),
+  ),
+  coachConsentRepositoryProvider.overrideWithValue(
+    consent ?? MemoryConsentRepository(),
+  ),
+  progressRepositoryProvider.overrideWithValue(
+    progress ?? MemoryProgressRepository(),
+  ),
+];
+
+/// Pumps [child] in a phone-sized window, optionally with a larger text scale.
+Future<void> pumpCoach(
+  WidgetTester tester,
+  Widget child, {
+  Locale locale = const Locale('tr'),
+  List<Override> overrides = const [],
+  Size size = const Size(360, 740),
+  double textScale = 1,
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: overrides,
+      child: MaterialApp(
+        theme: sozTheme(),
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
+        home: Scaffold(body: child),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
