@@ -5,8 +5,8 @@
   "title": {"tr": "Gerçek Dünya Yörüngesi", "en": "Real-World Orbit"},
   "subtitle": {"tr": "Becerilerini gerçek hayata taşı, kalıcı bir plan kur", "en": "Carry your skills into real life and build a lasting plan"},
   "goal": {
-    "tr": "Öğrendiklerini kafe, telefon, iş görüşmesi ve sunum gibi gerçek durumlara taşı ve yolculuğun bittikten sonra da sürecek bir bakım planı kur.",
-    "en": "Carry what you learned into real situations such as the café, the phone, a job interview and a presentation, and build a maintenance plan that outlasts the journey."
+    "tr": "Öğrendiklerini kafe, telefon, iş görüşmesi ve sunum gibi gerçek durumlara taşı ve bundan sonra da kullanacağın bir bakım planı kur.",
+    "en": "Carry what you learned into real situations such as the café, the phone, a job interview and a presentation, and build a maintenance plan you will keep using."
   },
   "levels": [
     {
@@ -493,8 +493,8 @@
       "number": 30,
       "title": {"tr": "Bakım planı", "en": "Maintenance plan"},
       "summary": {
-        "tr": "Kazanımlarını koru: günlük rutin, zor günler için plan, destek grupları ve son değerlendirme.",
-        "en": "Keep your gains: a daily routine, a bad-day plan, support groups and a final rating."
+        "tr": "Kazanımlarını koru: günlük rutin, zor günler için plan, destek grupları ve bir kontrol puanı.",
+        "en": "Keep your gains: a daily routine, a bad-day plan, support groups and a checkpoint rating."
       },
       "planet": {"palette": "teal", "style": "crystal"},
       "exercises": [
@@ -648,25 +648,25 @@
           }
         },
         {
-          "id": "l30-final-rating",
+          "id": "l30-checkpoint-rating",
           "kind": "selfRating",
-          "title": {"tr": "Son puan", "en": "Final rating"},
+          "title": {"tr": "Kontrol puanı", "en": "Checkpoint rating"},
           "goal": {
-            "tr": "Yolculuğun sonunda konuşmanı yeniden puanlayıp başlangıç puanınla karşılaştırmak, ilerlemeni görünür kılar.",
-            "en": "Rating your speech again at the end and comparing it with your starting score makes your progress visible."
+            "tr": "Bu galaksinin sonunda konuşmanı yeniden puanlayıp başlangıç puanınla karşılaştırmak, ilerlemeni görünür kılar. Yolculuk burada bitmez.",
+            "en": "Rating your speech again at the end of this galaxy and comparing it with your starting score makes your progress visible. The journey does not end here."
           },
           "minutes": 2,
           "xp": 10,
           "instructions": [
             {"tr": "0 kekemelik yok, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 8 means extremely severe."},
             {"tr": "İsteğe bağlı olarak kısa bir kayıt al ve gündelik konuşmanı değerlendir.", "en": "Optionally record a short sample and rate your everyday speech."},
-            {"tr": "Sonucu 1. seviyedeki başlangıç puanınla karşılaştır; amaç mükemmel akıcılık değil, daha rahat ve özgür konuşmaktır.", "en": "Compare the result with your baseline from level 1; the aim is not perfect fluency, it is speaking with more ease and freedom."}
+            {"tr": "Sonucu 1. seviyedeki başlangıç puanınla karşılaştır. Bu bir ara puan; amaç mükemmel akıcılık değil, daha rahat ve özgür konuşmaktır.", "en": "Compare the result with your baseline from level 1. This is a checkpoint; the aim is not perfect fluency, it is speaking with more ease and freedom."}
           ],
           "sources": ["camperdown-guide", "kekemeler-oz-yardim"],
           "params": {
             "prompt": {
-              "tr": "Yolculuğun sonunda gündelik konuşmanı 0–8 arasında kaç puanlarsın? Başlangıçtaki puanınla karşılaştır.",
-              "en": "At the end of the journey, how would you rate your everyday speech from 0 to 8? Compare it with your starting score."
+              "tr": "Gerçek hayat galaksisinin sonunda gündelik konuşmanı 0–8 arasında kaç puanlarsın? Başlangıçtaki puanınla karşılaştır. Yolculuk burada bitmez.",
+              "en": "At the end of the real-world galaxy, how would you rate your everyday speech from 0 to 8? Compare it with your starting score. The journey does not end here."
             },
             "record": true
           }

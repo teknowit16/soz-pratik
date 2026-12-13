@@ -1,0 +1,930 @@
+{
+  "id": "living-belt",
+  "number": 7,
+  "palette": "pink",
+  "title": {"tr": "Yaşam Kuşağı", "en": "Living Belt"},
+  "subtitle": {
+    "tr": "Randevuya, tezgâha, sofraya ve gruba taşı",
+    "en": "Carry it into the appointment, the counter, the table and the group"
+  },
+  "goal": {
+    "tr": "Öğrendiklerini muayenehaneye, eczane ve mağazaya, akşam yemeğine, bir şikâyete ve grup sohbetine taşı. Amaç kusursuz akıcılık değil, istediğin şeyi söyleyebilmek.",
+    "en": "Carry what you learned into a clinic, a pharmacy or shop, a dinner, a complaint and a group conversation. The aim is not perfect fluency. It is saying what you mean."
+  },
+  "levels": [
+    {
+      "id": "l31",
+      "number": 31,
+      "title": {"tr": "Doktor randevusu", "en": "A doctor's appointment"},
+      "summary": {
+        "tr": "Belirtini kendi sözlerinle anlat; kolay sözcüğe kaçmadan, acele etmeden.",
+        "en": "Describe a symptom in your own words, without swapping to an easier word or rushing."
+      },
+      "planet": {"palette": "pink", "style": "ice"},
+      "exercises": [
+        {
+          "id": "l31-visit-prep",
+          "kind": "learn",
+          "title": {"tr": "Muayeneye hazırlanmak", "en": "Preparing for the visit"},
+          "goal": {
+            "tr": "Randevuyu zorlaştıran şeyi bilmek ve üç maddelik bir not hazırlamak, odadaki aceleyi azaltır.",
+            "en": "Knowing what makes the visit hard, and preparing a three-point note, takes some of the rush out of the room."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku. Sana uyan hazırlığı işaretle.", "en": "Read the cards and note the preparation that suits you."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["stamma-gp-access", "stamma-healthcare", "camperdown-guide-2024", "nidcd-stuttering"],
+          "caution": {
+            "tr": "Bu seviye konuşma pratiğidir, tıbbi öneri değildir. Seni endişelendiren gerçek bir belirti için bir hekime başvur.",
+            "en": "This level is speech practice, not medical advice. For a real symptom that worries you, see a doctor."
+          },
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "İki iş üst üste", "en": "Two jobs at once"},
+                "body": {
+                  "tr": "Muayene iki zor işi bindirir: adın ve doğum tarihin gibi değiştirilemeyen sözcükler, bir de belirtini doğru anlatmak. NIDCD, telefonun birçok kişide kekemeliği daha belirgin kılan durumlardan biri olduğunu yazar. STAMMA'nın 2023'te üyelerinden topladığı anlatılarda, yalnızca telefonla randevu ve acele ettirilmek bazı kişilerin bakımını ertelemesine yol açmış. Ertelemek konuşmayı kolaylaştırmaz; gereken görüşmeyi de geciktirir.",
+                  "en": "A visit stacks two hard jobs: words you cannot swap, such as your name and date of birth, and describing a symptom accurately. NIDCD notes that the phone is one of the situations that often makes stuttering more noticeable. In stories STAMMA collected from members in 2023, phone-only booking and being rushed led some people to put off care. Putting it off does not make speaking easier, and it delays the appointment you need."
+                }
+              },
+              {
+                "title": {"tr": "Üç maddelik not", "en": "A three-point note"},
+                "body": {
+                  "tr": "Randevudan önce yaz: ne zamandır sürüyor, neyi fark ettin, ne soracaksın. İlk cümleyi hazırla. İstersen bir cümle ekle: \"Kekeliyorum, biraz zaman alabilirim.\" Bu bir kural değil, bir seçenek. Telefon tek kanalsa ve çok zorlanıyorsan, mümkünse çevrimiçi randevu ya da resepsiyon gibi ikinci bir yolu da dene. Camperdown'un 2024 rehberi, hekim ya da dişçi randevusu almayı gerçek hayat pratiği olarak sayar.",
+                  "en": "Before the visit, write how long it has lasted, what you have noticed and what you will ask. Prepare the first sentence. If you want, add one line: \"I stutter, so I may take a little time.\" That is an option, not a rule. If the phone is the only channel and it is very hard, also try a second route when one exists, such as online booking or the reception desk. The 2024 Camperdown guide lists booking a doctor or dentist as real-world practice."
+                }
+              },
+              {
+                "title": {"tr": "Odada ne isteyebilirsin", "en": "What you can ask for in the room"},
+                "body": {
+                  "tr": "STAMMA'nın sağlık çalışanlarına verdiği öneri şudur: sözü kesme, cümleyi tamamlamaya çalışma, acele ettirme, söylenenin içeriğine bak. Bunu sen de kısaca isteyebilirsin: \"Cümlemi bitirmeme izin verirseniz daha net anlatırım.\" Takılırsan sessizliği hemen doldurma. Kolay sözcüğe kaçarsan hekim, anlatmak istediğin belirti yerine o sözcüğü not edebilir.",
+                  "en": "STAMMA's advice to healthcare staff is: do not interrupt, do not finish the sentence, do not rush, and listen to the content. You can ask for the same thing in one line: \"If you let me finish the sentence, I can explain more clearly.\" If you stutter, do not rush to fill the silence. If you swap to an easier word, the doctor may write that word down instead of the symptom you meant."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {
+                  "tr": "Muayenede sözcüğü değiştirmek neden riskli olabilir?",
+                  "en": "Why can swapping a word at an appointment be risky?"
+                },
+                "options": [
+                  {"tr": "Çünkü hekim akıcılığını puanlar", "en": "Because the doctor scores your fluency"},
+                  {"tr": "Çünkü kolay sözcük, istediğin belirti yerine kayda geçebilir", "en": "Because the easier word may be written down instead of the symptom you meant"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Amaç akıcılık puanı değil, doğru bilginin yerine ulaşmasıdır.",
+                  "en": "The aim is not a fluency score. It is getting the right information across."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Kekeliyorum demek zorunda mısın?",
+                  "en": "Do you have to say that you stutter?"
+                },
+                "options": [
+                  {"tr": "Hayır. Bir seçenektir, kural değil", "en": "No. It is an option, not a rule"},
+                  {"tr": "Evet. Her muayenede söylemelisin", "en": "Yes. You must say it at every visit"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Kendini açmak işe yarayabilir. Zorunda olmak başka bir baskı ekler.",
+                  "en": "Telling someone can help. Being obliged to adds another pressure."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l31-picture-reception",
+          "kind": "picture",
+          "title": {"tr": "Resepsiyon", "en": "The reception desk"},
+          "goal": {
+            "tr": "Bekleme odasını ve bankoyu sesli anlatmak, randevu cümlelerini sakin bir yerde ısıtır.",
+            "en": "Describing the waiting room and the desk aloud warms up the sentences you will use at a real visit."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resmi incele ve yüksek sesle anlat.", "en": "Study the picture and describe it aloud."},
+            {"tr": "Anlatırken sözcük değiştirme; aklındaki sözcüğü söyle.", "en": "Do not swap words while describing; say the word you have in mind."},
+            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+          ],
+          "sources": ["stamma-healthcare", "camperdown-guide-2024", "asha-fluency"],
+          "params": {
+            "image": "assets/images/scenes/doctor-reception.webp",
+            "alt": {
+              "tr": "Leylak rengi bir muayenehane resepsiyonu. Mor bankonun arkasında nane yeşili forma giymiş bir resepsiyonist, ekranında renkli bloklar olan bir bilgisayara bakıyor. Bankoda sarı kazaklı, sakallı bir adam küçük bir kart tutarak konuşuyor. Açık kapıda beyaz önlüklü bir hekim el sallıyor. Bekleme sırasında bastonlu, kucağında dergi olan yaşlı bir kadın, pembe başörtülü ve telefonuna bakan bir kadın ile boynunda kulaklık olan genç bir adam oturuyor. Duvarda rakamsız bir saat, kalp resmi olan bir poster, su sebili, bitkiler ve ağaç görünen bir pencere var.",
+              "en": "A lilac clinic reception. A receptionist in mint scrubs sits behind a purple desk at a computer whose screen shows coloured blocks. A bearded man in a yellow sweater stands at the desk holding a small card. A doctor in a white coat waves from an open doorway. Waiting are an older woman with a cane and a magazine, a woman in a pink hijab looking at her phone, and a young man with headphones around his neck. On the wall are a clock with no numbers, a poster with a heart, a water cooler, plants and a window looking onto trees."
+            },
+            "prompts": [
+              {"tr": "Resepsiyonda kimler var ve ne yapıyorlar?", "en": "Who is at reception, and what is each person doing?"},
+              {"tr": "Sarı kazaklı adam bankoda ne söylüyor olabilir? Onun yerine sen ne söylerdin?", "en": "What might the man in the yellow sweater be saying at the desk? What would you say in his place?"},
+              {"tr": "Hekim seni kapıdan çağırsa, odaya girerken ilk cümlen ne olurdu?", "en": "If the doctor called you in, what would your first sentence be as you entered?"},
+              {"tr": "Beklerken omuzlarındaki sıkışmayı nasıl fark eder, nasıl bırakırsın?", "en": "While you wait, how would you notice the tightness in your shoulders and let it go?"}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": true
+          }
+        },
+        {
+          "id": "l31-describe-symptom",
+          "kind": "technique",
+          "title": {"tr": "Belirtiyi anlat", "en": "Describe the symptom"},
+          "goal": {
+            "tr": "Kolay sözcüğe kaçmadan belirtini söylemek, muayenenin asıl işidir.",
+            "en": "Saying the symptom without escaping to an easier word is the real job of the visit."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Cümleleri yüksek sesle söyle. Bunlar örnek belirtidir, teşhis değil.", "en": "Say the sentences aloud. They are sample symptoms, not a diagnosis."},
+            {"tr": "Zor sözcükten önce kısa duraksa ve sesi yumuşak başlat.", "en": "Pause briefly before a hard word and start the voice softly."},
+            {"tr": "Kaydı dinle: anlatmak istediğin sözcük mü çıktı?", "en": "Listen back: did the word you meant actually come out?"}
+          ],
+          "sources": ["stamma-healthcare", "asha-fluency", "camperdown-guide"],
+          "params": {
+            "steps": [
+              {"tr": "Üç notunu gözden geçir: süre, belirti, soru.", "en": "Review your three notes: how long, what you notice, what you will ask."},
+              {"tr": "Omuzlarını bırak ve karşındakine bak.", "en": "Drop your shoulders and look at the other person."},
+              {"tr": "İlk sözcüğü yumuşak başlat. Değiştirilemeyen sözcükten önce kısa duraksa.", "en": "Start the first word softly. Pause briefly before a word you cannot swap."},
+              {"tr": "Takılırsan sessizliğe izin ver ve cümleyi bitir.", "en": "If you stutter, allow the silence and finish the sentence."},
+              {"tr": "Karşı tarafın özetini dinle. Yanlışsa bir ayrıntıyı düzelt.", "en": "Listen to their summary. If it is wrong, correct one detail."}
+            ],
+            "items": [
+              {"tr": "Üç gündür boğazım ağrıyor ve yutkunurken batıyor.", "en": "My throat has hurt for three days, and it stings when I swallow."},
+              {"tr": "Sabahları belim tutuluyor, öğlene doğru açılıyor.", "en": "My lower back is stiff in the mornings and eases by noon."},
+              {"tr": "İki haftadır geceleri öksürüyorum. Ateşim yok.", "en": "I have been coughing at night for two weeks. I have no fever."},
+              {"tr": "Sol kulağımda uğultu var. Başım dönmüyor.", "en": "There is a ringing in my left ear. I am not dizzy."},
+              {"tr": "Penisilin bana dokunuyor. Bunu dosyama not eder misiniz?", "en": "Penicillin does not agree with me. Could you note that in my file?"},
+              {"tr": "Anladığımı söyleyeyim: günde iki kez, yemekten sonra. Doğru mu?", "en": "Let me say what I understood: twice a day, after food. Is that right?"}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l31-roleplay-doctor",
+          "kind": "roleplay",
+          "title": {"tr": "Rol oyunu: muayene", "en": "Role-play: the appointment"},
+          "goal": {
+            "tr": "Hekim rolündeki koça sıradan bir şikâyeti anlatmak, gerçek randevudan önceki güvenli provadır.",
+            "en": "Telling an everyday complaint to the coach, who plays the doctor, is a safe rehearsal before a real visit."
+          },
+          "minutes": 4,
+          "xp": 25,
+          "instructions": [
+            {"tr": "Yapay zekâ koçu sakin bir aile hekimini oynayacak. Tanı ya da ilaç söylemez.", "en": "The AI coach will play a calm family doctor and will not give a diagnosis or a medicine."},
+            {"tr": "Sıradan bir şikâyet anlat, bir soru sor ve özet yanlışsa düzelt.", "en": "Describe an everyday complaint, ask one question and correct the summary if it is wrong."},
+            {"tr": "Acele ettirilirsen tempoyu yükseltme; kısa bir duraklama yeter.", "en": "If you feel rushed, do not speed up; a short pause is enough."}
+          ],
+          "sources": ["stamma-healthcare", "stamma-gp-access", "nidcd-stuttering"],
+          "caution": {
+            "tr": "Bu bir konuşma provasıdır. Gerçek bir sağlık kararını buradan alma.",
+            "en": "This is a speaking rehearsal. Do not take a real health decision from it."
+          },
+          "params": {
+            "scenario": "doctor",
+            "goal": {
+              "tr": "Sıradan bir şikâyeti anlat, bir soru sor ve özeti düzelt.",
+              "en": "Describe an everyday complaint, ask one question and correct the summary."
+            },
+            "opening": {
+              "tr": "Merhaba, hoş geldiniz. Buyurun, oturun. Bugün sizi buraya ne getirdi?",
+              "en": "Hello, welcome. Please sit down. What brings you in today?"
+            },
+            "turns": 5,
+            "focus": {
+              "tr": "Doğru sözcüğü söylemek, kısa duraklama ve acelede tempoyu korumak.",
+              "en": "Saying the accurate word, a short pause, and keeping your pace if you feel rushed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l32",
+      "number": 32,
+      "title": {"tr": "Tezgahta", "en": "At the counter"},
+      "summary": {
+        "tr": "Eczanede ya da mağazada istediğini söyle: ad, beden, renk.",
+        "en": "At a pharmacy or a shop, say what you want: the name, the size, the colour."
+      },
+      "planet": {"palette": "pink", "style": "ocean"},
+      "exercises": [
+        {
+          "id": "l32-counter-learn",
+          "kind": "learn",
+          "title": {"tr": "Değiştirilemeyen sözcük", "en": "The word you cannot swap"},
+          "goal": {
+            "tr": "Ürünün adını, bedeni ya da rengi söylemek, tezgâhtaki kaçınmanın tam ortasıdır.",
+            "en": "Saying the product name, the size or the colour is the centre of avoidance at a counter."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku.", "en": "Read the cards."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["stamma-cafes-shops", "camperdown-guide-2024", "kekemeler-duyarsizlasma"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Tezgâh neden sıkışır", "en": "Why the counter tightens"},
+                "body": {
+                  "tr": "Sıra vardır, biri bakar ve sözcük değiştirilemez: ilacın adı, beden, renk, fiyat. STAMMA, kafede ve mağazada acele ettirilmenin ve kötü bakışın sık olduğunu, buna rağmen konuşmak için zamana hakkın olduğunu yazar. Camperdown'un 2024 rehberi de kasayla kısa sohbeti ve bir ürünü sormayı gerçek hayat pratiği sayar.",
+                  "en": "There is a queue, someone is watching, and the word cannot be swapped: the name of a medicine, a size, a colour, a price. STAMMA writes that being rushed and getting odd looks in cafés and shops is common, and that you still have the right to take the time you need. The 2024 Camperdown guide also counts small talk at a checkout, and asking about a product, as real-world practice."
+                }
+              },
+              {
+                "title": {"tr": "İşaret etmek", "en": "Pointing"},
+                "body": {
+                  "tr": "Raftaki kutuyu göstermek bazen pratiktir. Her seferinde göstermek, adı söylemekten kaçmaksa bu bir kaçınmadır. Bu seviyede adı, bedeni ya da rengi sesli söyle. Takılırsan sus ve bitir. İstersen \"Kekeliyorum, bitireceğim\" de. Özür cümlesi ekleme.",
+                  "en": "Pointing at a box on the shelf is sometimes practical. Pointing every time, because you are avoiding the name, is avoidance. On this level, say the name, the size or the colour aloud. If you stutter, stay with it and finish. You can say \"I stutter, I'll finish\" if you want. Do not add an apology."
+                }
+              },
+              {
+                "title": {"tr": "Sonuç", "en": "The result"},
+                "body": {
+                  "tr": "Tezgâhtan çıkınca akıcılığı değil sonucu yokla: eline geçen, istediğin şey mi? İstediğin buysa küçük bir başarıdır. Değilse bir cümle daha söyleyip düzeltmek de başarıdır.",
+                  "en": "When you leave the counter, check the result, not the fluency: did you get what you wanted? If you did, that is a small success. If you did not, saying one more sentence and correcting it is a success too."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {
+                  "tr": "Raftaki ürünü her seferinde işaret etmek ne zaman kaçınmadır?",
+                  "en": "When is pointing at the product every time avoidance?"
+                },
+                "options": [
+                  {"tr": "Adını söyleyebilecekken söylememek için yapıyorsan", "en": "When you do it so you do not have to say the name"},
+                  {"tr": "Görevli kutuyu göremiyorsa", "en": "When the assistant cannot see the box"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Göstermek bazen işe yarar. Adı söylememek için göstermek kaçınmadır.",
+                  "en": "Pointing sometimes helps. Pointing in order not to say the name is avoidance."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Tezgâhtan sonra neyi değerlendirmek daha yararlıdır?",
+                  "en": "After the counter, what is more useful to judge?"
+                },
+                "options": [
+                  {"tr": "Ne kadar akıcı olduğunu", "en": "How fluent you were"},
+                  {"tr": "İstediğin şeyin eline geçip geçmediğini", "en": "Whether you got what you wanted"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Sonuca bakmak, akıcılık baskısını tezgâhtan da çeker.",
+                  "en": "Looking at the result takes the fluency pressure off the counter too."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l32-picture-pharmacy",
+          "kind": "picture",
+          "title": {"tr": "Eczane tezgâhı", "en": "The pharmacy counter"},
+          "goal": {
+            "tr": "Tezgâhı anlatmak, ürünün adını sesli söylemeye ısındırır.",
+            "en": "Describing the counter warms you up for saying a product name aloud."
+          },
+          "minutes": 3,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resmi incele ve yüksek sesle anlat.", "en": "Study the picture and describe it aloud."},
+            {"tr": "Bir ürünün adını uydurup söyle; işaret etmekle yetinme.", "en": "Invent a product name and say it; do not stop at pointing."},
+            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+          ],
+          "sources": ["stamma-cafes-shops", "camperdown-guide-2024"],
+          "params": {
+            "image": "assets/images/scenes/pharmacy-counter.webp",
+            "alt": {
+              "tr": "Bir eczane tezgâhı. Gri kıvırcık saçlı, gözlüklü, beyaz önlüklü bir eczacı, sarı ceketli ve uzun örgülü saçlı bir kadına kâğıt torba uzatıyor. Mavi kazaklı, tekerlekli sandalyedeki bir adam küçük bir kutu tutuyor. Yeşil kazaklı, kasketli yaşlı bir adam, üstünde yeşil yuvarlak bir işaret olan beyaz bir kutu tutuyor. Raflarda yazısız renkli kutular ve şişeler, bir gözlük standı, ödeme terminali, duvarda yeşil bir artı ve sokağa bakan bir pencere var.",
+              "en": "A pharmacy counter. A pharmacist with grey curls, glasses and a white coat hands a paper bag to a woman with long braids and a yellow jacket. A man in a wheelchair and a blue sweater holds a small box. An older man in a green sweater and a flat cap holds a white box with a green circle on it. Shelves hold colourful boxes and bottles with no writing, plus a stand of sunglasses, a card terminal, a green cross on the wall and a window onto the street."
+            },
+            "prompts": [
+              {"tr": "Tezgahta kimler var ve ne istiyor olabilirler?", "en": "Who is at the counter, and what might each person want?"},
+              {"tr": "Sarı ceketli kadının yerine olsan eczacıya hangi cümleyi söylerdin?", "en": "If you were the woman in the yellow jacket, what sentence would you say to the pharmacist?"},
+              {"tr": "Kutunun adı aklında ama zor geliyorsa ne yaparsın?", "en": "If you know the name on the box but it feels hard, what do you do?"},
+              {"tr": "Sıradaki biri sözünü keserse cümleyi nasıl bitirirsin?", "en": "If the next person in the queue talks over you, how do you finish the sentence?"}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": true
+          }
+        },
+        {
+          "id": "l32-counter-lines",
+          "kind": "technique",
+          "title": {"tr": "Tezgâh cümleleri", "en": "Counter lines"},
+          "goal": {
+            "tr": "Adı, bedeni ve rengi önceden sesli söylemek, sıradaki anı kısaltır.",
+            "en": "Saying the name, the size and the colour aloud beforehand shortens the moment in the queue."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Cümleleri yüksek sesle söyle. Kolay ürüne kaçma.", "en": "Say the lines aloud. Do not escape to an easier product."},
+            {"tr": "Sayıda ve adda kısa duraksa.", "en": "Pause briefly on the number and on the name."},
+            {"tr": "Kaydı dinle: beden ve renk net mi?", "en": "Listen back: are the size and the colour clear?"}
+          ],
+          "sources": ["stamma-cafes-shops", "kekemeler-duyarsizlasma", "camperdown-guide-2024"],
+          "params": {
+            "steps": [
+              {"tr": "İstediğin ürünü, bedeni ya da rengi zihninde netleştir.", "en": "Settle in your mind the product, the size or the colour you want."},
+              {"tr": "Görevliyle bakış kur ve omuzlarını bırak.", "en": "Look at the assistant and drop your shoulders."},
+              {"tr": "Cümleyi yumuşak başlat. Adı ya da sayıyı olduğu gibi söyle.", "en": "Start the sentence softly. Say the name or the number as it is."},
+              {"tr": "Takılırsan sessizliğe izin ver. Gerekirse \"bitireceğim\" de.", "en": "If you stutter, allow the silence. Say \"I'll finish\" if you need to."},
+              {"tr": "Eline geçen şeyi kontrol et. Yanlışsa bir cümleyle düzelt.", "en": "Check what you were given. If it is wrong, correct it in one sentence."}
+            ],
+            "items": [
+              {"tr": "Burun spreyi değil, tuzlu su spreyi istiyorum. Küçük boy var mı?", "en": "I don't want a decongestant spray. I want a saline spray. Do you have the small size?"},
+              {"tr": "Şekersiz bir boğaz pastili bakar mısınız?", "en": "Could you show me a sugar-free throat lozenge?"},
+              {"tr": "Bu montun lacivertini orta beden deneyebilir miyim?", "en": "Could I try this coat in navy, in a medium?"},
+              {"tr": "Gözlüğün sapı dar geliyor. Biraz daha genişi var mı?", "en": "The glasses arm is too tight. Do you have a slightly wider one?"},
+              {"tr": "Fişimi kaybettim. Ürünü değiştirebilir miyiz?", "en": "I have lost the receipt. Can we still exchange it?"},
+              {"tr": "Kartla ödeyeceğim. Taksit oluyor mu?", "en": "I'll pay by card. Can I pay in instalments?"}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l32-roleplay-shopping",
+          "kind": "roleplay",
+          "title": {"tr": "Rol oyunu: mağaza", "en": "Role-play: the shop"},
+          "goal": {
+            "tr": "Bir mağaza görevlisinden beden ve renk sormak, tezgâh cümlesini gerçek sıraya yaklaştırır.",
+            "en": "Asking a shop assistant about size and colour brings the counter line closer to a real queue."
+          },
+          "minutes": 4,
+          "xp": 25,
+          "instructions": [
+            {"tr": "Yapay zekâ koçu bir giyim mağazası görevlisini oynayacak.", "en": "The AI coach will play an assistant in a clothing shop."},
+            {"tr": "Bir parça sor, bedeni ve rengi söyle, sonra karar ver.", "en": "Ask about one item, say the size and the colour, then decide."},
+            {"tr": "İlk gördüğün kolay parçaya kaçma.", "en": "Do not escape to the first easy item you see."}
+          ],
+          "sources": ["stamma-cafes-shops", "kekemeler-duyarsizlasma"],
+          "params": {
+            "scenario": "shopping",
+            "goal": {
+              "tr": "Bir kıyafet sor, beden ve rengi netleştir, karar ver.",
+              "en": "Ask about a garment, settle the size and colour, and decide."
+            },
+            "opening": {
+              "tr": "İyi günler, hoş geldiniz. Bir şey mi arıyordunuz?",
+              "en": "Good afternoon, welcome. Were you looking for something?"
+            },
+            "turns": 5,
+            "focus": {
+              "tr": "Kolay ürüne kaçmamak, beden ve rengi açık söylemek.",
+              "en": "Not escaping to an easier item, and naming the size and colour."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l33",
+      "number": 33,
+      "title": {"tr": "Akşam sofrası", "en": "At the dinner table"},
+      "summary": {
+        "tr": "Küçük sohbet: sor, dinle, bir ayrıntı ekle, sözün kesilirse bitir.",
+        "en": "Small talk: ask, listen, add one detail, and finish if someone cuts in."
+      },
+      "planet": {"palette": "pink", "style": "ringed"},
+      "exercises": [
+        {
+          "id": "l33-small-talk",
+          "kind": "learn",
+          "title": {"tr": "Küçük sohbet bir sınav değil", "en": "Small talk is not a test"},
+          "goal": {
+            "tr": "Sofrada yer almak, espriyi en akıcı söylemekten daha gerçek bir hedeftir.",
+            "en": "Taking your place at the table is a more real goal than telling the joke with perfect fluency."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku.", "en": "Read the cards."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["camperdown-guide-2024", "sfa-self-therapy", "stamma-self-help"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Masada yer almak", "en": "Taking your place"},
+                "body": {
+                  "tr": "Küçük sohbetin ölçüsü akıcılık değildir. Bir soru sormak da konuşmaktır. Camperdown'un 2024 rehberi, arkadaşla kahve ve meslektaşla hafta sonu sohbetini gerçek hayat pratiği olarak sayar. Stuttering Foundation'ın öz terapi kitabı da kaçındığın sohbeti, hazır olduğun küçük adımlarla yeniden açmanı ister.",
+                  "en": "The measure of small talk is not fluency. Asking a question is speaking too. The 2024 Camperdown guide counts coffee with a friend, and weekend chat with a colleague, as real-world practice. The Stuttering Foundation's self-therapy book also asks you to reopen conversations you avoid, in small steps you are ready for."
+                }
+              },
+              {
+                "title": {"tr": "Üç kapı", "en": "Three doors"},
+                "body": {
+                  "tr": "Bir soru sor. Kısa cevap ver. Bir ayrıntı ekle. Cevabı tek sözcükte bırakırsan sohbet kapanır. Bir cümle daha çoğu zaman yeter. Karşındakinin cümlesini bitirme. STAMMA, sözü tamamlamaya kalkmanın çoğu kekeleyen kişiye yardım etmediğini yazar. Sen de aynı özeni göster.",
+                  "en": "Ask a question. Give a short answer. Add one detail. A one-word answer closes the talk. One more sentence is often enough. Do not finish the other person's sentence. STAMMA writes that trying to complete someone's words does not help most people who stutter. Offer the same care yourself."
+                }
+              },
+              {
+                "title": {"tr": "Sözün kesilirse", "en": "If you are cut off"},
+                "body": {
+                  "tr": "Grupta sözün kesilmesi sık olur; her zaman kekemelikten değildir. Cümleyi bırakıp içinden \"boş ver\" demek kaçınmadır. Elini hafifçe kaldırıp \"Bitireyim\" demek ya da cümleyi sakinçe tamamlamak yeter. Kimsenin senin yerine konuşmasını istemiyorsan, bunu sofradan önce bir kişiye söyleyebilirsin.",
+                  "en": "Being talked over is common in a group, and it is not always because of stuttering. Dropping the sentence and thinking \"never mind\" is avoidance. A small hand and \"Let me finish\", or calmly completing the sentence, is enough. If you do not want someone to speak for you, you can tell one person that before you sit down."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {
+                  "tr": "Küçük sohbette başarı neye benzer?",
+                  "en": "What does success in small talk look like?"
+                },
+                "options": [
+                  {"tr": "Espriyi hiç takılmadan bitirmek", "en": "Finishing the joke without a single stutter"},
+                  {"tr": "Bir soru sormak ya da istediğin bir şeyi söylemek", "en": "Asking a question or saying something you meant"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Masada yer almak, pürüzsüz bir performanstan daha sağlam bir hedeftir.",
+                  "en": "Taking your place at the table is a sturdier goal than a smooth performance."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Sözün kesilince en işe yarar ilk hamle hangisidir?",
+                  "en": "When someone cuts in, which first move helps most?"
+                },
+                "options": [
+                  {"tr": "Cümleyi bırakıp konuyu kapatmak", "en": "Dropping the sentence and closing the topic"},
+                  {"tr": "Cümleyi bitirmek ya da \"bitireyim\" demek", "en": "Finishing the sentence, or saying \"let me finish\""}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Cümleyi bırakmak o an rahatlatır ve bir sonraki sofrayı zorlaştırır.",
+                  "en": "Dropping the sentence relieves the moment and makes the next table harder."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l33-picture-dinner",
+          "kind": "picture",
+          "title": {"tr": "Sofra", "en": "The table"},
+          "goal": {
+            "tr": "Bir sofrayı anlatmak, hikâyeye girmenin sessiz provasıdır.",
+            "en": "Describing a dinner table is a quiet rehearsal for joining the story."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resmi incele ve sanki o masada oturuyormuşsun gibi anlat.", "en": "Study the picture and describe it as if you were sitting at that table."},
+            {"tr": "Bir hikâyeye bir cümle ekle. Tek sözcükte bırakma.", "en": "Add one sentence to a story. Do not stop at a single word."},
+            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+          ],
+          "sources": ["camperdown-guide-2024", "sfa-self-therapy"],
+          "params": {
+            "image": "assets/images/scenes/dinner-table.webp",
+            "alt": {
+              "tr": "Akşam, ip ışıklarının altında altı yetişkin bir yemek masasında. Pembe üstlü, kısa siyah saçlı bir kadın ellerini açarak anlatıyor. Gri saçlı, topuzlu yaşlı bir kadın büyük bir salata kâsesi tutuyor. Nane yeşili kazaklı bir adam ayakta, kâseye doğru el ediyor. Sarı kazaklı, sakallı bir adam çenesini eline dayamış dinliyor. Mavi üstlü, kıvırcık saçlı bir kadın bir bardak su tutuyor. Mor gömlekli bir adam gülümsüyor. Masada salata, ekmek, makarna, kızarmış sebze, limonata sürahisi, mumlar ve çiçekler var. Pencerede yıldızlı bir akşam, rafta kitaplar ve soyut bir resim.",
+              "en": "Evening, six adults at a dinner table under string lights. A woman with a dark bob and a pink top talks with open hands. An older woman with silver hair in a bun holds a large salad bowl. A man in a mint sweater stands and gestures toward the bowl. A bearded man in a yellow sweater listens, chin on his hand. A woman with curly hair and a blue top holds a glass of water. A man in a purple shirt smiles. On the table are salad, bread, pasta, roasted vegetables, a jug of lemonade, candles and flowers. The window shows a starry evening, with books on a shelf and an abstract picture."
+            },
+            "prompts": [
+              {"tr": "Masada kimler var, ne yiyorlar, kim konuşuyor?", "en": "Who is at the table, what are they eating, and who is talking?"},
+              {"tr": "Ortadaki kadın hangi hikâyeyi anlatıyor olabilir? Bir cümle ekle.", "en": "What story might the woman in the middle be telling? Add one sentence."},
+              {"tr": "Sana \"sen ne düşünüyorsun?\" deseler ne yanıtlarsın?", "en": "If someone asked what you think, what would you answer?"},
+              {"tr": "Bu sofrada kime bir soru sorardın ve ne sorardın?", "en": "At this table, whom would you ask a question, and what would you ask?"}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": true
+          }
+        },
+        {
+          "id": "l33-table-turns",
+          "kind": "technique",
+          "title": {"tr": "Sofra sırası", "en": "A turn at the table"},
+          "goal": {
+            "tr": "Soru, cevap ve bir ayrıntı: üç parça, küçük sohbetin tamamıdır.",
+            "en": "A question, an answer and one detail: three parts, and the small talk is complete."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Her maddeyi yüksek sesle söyle, sanki karşında biri varmış gibi.", "en": "Say each line aloud, as if someone were sitting across from you."},
+            {"tr": "İlk sözcükte yumuşak başlangıç kullan.", "en": "Use an easy onset on the first word."},
+            {"tr": "Kaydı dinle: soru da var mı, yalnızca cevap mı?", "en": "Listen back: is there a question, or only an answer?"}
+          ],
+          "sources": ["sfa-self-therapy", "stamma-self-help", "camperdown-guide-2024"],
+          "params": {
+            "steps": [
+              {"tr": "Bir soru seç ve yumuşak başlat.", "en": "Choose a question and start it softly."},
+              {"tr": "Cevabı dinle. Karşıdakinin cümlesini bitirme.", "en": "Listen to the answer. Do not finish their sentence."},
+              {"tr": "Kendi cevabına bir ayrıntı ekle.", "en": "Add one detail to your own answer."},
+              {"tr": "Sözün kesilirse cümleyi sakinçe tamamla.", "en": "If you are cut off, finish the sentence calmly."}
+            ],
+            "items": [
+              {"tr": "Hafta sonu ne yaptın? Ben pazar günü sahile indim.", "en": "What did you do at the weekend? I went down to the shore on Sunday."},
+              {"tr": "Bu filmi izledin mi? Sonunu beklemediğim kadar sevdim.", "en": "Have you seen this film? I liked the ending more than I expected."},
+              {"tr": "Bu salata çok iyi olmuş. Tarifi sende mi?", "en": "This salad is really good. Do you have the recipe?"},
+              {"tr": "İşler nasıl gidiyor? Ben bu hafta yeni bir işe başladım.", "en": "How is work going? I started something new this week."},
+              {"tr": "Tatilde nereye gitsen dinlenirsin?", "en": "Where would you go on holiday if you wanted a real rest?"},
+              {"tr": "Bu arada ben kekeliyorum. Cümlemi bitirmeme izin verirsen sevinirim.", "en": "By the way, I stutter. I'd be glad if you let me finish the sentence."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l33-roleplay-smalltalk",
+          "kind": "roleplay",
+          "title": {"tr": "Rol oyunu: sofra sohbeti", "en": "Role-play: table talk"},
+          "goal": {
+            "tr": "Bir akşam yemeğinde üç tur küçük sohbet, masada yer almanın provasıdır.",
+            "en": "Three rounds of small talk at dinner are a rehearsal for taking your place at the table."
+          },
+          "minutes": 4,
+          "xp": 25,
+          "instructions": [
+            {"tr": "Yapay zekâ koçu sofradaki tanıdık birini oynayacak.", "en": "The AI coach will play someone you know at the table."},
+            {"tr": "Bir soru sor, kendi haftandan bir ayrıntı anlat, onun anlattığına bir şey ekle.", "en": "Ask a question, add a detail from your week, and follow up on what they say."},
+            {"tr": "Cevabı tek sözcükte bırakma.", "en": "Do not leave your answer at one word."}
+          ],
+          "sources": ["stamma-self-help", "camperdown-guide-2024"],
+          "params": {
+            "scenario": "smallTalk",
+            "goal": {
+              "tr": "Bir soru sor, haftandan bir ayrıntı anlat, onun sözüne bir şey ekle.",
+              "en": "Ask a question, add a detail from your week, and follow up on what they say."
+            },
+            "opening": {
+              "tr": "Ne güzel bir sofra oldu. Otur, bir şeyler al. Haftan nasıldı?",
+              "en": "What a lovely table. Sit down, help yourself. How was your week?"
+            },
+            "turns": 5,
+            "focus": {
+              "tr": "Soru sormak, cevabı tek sözcükte bırakmamak ve sözün kesilince bitirmek.",
+              "en": "Asking a question, not stopping at one word, and finishing if you are cut off."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l34",
+      "number": 34,
+      "title": {"tr": "Net talep", "en": "A clear request"},
+      "summary": {
+        "tr": "Kızmadan ve özür dilemeden ne olduğunu ve ne istediğini söyle.",
+        "en": "Without raising your voice or apologising, say what happened and what you want."
+      },
+      "planet": {"palette": "pink", "style": "lava"},
+      "exercises": [
+        {
+          "id": "l34-assertive",
+          "kind": "learn",
+          "title": {"tr": "Net olmak kabalık değildir", "en": "Being clear is not rudeness"},
+          "goal": {
+            "tr": "Pasif, saldırgan ve net duruşu ayırmak, şikâyeti bir konuşma becerisine çevirir.",
+            "en": "Separating passive, aggressive and clear stands turns a complaint into a speaking skill."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku. Kendi son şikâyetine hangi duruş uyuyor, bak.", "en": "Read the cards and see which stand fits your last complaint."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["stamma-cafes-shops", "stamma-advocacy", "menzies-cbt-2008"],
+          "caution": {
+            "tr": "Bu kart hukuk danışmanlığı değildir. Haklar ülkeye göre değişir.",
+            "en": "This card is not legal advice. Rights differ from country to country."
+          },
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Üç duruş", "en": "Three stands"},
+                "body": {
+                  "tr": "Pasif: \"Boş ver, önemli değil\" deyip istediğinden vazgeçmek. Saldırgan: bağırmak, aşağılamak. Net: sakin sesle ne olduğunu ve ne istediğini söylemek. Net olmak kabalık değildir. Menzies ve arkadaşlarının kekemelik için BDT çalışması, kaçınmayı azaltmanın konuşma tekniğinden ayrı bir iş olduğunu gösterir. Talebi ertelemek de bir kaçınmadır.",
+                  "en": "Passive: saying \"never mind, it doesn't matter\" and giving up what you wanted. Aggressive: shouting or insulting. Clear: saying in a calm voice what happened and what you want. Being clear is not rudeness. The CBT trial by Menzies and colleagues shows that reducing avoidance is a separate job from a speech technique. Putting off the request is avoidance too."
+                }
+              },
+              {
+                "title": {"tr": "Dört parça", "en": "Four parts"},
+                "body": {
+                  "tr": "Ne oldu. Seni nasıl etkiledi. Ne istiyorsun. Ne zamana. Örnek: \"Su ısıtıcısı dün geldi, kapağı kapanmıyor. Yenisini istiyorum. Bugün kargoya verir misiniz?\" Karşı taraf konuyu dağıtırsa aynı talebi, yeni bir özür eklemeden, sakinçe tekrarla. Kekelemek talebi geçersiz kılmaz.",
+                  "en": "What happened. How it affected you. What you want. By when. For example: \"The kettle arrived yesterday and the lid will not close. I want a new one. Can you send it today?\" If they change the subject, repeat the same request calmly, without a new apology. Stuttering does not cancel the request."
+                }
+              },
+              {
+                "title": {"tr": "Kötü muamele", "en": "Poor treatment"},
+                "body": {
+                  "tr": "STAMMA, kekelediğin için kötü davranılmasının yalnızca kötü hizmet olmadığını, Birleşik Krallık'ta ayrımcılık da olabileceğini yazar. Oradaki hak arama hattı yalnızca Birleşik Krallık'taki üyeler içindir ve hukuki vekillik değildir. Türkiye'de önce işletmenin kendi şikâyet kanalı, gerekirse Kekemeler Derneği. Bu uygulama bir şikâyeti senin yerine yazmaz.",
+                  "en": "STAMMA writes that being treated badly because you stutter is not only poor service; in the United Kingdom it can also be discrimination. Their advocacy line is only for members in the United Kingdom, and it is not a legal representative. In Turkey, start with the organisation's own complaint route and, if you need to, the Turkish Stuttering Association. This app will not write the complaint for you."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Hangisi net bir taleptir?", "en": "Which of these is a clear request?"},
+                "options": [
+                  {"tr": "\"Ürün arızalı, yenisini istiyorum.\"", "en": "\"The product is faulty. I want a new one.\""},
+                  {"tr": "\"Kusura bakmayın, rahatsız ettim, boş verin.\"", "en": "\"Sorry to bother you. Never mind.\""}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Özürle başlayıp talebi geri almak pasif duruştur. Net cümle olayı ve isteği söyler.",
+                  "en": "Opening with an apology and taking the request back is the passive stand. A clear sentence states the fact and the request."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Birleşik Krallık'taki hak arama hattı her ülkede geçerli midir?",
+                  "en": "Does the United Kingdom advocacy line apply in every country?"
+                },
+                "options": [
+                  {"tr": "Hayır. Yalnızca oradaki üyeler içindir", "en": "No. It is only for members there"},
+                  {"tr": "Evet. Herkes orayı aramalıdır", "en": "Yes. Everyone should call it"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Haklar ülkeye göre değişir. Bu kart bir hukuk danışmanlığı değildir.",
+                  "en": "Rights differ by country. This card is not legal advice."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l34-picture-desk",
+          "kind": "picture",
+          "title": {"tr": "Şikâyet bankosu", "en": "The service desk"},
+          "goal": {
+            "tr": "Bankoyu anlatmak, dört parçalı talebi kendi cümlene çevirmenin provasıdır.",
+            "en": "Describing the desk is a rehearsal for turning the four-part request into your own sentence."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Resmi incele. Kadının yerine ilk cümleyi sen söyle.", "en": "Study the picture. Say the first sentence in the woman's place."},
+            {"tr": "Özürle başlama. Ne olduğunu ve ne istediğini söyle.", "en": "Do not start with an apology. Say what happened and what you want."},
+            {"tr": "Yapay zekâ koçu anlatımının nasıl duyulduğunu yazar.", "en": "The AI coach writes feedback on how your description sounded."}
+          ],
+          "sources": ["stamma-cafes-shops", "stamma-advocacy"],
+          "params": {
+            "image": "assets/images/scenes/service-desk.webp",
+            "alt": {
+              "tr": "Bir müşteri hizmetleri bankosu. Sakallı, kulaklıklı, mor kazaklı görevli boş bir deftere yazıyor. Kısa gri saçlı, pembe hırkalı bir kadın açık kutudaki nane yeşili su ısıtıcısını gösteriyor ve boş bir kâğıt tutuyor. Nane yeşili kapüşonlu genç bir adam bir alışveriş torbası ve kulaklık tutuyor. Sarı kazaklı bir kadın pembe bir bavulun sapında. Ekranlarda renkli bloklar, rakamsız bir saat ve yazısız kutular var.",
+              "en": "A customer-service desk. An agent with a beard, a headset and a purple sweater writes in a blank notebook. A woman with short grey hair and a pink cardigan points at a mint kettle in an open box and holds a blank sheet. A young man in a mint hoodie holds a shopping bag and headphones. A woman in a yellow sweater holds the handle of a pink suitcase. Screens show coloured blocks, a clock has no numbers, and the boxes on the shelves have no writing."
+            },
+            "prompts": [
+              {"tr": "Bankoda ne oluyor? Kadın görevliye ne anlatıyor olabilir?", "en": "What is happening at the desk? What might the woman be telling the agent?"},
+              {"tr": "Onun yerine olsan ilk cümlen ne olurdu? Özürle başlama.", "en": "In her place, what would your first sentence be? Do not start with an apology."},
+              {"tr": "Sıradaki genç adam ne için bekliyor olabilir?", "en": "What might the young man in the queue be waiting for?"},
+              {"tr": "Görevli hayır derse talebini nasıl tekrarlarsın?", "en": "If the agent says no, how would you repeat the request?"}
+            ],
+            "minSeconds": 45,
+            "aiFeedback": true
+          }
+        },
+        {
+          "id": "l34-complaint-script",
+          "kind": "technique",
+          "title": {"tr": "Dört parçayı söyle", "en": "Say the four parts"},
+          "goal": {
+            "tr": "Aynı talebi ikinci kez, aynı sözcüklerle söylemek, dağılmayı durdurur.",
+            "en": "Saying the same request a second time, in the same words, stops the conversation drifting."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Her maddeyi bir kez, sonra aynı sözcüklerle bir kez daha söyle.", "en": "Say each line once, then once more in the same words."},
+            {"tr": "İlk sözcük özür olmasın.", "en": "Do not let the first word be an apology."},
+            {"tr": "Kaydı dinle: istek cümlesi duruyor mu?", "en": "Listen back: is the request still there?"}
+          ],
+          "sources": ["stamma-cafes-shops", "kekemeler-duyarsizlasma", "stamma-advocacy"],
+          "params": {
+            "steps": [
+              {"tr": "Dört parçayı sıraya koy: olay, etki, istek, süre.", "en": "Put the four parts in order: fact, effect, request, time."},
+              {"tr": "İlk cümleyi özürle açma. Yumuşak başlat.", "en": "Do not open the first sentence with an apology. Start softly."},
+              {"tr": "Takılırsan cümleyi bitir. Talebi geri alma.", "en": "If you stutter, finish the sentence. Do not take the request back."},
+              {"tr": "Karşı taraf konuyu dağıtırsa talebi sakinçe tekrarla.", "en": "If they change the subject, repeat the request calmly."},
+              {"tr": "Sonucu not et: istedin mi, kısmen mi, hayır mı?", "en": "Note the result: yes, partly, or no?"}
+            ],
+            "items": [
+              {"tr": "Su ısıtıcısı dün elime geçti, kapağı kapanmıyor. Yenisiyle değişmesini istiyorum.", "en": "The kettle arrived yesterday and the lid will not close. I want it replaced."},
+              {"tr": "Siparişim üç gündür yolda görünüyor ama gelmedi. Bugün yeniden çıkarmanızı istiyorum.", "en": "The order has said it is on the way for three days, and it has not arrived. I want it sent again today."},
+              {"tr": "Faturamda kullanmadığım bir kalem var. Onu silmenizi rica ediyorum.", "en": "There is a charge on my bill for something I did not use. I am asking you to remove it."},
+              {"tr": "Randevum saat ikideydi. Kırk dakikadır bekliyorum. Ne zaman alınacağımı öğrenmek istiyorum.", "en": "My appointment was at two. I have been waiting forty minutes. I want to know when I will be seen."},
+              {"tr": "Montun dikişi sökülmüş. Ücreti kartıma iade eder misiniz?", "en": "The seam of the coat has come undone. Could you refund the card?"},
+              {"tr": "Telefonda sözümü kestiniz. Cümlemi bitireyim, sonra numarayı vereceğim.", "en": "You cut in on the phone. Let me finish the sentence, then I will give you the number."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l34-roleplay-complaint",
+          "kind": "roleplay",
+          "title": {"tr": "Rol oyunu: şikâyet", "en": "Role-play: the complaint"},
+          "goal": {
+            "tr": "Müşteri hizmetlerinde talebi bir kez kurup bir kez tekrarlamak, gerçek bankodan önceki provadır.",
+            "en": "Stating a request once and repeating it once, with customer service, is the rehearsal before a real desk."
+          },
+          "minutes": 4,
+          "xp": 25,
+          "instructions": [
+            {"tr": "Yapay zekâ koçu sabırlı bir müşteri temsilcisini oynayacak.", "en": "The AI coach will play a patient customer-service agent."},
+            {"tr": "Arızayı anlat, değişim ya da iade iste. Hayır derse talebi bir kez tekrarla.", "en": "Describe the fault and ask for a replacement or a refund. If you hear no, repeat the request once."},
+            {"tr": "Bağırma. Aşağılama. Sakin ve net kal.", "en": "Do not shout or insult. Stay calm and clear."}
+          ],
+          "sources": ["stamma-cafes-shops", "stamma-advocacy"],
+          "caution": {
+            "tr": "Bu, bağırma provası değildir. Karşı tarafı aşağılayan sözler bu egzersizin dışındadır.",
+            "en": "This is not a rehearsal for shouting. Insults are outside this exercise."
+          },
+          "params": {
+            "scenario": "complaint",
+            "goal": {
+              "tr": "Arızayı anlat, değişim ya da iade iste, gerekirse talebi bir kez tekrarla.",
+              "en": "Describe the fault, ask for a replacement or refund, and repeat the request once if needed."
+            },
+            "opening": {
+              "tr": "Müşteri hizmetleri, buyurun. Size nasıl yardımcı olabilirim?",
+              "en": "Customer service, hello. How can I help you?"
+            },
+            "turns": 5,
+            "focus": {
+              "tr": "Özürsüz açılış, net istek ve talebi sakinçe tekrarlamak.",
+              "en": "An opening without an apology, a clear request, and repeating it calmly."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l35",
+      "number": 35,
+      "title": {"tr": "Grupta hikâye", "en": "A story in the group"},
+      "summary": {
+        "tr": "Söz sıranı tut, üç öbekli bir hikâye anlat ve bu galaksiyi puanla.",
+        "en": "Hold your turn, tell a three-part story, and rate this galaxy."
+      },
+      "planet": {"palette": "pink", "style": "crystal"},
+      "exercises": [
+        {
+          "id": "l35-hold-the-floor",
+          "kind": "learn",
+          "title": {"tr": "Söz sırasını tutmak", "en": "Holding your turn"},
+          "goal": {
+            "tr": "Hikâyeyi üç öbeğe bölmek, grupta hem nefesi hem de dinleyiciyi yerinde tutar.",
+            "en": "Splitting a story into three parts keeps both your breath and the listener in place."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku.", "en": "Read the cards."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "stamma-self-help", "camperdown-guide"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Zor olan akıcılık değil sıradır", "en": "The hard part is the turn, not fluency"},
+                "body": {
+                  "tr": "Grupta birçok kişi sözü kapar. Kekeliyorsan cümleyi yarıda bırakmak daha da kolay gelir. ASHA'nın akıcılık portalı, duraklamayı ve öbeklemeyi konuşmayı yeniden yapılandırmanın araçları arasında sayar. Öz terapi geleneği de aynı yeri gösterir: konuşmayı bırakmak değil, daha kolay sürdürmek.",
+                  "en": "In a group, many people take the floor. If you stutter, it is even easier to abandon a sentence halfway. ASHA's fluency portal counts pausing and phrasing among the tools of speech restructuring. The self-therapy tradition points to the same place: not giving up speaking, but carrying it more easily."
+                }
+              },
+              {
+                "title": {"tr": "Üç öbek", "en": "Three parts"},
+                "body": {
+                  "tr": "Nerede. Ne oldu. Sende ne kaldı. Üç cümle yeter. Ayrıntıyı duraklamayla ekle. Hikâyenin sonunu en kolay sözcüğe çevirme. Son buysa onu söyle. Gözünü kaçırmak, birçok kişide utanma alışkanlığıdır. Herkesi dikizlemek de gerekmez. Bir kişiye bak, duraklamada bakışı koru, sonra yanındakine geç.",
+                  "en": "Where you were. What happened. What stayed with you. Three sentences are enough. Add detail with a pause. Do not swap the ending for an easier word. If that is the ending, say it. Looking away is a habit of embarrassment for many people. You do not have to stare at everyone. Look at one person, keep the look through the pause, then move to the next."
+                }
+              },
+              {
+                "title": {"tr": "Bu bir ara puan", "en": "This is a checkpoint"},
+                "body": {
+                  "tr": "Seviyenin sonundaki 0–8 puan, Camperdown şiddet ölçeğidir: 0 kekemelik yok, 8 çok şiddetli. Bu galaksinin sonudur, yolculuğun sonu değildir. Gerçek bir randevuyu, tezgâhı ya da sofrayı düşün. Mükemmel akıcılık hedef değildir.",
+                  "en": "The 0–8 score at the end of the level is the Camperdown severity scale: 0 is no stuttering, 8 is extremely severe. This is the end of the galaxy, not the end of the journey. Think of a real appointment, counter or table. Perfect fluency is not the goal."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Kısa bir hikâyenin iskeleti nedir?", "en": "What is the frame of a short story?"},
+                "options": [
+                  {"tr": "Nerede, ne oldu, sende ne kaldı", "en": "Where, what happened, what stayed with you"},
+                  {"tr": "Tek uzun cümle, hiç duraklamadan", "en": "One long sentence, with no pause"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Üç öbek nefesi toplar ve dinleyiciye tutamak verir.",
+                  "en": "Three parts gather your breath and give the listener something to hold."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Bu galaksinin sonundaki puan neyin sonudur?",
+                  "en": "What does the rating at the end of this galaxy close?"
+                },
+                "options": [
+                  {"tr": "Yalnızca bu galaksinin. Yolculuk sürer", "en": "Only this galaxy. The journey continues"},
+                  {"tr": "Tüm yolculuğun", "en": "The whole journey"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Kapanış puanı 40. seviyededir. Buradaki puan bir aradır.",
+                  "en": "The closing rating is at level 40. The rating here is a checkpoint."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l35-video-turn",
+          "kind": "video",
+          "title": {"tr": "İzle: üç öbek", "en": "Watch: three parts"},
+          "goal": {
+            "tr": "Duraklamalı bir hikâyenin nasıl tutulduğunu görmek, kendi öbeklerini kurmana yardım eder.",
+            "en": "Seeing how a story is held with pauses helps you build your own parts."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Modelin bakışını ve duraklamalarını izle.", "en": "Watch the model's eye contact and pauses."},
+            {"tr": "Sonra kendi üç öbeğini söyle.", "en": "Then say your own three parts."}
+          ],
+          "sources": ["asha-fluency", "sfa-self-therapy", "stamma-self-help"],
+          "params": {
+            "technique": "pausing",
+            "segments": [
+              {"caption": {"tr": "Bir kişiye bak", "en": "Look at one person"}, "action": "look", "ms": 1800},
+              {"caption": {"tr": "Sözü almak için kısa duraksa", "en": "Pause briefly to take the turn"}, "action": "pause", "ms": 1600},
+              {"caption": {"tr": "Birinci öbek: neredeydin", "en": "First part: where you were"}, "action": "speak", "ms": 2800},
+              {"caption": {"tr": "Durakla, bakışı koru", "en": "Pause, and keep looking"}, "action": "pause", "ms": 1600},
+              {"caption": {"tr": "İkinci öbek: ne oldu", "en": "Second part: what happened"}, "action": "speak", "ms": 2800},
+              {"caption": {"tr": "Kısa duraklama", "en": "A short pause"}, "action": "pause", "ms": 1400},
+              {"caption": {"tr": "Üçüncü öbek: sende ne kaldı", "en": "Third part: what stayed with you"}, "action": "speak", "ms": 2800},
+              {"caption": {"tr": "Bitir ve bir soru sor", "en": "Close, and ask a question"}, "action": "smile", "ms": 2000}
+            ],
+            "tryItems": [
+              {"tr": "Geçen pazar pazardaydım. Adını zor söylediğim peyniri aldım. Eve gülerek döndüm.", "en": "Last Sunday I was at the market. I bought the cheese whose name was hard to say. I walked home smiling."},
+              {"tr": "Dün toplantıda söz aldım. Cümlemi bitirdim. Kimse benim yerime konuşmadı.", "en": "Yesterday I took a turn in the meeting. I finished the sentence. Nobody spoke for me."}
+            ]
+          }
+        },
+        {
+          "id": "l35-story-phrases",
+          "kind": "phrasing",
+          "title": {"tr": "Hikâyeyi öbekle", "en": "Phrase the story"},
+          "goal": {
+            "tr": "İşaretli duraklamalar, hikâyenin sonunu kolay sözcüğe çevirmeden taşımana yardım eder.",
+            "en": "Marked pauses help you carry the ending of a story without swapping it for an easier word."
+          },
+          "minutes": 4,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Metni sesli oku. | işaretinde sakin bir duraklama yap.", "en": "Read the text aloud. Take a calm pause at each | mark."},
+            {"tr": "Duraklamada nefes ver ve bir dinleyiciye bak.", "en": "In the pause, breathe out and look at one listener."}
+          ],
+          "sources": ["asha-fluency", "sfa-self-therapy"],
+          "params": {
+            "text": {
+              "tr": "Geçen cumartesi | mahalle pazarındaydım. | Tezgahta tam istediğim peynir vardı | ama adı dilimin ucundaydı. | Duraksadım | ve adı söyledim. | Satıcı bekledi. | Eve dönerken | bunu bir arkadaşımın sofrasında anlatmaya karar verdim.",
+              "en": "Last Saturday | I was at the neighbourhood market. | The stall had exactly the cheese I wanted | but the name sat on the tip of my tongue. | I paused | and said the name. | The seller waited. | On the way home | I decided to tell it at a friend's table."
+            },
+            "pauseMs": 1000
+          }
+        },
+        {
+          "id": "l35-checkpoint-rating",
+          "kind": "selfRating",
+          "title": {"tr": "Ara puan", "en": "Checkpoint rating"},
+          "goal": {
+            "tr": "Bu galaksiden bir konuşmayı puanlamak, yolculuğun sonu değil bir denetimdir.",
+            "en": "Rating one conversation from this galaxy is a check, not the end of the journey."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 kekemelik yok, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 8 means extremely severe."},
+            {"tr": "İstersen kısa bir kayıt al ve o kaydı puanla.", "en": "If you want, record a short sample and rate that."},
+            {"tr": "Bu bir ara puandır. Yolculuk 40. seviyede kapanır.", "en": "This is a checkpoint. The journey closes at level 40."}
+          ],
+          "sources": ["camperdown-guide"],
+          "params": {
+            "prompt": {
+              "tr": "Bu galakside bir randevuyu, tezgâhı ya da sofrayı düşün. Gündelik konuşmanı 0–8 arasında kaç puanlarsın? Bu bir ara puan; yolculuk sürüyor.",
+              "en": "Think of an appointment, a counter or a table from this galaxy. How would you rate your everyday speech from 0 to 8? This is a checkpoint; the journey continues."
+            },
+            "record": true
+          }
+        }
+      ]
+    }
+  ]
+}

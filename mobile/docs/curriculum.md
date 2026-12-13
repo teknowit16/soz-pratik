@@ -1,4 +1,4 @@
-# söz. müfredatı: 6 galaksi, 30 seviye
+# söz. müfredatı: 7 galaksi, 35 seviye
 
 Bu belge, uygulamadaki egzersizlerin sırasını ve gerekçesini tanımlar. İçerik
 `assets/journey/` altındaki JSON dosyalarında iki dilli (TR/EN) olarak
@@ -31,10 +31,10 @@ biçimde doğrulanır.
   vaatleri ve elektronik cihaz önerileri de kapsam dışıdır (NIDCD, Stuttering
   Foundation).
 - **Ölçme:** Camperdown 0–8 şiddet ölçeğiyle öz değerlendirme yapılır. Başlangıç
-  kaydı alınır, her galaksinin sonunda tekrar puanlanır ve en sonda
-  başlangıçla karşılaştırılır.
+  kaydı alınır, galaksilerin sonunda tekrar puanlanır. 30. seviyedeki puan bir
+  ara kontroldür; yolculuk orada bitmez. 35. seviyede bir ara puan daha alınır.
 - **Doz:** Günde 10–15 dakika, kısa ve düzenli çalışma (psikologasimeren.com,
-  Çocukla Akademi). Her seviye 3–4 egzersizden oluşur ve yaklaşık 10–15
+  Çocukla Akademi). Her seviye 3–5 egzersizden oluşur ve yaklaşık 10–15
   dakika sürer.
 - **Yıldızlar tekrarı ödüllendirir.** Bir seviyedeki tüm egzersizler tamamlanınca
   1 yıldız verilir. Seviye baştan sona yeniden oynandıkça 3 yıldıza kadar çıkar.
@@ -60,7 +60,7 @@ biçimde doğrulanır.
 | `technique` | Adım adım teknik ve uygulama maddeleri, kayıt | İptal, bloktan sıyrılma |
 | `ladder` | SUDS (0–100) puanlı duyarsızlaşma merdiveni | Kişisel korku basamakları |
 | `thoughtRecord` | BDT düşünce kaydı | "Herkes bana gülecek" |
-| `roleplay` | Yapay zekâ koçuyla rol oyunu | Kafe, telefon, mülakat |
+| `roleplay` | Yapay zekâ koçuyla rol oyunu | Kafe, telefon, mülakat, muayene, mağaza, sohbet, şikâyet |
 
 ## Seviyeler
 
@@ -135,8 +135,9 @@ söyleyebilmek ve korku merdiveninde ilk adımları atmak.
 
 ### Galaksi 6 · Gerçek Dünya Yörüngesi / Real-World Orbit (`teal`)
 
-Amaç: Becerileri gerçek konuşma durumlarına taşımak ve kalıcı bir bakım planı
-kurmak.
+Amaç: Becerileri gerçek konuşma durumlarına taşımak ve ilk bakım planını
+kurmak. Yolculuğun kapanışı bu galakside değildir; 30. seviyedeki puan bir
+ara kontroldür.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
@@ -144,14 +145,29 @@ kurmak.
 | 27 | Telefonda / On the phone | `l27-phone-tips` learn · `l27-phone-openers` technique, kayıt · `l27-roleplay-phone` roleplay phone | nidcd-stuttering, stamma-self-help, kekemeler-duyarsizlasma, stamma-phone-calls |
 | 28 | İş görüşmesi / Job interview | `l28-interview-thoughts` thoughtRecord · `l28-elevator-pitch` reading, kayıt · `l28-roleplay-interview` roleplay interview | menzies-cbt-2008, stamma-self-help, stamma-job-interviews |
 | 29 | Sunum / Presentation | `l29-phrasing-presentation` phrasing · `l29-picture-office` picture (office-meeting, yapay zekâ) · `l29-roleplay-presentation` roleplay presentation | asha-fluency, kekemeler-duyarsizlasma, stamma-presentations |
-| 30 | Bakım planı / Maintenance plan | `l30-maintenance` learn (günlük rutin, dalgalanma normaldir, destek grupları + soru) · `l30-my-plan` technique · `l30-picture-journey` picture (night-sky-camp, yapay zekâ) · `l30-final-rating` selfRating, kayıt | kekemeler-oz-yardim, nsa-adults, stamma-self-help, camperdown-guide |
+| 30 | Bakım planı / Maintenance plan | `l30-maintenance` learn (günlük rutin, dalgalanma normaldir, destek grupları + soru) · `l30-my-plan` technique · `l30-picture-journey` picture (night-sky-camp, yapay zekâ) · `l30-checkpoint-rating` selfRating, kayıt (ara puan) | kekemeler-oz-yardim, nsa-adults, stamma-self-help, camperdown-guide |
+
+### Galaksi 7 · Yaşam Kuşağı / Living Belt (`pink`)
+
+Amaç: Becerileri muayenehaneye, eczane ve mağazaya, akşam sofrasına, net bir
+talebe ve grup içindeki hikâyeye taşımak. 35. seviyedeki puan bir ara
+kontroldür.
+
+| # | Seviye | Egzersizler | K |
+| --- | --- | --- | --- |
+| 31 | Doktor randevusu / A doctor's appointment | `l31-visit-prep` learn (muayene neden zor, üç maddelik not, odada ne istenir + soru) · `l31-picture-reception` picture (doctor-reception, yapay zekâ) · `l31-describe-symptom` technique, kayıt · `l31-roleplay-doctor` roleplay doctor | stamma-gp-access, stamma-healthcare, camperdown-guide-2024, nidcd-stuttering, asha-fluency, camperdown-guide |
+| 32 | Tezgahta / At the counter | `l32-counter-learn` learn (değiştirilemeyen sözcük, işaret etmek, sonuç + soru) · `l32-picture-pharmacy` picture (pharmacy-counter, yapay zekâ) · `l32-counter-lines` technique, kayıt · `l32-roleplay-shopping` roleplay shopping | stamma-cafes-shops, camperdown-guide-2024, kekemeler-duyarsizlasma |
+| 33 | Akşam sofrası / At the dinner table | `l33-small-talk` learn (küçük sohbet, üç kapı, sözün kesilmesi + soru) · `l33-picture-dinner` picture (dinner-table, yapay zekâ) · `l33-table-turns` technique, kayıt · `l33-roleplay-smalltalk` roleplay smallTalk | camperdown-guide-2024, sfa-self-therapy, stamma-self-help |
+| 34 | Net talep / A clear request | `l34-assertive` learn (üç duruş, dört parça, kötü muamele + soru) · `l34-picture-desk` picture (service-desk, yapay zekâ) · `l34-complaint-script` technique, kayıt · `l34-roleplay-complaint` roleplay complaint | stamma-cafes-shops, stamma-advocacy, menzies-cbt-2008, kekemeler-duyarsizlasma |
+| 35 | Grupta hikâye / A story in the group | `l35-hold-the-floor` learn (söz sırası, üç öbek, ara puan + soru) · `l35-video-turn` video pausing · `l35-story-phrases` phrasing · `l35-checkpoint-rating` selfRating, kayıt | sfa-self-therapy, asha-fluency, stamma-self-help, camperdown-guide |
 
 ## Görseller
 
 `assets/images/scenes/` altındaki sahneler yapay zekâyla üretilmiş, metinsiz
 illüstrasyonlardır: `family-kitchen`, `park-picnic`, `city-market`,
 `train-station`, `birthday-party`, `cafe-counter`, `office-meeting`,
-`night-sky-camp` (`.webp`).
+`night-sky-camp`, `doctor-reception`, `pharmacy-counter`, `dinner-table`,
+`service-desk` (`.webp`).
 
 ## Video modelleri
 
