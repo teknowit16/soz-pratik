@@ -143,9 +143,7 @@ class RecordingsScreen extends ConsumerWidget {
                 }
                 if (!context.mounted) return;
                 await _guard(context, () async {
-                  await ref.read(sessionRepositoryProvider).deleteAll();
-                  await ref.read(deleteAllTakesProvider)();
-                  ref.invalidate(sessionListProvider);
+                  await ref.read(voiceDataEraserProvider)();
                 });
               },
               icon: const Icon(Icons.delete_sweep_outlined),

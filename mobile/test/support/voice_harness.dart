@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/assessment/assessment.dart';
 import 'package:soz_pratik/features/audio/audio.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
@@ -191,10 +192,7 @@ UserModel testUser(TestProfile profile) {
     goal: PracticeGoal.daily,
     consent: PrivacyConsent([
       decision(ConsentKind.localProfile, true),
-      decision(
-        ConsentKind.localAudio,
-        profile == TestProfile.adultWithAudio,
-      ),
+      decision(ConsentKind.localAudio, profile == TestProfile.adultWithAudio),
       decision(ConsentKind.speechAnalysis, false),
     ]),
   );
@@ -220,6 +218,7 @@ class VoiceHarness {
   final focus = AudioFocus();
   final players = <FakeTakePlayer>[];
   late final FakeProfileRepository profiles;
+  late final SessionRepository sessions = memorySessionRepository(store);
   late ProviderContainer container;
 
   FakeTakePlayer get player => players.last;
@@ -236,6 +235,7 @@ class VoiceHarness {
     }),
     progressRepositoryProvider.overrideWithValue(progress),
     profileRepositoryProvider.overrideWithValue(profiles),
+    sessionRepositoryProvider.overrideWithValue(sessions),
   ];
 
   /// Pumps [child] in a themed app at [size] (logical pixels) and [locale].
@@ -252,9 +252,7 @@ class VoiceHarness {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    container = ProviderContainer(
-      overrides: [...overrides, ...extraOverrides],
-    );
+    container = ProviderContainer(overrides: [...overrides, ...extraOverrides]);
     addTearDown(container.dispose);
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -265,9 +263,8 @@ class VoiceHarness {
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           builder: (context, app) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
             child: app!,
           ),
           home: scaffold ? Scaffold(body: child) : child,
@@ -345,4 +342,14 @@ class FlakyTakeStore implements TakeStore {
 
   @override
   Future<void> deleteAll() => inner.deleteAll();
+}
+
+/// A [SessionRepository] over an in-memory document map.
+SessionRepository memorySessionRepository(TakeStore takes) {
+  final documents = <String, String>{};
+  return SessionRepository(
+    read: (key) async => documents[key],
+    write: (key, value) async => documents[key] = value,
+    takes: takes,
+  );
 }

@@ -53,10 +53,7 @@ void main() {
         ..._quiet(60),
       ]);
       expect(result.verdict, OnsetVerdict.soft);
-      expect(
-        result.riseTime!.inMilliseconds,
-        inInclusiveRange(200, 300),
-      );
+      expect(result.riseTime!.inMilliseconds, inInclusiveRange(200, 300));
       expect(result.isMeasured, isTrue);
       expect(result.peakDb, closeTo(-20, 3));
       expect(result.noiseFloorDb, closeTo(-70, 0.5));
@@ -228,8 +225,7 @@ void main() {
     test('an overloaded microphone is clipped', () {
       final loud = [
         for (var i = 0; i < 6; i++) _frame(0.1 * (i + 1) / 6),
-        for (var i = 0; i < 80; i++)
-          const LevelFrame(rmsDb: -1, peakDb: 0),
+        for (var i = 0; i < 80; i++) const LevelFrame(rmsDb: -1, peakDb: 0),
       ];
       final result = _measure(OnsetMode.vowel, [
         ..._quiet(60),
