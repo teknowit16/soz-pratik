@@ -1,0 +1,147 @@
+{
+  "@@locale": "tr",
+  "appTabJourney": "Yolculuk",
+  "@appTabJourney": {
+    "description": "Bottom navigation tab for the planet journey map."
+  },
+  "appTabCoach": "Koç",
+  "@appTabCoach": {
+    "description": "Bottom navigation tab for the AI conversation coach."
+  },
+  "appTabProgress": "İlerleme",
+  "@appTabProgress": {
+    "description": "Bottom navigation tab for progress and history."
+  },
+  "appTabSettings": "Ayarlar",
+  "@appTabSettings": {
+    "description": "Bottom navigation tab for settings and privacy."
+  },
+  "commonAppName": "söz.",
+  "@commonAppName": {
+    "description": "Brand name; keep lowercase with the trailing dot."
+  },
+  "commonAppTagline": "Akıcı konuşma yolculuğun",
+  "@commonAppTagline": {
+    "description": "Short product tagline under the brand."
+  },
+  "commonContinue": "Devam et",
+  "@commonContinue": {
+    "description": "Generic button to proceed."
+  },
+  "commonStart": "Başla",
+  "@commonStart": {
+    "description": "Generic button to start an activity."
+  },
+  "commonDone": "Tamam",
+  "@commonDone": {
+    "description": "Generic button to confirm completion."
+  },
+  "commonFinish": "Bitir",
+  "@commonFinish": {
+    "description": "Button that finishes an exercise."
+  },
+  "commonRetry": "Tekrar dene",
+  "@commonRetry": {
+    "description": "Retry after an error."
+  },
+  "commonCancel": "Vazgeç",
+  "@commonCancel": {
+    "description": "Cancel an action."
+  },
+  "commonClose": "Kapat",
+  "@commonClose": {
+    "description": "Close a sheet or dialog."
+  },
+  "commonBack": "Geri",
+  "@commonBack": {
+    "description": "Navigate back."
+  },
+  "commonNext": "İleri",
+  "@commonNext": {
+    "description": "Go to the next step."
+  },
+  "commonSkip": "Atla",
+  "@commonSkip": {
+    "description": "Skip the current step."
+  },
+  "commonSave": "Kaydet",
+  "@commonSave": {
+    "description": "Save changes."
+  },
+  "commonDelete": "Sil",
+  "@commonDelete": {
+    "description": "Delete an item."
+  },
+  "commonLoading": "Yükleniyor…",
+  "@commonLoading": {
+    "description": "Shown while content loads."
+  },
+  "commonErrorTitle": "Bir şeyler ters gitti",
+  "@commonErrorTitle": {
+    "description": "Headline for a recoverable error state."
+  },
+  "commonErrorBody": "Bağlantını kontrol edip tekrar dene.",
+  "@commonErrorBody": {
+    "description": "Body text for a recoverable error state."
+  },
+  "commonMinutes": "{count} dk",
+  "@commonMinutes": {
+    "description": "Short duration in minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonXp": "{count} XP",
+  "@commonXp": {
+    "description": "Experience points earned.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonLevelNumber": "Seviye {number}",
+  "@commonLevelNumber": {
+    "description": "Label for a numbered level on the journey.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "commonGalaxyNumber": "Galaksi {number}",
+  "@commonGalaxyNumber": {
+    "description": "Label for a numbered galaxy (stage) on the journey.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "commonLanguageTitle": "Dil",
+  "@commonLanguageTitle": {
+    "description": "Settings entry for the app language."
+  },
+  "commonLanguageSystem": "Cihaz dili",
+  "@commonLanguageSystem": {
+    "description": "Follow the device language."
+  },
+  "commonLanguageTurkish": "Türkçe",
+  "@commonLanguageTurkish": {
+    "description": "Turkish, written in Turkish."
+  },
+  "commonLanguageEnglish": "English",
+  "@commonLanguageEnglish": {
+    "description": "English, written in English."
+  },
+  "commonSourcesTitle": "Kaynaklar",
+  "@commonSourcesTitle": {
+    "description": "Title for the list of references behind an exercise."
+  },
+  "commonNotTherapy": "söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.",
+  "@commonNotTherapy": {
+    "description": "Medical disclaimer shown on educational and settings screens."
+  }
+}

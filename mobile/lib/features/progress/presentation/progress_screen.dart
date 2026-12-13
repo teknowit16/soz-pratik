@@ -6,9 +6,18 @@ import '../domain/practice_progress.dart';
 import 'progress_notifier.dart';
 
 class ProgressScreen extends ConsumerWidget {
-  const ProgressScreen({super.key, required this.onOpenDaily});
+  const ProgressScreen({
+    super.key,
+    required this.onOpenDaily,
+    required this.describeEntry,
+  });
 
   final VoidCallback onOpenDaily;
+
+  /// Localized title for an entry; the journey catalog lives outside this
+  /// feature, so the shell supplies it.
+  final String Function(BuildContext context, PracticeEntry entry)
+  describeEntry;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -62,7 +71,7 @@ class ProgressScreen extends ConsumerWidget {
                         Icons.check_circle_outline,
                         color: SozColors.green,
                       ),
-                      title: Text(entry.title),
+                      title: Text(describeEntry(context, entry)),
                       subtitle: Text(
                         '${MaterialLocalizations.of(context).formatMediumDate(entry.completedAt.toLocal())} · ${entry.minutes} dk',
                       ),

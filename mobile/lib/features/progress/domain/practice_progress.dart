@@ -1,27 +1,82 @@
-class PracticeEntry {
-  const PracticeEntry({
-    this.lessonId,
-    required this.title,
-    required this.minutes,
-    required this.completedAt,
-  });
+import 'package:flutter/foundation.dart';
 
-  final String? lessonId;
-  final String title;
-  final int minutes;
-  final DateTime completedAt;
+enum PracticeKind {
+  /// A journey exercise; [PracticeEntry.activityId] is the exercise id.
+  exercise,
+
+  /// A free AI-coach conversation; the activity id is the scenario name.
+  coach,
+
+  /// A standalone voice recording made from the recordings screen.
+  recording,
+
+  /// An entry stored before the journey existed; only its minutes count.
+  legacy,
 }
 
-class PracticeProgress {
-  const PracticeProgress({this.entries = const [], this.weeklyTarget = 20});
+@immutable
+final class PracticeEntry {
+  const PracticeEntry({
+    required this.kind,
+    required this.activityId,
+    required this.minutes,
+    required this.completedAt,
+    this.levelId,
+    this.xp = 0,
+    this.selfRating,
+    this.legacyTitle,
+  }) : assert(minutes >= 0),
+       assert(xp >= 0),
+       assert(selfRating == null || (selfRating >= 0 && selfRating <= 8));
 
-  static const targets = [10, 15, 20, 30];
+  final PracticeKind kind;
+  final String activityId;
+  final String? levelId;
+  final int minutes;
+  final int xp;
 
+  /// Camperdown 0–8 stuttering severity, when the exercise asked for one.
+  final int? selfRating;
+  final DateTime completedAt;
+
+  /// Display title kept from pre-journey entries.
+  final String? legacyTitle;
+}
+
+@immutable
+final class PracticeProgress {
+  PracticeProgress({
+    List<PracticeEntry> entries = const [],
+    this.weeklyTarget = 20,
+  }) : entries = List.unmodifiable(entries);
+
+  static const targets = [10, 15, 20, 30, 45];
+  static const defaultTarget = 20;
+
+  /// Newest first.
   final List<PracticeEntry> entries;
   final int weeklyTarget;
 
-  Set<String> get completedLessonIds =>
-      entries.map((entry) => entry.lessonId).whereType<String>().toSet();
+  late final Map<String, int> exerciseCounts = () {
+    final counts = <String, int>{};
+    for (final entry in entries) {
+      if (entry.kind == PracticeKind.exercise) {
+        counts.update(entry.activityId, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    return Map<String, int>.unmodifiable(counts);
+  }();
+
+  int get totalXp => entries.fold(0, (sum, entry) => sum + entry.xp);
+
+  int get totalMinutes => entries.fold(0, (sum, entry) => sum + entry.minutes);
+
+  /// Self-ratings, oldest first, for trend charts.
+  List<({DateTime at, int rating})> get selfRatings => [
+    for (final entry in entries.reversed)
+      if (entry.selfRating case final rating?)
+        (at: entry.completedAt, rating: rating),
+  ];
 
   int weeklyMinutes(DateTime now) {
     final today = now.toLocal();
@@ -33,6 +88,20 @@ class PracticeProgress {
           ? total + entry.minutes
           : total;
     });
+  }
+
+  /// Minutes practised on each of the last [days] days, oldest first.
+  List<int> dailyMinutes(DateTime now, {int days = 7}) {
+    final today = _offsetDay(now.toLocal(), 0);
+    final result = List.filled(days, 0);
+    for (final entry in entries) {
+      final day = _offsetDay(entry.completedAt.toLocal(), 0);
+      final index = days - 1 - today.difference(day).inDays;
+      if (index >= 0 && index < days && !day.isAfter(today)) {
+        result[index] += entry.minutes;
+      }
+    }
+    return result;
   }
 
   int streakDays(DateTime now) {

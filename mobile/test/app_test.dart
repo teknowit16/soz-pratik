@@ -1,42 +1,57 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soz_pratik/app/app.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
+import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
-import 'package:soz_pratik/features/curriculum/curriculum.dart';
+import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
-import 'package:soz_pratik/main.dart';
+
+Future<ProviderContainer> bootApp(
+  WidgetTester tester, {
+  AppLanguage language = AppLanguage.tr,
+}) async {
+  final database = LocalDatabase(NativeDatabase.memory());
+  final container = ProviderContainer(
+    overrides: [
+      localDatabaseProvider.overrideWithValue(database),
+      guestSessionProvider.overrideWithValue(const AsyncData('guest-test')),
+    ],
+  );
+  addTearDown(() async {
+    container.dispose();
+    await database.close();
+  });
+  await tester.runAsync(() async {
+    await database.write(AppLanguageNotifier.storageKey, language.name);
+    await container.read(appLanguageProvider.future);
+    await container.read(journeyCatalogProvider.future);
+    await container.read(progressProvider.future);
+  });
+  await tester.pumpWidget(
+    UncontrolledProviderScope(container: container, child: const SozApp()),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}
 
 void main() {
-  testWidgets('guest daily opens the next lesson without signing in', (
+  testWidgets('the journey opens in the stored language', (tester) async {
+    await bootApp(tester);
+    expect(find.text('Keşif Bulutsusu'), findsOneWidget);
+    expect(find.text('Yolculuk'), findsOneWidget);
+  });
+
+  testWidgets('switching the language updates content and chrome', (
     tester,
   ) async {
-    final database = LocalDatabase(NativeDatabase.memory());
-    final container = ProviderContainer(
-      overrides: [
-        localDatabaseProvider.overrideWithValue(database),
-        guestSessionProvider.overrideWithValue(const AsyncData('guest-test')),
-      ],
-    );
-    addTearDown(() async {
-      container.dispose();
-      await database.close();
-    });
-
-    await tester.runAsync(() async {
-      await container.read(curriculumProvider.future);
-      await container.read(progressProvider.future);
-    });
-    await tester.pumpWidget(
-      UncontrolledProviderScope(container: container, child: const SozApp()),
+    final container = await bootApp(tester);
+    await tester.runAsync(
+      () => container.read(appLanguageProvider.notifier).select(AppLanguage.en),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Kendi hızında ilerle.'), findsOneWidget);
-    expect(find.text('Nefesle başla'), findsOneWidget);
-
-    await tester.tap(find.text('Pratiğe başla'));
-    await tester.pumpAndSettle();
-    expect(find.byType(LessonDetailScreen), findsOneWidget);
-    expect(find.text('Nefesle başla'), findsOneWidget);
+    expect(find.text('Discovery Nebula'), findsOneWidget);
+    expect(find.text('Journey'), findsOneWidget);
   });
 }

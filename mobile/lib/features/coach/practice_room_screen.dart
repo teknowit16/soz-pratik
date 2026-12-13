@@ -279,9 +279,9 @@ class _PracticeRoomScreenState extends ConsumerState<PracticeRoomScreen> {
     try {
       await ref
           .read(progressProvider.notifier)
-          .addPractice(
-            title: '${scenario.title} · Pratik Odası',
-            minutes: minutes,
+          .recordCoachSession(
+            scenario: scenario.name,
+            activeTime: Duration(minutes: minutes),
           );
       succeeded = true;
     } on Exception {

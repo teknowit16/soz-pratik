@@ -1,0 +1,153 @@
+{
+  "id": "discovery-nebula",
+  "number": 1,
+  "palette": "sky",
+  "title": {"tr": "Keşif Bulutsusu", "en": "Discovery Nebula"},
+  "subtitle": {"tr": "Konuşmanı tanı, temeli kur", "en": "Know your speech, build the base"},
+  "goal": {
+    "tr": "Kekemeliği doğru tanı, başlangıç ölçümünü al ve beden, nefes ve ses arasındaki bağı kur.",
+    "en": "Understand stuttering, record your starting point and connect body, breath and voice."
+  },
+  "levels": [
+    {
+      "id": "l01",
+      "number": 1,
+      "title": {"tr": "Merhaba konuşmam", "en": "Hello, my speech"},
+      "summary": {
+        "tr": "Kekemeliğin ne olduğunu öğren, ilk kaydını al ve konuşmanı puanla.",
+        "en": "Learn what stuttering is, make your first recording and rate your speech."
+      },
+      "planet": {"palette": "sky", "style": "rocky"},
+      "exercises": [
+        {
+          "id": "l01-what-is-stuttering",
+          "kind": "learn",
+          "title": {"tr": "Kekemelik nedir?", "en": "What is stuttering?"},
+          "goal": {
+            "tr": "Yolculuğa doğru bilgiyle başlamak, gereksiz suçluluk ve korkuyu azaltır.",
+            "en": "Starting with accurate facts reduces needless guilt and fear."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları kendi hızında oku.", "en": "Read the cards at your own pace."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["asha-fluency", "nidcd-stuttering", "adult-interventions-review-2020", "asimeren-home"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Konuşmanın akışı", "en": "The flow of speech"},
+                "body": {
+                  "tr": "Kekemelik; ses ya da hece tekrarları (b-b-bardak), uzatmalar (sssabah) ve sesin hiç çıkmadığı bloklarla konuşmanın akışının kesilmesidir. Ne söylemek istediğini bilirsin; zorluk, sözcüğün akmasındadır.",
+                  "en": "Stuttering interrupts the flow of speech with repeated sounds or syllables (b-b-book), prolonged sounds (ssssun) and blocks where no sound comes out. You know exactly what you want to say; the difficulty is in getting it to flow."
+                }
+              },
+              {
+                "title": {"tr": "Senin suçun değil", "en": "It is not your fault"},
+                "body": {
+                  "tr": "Kekemelik zekâ, kişilik ya da \"sinirlilik\" sorunu değildir. Beynin konuşmayı zamanlamasıyla ilgili, çoğu zaman çocuklukta başlayan bir durumdur. Yetişkinlerin yaklaşık yüzde biri kekeler.",
+                  "en": "Stuttering is not about intelligence, personality or \"nerves\". It relates to how the brain times speech and usually begins in childhood. About one in a hundred adults stutters."
+                }
+              },
+              {
+                "title": {"tr": "Kanıt ne diyor?", "en": "What does the evidence say?"},
+                "body": {
+                  "tr": "Yetişkinlerde en güçlü kanıt, konuşmayı yeniden yapılandıran tekniklerdedir: yumuşak başlangıç, hafif dokunuş, uzatılmış konuşma ve duraklama. Bilişsel-davranışçı çalışma ise kaygıyı ve kaçınmayı azaltır. Bu yolculuk ikisini birleştirir.",
+                  "en": "For adults, the strongest evidence supports speech restructuring: easy onset, light contact, prolonged speech and pausing. Cognitive-behavioural work reduces anxiety and avoidance. This journey combines both."
+                }
+              },
+              {
+                "title": {"tr": "Gerçekçi hedef", "en": "A realistic goal"},
+                "body": {
+                  "tr": "Amaç kusursuz akıcılık değil; daha az zorlanarak konuşmak ve istediğin her yerde söz alabilmek. Günde 10–15 dakikalık düzenli çalışma, ara sıra yapılan uzun çalışmalardan daha etkilidir.",
+                  "en": "The goal is not perfect fluency; it is speaking with less struggle and taking part wherever you want. Ten to fifteen minutes a day works better than occasional long sessions."
+                }
+              },
+              {
+                "title": {"tr": "Bir uzmanla çalış", "en": "Work with a professional"},
+                "body": {
+                  "tr": "söz. bir tedavi değildir. Mümkünse bir dil ve konuşma terapistiyle çalış; buradaki pratikler terapide öğrendiklerini günlük hayata taşımana yardım eder.",
+                  "en": "söz. is not a treatment. If you can, work with a speech-language therapist; these practices help you carry what you learn in therapy into daily life."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Kekemeliğin nedeni aşağıdakilerden hangisidir?", "en": "Which of these causes stuttering?"},
+                "options": [
+                  {"tr": "Düşük zekâ", "en": "Low intelligence"},
+                  {"tr": "Beynin konuşmayı zamanlamasındaki farklılık", "en": "Differences in how the brain times speech"},
+                  {"tr": "Kötü ebeveynlik", "en": "Bad parenting"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Kekemelik nörolojik ve gelişimsel bir durumdur; zekâ ya da yetiştirilme biçimiyle ilgili değildir.",
+                  "en": "Stuttering is a neurological and developmental condition; it is not about intelligence or upbringing."
+                }
+              },
+              {
+                "question": {"tr": "Hangi çalışma düzeni daha etkilidir?", "en": "Which practice routine works better?"},
+                "options": [
+                  {"tr": "Haftada bir, iki saat", "en": "Two hours once a week"},
+                  {"tr": "Her gün 10–15 dakika", "en": "Ten to fifteen minutes every day"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Kısa ve düzenli tekrar, becerilerin kalıcı olmasını sağlar.",
+                  "en": "Short, regular repetition makes skills stick."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l01-baseline-reading",
+          "kind": "reading",
+          "title": {"tr": "Başlangıç kaydı", "en": "Starting recording"},
+          "goal": {
+            "tr": "Bugünkü konuşmanı kaydetmek, ilerlemeni ileride karşılaştırmanı sağlar.",
+            "en": "Recording today's speech lets you compare your progress later."
+          },
+          "minutes": 3,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Sessiz bir yerde, her zamanki gibi oku. Teknik kullanmaya çalışma.", "en": "In a quiet place, read as you normally would. Do not try to use any technique."},
+            {"tr": "Kaydı dinle ama kendini yargılama; bu yalnızca bir başlangıç noktası.", "en": "Listen back without judging yourself; this is only a starting point."}
+          ],
+          "sources": ["camperdown-guide", "acibadem-stuttering"],
+          "params": {
+            "text": {
+              "tr": "Sabah erkenden kalktım ve pencereyi açtım. Hava serindi, sokakta simitçinin sesi duyuluyordu. Kahvaltıdan sonra otobüse binip işe gittim. Yolda eski bir arkadaşıma rastladım; birlikte kısa bir sohbet ettik ve hafta sonu buluşmaya karar verdik.",
+              "en": "I woke up early this morning and opened the window. The air was cool and I could hear the street vendor calling. After breakfast I took the bus to work. On the way I ran into an old friend; we had a short chat and decided to meet at the weekend."
+            },
+            "record": true
+          }
+        },
+        {
+          "id": "l01-first-rating",
+          "kind": "selfRating",
+          "title": {"tr": "İlk puanın", "en": "Your first rating"},
+          "goal": {
+            "tr": "0–8 ölçeğiyle kendi konuşmanı değerlendirmeyi öğrenmek, ilerlemeni görünür kılar.",
+            "en": "Learning to rate your speech on a 0–8 scale makes your progress visible."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 kekemelik yok, 1 çok hafif, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 1 extremely mild and 8 extremely severe."},
+            {"tr": "Bugünkü tipik konuşmanı düşünerek bir puan seç.", "en": "Pick a score for your typical speech today."}
+          ],
+          "sources": ["camperdown-guide"],
+          "params": {
+            "prompt": {
+              "tr": "Bugün genel olarak konuşman 0–8 arasında kaç puandı?",
+              "en": "On a 0–8 scale, how was your speech today overall?"
+            },
+            "record": false
+          }
+        }
+      ]
+    }
+  ]
+}

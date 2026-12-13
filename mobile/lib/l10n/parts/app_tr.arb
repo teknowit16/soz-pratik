@@ -1,0 +1,10 @@
+{
+  "appTabJourney": "Yolculuk",
+  "@appTabJourney": {"description": "Bottom navigation tab for the planet journey map."},
+  "appTabCoach": "Koç",
+  "@appTabCoach": {"description": "Bottom navigation tab for the AI conversation coach."},
+  "appTabProgress": "İlerleme",
+  "@appTabProgress": {"description": "Bottom navigation tab for progress and history."},
+  "appTabSettings": "Ayarlar",
+  "@appTabSettings": {"description": "Bottom navigation tab for settings and privacy."}
+}

@@ -30,6 +30,12 @@ class LocalDatabase {
                   return directory;
                 },
               ),
+              // Served next to index.html; versions must match pubspec.lock
+              // (sqlite3 3.9.3, drift 2.36.0).
+              web: DriftWebOptions(
+                sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+                driftWorker: Uri.parse('drift_worker.js'),
+              ),
             ),
       );
 

@@ -52,7 +52,8 @@ void main() {
 
     expect(find.textContaining('1/3 adıma yanıt verdin'), findsOneWidget);
     expect(find.textContaining('İlerlemen kaydedildi'), findsOneWidget);
-    expect(progress.entries.single.title, 'Telefon görüşmesi · Pratik Odası');
+    expect(progress.entries.single.kind, PracticeKind.coach);
+    expect(progress.entries.single.activityId, 'phone');
     expect(progress.entries.single.minutes, 1);
     await tester.tap(find.text('Yeniden pratik yap'));
     await tester.pumpAndSettle();
