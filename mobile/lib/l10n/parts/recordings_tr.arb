@@ -1,0 +1,74 @@
+{
+  "recordingsTitle": "Ses kayıtları",
+  "@recordingsTitle": {
+    "description": "App bar title of the recordings screen."
+  },
+  "recordingsHeading": "Kayıt ve sonuçlar",
+  "@recordingsHeading": {
+    "description": "Heading of the recordings screen."
+  },
+  "recordingsIntro": "Sakladığın kayıt ve sonuçları buradan dinleyebilir, açabilir ve silebilirsin.",
+  "@recordingsIntro": {
+    "description": "Intro of the recordings screen."
+  },
+  "recordingsWebNotice": "Tarayıcıda kayıtlar yalnızca bu sekme açıkken saklanır; sekmeyi kapatınca silinir.",
+  "@recordingsWebNotice": {
+    "description": "Notice shown on web."
+  },
+  "recordingsEmptyTitle": "Henüz kayıt yok",
+  "@recordingsEmptyTitle": {
+    "description": "Empty state title."
+  },
+  "recordingsEmptyBody": "Alıştırmalarda ya da yeni bir kayıtla aldığın sesler burada görünür.",
+  "@recordingsEmptyBody": {
+    "description": "Empty state body."
+  },
+  "recordingsGenericTake": "Ses kaydı",
+  "@recordingsGenericTake": {
+    "description": "Fallback title of a take."
+  },
+  "recordingsKindExample": "Örnek sonuç",
+  "@recordingsKindExample": {
+    "description": "Kind of a stored result."
+  },
+  "recordingsKindAnalysis": "Analiz sonucu",
+  "@recordingsKindAnalysis": {
+    "description": "Kind of a stored result."
+  },
+  "recordingsOpenResult": "Sonucu aç",
+  "@recordingsOpenResult": {
+    "description": "Tooltip of the open-result button."
+  },
+  "recordingsDeleteOne": "Sil",
+  "@recordingsDeleteOne": {
+    "description": "Tooltip of the per-item delete button."
+  },
+  "recordingsDeleteTitle": "Bu kayıt silinsin mi?",
+  "@recordingsDeleteTitle": {
+    "description": "Dialog title."
+  },
+  "recordingsDeleteBody": "Kayıt ve varsa sonucu cihazından kalıcı olarak silinir.",
+  "@recordingsDeleteBody": {
+    "description": "Dialog body."
+  },
+  "recordingsDeleteAll": "Tümünü sil",
+  "@recordingsDeleteAll": {
+    "description": "Button that deletes everything."
+  },
+  "recordingsDeleteAllTitle": "Tüm kayıtlar silinsin mi?",
+  "@recordingsDeleteAllTitle": {
+    "description": "Dialog title."
+  },
+  "recordingsDeleteAllBody": "Tüm ses kayıtları ve değerlendirme sonuçları bu cihazdan kalıcı olarak silinir.",
+  "@recordingsDeleteAllBody": {
+    "description": "Dialog body."
+  },
+  "recordingsDeleteFailed": "Silinemedi. Yeniden dene.",
+  "@recordingsDeleteFailed": {
+    "description": "Snackbar after a failed deletion."
+  },
+  "recordingsNewBaseline": "Yeni başlangıç kaydı",
+  "@recordingsNewBaseline": {
+    "description": "Button that opens the baseline recorder."
+  }
+}

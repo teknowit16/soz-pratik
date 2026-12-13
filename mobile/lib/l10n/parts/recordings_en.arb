@@ -1,0 +1,20 @@
+{
+  "recordingsTitle": "Recordings",
+  "recordingsHeading": "Recordings and results",
+  "recordingsIntro": "Listen to, open and delete the recordings and results you kept.",
+  "recordingsWebNotice": "In the browser recordings are kept only while this tab is open; closing the tab deletes them.",
+  "recordingsEmptyTitle": "No recordings yet",
+  "recordingsEmptyBody": "Recordings from exercises or a new recording appear here.",
+  "recordingsGenericTake": "Recording",
+  "recordingsKindExample": "Example result",
+  "recordingsKindAnalysis": "Analysis result",
+  "recordingsOpenResult": "Open result",
+  "recordingsDeleteOne": "Delete",
+  "recordingsDeleteTitle": "Delete this item?",
+  "recordingsDeleteBody": "The recording and its result, if any, are permanently deleted from your device.",
+  "recordingsDeleteAll": "Delete all",
+  "recordingsDeleteAllTitle": "Delete all recordings?",
+  "recordingsDeleteAllBody": "All recordings and assessment results are permanently deleted from this device.",
+  "recordingsDeleteFailed": "Could not delete. Try again.",
+  "recordingsNewBaseline": "New starting recording"
+}

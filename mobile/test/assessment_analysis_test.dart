@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' show SocketException;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -29,19 +29,13 @@ void main() {
   );
   const valid =
       '{"score":72,"confidence":0.45,"ratings":{"fluency":71,"pace":74,"pauses":69}}';
-  late Directory directory;
-  late AudioStore store;
-  late RecordedAudio audio;
+  late MemoryTakeStore store;
+  late TakeInfo audio;
 
   setUp(() async {
-    directory = await Directory.systemTemp.createTemp('soz_analysis_test_');
-    store = AudioStore(() async => directory);
-    final name = store.newFileName();
-    final file = File(await store.createPath(name));
-    await file.writeAsBytes(fakeWav());
-    audio = await store.inspect(name);
+    store = MemoryTakeStore();
+    audio = await store.save('take-1', fakeWav());
   });
-  tearDown(() async => directory.delete(recursive: true));
 
   test('example result is fixed and has no confidence', () async {
     const example = ExampleStutterAnalysisService();
@@ -76,13 +70,19 @@ void main() {
     ]) {
       final service = ProxyStutterAnalysisService(
         config: base,
-        audioStore: store,
+        takes: store,
         clientFactory: () => fail('Client must not be constructed'),
         hasConsent: () => consent,
       );
       await expectLater(
         service.analyze(audio),
-        throwsA(isA<AnalysisFailure>()),
+        throwsA(
+          isA<AnalysisFailure>().having(
+            (failure) => failure.reason,
+            'reason',
+            AnalysisFailureReason.notSent,
+          ),
+        ),
       );
     }
   });
@@ -99,7 +99,7 @@ void main() {
     });
     final service = ProxyStutterAnalysisService(
       config: config,
-      audioStore: store,
+      takes: store,
       clientFactory: () => client,
       hasConsent: () => true,
     );
@@ -107,6 +107,83 @@ void main() {
     expect(result.hasLowConfidence, isTrue);
     expect(result.isExample, isFalse);
     expect(client.closed, isTrue);
+  });
+
+  test('does not send a take that changed since it was measured', () async {
+    final service = ProxyStutterAnalysisService(
+      config: config,
+      takes: store,
+      clientFactory: () => fail('Client must not be constructed'),
+      hasConsent: () => true,
+    );
+    await store.save('take-1', fakeWav(seconds: 2));
+    await expectLater(
+      service.analyze(audio),
+      throwsA(
+        isA<AnalysisFailure>().having(
+          (failure) => failure.reason,
+          'reason',
+          AnalysisFailureReason.unreadable,
+        ),
+      ),
+    );
+    await store.delete('take-1');
+    await expectLater(service.analyze(audio), throwsA(isA<AnalysisFailure>()));
+  });
+
+  test('stops when consent is withdrawn before sending', () async {
+    var consent = true;
+    final service = ProxyStutterAnalysisService(
+      config: config,
+      takes: store,
+      clientFactory: () => fail('Client must not be constructed'),
+      hasConsent: () => consent,
+    );
+    consent = false;
+    await expectLater(
+      service.analyze(audio),
+      throwsA(
+        isA<AnalysisFailure>().having(
+          (failure) => failure.reason,
+          'reason',
+          AnalysisFailureReason.notSent,
+        ),
+      ),
+    );
+  });
+
+  test('maps HTTP failures to reasons', () async {
+    Future<AnalysisFailureReason> reasonFor(
+      Future<http.StreamedResponse> Function(http.BaseRequest) respond,
+    ) async {
+      final service = ProxyStutterAnalysisService(
+        config: config,
+        takes: store,
+        clientFactory: () => _Client(respond),
+        hasConsent: () => true,
+      );
+      try {
+        await service.analyze(audio);
+      } on AnalysisFailure catch (failure) {
+        return failure.reason;
+      }
+      fail('expected a failure');
+    }
+
+    expect(
+      await reasonFor((_) async => http.StreamedResponse(Stream.empty(), 500)),
+      AnalysisFailureReason.rejected,
+    );
+    expect(
+      await reasonFor((_) async => throw const SocketException('offline')),
+      AnalysisFailureReason.unreachable,
+    );
+    expect(
+      await reasonFor(
+        (_) async => http.StreamedResponse(Stream.value(utf8.encode('{')), 200),
+      ),
+      AnalysisFailureReason.badResponse,
+    );
   });
 
   test('rejects invalid scores and limits chunked response size', () async {
@@ -119,7 +196,7 @@ void main() {
       });
       final service = ProxyStutterAnalysisService(
         config: config,
-        audioStore: store,
+        takes: store,
         clientFactory: () => client,
         hasConsent: () => true,
       );
@@ -147,7 +224,7 @@ void main() {
       });
       final service = ProxyStutterAnalysisService(
         config: config,
-        audioStore: store,
+        takes: store,
         clientFactory: () => client,
         hasConsent: () => true,
         timeout: const Duration(milliseconds: 80),
@@ -156,9 +233,9 @@ void main() {
         service.analyze(audio),
         throwsA(
           isA<AnalysisFailure>().having(
-            (failure) => failure.message,
-            'message',
-            contains('zamanında'),
+            (failure) => failure.reason,
+            'reason',
+            AnalysisFailureReason.timeout,
           ),
         ),
       );

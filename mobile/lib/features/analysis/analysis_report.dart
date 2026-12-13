@@ -37,7 +37,7 @@ final class AnalysisReport {
         confidence < 0 ||
         confidence > 1 ||
         ratings is! Map<String, Object?>) {
-      throw const FormatException('Analiz yanıtı geçersiz.');
+      throw const FormatException('Invalid analysis response');
     }
     return AnalysisReport._(
       source: AnalysisSource.proxy,
@@ -53,7 +53,7 @@ final class AnalysisReport {
     return switch (json['source']) {
       'example' => const AnalysisReport.example(),
       'proxy' => AnalysisReport.fromProxy(json),
-      _ => throw const FormatException('Sonuç türü geçersiz.'),
+      _ => throw const FormatException('Invalid result source'),
     };
   }
 
@@ -67,7 +67,7 @@ final class AnalysisReport {
 
 int _rating(Object? value) {
   if (value is! int || value < 0 || value > 100) {
-    throw const FormatException('Analiz puanı geçersiz.');
+    throw const FormatException('Invalid analysis rating');
   }
   return value;
 }

@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+
+/// Number of screens in the baseline assessment flow.
+const assessmentSteps = 4;
 
 class AssessmentLayout extends StatelessWidget {
   const AssessmentLayout({
@@ -18,112 +22,123 @@ class AssessmentLayout extends StatelessWidget {
   final bool busy;
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !busy,
-    child: Scaffold(
-      backgroundColor: SozColors.paper,
-      appBar: AppBar(
-        title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
-        automaticallyImplyLeading: false,
-        leadingWidth: 68,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 20),
-          child: IconButton.filled(
-            style: IconButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: SozColors.green,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15),
-              ),
-            ),
-            tooltip: 'Geri',
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    return PopScope(
+      canPop: !busy,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
+          leading: IconButton(
+            tooltip: l10n.commonBack,
             onPressed: busy ? null : () => Navigator.maybePop(context),
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back_rounded),
           ),
-        ),
-        actions: [
-          if (step case final current?)
-            Padding(
-              padding: const EdgeInsets.only(right: 24),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: SozColors.mint,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 11,
-                    vertical: 4,
-                  ),
-                  child: Text(
-                    '$current / 4',
-                    style: const TextStyle(
-                      color: SozColors.green,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+          actions: [
+            if (step case final current?)
+              Padding(
+                padding: EdgeInsets.only(right: tokens.space4),
+                child: Center(
+                  child: Semantics(
+                    label: l10n.assessmentStepLabel(current, assessmentSteps),
+                    excludeSemantics: true,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: SozPalette.violetSoft,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 5,
+                        ),
+                        child: Text(
+                          '$current / $assessmentSteps',
+                          style: const TextStyle(
+                            color: SozPalette.violetDark,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        bottom: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 540),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 14, 24, 24),
-              children: [
-                if (step case final current?) ...[
-                  Row(
-                    children: [
-                      for (var index = 1; index <= 4; index++)
-                        Expanded(
-                          child: Container(
-                            height: 4,
-                            margin: EdgeInsets.only(right: index == 4 ? 0 : 6),
-                            decoration: BoxDecoration(
-                              color: index <= current
-                                  ? SozColors.green
-                                  : SozColors.line,
-                              borderRadius: BorderRadius.circular(4),
+          ],
+        ),
+        body: SafeArea(
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 540),
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(
+                  tokens.space5,
+                  tokens.space2,
+                  tokens.space5,
+                  tokens.space5,
+                ),
+                children: [
+                  if (step case final current?) ...[
+                    ExcludeSemantics(
+                      child: Row(
+                        children: [
+                          for (var index = 1; index <= assessmentSteps; index++)
+                            Expanded(
+                              child: Container(
+                                height: 6,
+                                margin: EdgeInsets.only(
+                                  right: index == assessmentSteps ? 0 : 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: index <= current
+                                      ? SozPalette.violet
+                                      : SozPalette.line,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: tokens.space4),
+                  ],
+                  ...sections,
                 ],
-                ...sections,
-              ],
+              ),
+            ),
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          top: false,
+          minimum: EdgeInsets.fromLTRB(
+            tokens.space5,
+            tokens.space1,
+            tokens.space5,
+            tokens.space3,
+          ),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 492),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var index = 0; index < actions.length; index++) ...[
+                    if (index != 0) const SizedBox(height: 8),
+                    actions[index],
+                  ],
+                ],
+              ),
             ),
           ),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        minimum: const EdgeInsets.fromLTRB(24, 4, 24, 12),
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 492),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var index = 0; index < actions.length; index++) ...[
-                  if (index != 0) const SizedBox(height: 8),
-                  actions[index],
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
+    );
+  }
 }
 
 class AssessmentHeading extends StatelessWidget {
@@ -143,29 +158,26 @@ class AssessmentHeading extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        label,
+        label.toUpperCase(),
         style: const TextStyle(
-          color: SozColors.green,
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 1.5,
+          color: SozPalette.violet,
+          fontSize: 12,
+          fontWeight: FontWeight.w900,
+          letterSpacing: 1.4,
         ),
       ),
-      const SizedBox(height: 7),
+      const SizedBox(height: 6),
       Semantics(
         header: true,
-        child: Text(title, style: Theme.of(context).textTheme.displaySmall),
+        child: Text(title, style: Theme.of(context).textTheme.headlineMedium),
       ),
-      const SizedBox(height: 9),
+      const SizedBox(height: 8),
       Text(
         description,
-        style: const TextStyle(
-          color: SozColors.muted,
-          fontSize: 15,
-          height: 1.5,
-        ),
+        style: Theme.of(context).textTheme.bodyLarge
+            ?.copyWith(color: SozPalette.muted),
       ),
-      const SizedBox(height: 19),
+      const SizedBox(height: 20),
     ],
   );
 }
@@ -187,45 +199,39 @@ class AssessmentNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     liveRegion: isError,
-    child: Container(
-      padding: const EdgeInsets.all(14),
+    container: true,
+    child: DecoratedBox(
       decoration: BoxDecoration(
-        color: SozColors.sand,
-        borderRadius: BorderRadius.circular(16),
+        color: isError ? SozPalette.dangerSoft : SozPalette.violetSoft,
+        borderRadius: BorderRadius.circular(context.tokens.radiusMd),
       ),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            size: 19,
-            color: isError ? SozColors.error : SozColors.green,
-          ),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: SozColors.ink,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  message,
-                  style: const TextStyle(
-                    color: SozColors.muted,
-                    fontSize: 13,
-                    height: 1.4,
-                  ),
-                ),
-              ],
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              icon,
+              size: 22,
+              color: isError ? SozPalette.danger : SozPalette.violet,
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: 3),
+                  Text(
+                    message,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: SozPalette.muted),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );
