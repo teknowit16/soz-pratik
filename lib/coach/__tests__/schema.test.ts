@@ -114,6 +114,27 @@ describe("coachRequestSchema", () => {
     expect(coachRequestSchema.safeParse(input).success).toBe(false);
   });
 
+  it("accepts a learner profile and journey, and rejects a profile that breaks the contract", () => {
+    const profile = {
+      version: 1,
+      updatedAt: "2026-12-14T10:00:00.000Z",
+      locale: "tr",
+      severity: 4,
+      situations: ["phone", "ordering"],
+      avoidance: "high",
+      anxiety: null,
+      goals: ["phone", "lessAvoidance"],
+      techniques: ["easyOnset"],
+      flags: ["adultOnset"],
+      summary: "Telefonda sipariş vermek zor geliyor.",
+    };
+    expect(coachRequestSchema.safeParse({ ...roleplay, profile, journey: { highestLevel: 6, currentLevel: 7 } }).success).toBe(true);
+    expect(coachRequestSchema.safeParse({ ...roleplay, profile: { ...profile, severity: 9 } }).success).toBe(false);
+    expect(coachRequestSchema.safeParse({ ...roleplay, profile: { ...profile, nickname: "Ada" } }).success).toBe(false);
+    expect(coachRequestSchema.safeParse({ ...roleplay, journey: { highestLevel: 41 } }).success).toBe(false);
+    expect(coachRequestSchema.safeParse({ ...roleplay, journey: { highestLevel: 0, currentLevel: 0 } }).success).toBe(false);
+  });
+
   it("counts Turkish characters and emoji as single characters", () => {
     const text = "ğ".repeat(LIMITS.maxMessageChars);
     expect(

@@ -910,35 +910,63 @@ class AppLocalizationsTr extends AppLocalizations {
       'Seni duyamadım. Mikrofona biraz daha yaklaşıp tekrar dene.';
 
   @override
-  String get coachCodeTitle => 'Pratik kodu';
+  String coachErrorBusy(int seconds) {
+    return 'Koç şu an meşgul. $seconds sn sonra tekrar dene.';
+  }
 
   @override
-  String get coachCodeBody =>
-      'Koç, sesi yazıya çevirme ve sesli yanıt ücretli bir hizmettir. Bunları kullanmak için sana verilen pratik kodunu gir. Kod bu cihazda kalır ve xAI anahtarı değildir.';
+  String get coachErrorSession => 'Bağlantı kısa bir an koptu. Tekrar dene.';
 
   @override
-  String get coachCodeHint => 'Pratik kodu';
+  String get coachSessionNotesTitle => 'Koç notları';
 
   @override
-  String get coachCodeSave => 'Kaydet';
+  String get coachSessionNotesHistory => 'Geçmiş';
 
   @override
-  String get coachCodeSaved =>
-      'Pratik kodu bu cihazda kayıtlı. İstediğin zaman değiştirebilirsin.';
+  String get coachSessionNotesNext => 'Sıradaki adım';
 
   @override
-  String get coachCodeTooShort => 'Kod en az 8 karakter olmalı.';
+  String get coachNextStepsTitle => 'Sıradaki adım';
 
   @override
-  String get coachCodeAction => 'Pratik kodunu gir';
+  String get coachTechniqueEasyOnset => 'Yumuşak başlangıç';
 
   @override
-  String get coachCodeRequired =>
-      'Koçun cevap vermesi için pratik kodu gerekir. Kodu girip tekrar dene.';
+  String get coachTechniqueLightContact => 'Hafif dokunuş';
 
   @override
-  String get coachCodeLocked =>
-      'Pratik kodu sunucuda henüz tanımlı değil. Kod eklenmeden koç ücretli hizmeti çağırmaz.';
+  String get coachTechniqueContinuousVoicing => 'Sürekli ses';
+
+  @override
+  String get coachTechniqueProlongedSpeech => 'Uzatılmış konuşma';
+
+  @override
+  String get coachTechniquePausing => 'Duraklama';
+
+  @override
+  String get coachTechniqueRateControl => 'Hız ayarı';
+
+  @override
+  String get coachTechniqueCancellation => 'Düzeltme';
+
+  @override
+  String get coachTechniquePullOut => 'Bloktan sıyrılma';
+
+  @override
+  String get coachTechniquePreparatorySet => 'Hazırlık';
+
+  @override
+  String get coachTechniqueVoluntaryStuttering => 'Gönüllü kekeleme';
+
+  @override
+  String get coachTechniqueDesensitization => 'Duyarsızlaşma';
+
+  @override
+  String get coachTechniqueSelfDisclosure => 'Kendini açma';
+
+  @override
+  String get coachTechniqueCognitiveRestructuring => 'Düşünceyi yeniden kurma';
 
   @override
   String get commonAppName => 'söz.';

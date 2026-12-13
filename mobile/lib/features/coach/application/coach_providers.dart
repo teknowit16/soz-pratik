@@ -2,15 +2,18 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
+import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 
-import 'coach_code_controller.dart';
 import '../data/coach_consent_repository.dart';
 import '../data/coach_endpoint.dart';
 import '../data/coach_repository.dart';
+import '../data/coach_session_client.dart';
 import '../data/coach_voice_repository.dart';
 import '../data/http_coach_repository.dart';
 import '../domain/coach_models.dart';
+import '../domain/learner_profile.dart';
+import '../domain/session_review.dart';
 
 final coachConsentRepositoryProvider = Provider<CoachConsentRepository>(
   (ref) => LocalCoachConsentRepository(ref.watch(localDatabaseProvider)),
@@ -56,15 +59,50 @@ final coachLocalizationsLoaderProvider = Provider<CoachLocalizationsLoader>(
   (ref) => loadCoachLocalizations,
 );
 
+/// Reads the intake profile and the journey. A missing or broken document
+/// becomes null and never blocks a request.
+final learnerContextLoaderProvider =
+    Provider<Future<LearnerContext> Function()>((ref) {
+      return () async {
+        LearnerProfile? profile;
+        try {
+          final raw = await ref
+              .read(localDatabaseProvider)
+              .read(learnerProfileKey);
+          profile = LearnerProfile.tryParse(raw);
+        } on Object {
+          profile = null;
+        }
+        JourneyContext? journey;
+        try {
+          journey = JourneyContext.fromProgress(
+            ref.read(journeyProgressProvider).asData?.value,
+          );
+        } on Object {
+          journey = null;
+        }
+        return LearnerContext(profile: profile, journey: journey);
+      };
+    });
+
+/// One anonymous session shared by chat and speech, so they mint once.
+final coachSessionClientProvider = FutureProvider<CoachSessionClient>((
+  ref,
+) async {
+  final endpoint = await ref.watch(coachEndpointProvider.future);
+  if (endpoint == null) throw const CoachUnavailableException();
+  return HttpCoachSessionClient(
+    endpoint: endpoint.replace(path: '/api/session'),
+  );
+});
+
 /// The server-backed repository; throws [CoachUnavailableException] when this
 /// build has no server to talk to.
 final coachRepositoryProvider = FutureProvider<CoachRepository>((ref) async {
   final endpoint = await ref.watch(coachEndpointProvider.future);
   if (endpoint == null) throw const CoachUnavailableException();
-  return HttpCoachRepository(
-    endpoint: endpoint,
-    readAccessCode: () => ref.read(coachCodeProvider.notifier).current(),
-  );
+  final sessions = await ref.watch(coachSessionClientProvider.future);
+  return HttpCoachRepository(endpoint: endpoint, sessions: sessions);
 });
 
 /// Decides per request whether a message may leave the device.
@@ -79,6 +117,12 @@ class CoachGateway {
   Future<CoachReply> ask(CoachRequest request) async {
     if (!await consentGranted()) throw const CoachConsentRequiredException();
     return (await online()).send(request);
+  }
+
+  /// Asks for a session note. Same consent rule as [ask].
+  Future<SessionReview> review(CoachRequest request) async {
+    if (!await consentGranted()) throw const CoachConsentRequiredException();
+    return (await online()).review(request);
   }
 }
 
@@ -96,10 +140,8 @@ final coachVoiceRepositoryProvider = FutureProvider<CoachVoiceRepository>((
 ) async {
   final endpoint = await ref.watch(coachEndpointProvider.future);
   if (endpoint == null) throw const CoachUnavailableException();
-  return HttpCoachVoiceRepository(
-    coachEndpoint: endpoint,
-    readAccessCode: () => ref.read(coachCodeProvider.notifier).current(),
-  );
+  final sessions = await ref.watch(coachSessionClientProvider.future);
+  return HttpCoachVoiceRepository(coachEndpoint: endpoint, sessions: sessions);
 });
 
 /// Whether this build can reach the coach server at all (voice needs it).

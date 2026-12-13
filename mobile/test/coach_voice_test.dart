@@ -21,14 +21,43 @@ http.Response _json(Object body, [int status = 200]) => http.Response(
 );
 
 HttpCoachVoiceRepository _repository(
-  Future<http.Response> Function(http.Request request) handler,
-) => HttpCoachVoiceRepository(
+  Future<http.Response> Function(http.Request request) handler, {
+  CoachSessionClient? sessions,
+}) => HttpCoachVoiceRepository(
   coachEndpoint: Uri.parse('https://soz.test/api/coach'),
+  sessions: sessions,
   createClient: () => MockClient(handler),
 );
 
 void main() {
   group('HttpCoachVoiceRepository', () {
+    test('speech retries once when the session is rejected', () async {
+      final sessions = MemoryCoachSessionClient();
+      final tokens = <String>[];
+      var calls = 0;
+      final repository = _repository((request) async {
+        calls += 1;
+        tokens.add(request.headers['x-soz-session'] ?? '');
+        if (calls == 1) {
+          return http.Response(
+            '{"error":"session_invalid"}',
+            401,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        return _json({'text': 'Merhaba'});
+      }, sessions: sessions);
+      expect(
+        await repository.transcribe(
+          silentWav(const Duration(seconds: 1)),
+          locale: 'tr',
+        ),
+        'Merhaba',
+      );
+      expect(calls, 2);
+      expect(tokens, ['test-session', 'test-session-1']);
+    });
+
     test(
       'transcribe posts the WAV as multipart and returns the text',
       () async {

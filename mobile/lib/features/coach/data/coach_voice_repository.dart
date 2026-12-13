@@ -5,17 +5,29 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import '../domain/coach_models.dart';
+import '../domain/learner_profile.dart';
 import 'coach_http_error.dart';
+import 'coach_session_client.dart';
 import 'native_origin.dart';
 
 /// Speech to text and text to speech through the söz. server, which forwards
 /// to xAI. Failures are always a [CoachException] subtype.
 abstract interface class CoachVoiceRepository {
   /// Transcribes a WAV recording spoken in [locale] (`tr` or `en`).
-  Future<String> transcribe(Uint8List wav, {required String locale});
+  Future<String> transcribe(
+    Uint8List wav, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  });
 
   /// Speaks [text] and returns MP3 bytes.
-  Future<Uint8List> speak(String text, {required String locale});
+  Future<Uint8List> speak(
+    String text, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  });
 }
 
 abstract final class CoachVoiceLimits {
@@ -29,7 +41,7 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
   HttpCoachVoiceRepository({
     required Uri coachEndpoint,
     http.Client Function()? createClient,
-    this.readAccessCode,
+    this.sessions,
     this.timeout = const Duration(seconds: 45),
   }) : _transcribe = _child(coachEndpoint, 'transcribe'),
        _speak = _child(coachEndpoint, 'speak'),
@@ -39,14 +51,40 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
   final Uri _speak;
   final Duration timeout;
   final http.Client Function() _createClient;
-  final Future<String?> Function()? readAccessCode;
+
+  /// Mints and attaches the anonymous session. Null only in tests.
+  final CoachSessionClient? sessions;
 
   static const _defaultRetryAfter = Duration(seconds: 30);
 
-  Future<void> _stampAccessCode(Map<String, String> headers) async {
-    final code = await readAccessCode?.call();
-    if (code != null && code.isNotEmpty) headers['X-Coach-Code'] = code;
+  Future<T> _attempt<T>(Future<T> Function() once) async {
+    var refreshed = false;
+    while (true) {
+      try {
+        return await once();
+      } on CoachSessionInvalidException {
+        if (refreshed || sessions == null) rethrow;
+        refreshed = true;
+        await sessions!.invalidate();
+      }
+    }
   }
+
+  static Map<String, String> _learnerFields(
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  ) => {
+    for (final entry in _learnerJson(profile, journey).entries)
+      entry.key: jsonEncode(entry.value),
+  };
+
+  static Map<String, Object?> _learnerJson(
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  ) => {
+    if (profile != null) 'profile': profile.toJson(),
+    if (journey != null) 'journey': journey.toJson(),
+  };
 
   static Uri _child(Uri coachEndpoint, String name) {
     final base = coachEndpoint.path.endsWith('/')
@@ -56,54 +94,73 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
   }
 
   @override
-  Future<String> transcribe(Uint8List wav, {required String locale}) async {
+  Future<String> transcribe(
+    Uint8List wav, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  }) async {
     if (wav.length > CoachVoiceLimits.maxAudioBytes) {
       throw const CoachInvalidException('recording too large');
     }
-    final request = http.MultipartRequest('POST', _transcribe)
-      ..headers['Accept'] = 'application/json'
-      ..fields['locale'] = locale
-      ..files.add(
-        http.MultipartFile.fromBytes('audio', wav, filename: 'speech.wav'),
-      );
-    stampNativeOrigin(request.headers, _transcribe);
-    await _stampAccessCode(request.headers);
-    final bytes = await _run(request, maxBytes: 64 * 1024);
-    final Object? json;
-    try {
-      json = jsonDecode(utf8.decode(bytes));
-    } on FormatException {
-      throw const CoachInvalidException('response is not JSON');
-    }
-    final text = json is Map<String, Object?> ? json['text'] : null;
-    if (text is! String ||
-        text.trim().isEmpty ||
-        text.runes.length > CoachVoiceLimits.maxTranscriptChars) {
-      throw const CoachInvalidException('invalid transcript');
-    }
-    return text.trim();
+    return _attempt(() async {
+      final request = http.MultipartRequest('POST', _transcribe)
+        ..headers['Accept'] = 'application/json'
+        ..fields['locale'] = locale
+        ..fields.addAll(_learnerFields(profile, journey))
+        ..files.add(
+          http.MultipartFile.fromBytes('audio', wav, filename: 'speech.wav'),
+        );
+      stampNativeOrigin(request.headers, _transcribe);
+      await sessions?.stamp(request.headers);
+      final bytes = await _run(request, maxBytes: 64 * 1024);
+      final Object? json;
+      try {
+        json = jsonDecode(utf8.decode(bytes));
+      } on FormatException {
+        throw const CoachInvalidException('response is not JSON');
+      }
+      final text = json is Map<String, Object?> ? json['text'] : null;
+      if (text is! String ||
+          text.trim().isEmpty ||
+          text.runes.length > CoachVoiceLimits.maxTranscriptChars) {
+        throw const CoachInvalidException('invalid transcript');
+      }
+      return text.trim();
+    });
   }
 
   @override
-  Future<Uint8List> speak(String text, {required String locale}) async {
+  Future<Uint8List> speak(
+    String text, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  }) async {
     final clipped = text.runes.length > CoachVoiceLimits.maxSpeechChars
         ? String.fromCharCodes(text.runes.take(CoachVoiceLimits.maxSpeechChars))
         : text;
-    final request = http.Request('POST', _speak)
-      ..headers['Content-Type'] = 'application/json'
-      ..headers['Accept'] = 'audio/mpeg'
-      ..bodyBytes = utf8.encode(
-        jsonEncode({'text': clipped, 'locale': locale}),
+    return _attempt(() async {
+      final request = http.Request('POST', _speak)
+        ..headers['Content-Type'] = 'application/json'
+        ..headers['Accept'] = 'audio/mpeg'
+        ..bodyBytes = utf8.encode(
+          jsonEncode({
+            'text': clipped,
+            'locale': locale,
+            ..._learnerJson(profile, journey),
+          }),
+        );
+      stampNativeOrigin(request.headers, _speak);
+      await sessions?.stamp(request.headers);
+      final bytes = await _run(
+        request,
+        maxBytes: CoachVoiceLimits.maxSpeechAudioBytes,
+        expectAudio: true,
       );
-    stampNativeOrigin(request.headers, _speak);
-    await _stampAccessCode(request.headers);
-    final bytes = await _run(
-      request,
-      maxBytes: CoachVoiceLimits.maxSpeechAudioBytes,
-      expectAudio: true,
-    );
-    if (bytes.isEmpty) throw const CoachInvalidException('empty audio');
-    return bytes;
+      if (bytes.isEmpty) throw const CoachInvalidException('empty audio');
+      return bytes;
+    });
   }
 
   Future<Uint8List> _run(
@@ -148,7 +205,11 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
       );
     }
     if (status == 503 || status == 401) {
-      final failure = await coachExceptionForStatus(status, response.stream);
+      final failure = await coachExceptionForStatus(
+        status,
+        response.stream,
+        retryAfter: response.headers['retry-after'],
+      );
       throw failure ??
           (status == 503
               ? const CoachUnavailableException()

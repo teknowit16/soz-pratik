@@ -38,6 +38,21 @@ class FakeCoachRepository implements CoachRepository {
     requests.add(request);
     return handler(request);
   }
+
+  final reviews = <CoachRequest>[];
+
+  @override
+  Future<SessionReview> review(CoachRequest request) async {
+    reviews.add(request);
+    return SessionReview(
+      createdAt: DateTime.utc(2026, 12, 14),
+      summary: 'You stayed with the line.',
+      strengths: const ['You said the real item.'],
+      techniquesNoticed: const ['easyOnset'],
+      nextSteps: const ['Try the same line once more.'],
+      suggestedLevels: const [6],
+    );
+  }
 }
 
 class MemoryConsentRepository implements CoachConsentRepository {
@@ -84,25 +99,74 @@ class FakeCoachVoiceRepository implements CoachVoiceRepository {
   Object? transcribeError;
   Object? speakError;
   Completer<Uint8List>? speakGate;
-  final transcribed = <({Uint8List wav, String locale})>[];
-  final spoken = <({String text, String locale})>[];
+  final transcribed =
+      <
+        ({
+          Uint8List wav,
+          String locale,
+          LearnerProfile? profile,
+          JourneyContext? journey,
+        })
+      >[];
+  final spoken =
+      <
+        ({
+          String text,
+          String locale,
+          LearnerProfile? profile,
+          JourneyContext? journey,
+        })
+      >[];
 
   @override
-  Future<String> transcribe(Uint8List wav, {required String locale}) async {
-    transcribed.add((wav: wav, locale: locale));
+  Future<String> transcribe(
+    Uint8List wav, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  }) async {
+    transcribed.add((
+      wav: wav,
+      locale: locale,
+      profile: profile,
+      journey: journey,
+    ));
     final error = transcribeError;
     if (error != null) throw error;
     return transcript;
   }
 
   @override
-  Future<Uint8List> speak(String text, {required String locale}) async {
-    spoken.add((text: text, locale: locale));
+  Future<Uint8List> speak(
+    String text, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  }) async {
+    spoken.add((
+      text: text,
+      locale: locale,
+      profile: profile,
+      journey: journey,
+    ));
     final error = speakError;
     if (error != null) throw error;
     final gate = speakGate;
     if (gate != null) return gate.future;
     return Uint8List.fromList([1, 2, 3]);
+  }
+}
+
+class MemorySessionReviewRepository implements SessionReviewRepository {
+  List<SessionReview> reviews = const [];
+
+  @override
+  Future<List<SessionReview>> load() async => reviews;
+
+  @override
+  Future<List<SessionReview>> save(List<SessionReview> next) async {
+    reviews = next;
+    return next;
   }
 }
 
@@ -126,6 +190,8 @@ List<Override> coachOverrides({
   CoachVoiceRepository? voice,
   FakeVoiceRecorder? recorder,
   FakeTakePlayer? player,
+  LearnerContext? learner,
+  SessionReviewRepository? reviews,
 }) => [
   if (voice != null) ...[
     coachEndpointProvider.overrideWith(
@@ -151,6 +217,12 @@ List<Override> coachOverrides({
   ),
   coachInsightRepositoryProvider.overrideWithValue(
     MemoryCoachInsightRepository(),
+  ),
+  learnerContextLoaderProvider.overrideWithValue(
+    () async => learner ?? const LearnerContext(),
+  ),
+  sessionReviewRepositoryProvider.overrideWithValue(
+    reviews ?? MemorySessionReviewRepository(),
   ),
 ];
 

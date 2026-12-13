@@ -26,11 +26,10 @@ export interface RateLimiter {
   check(key: string): RateLimitDecision;
 }
 
-/** Ceiling on all clients together, so spoofed or rotating client keys cannot raise the AI spend. */
 /**
- * Shared by chat, transcription and speech. One client stops at
- * [COACH_RATE_LIMIT] (10) before this ceiling (30), so one visitor cannot
- * spend the key at the old ~300/minute pace or lock everyone else out.
+ * Illustrative shared ceiling for this helper. Paid coach and speech routes
+ * do not use it; their session, client, global and daily limits live in
+ * `lib/security` and are only spent after the request is valid.
  */
 export const GLOBAL_RATE_LIMIT: Omit<RateLimitOptions, "now"> = {
   limit: 30,

@@ -110,6 +110,8 @@ class _PicturePlayerState extends ConsumerState<PicturePlayer> {
       _failure = null;
     });
     try {
+      final learner = await ref.read(learnerContextLoaderProvider)();
+      if (!mounted) return;
       final reply = await ref
           .read(coachGatewayProvider)
           .ask(
@@ -121,7 +123,7 @@ class _PicturePlayerState extends ConsumerState<PicturePlayer> {
                 for (final prompt in known.take(_maxScenePrompts))
                   String.fromCharCodes(prompt.text.runes.take(_maxPromptChars)),
               ],
-            ),
+            ).withLearner(learner),
           );
       if (!mounted) return;
       final seen = {for (final prompt in known) prompt.text.toLowerCase()};

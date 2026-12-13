@@ -1,8 +1,18 @@
 import { z } from "zod";
 
+import {
+  PAID_COSTS,
+  SPEECH_CAPS,
+  admitPaidRequest,
+  inspectSpeechAudio,
+  openPaidRequest,
+  quoteSpeechText,
+  type SecurityBooks,
+} from "@/lib/security";
+
 import { grokConfigFromEnv } from "./grok";
-import { clientKey, error, isCrossSite, json, refuseUnauthenticatedAi } from "./http";
-import { CappedRateLimiter, type RateLimiter } from "./rate-limit";
+import { error, json } from "./http";
+import { journeyContextSchema, learnerProfileSchema, parseOptionalJson } from "./profile";
 import { LOCALES, type Locale } from "./scenarios";
 import { codePointLength } from "./text";
 
@@ -13,11 +23,11 @@ export const DEFAULT_TTS_VOICE = "ara";
 
 export const VOICE_LIMITS = {
   /** A 60 s mono 16-bit take is about 2 MB at 16 kHz and 5.8 MB at 48 kHz. */
-  maxAudioBytes: 8 * 1024 * 1024,
-  minAudioBytes: 1_024,
+  maxAudioBytes: SPEECH_CAPS.maxAudioBytes,
+  minAudioBytes: SPEECH_CAPS.minAudioBytes,
   /** Multipart framing around the audio. */
   maxFormOverheadBytes: 16 * 1024,
-  maxSpeechChars: 1_200,
+  maxSpeechChars: SPEECH_CAPS.maxTtsChars,
   maxSpeechBodyBytes: 16 * 1024,
   maxSpeechAudioBytes: 6 * 1024 * 1024,
   maxTranscriptChars: 800,
@@ -31,23 +41,17 @@ const TTS_TIMEOUT_MS = 30_000;
 
 export interface VoiceHttpDeps {
   env: Record<string, string | undefined>;
-  rateLimiter: RateLimiter;
+  /** Omit on the server so speech shares the coach budget. Tests pass a fresh book. */
+  books?: SecurityBooks;
+  now?: () => number;
   fetch?: typeof fetch;
   timeoutMs?: number;
   log?: (message: string) => void;
 }
 
-/**
- * Kept for tests. The live routes share [coachRateLimiter] with chat so
- * speech cannot be called as a separate free service.
- */
-export const VOICE_RATE_LIMIT = {
-  limit: 10,
-  windowMs: 60_000,
-  burst: 3,
-  burstWindowMs: 10_000,
-  maxClients: 10_000,
-} as const;
+function security(deps: VoiceHttpDeps) {
+  return { env: deps.env, books: deps.books, now: deps.now };
+}
 
 function sttModel(env: VoiceHttpDeps["env"]): string {
   const value = env.XAI_STT_MODEL?.trim();
@@ -57,11 +61,6 @@ function sttModel(env: VoiceHttpDeps["env"]): string {
 function ttsVoice(env: VoiceHttpDeps["env"]): string {
   const value = env.XAI_TTS_VOICE?.trim().toLowerCase();
   return value && VOICE_ID.test(value) ? value : DEFAULT_TTS_VOICE;
-}
-
-function isWav(bytes: Uint8Array): boolean {
-  const tag = (offset: number) => String.fromCharCode(...bytes.subarray(offset, offset + 4));
-  return bytes.length >= 12 && tag(0) === "RIFF" && tag(8) === "WAVE";
 }
 
 /** Reads a request body, or returns null once it exceeds [maxBytes]. */
@@ -144,13 +143,8 @@ export async function handleTranscribeRequest(
   request: Request,
   deps: VoiceHttpDeps,
 ): Promise<Response> {
-  if (isCrossSite(request.headers)) return error(403, "forbidden");
-  const limit = deps.rateLimiter.check(clientKey(request.headers));
-  if (!limit.allowed) {
-    return error(429, "rate_limited", { "Retry-After": String(limit.retryAfterSeconds) });
-  }
-  const refused = refuseUnauthenticatedAi(request.headers, deps.env);
-  if (refused) return refused;
+  const opened = openPaidRequest(request, security(deps));
+  if (!opened.ok) return opened.response;
   const type = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
   if (type !== "multipart/form-data") return error(415, "unsupported_media_type");
 
@@ -179,10 +173,10 @@ export async function handleTranscribeRequest(
     return error(400, "invalid_request");
   }
   const bytes = new Uint8Array(await audio.arrayBuffer());
+  if (!inspectSpeechAudio(bytes).ok) return error(400, "invalid_request");
   if (
-    bytes.length < VOICE_LIMITS.minAudioBytes ||
-    bytes.length > VOICE_LIMITS.maxAudioBytes ||
-    !isWav(bytes)
+    !parseOptionalJson(form.get("profile"), learnerProfileSchema).ok ||
+    !parseOptionalJson(form.get("journey"), journeyContextSchema).ok
   ) {
     return error(400, "invalid_request");
   }
@@ -192,6 +186,8 @@ export async function handleTranscribeRequest(
     deps.log?.("[voice] transcribe unavailable: not_configured");
     return error(503, "ai_unavailable");
   }
+  const admitted = admitPaidRequest(opened.value, PAID_COSTS.transcribe, security(deps));
+  if (!admitted.ok) return admitted.response;
 
   const upstream = await callUpstream(
     () => {
@@ -235,6 +231,8 @@ export async function handleTranscribeRequest(
 
 const speakSchema = z.strictObject({
   locale: z.enum(LOCALES),
+  profile: learnerProfileSchema.optional(),
+  journey: journeyContextSchema.optional(),
   text: z
     .string()
     .transform((value) => value.trim())
@@ -250,13 +248,8 @@ export async function handleSpeakRequest(
   request: Request,
   deps: VoiceHttpDeps,
 ): Promise<Response> {
-  if (isCrossSite(request.headers)) return error(403, "forbidden");
-  const limit = deps.rateLimiter.check(clientKey(request.headers));
-  if (!limit.allowed) {
-    return error(429, "rate_limited", { "Retry-After": String(limit.retryAfterSeconds) });
-  }
-  const refused = refuseUnauthenticatedAi(request.headers, deps.env);
-  if (refused) return refused;
+  const opened = openPaidRequest(request, security(deps));
+  if (!opened.ok) return opened.response;
   const type = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
   if (type !== "application/json") return error(415, "unsupported_media_type");
   const declared = Number(request.headers.get("content-length") ?? "0");
@@ -273,12 +266,16 @@ export async function handleSpeakRequest(
     return error(400, "invalid_json");
   }
   if (!parsed.success) return error(400, "invalid_request");
+  const quoted = quoteSpeechText(parsed.data.text);
+  if (!quoted.ok) return error(400, "invalid_request");
 
   const config = grokConfigFromEnv(deps.env);
   if (config === null) {
     deps.log?.("[voice] speak unavailable: not_configured");
     return error(503, "ai_unavailable");
   }
+  const admitted = admitPaidRequest(opened.value, quoted.cost, security(deps));
+  if (!admitted.ok) return admitted.response;
 
   const { text, locale } = parsed.data;
   const upstream = await callUpstream(
@@ -323,12 +320,4 @@ export async function handleSpeakRequest(
       "X-Content-Type-Options": "nosniff",
     },
   });
-}
-
-let sharedLimiter: RateLimiter | null = null;
-
-/** Shared by the speech-to-text and text-to-speech routes. */
-export function voiceRateLimiter(): RateLimiter {
-  sharedLimiter ??= new CappedRateLimiter(VOICE_RATE_LIMIT);
-  return sharedLimiter;
 }

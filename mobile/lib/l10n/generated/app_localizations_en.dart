@@ -922,35 +922,64 @@ class AppLocalizationsEn extends AppLocalizations {
       'I could not hear you. Move a little closer to the microphone and try again.';
 
   @override
-  String get coachCodeTitle => 'Practice code';
+  String coachErrorBusy(int seconds) {
+    return 'The coach is busy right now. Try again in $seconds s.';
+  }
 
   @override
-  String get coachCodeBody =>
-      'The coach, speech-to-text and spoken replies are a paid service. Enter the practice code you were given to use them. The code stays on this device and is not the xAI key.';
+  String get coachErrorSession =>
+      'The connection dropped for a moment. Try again.';
 
   @override
-  String get coachCodeHint => 'Practice code';
+  String get coachSessionNotesTitle => 'Session notes';
 
   @override
-  String get coachCodeSave => 'Save';
+  String get coachSessionNotesHistory => 'History';
 
   @override
-  String get coachCodeSaved =>
-      'A practice code is saved on this device. You can change it whenever you want.';
+  String get coachSessionNotesNext => 'Next step';
 
   @override
-  String get coachCodeTooShort => 'The code needs at least 8 characters.';
+  String get coachNextStepsTitle => 'Your next step';
 
   @override
-  String get coachCodeAction => 'Enter the practice code';
+  String get coachTechniqueEasyOnset => 'Easy onset';
 
   @override
-  String get coachCodeRequired =>
-      'The coach needs the practice code before it can reply. Enter it and try again.';
+  String get coachTechniqueLightContact => 'Light contact';
 
   @override
-  String get coachCodeLocked =>
-      'No practice code is set on the server yet. Until one is added, the coach will not call the paid service.';
+  String get coachTechniqueContinuousVoicing => 'Continuous voicing';
+
+  @override
+  String get coachTechniqueProlongedSpeech => 'Prolonged speech';
+
+  @override
+  String get coachTechniquePausing => 'Pausing';
+
+  @override
+  String get coachTechniqueRateControl => 'Rate control';
+
+  @override
+  String get coachTechniqueCancellation => 'Cancellation';
+
+  @override
+  String get coachTechniquePullOut => 'Pull-out';
+
+  @override
+  String get coachTechniquePreparatorySet => 'Preparatory set';
+
+  @override
+  String get coachTechniqueVoluntaryStuttering => 'Voluntary stuttering';
+
+  @override
+  String get coachTechniqueDesensitization => 'Desensitization';
+
+  @override
+  String get coachTechniqueSelfDisclosure => 'Self-disclosure';
+
+  @override
+  String get coachTechniqueCognitiveRestructuring => 'Thought check';
 
   @override
   String get commonAppName => 'söz.';

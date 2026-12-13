@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
@@ -7,6 +9,7 @@ import '../domain/coach_safety.dart';
 import '../domain/speaking_situation.dart';
 import 'coach_insight_controller.dart';
 import 'coach_providers.dart';
+import 'session_review_controller.dart';
 
 /// Identifies one conversation. Two screens with equal configs share state.
 @immutable
@@ -131,6 +134,7 @@ class ChatController extends Notifier<ChatState> {
 
   /// Incremented when the conversation restarts so late replies are dropped.
   int _generation = 0;
+  bool _reviewed = false;
 
   @override
   ChatState build() => _initial();
@@ -149,6 +153,7 @@ class ChatController extends Notifier<ChatState> {
   /// Starts over from the opening line.
   void clear() {
     _generation++;
+    _reviewed = false;
     state = _initial().copyWith(focus: () => state.focus);
   }
 
@@ -211,7 +216,9 @@ class ChatController extends Notifier<ChatState> {
 
   Future<void> _requestReply() async {
     final generation = _generation;
-    final request = _buildRequest();
+    final learner = await ref.read(learnerContextLoaderProvider)();
+    if (!ref.mounted || generation != _generation) return;
+    final request = _buildRequest().withLearner(learner);
     try {
       final reply = await ref.read(coachGatewayProvider).ask(request);
       if (!ref.mounted || generation != _generation) return;
@@ -265,6 +272,41 @@ class ChatController extends Notifier<ChatState> {
     );
     if (reply.source == CoachSource.grok && reply.safety == null) {
       await _noteSituation();
+    }
+    if (completed >= 3) {
+      unawaited(captureReview());
+    }
+  }
+
+  /// Stores one session note. A failure leaves the conversation alone, and a
+  /// later finish can try again.
+  Future<void> captureReview() async {
+    if (_reviewed || state.completedTurns < 1) return;
+    _reviewed = true;
+    final generation = _generation;
+    try {
+      final learner = await ref.read(learnerContextLoaderProvider)();
+      if (!ref.mounted || generation != _generation) return;
+      final history = [
+        for (final entry in state.entries)
+          if (entry.inContext) CoachTurn(entry.role, entry.text),
+      ];
+      if (!history.any((turn) => turn.role == CoachRole.user)) return;
+      final review = await ref
+          .read(coachGatewayProvider)
+          .review(
+            CoachRequest(
+              locale: config.locale,
+              mode: CoachMode.sessionReview,
+              messages: _trimHistory(history),
+              profile: learner.profile,
+              journey: learner.journey,
+            ),
+          );
+      if (!ref.mounted || generation != _generation) return;
+      await ref.read(sessionReviewsProvider.notifier).add(review);
+    } on Object {
+      if (generation == _generation) _reviewed = false;
     }
   }
 

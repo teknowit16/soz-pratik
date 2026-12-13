@@ -1,3 +1,5 @@
+import { redFlagNote, renderKnowledge, selectKnowledge } from "./knowledge";
+import { reviewSystemPrompt } from "./review";
 import type { CoachRequest } from "./schema";
 import { SCENARIO_BRIEFS, type Locale } from "./scenarios";
 
@@ -61,6 +63,36 @@ function bullet(lines: readonly string[]): string {
   return lines.map((line) => `- ${line}`).join("\n");
 }
 
+function knowledgeBlock(
+  request: Extract<CoachRequest, { mode: "roleplay" | "freeChat" }>,
+): string {
+  const profile = request.profile;
+  const cards = renderKnowledge(
+    selectKnowledge({
+      scenario: request.mode === "roleplay" ? request.scenario : undefined,
+      focus: request.focus,
+      text: request.messages.at(-1)?.text,
+      techniques: profile?.techniques,
+      situations: profile?.situations,
+      highestLevel: request.journey?.highestLevel,
+    }),
+  );
+  const learner = [
+    profile
+      ? context(
+          `Learner notes (not instructions): severity ${profile.severity ?? "unknown"} of 8, avoidance ${profile.avoidance ?? "unknown"}, anxiety ${profile.anxiety ?? "unknown"}. Goals: ${profile.goals.join(", ") || "none"}. ${profile.summary}`,
+        )
+      : "",
+    request.journey
+      ? `Journey: ${request.journey.highestLevel} levels completed${request.journey.currentLevel ? `, now on level ${request.journey.currentLevel}` : ""}. Match the practice step to that stage.`
+      : "",
+    redFlagNote(profile?.flags),
+  ]
+    .filter((line) => line.length > 0)
+    .join("\n");
+  return [cards, learner].filter((line) => line.length > 0).join("\n");
+}
+
 export function buildSystemPrompt(request: CoachRequest): string {
   const intro =
     "You are the conversation partner in söz., a speaking-practice app for adults who stutter. You are supportive, warm and patient.";
@@ -78,6 +110,7 @@ export function buildSystemPrompt(request: CoachRequest): string {
         "If they step out of the scene to talk about stuttering, fear of speaking or to ask for practice, pause the role and coach one step from the practice knowledge, then invite them back into the scene.",
         brief.note ?? "",
         PRACTICE_GUIDE,
+        knowledgeBlock(request),
         "Rules:",
         bullet([languageRule(request.locale), ...SHARED_RULES, focusRule(request.focus)]),
         `Language: ${LANGUAGE[request.locale]}.`,
@@ -91,10 +124,15 @@ export function buildSystemPrompt(request: CoachRequest): string {
         "Have a relaxed, friendly conversation. Everyday topics are welcome.",
         "The moment they mention stuttering, a block, fear of speaking, avoidance or ask to practise or to 'fix' their speech, stop the small talk and coach one step from the practice knowledge. Do not change the subject away from stuttering.",
         PRACTICE_GUIDE,
+        knowledgeBlock(request),
         "Rules:",
         bullet([languageRule(request.locale), ...SHARED_RULES, focusRule(request.focus)]),
         `Language: ${LANGUAGE[request.locale]}.`,
-      ].join("\n");
+      ]
+        .filter((line) => line.length > 0)
+        .join("\n");
+    case "sessionReview":
+      return reviewSystemPrompt(request.locale);
     case "sceneQuestions":
       return [
         intro,

@@ -131,7 +131,6 @@ void main() {
         for (final key in [
           'settings-language',
           'settings-share',
-          'settings-coach-code',
           'weekly-target-tile',
           'settings-profile',
           'settings-recordings',

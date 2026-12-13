@@ -1143,41 +1143,86 @@
   "@coachVoiceNoSpeech": {
     "description": "Shown when no speech could be recognised in the recording."
   },
-  "coachCodeTitle": "Pratik kodu",
-  "@coachCodeTitle": {
-    "description": "Title of the practice-code dialog and settings card."
+  "coachErrorBusy": "Koç şu an meşgul. {seconds} sn sonra tekrar dene.",
+  "@coachErrorBusy": {
+    "description": "Shown when the shared coach budget or minute ceiling is used up.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
   },
-  "coachCodeBody": "Koç, sesi yazıya çevirme ve sesli yanıt ücretli bir hizmettir. Bunları kullanmak için sana verilen pratik kodunu gir. Kod bu cihazda kalır ve xAI anahtarı değildir.",
-  "@coachCodeBody": {
-    "description": "Explains why a practice code is required before paid AI routes run."
+  "coachErrorSession": "Bağlantı kısa bir an koptu. Tekrar dene.",
+  "@coachErrorSession": {
+    "description": "Shown when the anonymous session could not be refreshed."
   },
-  "coachCodeHint": "Pratik kodu",
-  "@coachCodeHint": {
-    "description": "Label of the practice-code field."
+  "coachSessionNotesTitle": "Koç notları",
+  "@coachSessionNotesTitle": {
+    "description": "Title of the structured session-review card on Progress. Distinct from the situation notes."
   },
-  "coachCodeSave": "Kaydet",
-  "@coachCodeSave": {
-    "description": "Button that stores the practice code on the device."
+  "coachSessionNotesHistory": "Geçmiş",
+  "@coachSessionNotesHistory": {
+    "description": "Opens the list of earlier session notes."
   },
-  "coachCodeSaved": "Pratik kodu bu cihazda kayıtlı. İstediğin zaman değiştirebilirsin.",
-  "@coachCodeSaved": {
-    "description": "Settings note shown once a practice code is stored."
+  "coachSessionNotesNext": "Sıradaki adım",
+  "@coachSessionNotesNext": {
+    "description": "Label above the next practice steps in a session note."
   },
-  "coachCodeTooShort": "Kod en az 8 karakter olmalı.",
-  "@coachCodeTooShort": {
-    "description": "Validation message when the practice code is too short or too long."
+  "coachNextStepsTitle": "Sıradaki adım",
+  "@coachNextStepsTitle": {
+    "description": "Title of the latest next-step card on the coach home."
   },
-  "coachCodeAction": "Pratik kodunu gir",
-  "@coachCodeAction": {
-    "description": "Button that opens the practice-code dialog."
+  "coachTechniqueEasyOnset": "Yumuşak başlangıç",
+  "@coachTechniqueEasyOnset": {
+    "description": "Name of the easy-onset technique."
   },
-  "coachCodeRequired": "Koçun cevap vermesi için pratik kodu gerekir. Kodu girip tekrar dene.",
-  "@coachCodeRequired": {
-    "description": "Shown when the paid coach refused the request for lack of a practice code."
+  "coachTechniqueLightContact": "Hafif dokunuş",
+  "@coachTechniqueLightContact": {
+    "description": "Name of the light-contact technique."
   },
-  "coachCodeLocked": "Pratik kodu sunucuda henüz tanımlı değil. Kod eklenmeden koç ücretli hizmeti çağırmaz.",
-  "@coachCodeLocked": {
-    "description": "Shown when the server has no practice code configured."
+  "coachTechniqueContinuousVoicing": "Sürekli ses",
+  "@coachTechniqueContinuousVoicing": {
+    "description": "Name of continuous voicing."
+  },
+  "coachTechniqueProlongedSpeech": "Uzatılmış konuşma",
+  "@coachTechniqueProlongedSpeech": {
+    "description": "Name of prolonged speech."
+  },
+  "coachTechniquePausing": "Duraklama",
+  "@coachTechniquePausing": {
+    "description": "Name of pausing."
+  },
+  "coachTechniqueRateControl": "Hız ayarı",
+  "@coachTechniqueRateControl": {
+    "description": "Name of rate control."
+  },
+  "coachTechniqueCancellation": "Düzeltme",
+  "@coachTechniqueCancellation": {
+    "description": "Name of cancellation."
+  },
+  "coachTechniquePullOut": "Bloktan sıyrılma",
+  "@coachTechniquePullOut": {
+    "description": "Name of a pull-out."
+  },
+  "coachTechniquePreparatorySet": "Hazırlık",
+  "@coachTechniquePreparatorySet": {
+    "description": "Name of a preparatory set."
+  },
+  "coachTechniqueVoluntaryStuttering": "Gönüllü kekeleme",
+  "@coachTechniqueVoluntaryStuttering": {
+    "description": "Name of voluntary stuttering."
+  },
+  "coachTechniqueDesensitization": "Duyarsızlaşma",
+  "@coachTechniqueDesensitization": {
+    "description": "Name of desensitization."
+  },
+  "coachTechniqueSelfDisclosure": "Kendini açma",
+  "@coachTechniqueSelfDisclosure": {
+    "description": "Name of self-disclosure."
+  },
+  "coachTechniqueCognitiveRestructuring": "Düşünceyi yeniden kurma",
+  "@coachTechniqueCognitiveRestructuring": {
+    "description": "Name of cognitive restructuring."
   },
   "commonAppName": "söz.",
   "@commonAppName": {

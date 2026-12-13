@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { journeyContextSchema, learnerProfileSchema } from "./profile";
 import { LOCALES, SCENARIOS } from "./scenarios";
 import { codePointLength } from "./text";
 
@@ -52,6 +53,11 @@ const chatMessages = messages.refine(
   "last message must come from the user",
 );
 
+const learner = {
+  profile: learnerProfileSchema.optional(),
+  journey: journeyContextSchema.optional(),
+};
+
 const roleplay = z.strictObject({
   locale,
   mode: z.literal("roleplay"),
@@ -59,6 +65,7 @@ const roleplay = z.strictObject({
   goal: text(LIMITS.maxContextChars).optional(),
   focus: text(LIMITS.maxContextChars).optional(),
   messages: chatMessages,
+  ...learner,
 });
 
 const freeChat = z.strictObject({
@@ -66,6 +73,14 @@ const freeChat = z.strictObject({
   mode: z.literal("freeChat"),
   focus: text(LIMITS.maxContextChars).optional(),
   messages: chatMessages,
+  ...learner,
+});
+
+const sessionReview = z.strictObject({
+  locale,
+  mode: z.literal("sessionReview"),
+  messages: messages.refine((list) => list.some((item) => item.role === "user"), "needs a user turn"),
+  ...learner,
 });
 
 const sceneQuestions = z.strictObject({
@@ -76,12 +91,14 @@ const sceneQuestions = z.strictObject({
     prompts: z.array(text(LIMITS.maxScenePromptChars)).max(LIMITS.maxScenePrompts),
   }),
   messages: messages.default([]),
+  ...learner,
 });
 
 export const coachRequestSchema = z.discriminatedUnion("mode", [
   roleplay,
   freeChat,
   sceneQuestions,
+  sessionReview,
 ]);
 
 export type CoachRequest = z.output<typeof coachRequestSchema>;
@@ -111,7 +128,5 @@ export type CoachErrorCode =
   | "invalid_request"
   | "rate_limited"
   | "ai_unavailable"
-  | "coach_locked"
-  | "coach_code_required"
   | "no_speech"
   | "internal";

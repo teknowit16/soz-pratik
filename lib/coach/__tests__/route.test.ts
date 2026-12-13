@@ -1,30 +1,22 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { createSecurityBooks, mintSessionToken, PAID_LIMITS } from "@/lib/security";
+
 import { clientKey, handleCoachRequest, isCrossSite, type CoachHttpDeps } from "../http";
-import { SlidingWindowRateLimiter } from "../rate-limit";
 import { LIMITS } from "../schema";
 import { jsonResponse, noSleep, responsesBody } from "./fixtures";
 
+const SECRET = "test-session-secret-value";
+
 function deps(overrides: Partial<CoachHttpDeps> = {}): CoachHttpDeps {
-  let now = 0;
-  const env = {
-    COACH_ACCESS_CODE: "practice-code",
-    ...(overrides.env ?? { XAI_API_KEY: "test-key" }),
-  };
-  if (!Object.hasOwn(env, "COACH_ACCESS_CODE")) env.COACH_ACCESS_CODE = "practice-code";
+  const env = { SESSION_SECRET: SECRET, ...(overrides.env ?? { XAI_API_KEY: "test-key" }) };
+  if (!env.SESSION_SECRET) env.SESSION_SECRET = SECRET;
   return {
     fetch: async () => jsonResponse(responsesBody("Sıcak mı olsun?")),
-    rateLimiter: new SlidingWindowRateLimiter({
-      limit: 20,
-      windowMs: 60_000,
-      burst: 20,
-      burstWindowMs: 10_000,
-      maxClients: 100,
-      now: () => now++,
-    }),
     sleep: noSleep,
     ...overrides,
     env,
+    books: overrides.books ?? createSecurityBooks(),
   };
 }
 
@@ -35,13 +27,15 @@ const roleplayBody = {
   messages: [{ role: "user", text: "Bir kahve alabilir miyim?" }],
 };
 
-function post(body: unknown, headers: Record<string, string> = {}, raw?: string) {
+const sessionToken = mintSessionToken({ SESSION_SECRET: SECRET }).token;
+
+function post(body: unknown, headers: Record<string, string> = {}, raw?: string, token = sessionToken) {
   return new Request("https://soz.test/api/coach", {
     method: "POST",
     headers: {
       "content-type": "application/json",
       origin: "https://soz.test",
-      "x-coach-code": "practice-code",
+      "x-soz-session": token,
       ...headers,
     },
     body: raw ?? JSON.stringify(body),
@@ -230,25 +224,34 @@ describe("handleCoachRequest", () => {
       expect(text).not.toContain(secret);
     });
 
-    it("rate limits per client with Retry-After", async () => {
-      const limited = deps({
-        rateLimiter: new SlidingWindowRateLimiter({
-          limit: 2,
-          windowMs: 60_000,
-          burst: 2,
-          burstWindowMs: 10_000,
-          maxClients: 10,
-          now: () => 0,
-        }),
-      });
-      const as = (ip: string) => post(roleplayBody, { "x-forwarded-for": `9.9.9.9, ${ip}` });
-      expect((await handleCoachRequest(as("1.1.1.1"), limited)).status).toBe(200);
-      expect((await handleCoachRequest(as("1.1.1.1"), limited)).status).toBe(200);
-      const denied = await handleCoachRequest(as("1.1.1.1"), limited);
+    it("requires a session before it spends quota or calls the model", async () => {
+      const fetchMock = vi.fn<typeof fetch>();
+      const limited = deps({ fetch: fetchMock });
+      const missing = await handleCoachRequest(post(roleplayBody, { "x-soz-session": "" }), limited);
+      expect(missing.status).toBe(401);
+      expect(await missing.json()).toEqual({ error: "session_invalid" });
+      expect(fetchMock).not.toHaveBeenCalled();
+      const broken = await handleCoachRequest(post(null, {}, "{not json"), limited);
+      expect(broken.status).toBe(400);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("stops one session at its own minute limit and lets another session continue", async () => {
+      const limited = deps();
+      const send = () => post(roleplayBody, { "x-forwarded-for": "9.9.9.9, 203.0.113.9" });
+      for (let i = 0; i < PAID_LIMITS.sessionPerMinute; i += 1) {
+        expect((await handleCoachRequest(send(), limited)).status).toBe(200);
+      }
+      const denied = await handleCoachRequest(send(), limited);
       expect(denied.status).toBe(429);
       expect(denied.headers.get("retry-after")).toBe("60");
       expect(await denied.json()).toEqual({ error: "rate_limited" });
-      expect((await handleCoachRequest(as("2.2.2.2"), limited)).status).toBe(200);
+      const fresh = mintSessionToken(limited.env).token;
+      const next = await handleCoachRequest(
+        post(roleplayBody, { "x-forwarded-for": "203.0.113.9" }, undefined, fresh),
+        limited,
+      );
+      expect(next.status).toBe(200);
     });
 
     it("does not log message contents", async () => {

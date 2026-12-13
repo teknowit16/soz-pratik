@@ -1637,59 +1637,119 @@ abstract class AppLocalizations {
   /// **'Seni duyamadım. Mikrofona biraz daha yaklaşıp tekrar dene.'**
   String get coachVoiceNoSpeech;
 
-  /// Title of the practice-code dialog and settings card.
+  /// Shown when the shared coach budget or minute ceiling is used up.
   ///
   /// In tr, this message translates to:
-  /// **'Pratik kodu'**
-  String get coachCodeTitle;
+  /// **'Koç şu an meşgul. {seconds} sn sonra tekrar dene.'**
+  String coachErrorBusy(int seconds);
 
-  /// Explains why a practice code is required before paid AI routes run.
+  /// Shown when the anonymous session could not be refreshed.
   ///
   /// In tr, this message translates to:
-  /// **'Koç, sesi yazıya çevirme ve sesli yanıt ücretli bir hizmettir. Bunları kullanmak için sana verilen pratik kodunu gir. Kod bu cihazda kalır ve xAI anahtarı değildir.'**
-  String get coachCodeBody;
+  /// **'Bağlantı kısa bir an koptu. Tekrar dene.'**
+  String get coachErrorSession;
 
-  /// Label of the practice-code field.
+  /// Title of the structured session-review card on Progress. Distinct from the situation notes.
   ///
   /// In tr, this message translates to:
-  /// **'Pratik kodu'**
-  String get coachCodeHint;
+  /// **'Koç notları'**
+  String get coachSessionNotesTitle;
 
-  /// Button that stores the practice code on the device.
+  /// Opens the list of earlier session notes.
   ///
   /// In tr, this message translates to:
-  /// **'Kaydet'**
-  String get coachCodeSave;
+  /// **'Geçmiş'**
+  String get coachSessionNotesHistory;
 
-  /// Settings note shown once a practice code is stored.
+  /// Label above the next practice steps in a session note.
   ///
   /// In tr, this message translates to:
-  /// **'Pratik kodu bu cihazda kayıtlı. İstediğin zaman değiştirebilirsin.'**
-  String get coachCodeSaved;
+  /// **'Sıradaki adım'**
+  String get coachSessionNotesNext;
 
-  /// Validation message when the practice code is too short or too long.
+  /// Title of the latest next-step card on the coach home.
   ///
   /// In tr, this message translates to:
-  /// **'Kod en az 8 karakter olmalı.'**
-  String get coachCodeTooShort;
+  /// **'Sıradaki adım'**
+  String get coachNextStepsTitle;
 
-  /// Button that opens the practice-code dialog.
+  /// Name of the easy-onset technique.
   ///
   /// In tr, this message translates to:
-  /// **'Pratik kodunu gir'**
-  String get coachCodeAction;
+  /// **'Yumuşak başlangıç'**
+  String get coachTechniqueEasyOnset;
 
-  /// Shown when the paid coach refused the request for lack of a practice code.
+  /// Name of the light-contact technique.
   ///
   /// In tr, this message translates to:
-  /// **'Koçun cevap vermesi için pratik kodu gerekir. Kodu girip tekrar dene.'**
-  String get coachCodeRequired;
+  /// **'Hafif dokunuş'**
+  String get coachTechniqueLightContact;
 
-  /// Shown when the server has no practice code configured.
+  /// Name of continuous voicing.
   ///
   /// In tr, this message translates to:
-  /// **'Pratik kodu sunucuda henüz tanımlı değil. Kod eklenmeden koç ücretli hizmeti çağırmaz.'**
-  String get coachCodeLocked;
+  /// **'Sürekli ses'**
+  String get coachTechniqueContinuousVoicing;
+
+  /// Name of prolonged speech.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzatılmış konuşma'**
+  String get coachTechniqueProlongedSpeech;
+
+  /// Name of pausing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama'**
+  String get coachTechniquePausing;
+
+  /// Name of rate control.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız ayarı'**
+  String get coachTechniqueRateControl;
+
+  /// Name of cancellation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzeltme'**
+  String get coachTechniqueCancellation;
+
+  /// Name of a pull-out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bloktan sıyrılma'**
+  String get coachTechniquePullOut;
+
+  /// Name of a preparatory set.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlık'**
+  String get coachTechniquePreparatorySet;
+
+  /// Name of voluntary stuttering.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönüllü kekeleme'**
+  String get coachTechniqueVoluntaryStuttering;
+
+  /// Name of desensitization.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duyarsızlaşma'**
+  String get coachTechniqueDesensitization;
+
+  /// Name of self-disclosure.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini açma'**
+  String get coachTechniqueSelfDisclosure;
+
+  /// Name of cognitive restructuring.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünceyi yeniden kurma'**
+  String get coachTechniqueCognitiveRestructuring;
 
   /// Brand name; keep lowercase with the trailing dot.
   ///

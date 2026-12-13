@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { SlidingWindowRateLimiter } from "../rate-limit";
+import { createSecurityBooks, mintSessionToken, PAID_LIMITS } from "@/lib/security";
+
 import {
   DEFAULT_STT_MODEL,
   DEFAULT_TTS_VOICE,
@@ -11,31 +12,37 @@ import {
 } from "../voice";
 import { jsonResponse } from "./fixtures";
 
-function limiter(limit = 50) {
-  return new SlidingWindowRateLimiter({
-    limit,
-    windowMs: 60_000,
-    burst: limit,
-    burstWindowMs: 10_000,
-    maxClients: 10,
-    now: () => 0,
-  });
-}
+const SECRET = "test-session-secret-value";
+const sessionToken = mintSessionToken({ SESSION_SECRET: SECRET }).token;
 
 function deps(overrides: Partial<VoiceHttpDeps> = {}): VoiceHttpDeps {
-  const env = {
-    COACH_ACCESS_CODE: "practice-code",
-    ...(overrides.env ?? { XAI_API_KEY: "secret-key" }),
-  };
-  if (!Object.hasOwn(env, "COACH_ACCESS_CODE")) env.COACH_ACCESS_CODE = "practice-code";
-  return { rateLimiter: limiter(), ...overrides, env };
+  const env = { SESSION_SECRET: SECRET, ...(overrides.env ?? { XAI_API_KEY: "secret-key" }) };
+  if (!env.SESSION_SECRET) env.SESSION_SECRET = SECRET;
+  return { ...overrides, env, books: overrides.books ?? createSecurityBooks() };
 }
 
-function wav(bytes = 4_000): Uint8Array {
-  const data = new Uint8Array(Math.max(bytes, 12));
-  data.set(new TextEncoder().encode("RIFF"), 0);
-  data.set(new TextEncoder().encode("WAVE"), 8);
-  return data;
+/** A 16-bit PCM mono WAV. [dataBytes] is the sample payload, padded to an even size. */
+function wav(dataBytes = 4_000, sampleRate = 16_000): Uint8Array {
+  const payload = Math.max(2, dataBytes - (dataBytes % 2));
+  const bytes = new Uint8Array(44 + payload);
+  const view = new DataView(bytes.buffer);
+  const tag = (offset: number, value: string) => {
+    for (let i = 0; i < value.length; i += 1) bytes[offset + i] = value.charCodeAt(i);
+  };
+  tag(0, "RIFF");
+  view.setUint32(4, bytes.length - 8, true);
+  tag(8, "WAVE");
+  tag(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  tag(36, "data");
+  view.setUint32(40, payload, true);
+  return bytes;
 }
 
 function transcribeRequest(
@@ -53,7 +60,7 @@ function transcribeRequest(
   return new Request("https://soz.test/api/coach/transcribe", {
     method: "POST",
     body: form,
-    headers: { origin: "https://soz.test", "x-coach-code": "practice-code", ...headers },
+    headers: { origin: "https://soz.test", "x-soz-session": sessionToken, ...headers },
   });
 }
 
@@ -63,7 +70,7 @@ function speakRequest(body: unknown, headers: Record<string, string> = {}, raw?:
     headers: {
       "content-type": "application/json",
       origin: "https://soz.test",
-      "x-coach-code": "practice-code",
+      "x-soz-session": sessionToken,
       ...headers,
     },
     body: raw ?? JSON.stringify(body),
@@ -174,7 +181,7 @@ describe("handleTranscribeRequest", () => {
       headers: {
         "content-type": "application/json",
         origin: "https://soz.test",
-        "x-coach-code": "practice-code",
+        "x-soz-session": sessionToken,
       },
       body: "{}",
     });
@@ -182,15 +189,30 @@ describe("handleTranscribeRequest", () => {
     expect(
       (await handleTranscribeRequest(transcribeRequest({}, { "sec-fetch-site": "cross-site" }), deps())).status,
     ).toBe(403);
-    const tight = deps({ rateLimiter: limiter(1), fetch: vi.fn<typeof fetch>(async () => jsonResponse({ text: "x" })) });
-    expect((await handleTranscribeRequest(transcribeRequest(), tight)).status).toBe(200);
+    const tight = deps({ fetch: vi.fn<typeof fetch>(async () => jsonResponse({ text: "x" })) });
+    for (let i = 0; i < PAID_LIMITS.sessionPerMinute; i += 1) {
+      expect((await handleTranscribeRequest(transcribeRequest(), tight)).status).toBe(200);
+    }
     const denied = await handleTranscribeRequest(transcribeRequest(), tight);
     expect(denied.status).toBe(429);
     expect(denied.headers.get("retry-after")).toBe("60");
+    expect(await denied.json()).toEqual({ error: "rate_limited" });
+    const long = await handleTranscribeRequest(transcribeRequest({ audio: wav(8_000 * 2 * 61, 8_000) }), deps());
+    expect(long.status).toBe(400);
   });
 });
 
 describe("handleSpeakRequest", () => {
+  it("rejects a profile that is not the contract and does not call the model", async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => mp3());
+    const response = await handleSpeakRequest(
+      speakRequest({ text: "Merhaba", locale: "tr", profile: { version: 1 } }),
+      deps({ fetch: fetchMock }),
+    );
+    expect(response.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("returns the MP3 from xAI text-to-speech", async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => mp3());
     const response = await handleSpeakRequest(

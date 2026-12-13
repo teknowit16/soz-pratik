@@ -1,10 +1,10 @@
-import { coachRateLimiter } from "@/lib/coach/http";
 import { handleSpeakRequest } from "@/lib/coach/voice";
+import { sharedSecurityBooks } from "@/lib/security";
 
 export async function POST(request: Request): Promise<Response> {
   return handleSpeakRequest(request, {
     env: process.env,
-    rateLimiter: coachRateLimiter(),
+    books: sharedSecurityBooks(),
     log: (message) => console.warn(message),
   });
 }
