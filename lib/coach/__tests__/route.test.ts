@@ -8,7 +8,8 @@ import { jsonResponse, noSleep, responsesBody } from "./fixtures";
 function deps(overrides: Partial<CoachHttpDeps> = {}): CoachHttpDeps {
   let now = 0;
   return {
-    env: {},
+    env: { XAI_API_KEY: "test-key" },
+    fetch: async () => jsonResponse(responsesBody("Sıcak mı olsun?")),
     rateLimiter: new SlidingWindowRateLimiter({
       limit: 20,
       windowMs: 60_000,
@@ -38,15 +39,15 @@ function post(body: unknown, headers: Record<string, string> = {}, raw?: string)
 }
 
 describe("handleCoachRequest", () => {
-  it("answers with the mock when no API key is configured", async () => {
+  it("reports the AI as unavailable instead of faking a reply without an API key", async () => {
     const fetchMock = vi.fn<typeof fetch>();
-    const response = await handleCoachRequest(post(roleplayBody), deps({ fetch: fetchMock }));
-    expect(response.status).toBe(200);
+    const log = vi.fn();
+    const response = await handleCoachRequest(post(roleplayBody), deps({ env: {}, fetch: fetchMock, log }));
+    expect(response.status).toBe(503);
     expect(response.headers.get("cache-control")).toBe("no-store");
-    const json = await response.json();
-    expect(json.source).toBe("mock");
-    expect(json.reply).toMatch(/\?$/);
+    expect(await response.json()).toEqual({ error: "ai_unavailable" });
     expect(fetchMock).not.toHaveBeenCalled();
+    expect(log.mock.calls.flat().join(" ")).toContain("not_configured");
   });
 
   it("returns the cleaned Grok reply when the key is set", async () => {
@@ -66,15 +67,15 @@ describe("handleCoachRequest", () => {
     expect(sent.input.at(-1)).toEqual({ role: "user", content: "Bir kahve alabilir miyim?" });
   });
 
-  it("falls back to the mock on upstream failure without leaking details", async () => {
+  it("reports an upstream failure as unavailable without leaking details", async () => {
     const log = vi.fn();
     const fetchMock = vi.fn<typeof fetch>(async () => jsonResponse({ error: "boom" }, 502));
     const response = await handleCoachRequest(
       post(roleplayBody),
       deps({ env: { XAI_API_KEY: "secret-key" }, fetch: fetchMock, log }),
     );
-    expect(response.status).toBe(200);
-    expect((await response.json()).source).toBe("mock");
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "ai_unavailable" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const logged = log.mock.calls.flat().join(" ");
     expect(logged).toContain("502");
@@ -82,13 +83,13 @@ describe("handleCoachRequest", () => {
     expect(logged).not.toContain("kahve");
   });
 
-  it("falls back to the mock when the model output is unusable", async () => {
+  it("reports unusable model output as unavailable", async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => jsonResponse(responsesBody("😊 **  **")));
     const response = await handleCoachRequest(
       post(roleplayBody),
       deps({ env: { XAI_API_KEY: "k" }, fetch: fetchMock }),
     );
-    expect((await response.json()).source).toBe("mock");
+    expect(response.status).toBe(503);
   });
 
   it("never calls the model for crisis messages", async () => {
@@ -99,6 +100,7 @@ describe("handleCoachRequest", () => {
     );
     const json = await response.json();
     expect(json.safety).toBe("crisis");
+    expect(json.source).toBe("safety");
     expect(json.reply).toContain("112");
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -139,7 +141,7 @@ describe("handleCoachRequest", () => {
     expect(json.questions).toHaveLength(3);
   });
 
-  it("falls back to mock questions when Grok does not return three", async () => {
+  it("reports unavailable when Grok does not return three questions", async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => jsonResponse(responsesBody("Only one thing?")));
     const response = await handleCoachRequest(
       post({
@@ -149,9 +151,8 @@ describe("handleCoachRequest", () => {
       }),
       deps({ env: { XAI_API_KEY: "k" }, fetch: fetchMock }),
     );
-    const json = await response.json();
-    expect(json.source).toBe("mock");
-    expect(json.questions).toHaveLength(3);
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "ai_unavailable" });
   });
 
   describe("request policy", () => {

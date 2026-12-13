@@ -1,6 +1,6 @@
 import { callGrok, type GrokConfig, type GrokFailure } from "./grok";
 import { crisisReply, detectCrisis, detectOffTopic, sanitizeLines, sanitizeReply } from "./guardrails";
-import { mockReply, offTopicReply, sceneLead } from "./mock";
+import { offTopicReply, sceneLead } from "./replies";
 import { buildModelInput } from "./prompts";
 import type { CoachRequest, CoachResponse } from "./schema";
 
@@ -13,6 +13,14 @@ export interface CoachServiceDeps {
   sleep?: (ms: number) => Promise<void>;
   /** Receives failure reasons only, never message contents. */
   onUpstreamFailure?: (reason: GrokFailure, status?: number) => void;
+}
+
+/** The model could not produce a reply; there is deliberately no canned fallback. */
+export class CoachUnavailableError extends Error {
+  constructor(readonly reason: GrokFailure | "not_configured") {
+    super(`coach unavailable: ${reason}`);
+    this.name = "CoachUnavailableError";
+  }
 }
 
 const MAX_OUTPUT_TOKENS = 1_024;
@@ -49,8 +57,9 @@ export function parseQuestions(raw: string, existing: readonly string[]): string
 
 /**
  * Produces the partner's reply. Safety checks run first and never reach the
- * model; without a Grok configuration, or when Grok fails, a deterministic
- * scripted reply is returned and labelled `source: "mock"`.
+ * model and are answered with fixed text (`source: "safety"`). Every other
+ * reply comes from Grok; when it is not configured or fails, this throws
+ * [CoachUnavailableError] instead of inventing an answer.
  */
 export async function generateCoachReply(
   request: CoachRequest,
@@ -58,12 +67,12 @@ export async function generateCoachReply(
 ): Promise<CoachResponse> {
   const latest = latestUserText(request);
   if (latest !== null && detectCrisis(latest)) {
-    return { reply: crisisReply(request.locale), source: "mock", safety: "crisis" };
+    return { reply: crisisReply(request.locale), source: "safety", safety: "crisis" };
   }
   if (latest !== null && detectOffTopic(latest)) {
-    return { reply: offTopicReply(request), source: "mock", safety: "offTopic" };
+    return { reply: offTopicReply(request), source: "safety", safety: "offTopic" };
   }
-  if (deps.grok === null) return mockReply(request);
+  if (deps.grok === null) throw new CoachUnavailableError("not_configured");
 
   const result = await callGrok(deps.grok, {
     input: buildModelInput(request),
@@ -76,14 +85,14 @@ export async function generateCoachReply(
   });
   if (!result.ok) {
     deps.onUpstreamFailure?.(result.reason, result.status);
-    return mockReply(request);
+    throw new CoachUnavailableError(result.reason);
   }
 
   if (request.mode === "sceneQuestions") {
     const questions = parseQuestions(result.text, request.scene.prompts);
     if (questions === null) {
       deps.onUpstreamFailure?.("malformed");
-      return mockReply(request);
+      throw new CoachUnavailableError("malformed");
     }
     return { reply: sceneLead(request.locale), source: "grok", questions };
   }
@@ -91,7 +100,7 @@ export async function generateCoachReply(
   const reply = sanitizeReply(result.text);
   if (reply === null) {
     deps.onUpstreamFailure?.("empty");
-    return mockReply(request);
+    throw new CoachUnavailableError("empty");
   }
   return { reply, source: "grok" };
 }

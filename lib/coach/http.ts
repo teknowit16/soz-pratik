@@ -2,7 +2,7 @@ import type { GrokFailure } from "./grok";
 import { grokConfigFromEnv, readLimited } from "./grok";
 import { COACH_RATE_LIMIT, SlidingWindowRateLimiter } from "./rate-limit";
 import { coachRequestSchema, LIMITS, type CoachErrorCode } from "./schema";
-import { generateCoachReply } from "./service";
+import { CoachUnavailableError, generateCoachReply } from "./service";
 
 export interface CoachHttpDeps {
   env: Record<string, string | undefined>;
@@ -22,14 +22,14 @@ const BASE_HEADERS = {
 const ALLOWED_FETCH_SITES = new Set(["same-origin", "none"]);
 const IP_LIKE = /^[0-9A-Fa-f:.]{2,45}$/;
 
-function json(status: number, body: unknown, headers: Record<string, string> = {}): Response {
+export function json(status: number, body: unknown, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...BASE_HEADERS, ...headers },
   });
 }
 
-function error(status: number, code: CoachErrorCode, headers?: Record<string, string>): Response {
+export function error(status: number, code: CoachErrorCode, headers?: Record<string, string>): Response {
   return json(status, { error: code }, headers);
 }
 
@@ -95,10 +95,14 @@ export async function handleCoachRequest(
       retryDelayMs: deps.retryDelayMs,
       sleep: deps.sleep,
       onUpstreamFailure: (reason: GrokFailure, status?: number) =>
-        deps.log?.(`[coach] upstream ${reason}${status ? ` ${status}` : ""}; using mock reply`),
+        deps.log?.(`[coach] upstream ${reason}${status ? ` ${status}` : ""}`),
     });
     return json(200, reply);
-  } catch {
+  } catch (failure) {
+    if (failure instanceof CoachUnavailableError) {
+      deps.log?.(`[coach] unavailable: ${failure.reason}`);
+      return error(503, "ai_unavailable");
+    }
     deps.log?.("[coach] unexpected failure");
     return error(500, "internal");
   }

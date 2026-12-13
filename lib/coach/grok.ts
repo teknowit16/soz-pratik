@@ -14,7 +14,7 @@ export interface GrokConfig {
   model: string;
 }
 
-/** Reads the server-only xAI settings; null means "use the mock". */
+/** Reads the server-only xAI settings; null means the AI is not configured. */
 export function grokConfigFromEnv(env: Record<string, string | undefined>): GrokConfig | null {
   const apiKey = env.XAI_API_KEY?.trim();
   if (!apiKey) return null;
@@ -87,7 +87,7 @@ const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(r
 
 /**
  * Calls the xAI Responses API once, retrying a single time after a 5xx or a
- * network error. Never throws; the caller falls back to the mock on failure.
+ * network error. Never throws; the caller reports the failure.
  */
 export async function callGrok(
   config: GrokConfig,

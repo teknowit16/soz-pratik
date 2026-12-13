@@ -92,7 +92,8 @@ export type SceneQuestionsRequest = Extract<
 >;
 export type CoachMessage = z.output<typeof message>;
 
-export type CoachSource = "grok" | "mock";
+/** `safety` marks the fixed crisis and off-topic replies that never reach the model. */
+export type CoachSource = "grok" | "safety";
 export type CoachSafety = "crisis" | "offTopic";
 
 export interface CoachResponse {
@@ -109,4 +110,6 @@ export type CoachErrorCode =
   | "invalid_json"
   | "invalid_request"
   | "rate_limited"
+  | "ai_unavailable"
+  | "no_speech"
   | "internal";
