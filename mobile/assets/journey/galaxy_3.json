@@ -225,7 +225,7 @@
               {"tr": "Bu·gün ha·va ol·duk·ça gü·zel", "en": "The weath·er is love·ly to·day"},
               {"tr": "Mar·ket·ten ek·mek al·dım", "en": "I bought bread at the mar·ket"},
               {"tr": "Ya·rın top·lan·tı sa·at on·da", "en": "The meet·ing is at ten to·mor·row"},
-              {"tr": "Çay·ı ben ya·pa·rım", "en": "I'll make the tea"}
+              {"tr": "Ça·yı ben ya·pa·rım", "en": "I'll make the tea"}
             ]
           }
         },
@@ -238,7 +238,7 @@
           "xp": 15,
           "instructions": [
             {"tr": "Bu hız doğala yakındır; kısa, günlük cümlelerle çalış.", "en": "This speed is close to natural; work with short, everyday sentences."},
-            {"tr": "Camperdown'un teknik ölçeğinde 0 \"hiç teknik yok\", 8 ise \"eğitim modeli kadar abartılı\" demektir. Sen ölçeğin alt yarısına doğru iniyorsun.", "en": "On the Camperdown technique scale, 0 means \"no technique\" and 8 \"as exaggerated as the training model\". You are moving towards the lower half of the scale."},
+            {"tr": "Camperdown'un teknik ölçeğinde 0 \"hiç teknik yok\", 8 ise \"eğitim modeli kadar abartılı\" demektir. Hız arttıkça tekniğin de hafiflemesi hedeflenir.", "en": "On the Camperdown technique scale, 0 means \"no technique\" and 8 \"as exaggerated as the training model\". As the speed rises, the aim is for the technique to lighten too."},
             {"tr": "Takılma olursa hızı hemen bir basamak düşür; bu bir başarısızlık değil, ayardır.", "en": "If you stutter, drop the speed one step right away; that is not failure, it is adjustment."}
           ],
           "sources": ["asimeren-home", "asha-fluency", "camperdown-guide"],
@@ -249,7 +249,7 @@
               {"tr": "Bir çay a·la·bi·lir mi·yim", "en": "Can you help me for a min·ute"},
               {"tr": "Sa·at ka·çı gös·te·rir mi·sin", "en": "Are you free to·mor·row eve·ning"},
               {"tr": "Yar·dım e·de·bi·lir mi·sin", "en": "I'd like a cof·fee please"},
-              {"tr": "Ya·rın ak·şam mü·sait mi·sin", "en": "Could you re·peat that please"},
+              {"tr": "Ya·rın ak·şam mü·sa·it mi·sin", "en": "Could you re·peat that please"},
               {"tr": "Bu yo·lu bi·li·yor mu·sun", "en": "Din·ner is read·y"},
               {"tr": "Ak·şam ye·me·ği ha·zır", "en": "What time does the bus leave to·day"}
             ]
@@ -331,7 +331,7 @@
           "id": "l13-phrasing-short",
           "kind": "phrasing",
           "title": {"tr": "Kısa öbekler", "en": "Short groups"},
-          "goal": {"tr": "Her iki üç kelimede bir durmak, duraklamayı alışkanlık hâline getirir.", "en": "Pausing after every two or three words turns pausing into a habit."},
+          "goal": {"tr": "İki üç kelimede bir durmak, duraklamayı alışkanlık hâline getirir.", "en": "Pausing after every two or three words turns pausing into a habit."},
           "minutes": 4,
           "xp": 15,
           "instructions": [

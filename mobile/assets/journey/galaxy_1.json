@@ -583,7 +583,7 @@
               },
               {
                 "title": {"tr": "Uzatma", "en": "Prolongation"},
-                "body": {"tr": "Bir ses gereğinden uzun sürer: \"sssssu\", \"mmmmama\". Vurgu için yapılan uzatma kekemelik değildir; kekemelikte uzatma, sesin çıkamamasıyla birlikte gelir.", "en": "A sound lasts longer than intended: \"ssssun\", \"mmmmom\". Stretching for emphasis is not stuttering; in stuttering the stretch comes with difficulty moving on."}
+                "body": {"tr": "Bir ses gereğinden uzun sürer: \"sssssu\", \"mmmmama\". Vurgu için yapılan uzatma kekemelik sayılmaz; kekemelikte uzatma istemeden olur.", "en": "A sound lasts longer than intended: \"ssssun\", \"mmmmom\". Stretching for emphasis is not stuttering; in stuttering the stretch happens unintentionally."}
               },
               {
                 "title": {"tr": "Blok", "en": "Block"},

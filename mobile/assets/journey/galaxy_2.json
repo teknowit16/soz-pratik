@@ -512,10 +512,10 @@
               {"tr": "ak·şam sı·cak çay is·ti·yo·rum", "en": "I want hot tea"},
               {"tr": "ak·şam ev·de sı·cak çay is·ti·yo·rum", "en": "I want hot tea to·night"},
               {"tr": "yol", "en": "walk"},
-              {"tr": "uzun yol", "en": "long walk"},
-              {"tr": "uzun yol yü·rü·dük", "en": "we walked home"},
-              {"tr": "ak·şam uzun yol yü·rü·dük", "en": "we walked home to·geth·er"},
-              {"tr": "dün ak·şam uzun yol yü·rü·dük", "en": "to·night we walked home to·geth·er"}
+              {"tr": "u·zun yol", "en": "long walk"},
+              {"tr": "u·zun yol yü·rü·dük", "en": "we walked home"},
+              {"tr": "ak·şam u·zun yol yü·rü·dük", "en": "we walked home to·geth·er"},
+              {"tr": "dün ak·şam u·zun yol yü·rü·dük", "en": "to·night we walked home to·geth·er"}
             ]
           }
         },
