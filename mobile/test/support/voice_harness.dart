@@ -284,6 +284,14 @@ class VoiceHarness {
 
 /// Taps [finder], scrolling it into view first.
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    final scrollable = find.byType(Scrollable).first;
+    tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+    await tester.pump();
+    if (finder.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(finder, 120, scrollable: scrollable);
+    }
+  }
   await tester.ensureVisible(finder);
   await tester.pump();
   await tester.tap(finder);

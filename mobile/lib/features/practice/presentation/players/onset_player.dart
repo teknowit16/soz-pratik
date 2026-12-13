@@ -171,14 +171,16 @@ class _OnsetPlayerState extends ConsumerState<OnsetPlayer> {
       children: [
         Row(
           children: [
-            SozPill(
-              label: vowel
-                  ? l10n.voiceOnsetModeVowel
-                  : l10n.voiceOnsetModeContact,
-              icon: vowel ? Icons.air_rounded : Icons.touch_app_rounded,
-              color: SozPalette.violetDark,
+            Flexible(
+              child: SozPill(
+                label: vowel
+                    ? l10n.voiceOnsetModeVowel
+                    : l10n.voiceOnsetModeContact,
+                icon: vowel ? Icons.air_rounded : Icons.touch_app_rounded,
+                color: SozPalette.violetDark,
+              ),
             ),
-            const Spacer(),
+            const SizedBox(width: 12),
             Semantics(
               liveRegion: true,
               child: Text(
