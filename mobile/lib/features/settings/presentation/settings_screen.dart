@@ -1,12 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
+import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/core/ui/ui.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/routes/recordings_screen.dart';
 
-/// Settings tab body; opens profile, onboarding and recordings itself.
+import '../application/local_data_eraser.dart';
+import 'safety_screen.dart';
+import 'settings_widgets.dart';
+import 'sources_screen.dart';
+
+/// App version shown in About; keep in step with `pubspec.yaml`.
+const appVersion = '1.0.0';
+
+/// Settings tab body; opens profile, onboarding, recordings, sources and
+/// safety pages itself.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -16,59 +27,202 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final language = ref.watch(appLanguageProvider).value ?? AppLanguage.system;
+    final tokens = context.tokens;
+    final text = Theme.of(context).textTheme;
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.fromLTRB(
+        tokens.space5,
+        tokens.space5,
+        tokens.space5,
+        tokens.space6,
+      ),
       children: [
+        Semantics(
+          header: true,
+          child: Text(l10n.settingsTitle, style: text.displaySmall),
+        ),
+        SizedBox(height: tokens.space1),
+        Text(
+          l10n.settingsSubtitle,
+          style: text.bodyLarge?.copyWith(color: SozPalette.muted),
+        ),
+        SizedBox(height: tokens.space5),
+        const _LanguageCard(),
+        SizedBox(height: tokens.space3),
         const WeeklyTargetTile(),
-        ListTile(
-          leading: const Icon(Icons.translate),
-          title: Text(l10n.commonLanguageTitle),
-          trailing: DropdownButton<AppLanguage>(
-            value: language,
-            onChanged: (value) {
-              if (value != null) {
-                ref.read(appLanguageProvider.notifier).select(value);
-              }
-            },
-            items: [
-              DropdownMenuItem(
-                value: AppLanguage.system,
-                child: Text(l10n.commonLanguageSystem),
+        SizedBox(height: tokens.space3),
+        SettingsNavTile(
+          key: const ValueKey('settings-profile'),
+          icon: Icons.verified_user_rounded,
+          color: SozPalette.teal,
+          title: l10n.settingsProfileTitle,
+          subtitle: l10n.settingsProfileBody,
+          onTap: () => _open(
+            context,
+            _ProfilePage(
+              onOpenOnboarding: () => _open(context, const _RedoOnboarding()),
+            ),
+          ),
+        ),
+        SettingsNavTile(
+          key: const ValueKey('settings-recordings'),
+          icon: Icons.mic_rounded,
+          color: SozPalette.pink,
+          title: l10n.settingsRecordingsTitle,
+          subtitle: l10n.settingsRecordingsBody,
+          onTap: () => _open(context, const RecordingsScreen()),
+        ),
+        SettingsNavTile(
+          key: const ValueKey('settings-redo'),
+          icon: Icons.replay_rounded,
+          color: SozPalette.violet,
+          title: l10n.settingsRedoTitle,
+          subtitle: l10n.settingsRedoBody,
+          onTap: () => _open(context, const _RedoOnboarding()),
+        ),
+        SettingsNavTile(
+          key: const ValueKey('settings-sources'),
+          icon: Icons.menu_book_rounded,
+          color: SozPalette.sky,
+          title: l10n.settingsSourcesTitle,
+          subtitle: l10n.settingsSourcesBody,
+          onTap: () => _open(context, const SourcesScreen()),
+        ),
+        SettingsNavTile(
+          key: const ValueKey('settings-safety'),
+          icon: Icons.health_and_safety_rounded,
+          color: SozPalette.coral,
+          title: l10n.settingsSafetyTitle,
+          subtitle: l10n.settingsSafetyBody,
+          onTap: () => _open(context, const SafetyScreen()),
+        ),
+        SizedBox(height: tokens.space3),
+        SectionHeader(title: l10n.settingsAboutTitle),
+        SozCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: tokens.space3,
+                runSpacing: tokens.space1,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(l10n.commonAppName, style: text.headlineSmall),
+                  SozPill(
+                    label: l10n.settingsAboutVersion(appVersion),
+                    color: SozPalette.violetDark,
+                  ),
+                ],
               ),
-              DropdownMenuItem(
-                value: AppLanguage.tr,
-                child: Text(l10n.commonLanguageTurkish),
+              SizedBox(height: tokens.space1),
+              Text(
+                l10n.commonAppTagline,
+                style: text.bodyMedium?.copyWith(color: SozPalette.muted),
               ),
-              DropdownMenuItem(
-                value: AppLanguage.en,
-                child: Text(l10n.commonLanguageEnglish),
+              SizedBox(height: tokens.space2),
+              Text(
+                l10n.commonNotTherapy,
+                style: text.bodySmall?.copyWith(color: SozPalette.muted),
+              ),
+              SizedBox(height: tokens.space3),
+              OutlinedButton.icon(
+                key: const ValueKey('settings-licenses'),
+                onPressed: () => showLicensePage(
+                  context: context,
+                  applicationName: l10n.commonAppName,
+                  applicationVersion: appVersion,
+                  applicationLegalese: l10n.settingsAboutLegalese,
+                ),
+                icon: const Icon(Icons.description_rounded),
+                label: Text(l10n.settingsAboutLicenses),
               ),
             ],
           ),
         ),
-        ListTile(
-          leading: const Icon(Icons.person_outline),
-          onTap: () => _open(
-            context,
-            Scaffold(appBar: AppBar(), body: const ProfileSettingsScreen()),
-          ),
-          title: Text(l10n.appTabSettings),
-        ),
-        ListTile(
-          leading: const Icon(Icons.flag_outlined),
-          onTap: () => _open(
-            context,
-            GuestOnboardingScreen(onDone: () => Navigator.of(context).pop()),
-          ),
-          title: Text(l10n.appTabJourney),
-        ),
-        ListTile(
-          leading: const Icon(Icons.mic_none),
-          onTap: () => _open(context, const RecordingsScreen()),
-          title: Text(l10n.appTabProgress),
-        ),
       ],
     );
   }
+}
+
+class _LanguageCard extends ConsumerWidget {
+  const _LanguageCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final text = Theme.of(context).textTheme;
+    final language = ref.watch(appLanguageProvider).value ?? AppLanguage.system;
+    return SozCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const ExcludeSemantics(
+                child: Icon(Icons.translate_rounded, color: SozPalette.sky),
+              ),
+              SizedBox(width: tokens.space2),
+              Expanded(
+                child: Text(
+                  l10n.settingsLanguageTitle,
+                  style: text.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: tokens.space3),
+          Wrap(
+            key: const ValueKey('settings-language'),
+            spacing: tokens.space2,
+            runSpacing: tokens.space2,
+            children: [
+              for (final (value, label) in [
+                (AppLanguage.system, l10n.commonLanguageSystem),
+                (AppLanguage.tr, l10n.commonLanguageTurkish),
+                (AppLanguage.en, l10n.commonLanguageEnglish),
+              ])
+                ChoiceChip(
+                  key: ValueKey('settings-language-${value.name}'),
+                  label: Text(label),
+                  selected: language == value,
+                  showCheckmark: false,
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  onSelected: (_) =>
+                      ref.read(appLanguageProvider.notifier).select(value),
+                ),
+            ],
+          ),
+          SizedBox(height: tokens.space2),
+          Text(
+            l10n.settingsLanguageHint,
+            style: text.bodySmall?.copyWith(color: SozPalette.muted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfilePage extends ConsumerWidget {
+  const _ProfilePage({required this.onOpenOnboarding});
+
+  final VoidCallback onOpenOnboarding;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+    appBar: AppBar(title: Text(context.l10n.settingsProfileTitle)),
+    body: ProfileSettingsScreen(
+      onOpenOnboarding: onOpenOnboarding,
+      onDeleteAllData: ref.read(localDataEraserProvider).eraseAll,
+    ),
+  );
+}
+
+class _RedoOnboarding extends StatelessWidget {
+  const _RedoOnboarding();
+
+  @override
+  Widget build(BuildContext context) =>
+      OnboardingScreen(onDone: () => Navigator.of(context).pop());
 }

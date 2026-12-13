@@ -4,6 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/features/auth/auth.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
+import 'package:soz_pratik/features/progress/progress.dart';
+
+import 'support/account_harness.dart' show MemoryProgressRepository;
 
 void main() {
   test('guest session creates a stable local ID without onboarding', () async {
@@ -37,7 +40,12 @@ void main() {
     () async {
       final repository = _MemoryProfileRepository();
       final container = ProviderContainer.test(
-        overrides: [profileRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          profileRepositoryProvider.overrideWithValue(repository),
+          progressRepositoryProvider.overrideWithValue(
+            MemoryProgressRepository(),
+          ),
+        ],
       );
       final profile = container.read(profileStateProvider.notifier);
       await profile.completeOnboarding(
@@ -67,9 +75,11 @@ void main() {
       expect(reopened.read().goal, PracticeGoal.work);
       expect(reopened.read().allowSpeechAnalysis, isTrue);
       final reopenedDraft = container.read(onboardingDraftProvider.notifier);
-      reopenedDraft.advance();
+      await expectLater(reopenedDraft.save(), throwsStateError);
       reopenedDraft.selectGoal(PracticeGoal.phone);
-      reopenedDraft.advance();
+      while (!reopened.read().isLastStep) {
+        reopenedDraft.advance();
+      }
       await reopenedDraft.save();
       expect(repository.user.goal, PracticeGoal.phone);
       expect(repository.user.speechAnalysisAllowed, isTrue);
@@ -77,6 +87,53 @@ void main() {
       expect(repository.user.consent.decisions, hasLength(3));
     },
   );
+
+  test(
+    'saving onboarding stores the weekly target and effective consent',
+    () async {
+      final repository = _MemoryProfileRepository();
+      final progress = MemoryProgressRepository();
+      final container = ProviderContainer.test(
+        overrides: [
+          profileRepositoryProvider.overrideWithValue(repository),
+          progressRepositoryProvider.overrideWithValue(progress),
+        ],
+      );
+      await container.read(profileStateProvider.future);
+      await container.read(progressProvider.future);
+      final subscription = container.listen(onboardingDraftProvider, (_, _) {});
+      addTearDown(subscription.close);
+      final draft = container.read(onboardingDraftProvider.notifier);
+      draft
+        ..selectAge(AgeGroup.adult)
+        ..setLocalAudio(true)
+        ..selectAge(AgeGroup.minor)
+        ..selectGoal(PracticeGoal.daily)
+        ..setProfileConsent(true)
+        ..selectWeeklyTarget(7)
+        ..selectWeeklyTarget(105);
+      while (!subscription.read().isLastStep) {
+        draft.advance();
+      }
+      await draft.save();
+
+      expect(progress.progress.weeklyTarget, 105);
+      expect(repository.user.onboardingCompleted, isTrue);
+      expect(repository.user.ageGroup, AgeGroup.minor);
+      expect(repository.user.localAudioAllowed, isFalse);
+    },
+  );
+
+  test('display names are validated with typed errors', () {
+    expect(validateDisplayName('  '), DisplayNameError.empty);
+    expect(validateDisplayName(null), DisplayNameError.empty);
+    expect(
+      validateDisplayName('x' * (maxDisplayNameLength + 1)),
+      DisplayNameError.tooLong,
+    );
+    expect(validateDisplayName('x' * maxDisplayNameLength), isNull);
+    expect(validateDisplayName(' Deniz '), isNull);
+  });
 
   test('profile withdrawal clears optional data but keeps guest ID', () async {
     final repository = _MemoryProfileRepository();
