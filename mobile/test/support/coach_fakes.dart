@@ -105,6 +105,7 @@ Future<void> pumpCoach(
   addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(
     ProviderScope(
+      key: UniqueKey(),
       overrides: overrides,
       child: MaterialApp(
         theme: sozTheme(),

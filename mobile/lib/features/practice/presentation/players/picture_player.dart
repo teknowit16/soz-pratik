@@ -220,12 +220,23 @@ class _PicturePlayerState extends ConsumerState<PicturePlayer> {
         ),
         if (spec.aiFeedback) ...[
           const SizedBox(height: 8),
-          OutlinedButton.icon(
+          OutlinedButton(
             onPressed: _status == _AskStatus.asking || limitReached
                 ? null
                 : _ask,
-            icon: const Icon(Icons.auto_awesome_rounded),
-            label: Text(l10n.coachPictureAsk),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.auto_awesome_rounded),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    l10n.coachPictureAsk,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
           ),
           Semantics(
             liveRegion: true,
@@ -421,13 +432,15 @@ class _PromptCarousel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    l10n.coachPicturePromptCounter(index + 1, total),
-                    style: text.labelMedium?.copyWith(color: SozPalette.muted),
-                  ),
+                Text(
+                  l10n.coachPicturePromptCounter(index + 1, total),
+                  style: text.labelMedium?.copyWith(color: SozPalette.muted),
                 ),
                 if (prompt.fromCoach)
                   SozPill(
