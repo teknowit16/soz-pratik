@@ -317,7 +317,13 @@ void main() {
         expect(request.scenePrompts, hasLength(2));
         await _see(tester, find.text(l10n.coachPictureAsked));
         expect(find.text(l10n.coachPictureAsked), findsOneWidget);
-        expect(find.text(l10n.coachPicturePromptCounter(3, 4)), findsOneWidget);
+        final counter = find.text(l10n.coachPicturePromptCounter(3, 4));
+        await tester.scrollUntilVisible(
+          counter,
+          -150,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(counter, findsOneWidget);
         expect(find.text(l10n.coachPictureAiBadge), findsOneWidget);
         expect(find.text('What is the weather like?'), findsOneWidget);
       });

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/audio/audio.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
@@ -139,6 +140,8 @@ Future<ProviderContainer> pumpAccountScreen(
       ),
       localDatabaseProvider.overrideWithValue(database),
       journeyCatalogProvider.overrideWith((ref) => fixtureCatalog()),
+      takeStoreProvider.overrideWithValue(MemoryTakeStore()),
+      draftTakeStoreProvider.overrideWithValue(MemoryTakeStore()),
       if (now != null) clockProvider.overrideWithValue(() => now),
       ...overrides,
     ],

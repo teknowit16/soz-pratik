@@ -205,9 +205,8 @@ class VoiceHarness {
     this.profile = TestProfile.adultWithAudio,
     TakeStore? store,
     TakeStore? drafts,
-    SessionRepository? sessionRepository,
-  }) : _sessionRepository = sessionRepository,
-       store = store ?? MemoryTakeStore(),
+    this._sessionRepository,
+  }) : store = store ?? MemoryTakeStore(),
        drafts = drafts ?? MemoryTakeStore() {
     profiles = FakeProfileRepository(testUser(profile));
   }
