@@ -42,7 +42,7 @@ cd mobile && flutter analyze --fatal-infos && flutter test
 
 ## Yapay zekâ koçu
 
-Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Anahtar tanımlı değilse ya da xAI hata verirse uç noktalar `503 {"error":"ai_unavailable"}` döner ve uygulama bunu açıkça gösterip "Tekrar dene" sunar. Yalnızca kriz ve konu dışı mesajlar için sabit bir güvenlik yanıtı döner (`source: "safety"`); bu mesajlar modele hiç gitmez.
+Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Kekemelik, korku ve "nasıl pratik yapayım" soruları koçun konusudur: müfredattaki kanıta dayalı adımlardan birini önerir (yumuşak başlangıç, hafif dokunuş, duraklama, bloktan sıyrılma, gönüllü kekeleme). Tanı koymaz, ilaç önermez ve iyileşme vaat etmez. Konuşmanın metni saklanmaz; ilerleme ekranı yalnızca fark edilen durumu ve pratik adımını gösterir. Anahtar tanımlı değilse ya da xAI hata verirse uç noktalar `503 {"error":"ai_unavailable"}` döner ve uygulama bunu açıkça gösterip "Tekrar dene" sunar. Yalnızca kriz ve konu dışı mesajlar için sabit bir güvenlik yanıtı döner (`source: "safety"`); bu mesajlar modele hiç gitmez.
 
 | Uç nokta | Ne yapar |
 | --- | --- |

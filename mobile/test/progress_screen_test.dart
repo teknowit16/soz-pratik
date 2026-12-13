@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
+import 'package:soz_pratik/features/coach/coach.dart';
 import 'package:soz_pratik/features/progress/presentation/progress_charts.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
@@ -60,6 +61,7 @@ void main() {
         );
 
         expect(find.text(l10n.progressEmptyTitle), findsOneWidget);
+        expect(find.text(l10n.progressCoachNotesTitle), findsNothing);
         expect(_key('progress-hero'), findsNothing);
         expect(_key('weekly-target-tile'), findsOneWidget);
         expect(
@@ -209,6 +211,29 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         expect(_key('weekly-target-tile'), findsOneWidget);
+      });
+
+      testWidgets('a coach note shows the practice step, not the message', (
+        tester,
+      ) async {
+        final container = await pumpAccountScreen(
+          tester,
+          _screen(),
+          locale: locale,
+          now: _now,
+        );
+        await tester.runAsync(
+          () => container.read(coachInsightsProvider.notifier).record(
+            situation: SpeakingSituation.block,
+            place: 'freeChat',
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.progressCoachNotesTitle), findsOneWidget);
+        expect(find.text(l10n.progressCoachNoteBlockTitle), findsOneWidget);
+        expect(find.text(l10n.progressCoachNoteBlockBody), findsOneWidget);
+        expect(find.textContaining('kekek'), findsNothing);
       });
     });
   }

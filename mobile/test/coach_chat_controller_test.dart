@@ -37,6 +37,30 @@ ProviderContainer _container(
 }
 
 void main() {
+  test('a stuttering question is noted without storing the message', () async {
+    final container = _container(FakeCoachRepository());
+    final provider = chatControllerProvider(_freeChat);
+    container.listen(provider, (_, _) {});
+
+    await container
+        .read(provider.notifier)
+        .send('I stutter a bit. How do I practise?');
+
+    final notes = container.read(coachInsightsProvider).requireValue;
+    expect(notes, hasLength(1));
+    expect(notes.single.situation, SpeakingSituation.practice);
+    expect(notes.single.place, 'freeChat');
+    expect(notes.single.focus, isNull);
+  });
+
+  test('an ordinary order leaves no coach note', () async {
+    final container = _container(FakeCoachRepository());
+    final provider = chatControllerProvider(_roleplay);
+    container.listen(provider, (_, _) {});
+    await container.read(provider.notifier).send('A tea, please.');
+    expect(await container.read(coachInsightsProvider.future), isEmpty);
+  });
+
   test('starts with the scripted opening and is ready to type', () {
     final container = _container(FakeCoachRepository());
     final state = container.read(chatControllerProvider(_roleplay));

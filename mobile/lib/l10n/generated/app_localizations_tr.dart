@@ -2709,6 +2709,67 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hedef okunamadı. Dokunarak tekrar dene.';
 
   @override
+  String get progressCoachNotesTitle => 'Koçun notları';
+
+  @override
+  String get progressCoachNoteDisclaimer =>
+      'Bu bir terapi değildir ve tanı koymaz. Not, yazdığın metni saklamaz; yalnızca fark edilen durumu ve bir pratik adımını bu cihazda tutar.';
+
+  @override
+  String progressCoachNoteFocus(String focus) {
+    return 'Odak: $focus';
+  }
+
+  @override
+  String get progressCoachNotePracticeTitle => 'Pratik istiyorsun';
+
+  @override
+  String get progressCoachNotePracticeBody =>
+      'Akıcılık tek bir numarayla düzelmez. En güçlü kanıt, konuşmayı yeniden yapılandırmaktır: yumuşak başlangıç, hafif dokunuş, sürekli ses ve duraklama. Bir cümleyi yavaş söyle, ilk sesi yumuşak başlat. Yolculuğun 2. ve 3. galaksileri bunu adım adım çalıştırır.';
+
+  @override
+  String get progressCoachNoteBlockTitle => 'Takılıp kalma';
+
+  @override
+  String get progressCoachNoteBlockBody =>
+      'Kelime çıkmıyorsa zorlama. Bloğun içindeyken teması yumuşatıp kelimenin içinden çıkmayı dene. Olmazsa dur ve kelimeyi yumuşak başlangıçla yeniden söyle. Galaksi 4 bunu sırayla öğretir; bir terapistle pekiştirmek en iyisidir.';
+
+  @override
+  String get progressCoachNoteFearTitle => 'Korku ve kaçınma';
+
+  @override
+  String get progressCoachNoteFearBody =>
+      'Korku akıcılığı doğrudan değiştirmez ama konuşmayı küçültür. Korktuğun durumda tek bir kısa cümle seç. Gönüllü kekeleme ve düşünce kaydı bu korkuyu azaltmak için kullanılır. Galaksi 5 bunun yeridir.';
+
+  @override
+  String get progressCoachNotePhoneTitle => 'Telefon';
+
+  @override
+  String get progressCoachNotePhoneBody =>
+      'Telefonda ilk cümleyi sen aç. \'Merhaba, randevu almak istiyorum\' gibi kısa bir girişi önceden söyle ve öbeklerin arasında dur. Acele etme. Galaksi 6\'daki telefon pratiği bunun içindir.';
+
+  @override
+  String get progressCoachNoteInterviewTitle => 'İş görüşmesi';
+
+  @override
+  String get progressCoachNoteInterviewBody =>
+      'Görüşmede hızdan çok netlik işe yarar. Birkaç cümleyi duraklamalarla hazırla. İstersen kendini açabilirsin: \'Kekeliyorum, zamanımı alıyorum.\' Bu bir zorunluluk değil, bir seçenek.';
+
+  @override
+  String get progressCoachNotePresentationTitle => 'Sunum';
+
+  @override
+  String get progressCoachNotePresentationBody =>
+      'Sunumu anlam öbeklerine böl. Her öbeği söyle, dur, sonra devam et. İlk kelimede yumuşak başlangıç yeter. Metni ezberlemek zorunda değilsin.';
+
+  @override
+  String get progressCoachNoteRushTitle => 'Acele';
+
+  @override
+  String get progressCoachNoteRushBody =>
+      'Acele takılmayı büyütür. Hızı bir basamak düşür: cümleyi uzatmadan, öbekler arasında kısa bir duraklama bırak. Nefes sesin taşıyıcısıdır; her kelimeden önce derin nefes almak bir yöntem değildir.';
+
+  @override
   String get recordingsTitle => 'Ses kayıtları';
 
   @override

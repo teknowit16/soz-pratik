@@ -2768,6 +2768,67 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t read your target. Tap to retry.';
 
   @override
+  String get progressCoachNotesTitle => 'Coach notes';
+
+  @override
+  String get progressCoachNoteDisclaimer =>
+      'This is not therapy and it is not a diagnosis. The note does not keep what you wrote; it only keeps the situation it noticed and one practice step, on this device.';
+
+  @override
+  String progressCoachNoteFocus(String focus) {
+    return 'Focus: $focus';
+  }
+
+  @override
+  String get progressCoachNotePracticeTitle => 'You want to practise';
+
+  @override
+  String get progressCoachNotePracticeBody =>
+      'Fluency does not change with one trick. The strongest evidence is for reshaping speech: easy onset, light contact, continuous voicing and pausing. Say one sentence slowly and start the first sound gently. Galaxies 2 and 3 of the journey train this step by step.';
+
+  @override
+  String get progressCoachNoteBlockTitle => 'Getting stuck';
+
+  @override
+  String get progressCoachNoteBlockBody =>
+      'If a word will not come out, stop forcing it. While you are in the block, soften the contact and ease out through the word. If that does not work, pause and say the word again with an easy onset. Galaxy 4 teaches this in order, and it settles best alongside a therapist.';
+
+  @override
+  String get progressCoachNoteFearTitle => 'Fear and avoidance';
+
+  @override
+  String get progressCoachNoteFearBody =>
+      'Fear does not directly change fluency, but it shrinks speaking. Pick one short sentence in the situation you fear. Voluntary stuttering and a thought record are the practices that reduce this fear. Galaxy 5 is where they live.';
+
+  @override
+  String get progressCoachNotePhoneTitle => 'The phone';
+
+  @override
+  String get progressCoachNotePhoneBody =>
+      'On the phone, you open with the first sentence. Prepare a short line such as \'Hello, I would like to make an appointment\', and pause between phrases. There is no hurry. The phone practice in Galaxy 6 is for this.';
+
+  @override
+  String get progressCoachNoteInterviewTitle => 'A job interview';
+
+  @override
+  String get progressCoachNoteInterviewBody =>
+      'In an interview, clarity matters more than speed. Prepare a few sentences with pauses in them. You can disclose if you want to: \'I stutter, and I\'m taking my time.\' That is a choice, not a requirement.';
+
+  @override
+  String get progressCoachNotePresentationTitle => 'A presentation';
+
+  @override
+  String get progressCoachNotePresentationBody =>
+      'Split the talk into meaning phrases. Say one phrase, pause, then continue. An easy onset on the first word is enough. You do not have to memorise the text.';
+
+  @override
+  String get progressCoachNoteRushTitle => 'Rushing';
+
+  @override
+  String get progressCoachNoteRushBody =>
+      'Rushing makes a stutter bigger. Drop your rate by one step: keep the sentence, and leave a short pause between phrases. Breath carries the voice; a deep breath before every word is not a technique.';
+
+  @override
   String get recordingsTitle => 'Recordings';
 
   @override

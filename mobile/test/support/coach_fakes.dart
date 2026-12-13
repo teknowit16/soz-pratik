@@ -106,6 +106,19 @@ class FakeCoachVoiceRepository implements CoachVoiceRepository {
   }
 }
 
+class MemoryCoachInsightRepository implements CoachInsightRepository {
+  List<CoachInsight> insights = const [];
+
+  @override
+  Future<List<CoachInsight>> load() async => insights;
+
+  @override
+  Future<List<CoachInsight>> save(List<CoachInsight> next) async {
+    insights = next;
+    return next;
+  }
+}
+
 List<Override> coachOverrides({
   CoachRepository? repository,
   CoachConsentRepository? consent,
@@ -135,6 +148,9 @@ List<Override> coachOverrides({
   ),
   progressRepositoryProvider.overrideWithValue(
     progress ?? MemoryProgressRepository(),
+  ),
+  coachInsightRepositoryProvider.overrideWithValue(
+    MemoryCoachInsightRepository(),
   ),
 ];
 

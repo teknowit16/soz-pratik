@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/core/ui/ui.dart';
+import 'package:soz_pratik/features/coach/application/coach_insight_controller.dart';
+import 'package:soz_pratik/features/coach/domain/coach_insight.dart';
+import 'package:soz_pratik/features/coach/domain/speaking_situation.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 
 import '../domain/practice_progress.dart';
@@ -60,6 +63,7 @@ class ProgressScreen extends ConsumerWidget {
           AsyncValue(:final value?) when value.entries.isEmpty => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              _CoachNotes(now: now),
               _EmptyState(onOpenDaily: onOpenDaily),
               SizedBox(height: tokens.space4),
               const WeeklyTargetTile(),
@@ -179,6 +183,7 @@ class _Dashboard extends ConsumerWidget {
         SectionHeader(title: l10n.progressRatingTitle),
         _RatingCard(data: ratings),
         SizedBox(height: tokens.space5),
+        _CoachNotes(now: now),
         SectionHeader(title: l10n.progressRecentTitle),
         for (final entry in recent)
           Padding(
@@ -558,3 +563,122 @@ String _relativeLabel(BuildContext context, DateTime date, DateTime now) {
     ).format(date.toLocal()),
   };
 }
+
+/// Practice notes from coach chats. Hidden until a conversation names a
+/// speaking situation, and never shows the words the user typed.
+class _CoachNotes extends ConsumerWidget {
+  const _CoachNotes({required this.now});
+
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notes = ref.watch(coachInsightsProvider).asData?.value ?? const [];
+    if (notes.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final shown = notes.take(3);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.progressCoachNotesTitle),
+        for (final note in shown) ...[
+          _CoachNoteCard(note: note, now: now),
+          SizedBox(height: tokens.space2),
+        ],
+        Text(
+          l10n.progressCoachNoteDisclaimer,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: SozPalette.muted),
+        ),
+        SizedBox(height: tokens.space5),
+      ],
+    );
+  }
+}
+
+class _CoachNoteCard extends StatelessWidget {
+  const _CoachNoteCard({required this.note, required this.now});
+
+  final CoachInsight note;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final text = Theme.of(context).textTheme;
+    final (:title, :body) = _copy(l10n, note.situation);
+    final focus = note.focus;
+    return SozCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${_place(l10n, note.place)} · ${_relativeLabel(context, note.at, now)}',
+            style: text.labelLarge?.copyWith(color: SozPalette.muted),
+          ),
+          SizedBox(height: tokens.space1),
+          Text(title, style: text.titleMedium),
+          SizedBox(height: tokens.space2),
+          Text(body, style: text.bodyMedium),
+          if (focus != null) ...[
+            SizedBox(height: tokens.space2),
+            Text(
+              l10n.progressCoachNoteFocus(focus),
+              style: text.bodySmall?.copyWith(color: SozPalette.muted),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+({String title, String body}) _copy(
+  AppLocalizations l10n,
+  SpeakingSituation situation,
+) => switch (situation) {
+  SpeakingSituation.block => (
+    title: l10n.progressCoachNoteBlockTitle,
+    body: l10n.progressCoachNoteBlockBody,
+  ),
+  SpeakingSituation.fear => (
+    title: l10n.progressCoachNoteFearTitle,
+    body: l10n.progressCoachNoteFearBody,
+  ),
+  SpeakingSituation.interview => (
+    title: l10n.progressCoachNoteInterviewTitle,
+    body: l10n.progressCoachNoteInterviewBody,
+  ),
+  SpeakingSituation.presentation => (
+    title: l10n.progressCoachNotePresentationTitle,
+    body: l10n.progressCoachNotePresentationBody,
+  ),
+  SpeakingSituation.phone => (
+    title: l10n.progressCoachNotePhoneTitle,
+    body: l10n.progressCoachNotePhoneBody,
+  ),
+  SpeakingSituation.rush => (
+    title: l10n.progressCoachNoteRushTitle,
+    body: l10n.progressCoachNoteRushBody,
+  ),
+  SpeakingSituation.practice => (
+    title: l10n.progressCoachNotePracticeTitle,
+    body: l10n.progressCoachNotePracticeBody,
+  ),
+};
+
+String _place(AppLocalizations l10n, String place) => switch (place) {
+  'cafe' => l10n.coachScenarioCafeTitle,
+  'phone' => l10n.coachScenarioPhoneTitle,
+  'interview' => l10n.coachScenarioInterviewTitle,
+  'introduction' => l10n.coachScenarioIntroductionTitle,
+  'directions' => l10n.coachScenarioDirectionsTitle,
+  'presentation' => l10n.coachScenarioPresentationTitle,
+  'doctor' => l10n.coachScenarioDoctorTitle,
+  'smallTalk' => l10n.coachScenarioSmallTalkTitle,
+  'shopping' => l10n.coachScenarioShoppingTitle,
+  'complaint' => l10n.coachScenarioComplaintTitle,
+  _ => l10n.coachFreeChatTitle,
+};

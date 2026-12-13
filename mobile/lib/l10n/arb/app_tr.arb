@@ -3687,6 +3687,79 @@
   "@progressTargetLoadError": {
     "description": "Weekly target tile error state."
   },
+  "progressCoachNotesTitle": "Koçun notları",
+  "@progressCoachNotesTitle": {
+    "description": "Section title for practice notes the coach kept from conversations."
+  },
+  "progressCoachNoteDisclaimer": "Bu bir terapi değildir ve tanı koymaz. Not, yazdığın metni saklamaz; yalnızca fark edilen durumu ve bir pratik adımını bu cihazda tutar.",
+  "@progressCoachNoteDisclaimer": {
+    "description": "Disclaimer under a coach note: not therapy, and the message text is not stored."
+  },
+  "progressCoachNoteFocus": "Odak: {focus}",
+  "@progressCoachNoteFocus": {
+    "description": "The technique the user had selected when the note was written.",
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "progressCoachNotePracticeTitle": "Pratik istiyorsun",
+  "@progressCoachNotePracticeTitle": {
+    "description": "Note title when the user asked how to practise or improve fluency."
+  },
+  "progressCoachNotePracticeBody": "Akıcılık tek bir numarayla düzelmez. En güçlü kanıt, konuşmayı yeniden yapılandırmaktır: yumuşak başlangıç, hafif dokunuş, sürekli ses ve duraklama. Bir cümleyi yavaş söyle, ilk sesi yumuşak başlat. Yolculuğun 2. ve 3. galaksileri bunu adım adım çalıştırır.",
+  "@progressCoachNotePracticeBody": {
+    "description": "Practice step for a general fluency question, based on speech restructuring."
+  },
+  "progressCoachNoteBlockTitle": "Takılıp kalma",
+  "@progressCoachNoteBlockTitle": {
+    "description": "Note title when the user described a block."
+  },
+  "progressCoachNoteBlockBody": "Kelime çıkmıyorsa zorlama. Bloğun içindeyken teması yumuşatıp kelimenin içinden çıkmayı dene. Olmazsa dur ve kelimeyi yumuşak başlangıçla yeniden söyle. Galaksi 4 bunu sırayla öğretir; bir terapistle pekiştirmek en iyisidir.",
+  "@progressCoachNoteBlockBody": {
+    "description": "Practice step for a block: pull-out, then cancellation."
+  },
+  "progressCoachNoteFearTitle": "Korku ve kaçınma",
+  "@progressCoachNoteFearTitle": {
+    "description": "Note title when the user described fear or avoidance."
+  },
+  "progressCoachNoteFearBody": "Korku akıcılığı doğrudan değiştirmez ama konuşmayı küçültür. Korktuğun durumda tek bir kısa cümle seç. Gönüllü kekeleme ve düşünce kaydı bu korkuyu azaltmak için kullanılır. Galaksi 5 bunun yeridir.",
+  "@progressCoachNoteFearBody": {
+    "description": "Practice step for fear and avoidance."
+  },
+  "progressCoachNotePhoneTitle": "Telefon",
+  "@progressCoachNotePhoneTitle": {
+    "description": "Note title when the user talked about phone calls."
+  },
+  "progressCoachNotePhoneBody": "Telefonda ilk cümleyi sen aç. 'Merhaba, randevu almak istiyorum' gibi kısa bir girişi önceden söyle ve öbeklerin arasında dur. Acele etme. Galaksi 6'daki telefon pratiği bunun içindir.",
+  "@progressCoachNotePhoneBody": {
+    "description": "Practice step for phone calls."
+  },
+  "progressCoachNoteInterviewTitle": "İş görüşmesi",
+  "@progressCoachNoteInterviewTitle": {
+    "description": "Note title when the user talked about a job interview."
+  },
+  "progressCoachNoteInterviewBody": "Görüşmede hızdan çok netlik işe yarar. Birkaç cümleyi duraklamalarla hazırla. İstersen kendini açabilirsin: 'Kekeliyorum, zamanımı alıyorum.' Bu bir zorunluluk değil, bir seçenek.",
+  "@progressCoachNoteInterviewBody": {
+    "description": "Practice step for job interviews, including optional self-disclosure."
+  },
+  "progressCoachNotePresentationTitle": "Sunum",
+  "@progressCoachNotePresentationTitle": {
+    "description": "Note title when the user talked about a presentation."
+  },
+  "progressCoachNotePresentationBody": "Sunumu anlam öbeklerine böl. Her öbeği söyle, dur, sonra devam et. İlk kelimede yumuşak başlangıç yeter. Metni ezberlemek zorunda değilsin.",
+  "@progressCoachNotePresentationBody": {
+    "description": "Practice step for presentations: phrasing and easy onset."
+  },
+  "progressCoachNoteRushTitle": "Acele",
+  "@progressCoachNoteRushTitle": {
+    "description": "Note title when the user described rushing."
+  },
+  "progressCoachNoteRushBody": "Acele takılmayı büyütür. Hızı bir basamak düşür: cümleyi uzatmadan, öbekler arasında kısa bir duraklama bırak. Nefes sesin taşıyıcısıdır; her kelimeden önce derin nefes almak bir yöntem değildir.",
+  "@progressCoachNoteRushBody": {
+    "description": "Practice step for rushing: a pause between phrases, not a breath ritual."
+  },
   "recordingsTitle": "Ses kayıtları",
   "@recordingsTitle": {
     "description": "App bar title of the recordings screen."

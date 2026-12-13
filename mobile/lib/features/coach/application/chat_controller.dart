@@ -4,6 +4,8 @@ import 'package:soz_pratik/features/journey/journey.dart';
 
 import '../domain/coach_models.dart';
 import '../domain/coach_safety.dart';
+import '../domain/speaking_situation.dart';
+import 'coach_insight_controller.dart';
 import 'coach_providers.dart';
 
 /// Identifies one conversation. Two screens with equal configs share state.
@@ -213,7 +215,7 @@ class ChatController extends Notifier<ChatState> {
     try {
       final reply = await ref.read(coachGatewayProvider).ask(request);
       if (!ref.mounted || generation != _generation) return;
-      _accept(reply);
+      await _accept(reply);
     } on CoachException catch (failure) {
       if (!ref.mounted || generation != _generation) return;
       state = state.copyWith(phase: ChatPhase.failed, failure: () => failure);
@@ -226,7 +228,7 @@ class ChatController extends Notifier<ChatState> {
     }
   }
 
-  void _accept(CoachReply reply) {
+  Future<void> _accept(CoachReply reply) async {
     final isCrisis = reply.safety == CoachSafety.crisis;
     var entries = state.entries;
     if (isCrisis) {
@@ -261,6 +263,29 @@ class ChatController extends Notifier<ChatState> {
           : ChatPhase.idle,
       failure: () => null,
     );
+    if (reply.source == CoachSource.grok && reply.safety == null) {
+      await _noteSituation();
+    }
+  }
+
+  /// A failed note never blocks the conversation, and the note stores no text.
+  Future<void> _noteSituation() async {
+    final situation = classifySpeakingSituation([
+      for (final entry in state.entries)
+        if (entry.role == CoachRole.user && entry.inContext) entry.text,
+    ]);
+    if (situation == null || !ref.mounted) return;
+    try {
+      await ref
+          .read(coachInsightsProvider.notifier)
+          .record(
+            situation: situation,
+            place: config.scenario?.name ?? 'freeChat',
+            focus: state.focus,
+          );
+    } on Exception {
+      // The reply is already on screen; the progress note is optional.
+    }
   }
 
   CoachRequest _buildRequest() {

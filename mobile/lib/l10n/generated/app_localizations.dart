@@ -4601,6 +4601,108 @@ abstract class AppLocalizations {
   /// **'Hedef okunamadı. Dokunarak tekrar dene.'**
   String get progressTargetLoadError;
 
+  /// Section title for practice notes the coach kept from conversations.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koçun notları'**
+  String get progressCoachNotesTitle;
+
+  /// Disclaimer under a coach note: not therapy, and the message text is not stored.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir terapi değildir ve tanı koymaz. Not, yazdığın metni saklamaz; yalnızca fark edilen durumu ve bir pratik adımını bu cihazda tutar.'**
+  String get progressCoachNoteDisclaimer;
+
+  /// The technique the user had selected when the note was written.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak: {focus}'**
+  String progressCoachNoteFocus(String focus);
+
+  /// Note title when the user asked how to practise or improve fluency.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pratik istiyorsun'**
+  String get progressCoachNotePracticeTitle;
+
+  /// Practice step for a general fluency question, based on speech restructuring.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıcılık tek bir numarayla düzelmez. En güçlü kanıt, konuşmayı yeniden yapılandırmaktır: yumuşak başlangıç, hafif dokunuş, sürekli ses ve duraklama. Bir cümleyi yavaş söyle, ilk sesi yumuşak başlat. Yolculuğun 2. ve 3. galaksileri bunu adım adım çalıştırır.'**
+  String get progressCoachNotePracticeBody;
+
+  /// Note title when the user described a block.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takılıp kalma'**
+  String get progressCoachNoteBlockTitle;
+
+  /// Practice step for a block: pull-out, then cancellation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime çıkmıyorsa zorlama. Bloğun içindeyken teması yumuşatıp kelimenin içinden çıkmayı dene. Olmazsa dur ve kelimeyi yumuşak başlangıçla yeniden söyle. Galaksi 4 bunu sırayla öğretir; bir terapistle pekiştirmek en iyisidir.'**
+  String get progressCoachNoteBlockBody;
+
+  /// Note title when the user described fear or avoidance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Korku ve kaçınma'**
+  String get progressCoachNoteFearTitle;
+
+  /// Practice step for fear and avoidance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Korku akıcılığı doğrudan değiştirmez ama konuşmayı küçültür. Korktuğun durumda tek bir kısa cümle seç. Gönüllü kekeleme ve düşünce kaydı bu korkuyu azaltmak için kullanılır. Galaksi 5 bunun yeridir.'**
+  String get progressCoachNoteFearBody;
+
+  /// Note title when the user talked about phone calls.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get progressCoachNotePhoneTitle;
+
+  /// Practice step for phone calls.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonda ilk cümleyi sen aç. \'Merhaba, randevu almak istiyorum\' gibi kısa bir girişi önceden söyle ve öbeklerin arasında dur. Acele etme. Galaksi 6\'daki telefon pratiği bunun içindir.'**
+  String get progressCoachNotePhoneBody;
+
+  /// Note title when the user talked about a job interview.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş görüşmesi'**
+  String get progressCoachNoteInterviewTitle;
+
+  /// Practice step for job interviews, including optional self-disclosure.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüşmede hızdan çok netlik işe yarar. Birkaç cümleyi duraklamalarla hazırla. İstersen kendini açabilirsin: \'Kekeliyorum, zamanımı alıyorum.\' Bu bir zorunluluk değil, bir seçenek.'**
+  String get progressCoachNoteInterviewBody;
+
+  /// Note title when the user talked about a presentation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunum'**
+  String get progressCoachNotePresentationTitle;
+
+  /// Practice step for presentations: phrasing and easy onset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunumu anlam öbeklerine böl. Her öbeği söyle, dur, sonra devam et. İlk kelimede yumuşak başlangıç yeter. Metni ezberlemek zorunda değilsin.'**
+  String get progressCoachNotePresentationBody;
+
+  /// Note title when the user described rushing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acele'**
+  String get progressCoachNoteRushTitle;
+
+  /// Practice step for rushing: a pause between phrases, not a breath ritual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acele takılmayı büyütür. Hızı bir basamak düşür: cümleyi uzatmadan, öbekler arasında kısa bir duraklama bırak. Nefes sesin taşıyıcısıdır; her kelimeden önce derin nefes almak bir yöntem değildir.'**
+  String get progressCoachNoteRushBody;
+
   /// App bar title of the recordings screen.
   ///
   /// In tr, this message translates to:
