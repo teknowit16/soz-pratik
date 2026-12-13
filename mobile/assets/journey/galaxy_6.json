@@ -648,7 +648,7 @@
           }
         },
         {
-          "id": "l30-checkpoint-rating",
+          "id": "l30-final-rating",
           "kind": "selfRating",
           "title": {"tr": "Kontrol puanı", "en": "Checkpoint rating"},
           "goal": {

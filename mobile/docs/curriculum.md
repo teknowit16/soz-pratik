@@ -145,7 +145,7 @@ ara kontroldür, kapanış 40. seviyededir.
 | 27 | Telefonda / On the phone | `l27-phone-tips` learn · `l27-phone-openers` technique, kayıt · `l27-roleplay-phone` roleplay phone | nidcd-stuttering, stamma-self-help, kekemeler-duyarsizlasma, stamma-phone-calls |
 | 28 | İş görüşmesi / Job interview | `l28-interview-thoughts` thoughtRecord · `l28-elevator-pitch` reading, kayıt · `l28-roleplay-interview` roleplay interview | menzies-cbt-2008, stamma-self-help, stamma-job-interviews |
 | 29 | Sunum / Presentation | `l29-phrasing-presentation` phrasing · `l29-picture-office` picture (office-meeting, yapay zekâ) · `l29-roleplay-presentation` roleplay presentation | asha-fluency, kekemeler-duyarsizlasma, stamma-presentations |
-| 30 | Bakım planı / Maintenance plan | `l30-maintenance` learn (günlük rutin, dalgalanma normaldir, destek grupları + soru) · `l30-my-plan` technique · `l30-picture-journey` picture (night-sky-camp, yapay zekâ) · `l30-checkpoint-rating` selfRating, kayıt (ara puan) | kekemeler-oz-yardim, nsa-adults, stamma-self-help, camperdown-guide |
+| 30 | Bakım planı / Maintenance plan | `l30-maintenance` learn (günlük rutin, dalgalanma normaldir, destek grupları + soru) · `l30-my-plan` technique · `l30-picture-journey` picture (night-sky-camp, yapay zekâ) · `l30-final-rating` selfRating, kayıt (ara puan) | kekemeler-oz-yardim, nsa-adults, stamma-self-help, camperdown-guide |
 
 ### Galaksi 7 · Yaşam Kuşağı / Living Belt (`pink`)
 
