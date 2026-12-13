@@ -391,8 +391,8 @@ r=s.gG(o)
 q=J.jU(r,t.S)
 for(p=0;p<r;++p)q[p]=A.bc(s.i(o,p))
 return q},
-bRm(a){var s,r="canvaskit.js"
-if(A.es().gtk()&&A.rq()&&$.vU())return A.a(["canvaskit.js"],t.s)
+bRm(a){var s,r="chromium/canvaskit.js"
+if(A.es().gtk()&&A.rq()&&$.vU())return A.a(["webparagraph/canvaskit.js"],t.s)
 switch(a.a){case 0:s=A.a([],t.s)
 if(A.rq())s.push(r)
 s.push("canvaskit.js")

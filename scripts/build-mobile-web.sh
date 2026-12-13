@@ -23,12 +23,8 @@ cd "$root/public/app"
 rm -f .last_build_id flutter.js.map flutter_service_worker.js
 rm -f canvaskit/skwasm* canvaskit/wimp*
 find canvaskit -name '*.symbols' -delete
-# Chrome and paragraph variants are extra WebAssembly binaries the review
-# cannot read. Every browser uses the single CanvasKit build instead.
-rm -rf canvaskit/chromium canvaskit/webparagraph
-find . -name '*.js' -print0 | xargs -0 sed -i \
-  -e 's|chromium/canvaskit.js|canvaskit.js|g' \
-  -e 's|webparagraph/canvaskit.js|canvaskit.js|g'
+# Chrome loads canvaskit/chromium and some browsers load canvaskit/webparagraph.
+# Those builds must stay; deleting them leaves the splash on screen.
 # record_web loads its AudioWorklet by a fixed, unhashed asset path.
 worklet_dir=assets/packages/record_web/assets/js
 hashed_worklet="$(find "$worklet_dir" -name 'record.worklet.*.js' | head -n 1)"
