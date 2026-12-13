@@ -203,6 +203,16 @@ describe("handleTranscribeRequest", () => {
 });
 
 describe("handleSpeakRequest", () => {
+  it("rejects a profile that is not the contract and does not call the model", async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => mp3());
+    const response = await handleSpeakRequest(
+      speakRequest({ text: "Merhaba", locale: "tr", profile: { version: 1 } }),
+      deps({ fetch: fetchMock }),
+    );
+    expect(response.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("returns the MP3 from xAI text-to-speech", async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => mp3());
     const response = await handleSpeakRequest(

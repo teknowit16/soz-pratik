@@ -169,7 +169,14 @@ class CoachVoiceController extends Notifier<CoachVoiceState> {
   Future<void> _onTake(RecordedTake take) async {
     try {
       final voice = await ref.read(coachVoiceRepositoryProvider.future);
-      final text = await voice.transcribe(take.wav, locale: config.locale);
+      final learner = await ref.read(learnerContextLoaderProvider)();
+      if (!ref.mounted) return;
+      final text = await voice.transcribe(
+        take.wav,
+        locale: config.locale,
+        profile: learner.profile,
+        journey: learner.journey,
+      );
       if (!ref.mounted) return;
       await ref
           .read(chatControllerProvider(config).notifier)
@@ -214,7 +221,14 @@ class CoachVoiceController extends Notifier<CoachVoiceState> {
     );
     try {
       final voice = await ref.read(coachVoiceRepositoryProvider.future);
-      final audio = await voice.speak(text, locale: config.locale);
+      final learner = await ref.read(learnerContextLoaderProvider)();
+      if (!ref.mounted || run != _speechRun) return;
+      final audio = await voice.speak(
+        text,
+        locale: config.locale,
+        profile: learner.profile,
+        journey: learner.journey,
+      );
       if (!ref.mounted || run != _speechRun) return;
       if (!_focus.acquire(this, () => unawaited(stopSpeaking()))) {
         _resetSpeech();

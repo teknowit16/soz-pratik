@@ -84,20 +84,56 @@ class FakeCoachVoiceRepository implements CoachVoiceRepository {
   Object? transcribeError;
   Object? speakError;
   Completer<Uint8List>? speakGate;
-  final transcribed = <({Uint8List wav, String locale})>[];
-  final spoken = <({String text, String locale})>[];
+  final transcribed =
+      <
+        ({
+          Uint8List wav,
+          String locale,
+          LearnerProfile? profile,
+          JourneyContext? journey,
+        })
+      >[];
+  final spoken =
+      <
+        ({
+          String text,
+          String locale,
+          LearnerProfile? profile,
+          JourneyContext? journey,
+        })
+      >[];
 
   @override
-  Future<String> transcribe(Uint8List wav, {required String locale}) async {
-    transcribed.add((wav: wav, locale: locale));
+  Future<String> transcribe(
+    Uint8List wav, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  }) async {
+    transcribed.add((
+      wav: wav,
+      locale: locale,
+      profile: profile,
+      journey: journey,
+    ));
     final error = transcribeError;
     if (error != null) throw error;
     return transcript;
   }
 
   @override
-  Future<Uint8List> speak(String text, {required String locale}) async {
-    spoken.add((text: text, locale: locale));
+  Future<Uint8List> speak(
+    String text, {
+    required String locale,
+    LearnerProfile? profile,
+    JourneyContext? journey,
+  }) async {
+    spoken.add((
+      text: text,
+      locale: locale,
+      profile: profile,
+      journey: journey,
+    ));
     final error = speakError;
     if (error != null) throw error;
     final gate = speakGate;
@@ -126,6 +162,7 @@ List<Override> coachOverrides({
   CoachVoiceRepository? voice,
   FakeVoiceRecorder? recorder,
   FakeTakePlayer? player,
+  LearnerContext? learner,
 }) => [
   if (voice != null) ...[
     coachEndpointProvider.overrideWith(
@@ -151,6 +188,9 @@ List<Override> coachOverrides({
   ),
   coachInsightRepositoryProvider.overrideWithValue(
     MemoryCoachInsightRepository(),
+  ),
+  learnerContextLoaderProvider.overrideWithValue(
+    () async => learner ?? const LearnerContext(),
   ),
 ];
 

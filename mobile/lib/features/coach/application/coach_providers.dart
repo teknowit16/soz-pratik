@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
+import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 
 import '../data/coach_consent_repository.dart';
@@ -11,6 +12,7 @@ import '../data/coach_session_client.dart';
 import '../data/coach_voice_repository.dart';
 import '../data/http_coach_repository.dart';
 import '../domain/coach_models.dart';
+import '../domain/learner_profile.dart';
 
 final coachConsentRepositoryProvider = Provider<CoachConsentRepository>(
   (ref) => LocalCoachConsentRepository(ref.watch(localDatabaseProvider)),
@@ -55,6 +57,32 @@ Future<AppLocalizations> loadCoachLocalizations(String languageCode) =>
 final coachLocalizationsLoaderProvider = Provider<CoachLocalizationsLoader>(
   (ref) => loadCoachLocalizations,
 );
+
+/// Reads the intake profile and the journey. A missing or broken document
+/// becomes null and never blocks a request.
+final learnerContextLoaderProvider =
+    Provider<Future<LearnerContext> Function()>((ref) {
+      return () async {
+        LearnerProfile? profile;
+        try {
+          final raw = await ref
+              .read(localDatabaseProvider)
+              .read(learnerProfileKey);
+          profile = LearnerProfile.tryParse(raw);
+        } on Object {
+          profile = null;
+        }
+        JourneyContext? journey;
+        try {
+          journey = JourneyContext.fromProgress(
+            ref.read(journeyProgressProvider).asData?.value,
+          );
+        } on Object {
+          journey = null;
+        }
+        return LearnerContext(profile: profile, journey: journey);
+      };
+    });
 
 /// One anonymous session shared by chat and speech, so they mint once.
 final coachSessionClientProvider = FutureProvider<CoachSessionClient>((

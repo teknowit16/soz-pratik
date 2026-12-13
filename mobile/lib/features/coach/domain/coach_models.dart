@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 
+import 'learner_profile.dart';
+
 enum CoachMode { roleplay, freeChat, sceneQuestions }
 
 enum CoachSource {
@@ -52,6 +54,8 @@ final class CoachRequest {
     this.goal,
     this.focus,
     this.sceneAlt,
+    this.profile,
+    this.journey,
     List<String> scenePrompts = const [],
     List<CoachTurn> messages = const [],
   }) : scenePrompts = List.unmodifiable(scenePrompts),
@@ -64,8 +68,23 @@ final class CoachRequest {
   final String? goal;
   final String? focus;
   final String? sceneAlt;
+  final LearnerProfile? profile;
+  final JourneyContext? journey;
   final List<String> scenePrompts;
   final List<CoachTurn> messages;
+
+  CoachRequest withLearner(LearnerContext context) => CoachRequest(
+    locale: locale,
+    mode: mode,
+    scenario: scenario,
+    goal: goal,
+    focus: focus,
+    sceneAlt: sceneAlt,
+    scenePrompts: scenePrompts,
+    messages: messages,
+    profile: context.profile,
+    journey: context.journey,
+  );
 
   int get userTurns => messages.where((m) => m.role == CoachRole.user).length;
 
@@ -74,24 +93,31 @@ final class CoachRequest {
       if (goal case final goal? when goal.trim().isNotEmpty) 'goal': goal,
       if (focus case final focus? when focus.trim().isNotEmpty) 'focus': focus,
     };
+    final learner = <String, Object?>{
+      if (profile != null) 'profile': profile!.toJson(),
+      if (journey != null) 'journey': journey!.toJson(),
+    };
     return switch (mode) {
       CoachMode.roleplay => {
         'locale': locale,
         'mode': 'roleplay',
         'scenario': scenario!.name,
         ...context,
+        ...learner,
         'messages': [for (final m in messages) m.toJson()],
       },
       CoachMode.freeChat => {
         'locale': locale,
         'mode': 'freeChat',
         if (context['focus'] != null) 'focus': context['focus'],
+        ...learner,
         'messages': [for (final m in messages) m.toJson()],
       },
       CoachMode.sceneQuestions => {
         'locale': locale,
         'mode': 'sceneQuestions',
         'scene': {'alt': sceneAlt, 'prompts': scenePrompts},
+        ...learner,
         'messages': const <Object?>[],
       },
     };

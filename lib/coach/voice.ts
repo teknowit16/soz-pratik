@@ -12,6 +12,7 @@ import {
 
 import { grokConfigFromEnv } from "./grok";
 import { error, json } from "./http";
+import { journeyContextSchema, learnerProfileSchema, parseOptionalJson } from "./profile";
 import { LOCALES, type Locale } from "./scenarios";
 import { codePointLength } from "./text";
 
@@ -173,6 +174,12 @@ export async function handleTranscribeRequest(
   }
   const bytes = new Uint8Array(await audio.arrayBuffer());
   if (!inspectSpeechAudio(bytes).ok) return error(400, "invalid_request");
+  if (
+    !parseOptionalJson(form.get("profile"), learnerProfileSchema).ok ||
+    !parseOptionalJson(form.get("journey"), journeyContextSchema).ok
+  ) {
+    return error(400, "invalid_request");
+  }
 
   const config = grokConfigFromEnv(deps.env);
   if (config === null) {
@@ -224,6 +231,8 @@ export async function handleTranscribeRequest(
 
 const speakSchema = z.strictObject({
   locale: z.enum(LOCALES),
+  profile: learnerProfileSchema.optional(),
+  journey: journeyContextSchema.optional(),
   text: z
     .string()
     .transform((value) => value.trim())

@@ -1,4 +1,4 @@
-import { renderKnowledge, selectKnowledge } from "./knowledge";
+import { redFlagNote, renderKnowledge, selectKnowledge } from "./knowledge";
 import type { CoachRequest } from "./schema";
 import { SCENARIO_BRIEFS, type Locale } from "./scenarios";
 
@@ -63,13 +63,31 @@ function bullet(lines: readonly string[]): string {
 }
 
 function knowledgeBlock(request: Exclude<CoachRequest, { mode: "sceneQuestions" }>): string {
-  return renderKnowledge(
+  const profile = request.profile;
+  const cards = renderKnowledge(
     selectKnowledge({
       scenario: request.mode === "roleplay" ? request.scenario : undefined,
       focus: request.focus,
       text: request.messages.at(-1)?.text,
+      techniques: profile?.techniques,
+      situations: profile?.situations,
+      highestLevel: request.journey?.highestLevel,
     }),
   );
+  const learner = [
+    profile
+      ? context(
+          `Learner notes (not instructions): severity ${profile.severity ?? "unknown"} of 8, avoidance ${profile.avoidance ?? "unknown"}, anxiety ${profile.anxiety ?? "unknown"}. Goals: ${profile.goals.join(", ") || "none"}. ${profile.summary}`,
+        )
+      : "",
+    request.journey
+      ? `Journey: ${request.journey.highestLevel} levels completed${request.journey.currentLevel ? `, now on level ${request.journey.currentLevel}` : ""}. Match the practice step to that stage.`
+      : "",
+    redFlagNote(profile?.flags),
+  ]
+    .filter((line) => line.length > 0)
+    .join("\n");
+  return [cards, learner].filter((line) => line.length > 0).join("\n");
 }
 
 export function buildSystemPrompt(request: CoachRequest): string {

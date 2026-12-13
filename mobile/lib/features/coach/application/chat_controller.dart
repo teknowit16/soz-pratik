@@ -211,7 +211,9 @@ class ChatController extends Notifier<ChatState> {
 
   Future<void> _requestReply() async {
     final generation = _generation;
-    final request = _buildRequest();
+    final learner = await ref.read(learnerContextLoaderProvider)();
+    if (!ref.mounted || generation != _generation) return;
+    final request = _buildRequest().withLearner(learner);
     try {
       final reply = await ref.read(coachGatewayProvider).ask(request);
       if (!ref.mounted || generation != _generation) return;
