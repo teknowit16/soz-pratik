@@ -19,6 +19,11 @@ import 'support/journey_harness.dart' hide trLocale, enLocale;
 const _phone = Size(360, 900);
 const _text = 1.3;
 
+Future<void> _openPlan(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('engagement-plan-chip')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -59,6 +64,7 @@ void main() {
         size: _phone,
         textScale: _text,
       );
+      await _openPlan(tester);
 
       expect(tester.takeException(), isNull);
       expect(
@@ -153,6 +159,7 @@ void main() {
         size: _phone,
         textScale: _text,
       );
+      await _openPlan(tester);
 
       expect(
         find.text(tr ? 'Tekrar hoş geldin' : 'Welcome back'),
@@ -203,6 +210,7 @@ void main() {
         size: _phone,
         textScale: _text,
       );
+      await _openPlan(tester);
 
       expect(
         find.text(
@@ -252,6 +260,7 @@ void main() {
       size: _phone,
       textScale: _text,
     );
+    await _openPlan(tester);
 
     await tester.tap(find.byKey(const ValueKey('engagement-open-practice')));
     await tester.pump();
@@ -287,6 +296,7 @@ void main() {
       size: _phone,
       textScale: _text,
     );
+    await _openPlan(tester);
 
     expect(
       find.text('Dünkü boşluğu bir koruma kapattı. Serin duruyor.'),
@@ -465,7 +475,10 @@ void main() {
       textScale: _text,
     );
     expect(tester.takeException(), isNull);
+    expect(find.byKey(const ValueKey('engagement-plan-chip')), findsOneWidget);
+    await _openPlan(tester);
     expect(find.byKey(const ValueKey('engagement-today')), findsOneWidget);
+    expect(tester.takeException(), isNull);
     expect(find.text('Yıldız tozu'), findsOneWidget);
   });
 
@@ -482,6 +495,15 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Stardust'), findsOneWidget);
     expect(find.text('0 XP'), findsOneWidget);
+    expect(find.byKey(const ValueKey('engagement-plan-chip')), findsOneWidget);
+    expect(find.byIcon(Icons.notification_important_rounded), findsOneWidget);
+    await _openPlan(tester);
+    expect(find.byKey(const ValueKey('engagement-today')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('engagement-plan-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('engagement-today')), findsNothing);
+    expect(find.byKey(const ValueKey('engagement-plan-chip')), findsOneWidget);
+    await _openPlan(tester);
     await tester.tap(find.byKey(const ValueKey('engagement-open-practice')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('level-sheet-cta')), findsOneWidget);

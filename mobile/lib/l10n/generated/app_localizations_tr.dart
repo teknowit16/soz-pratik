@@ -1068,6 +1068,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get engagementPlanRetry => 'Planı yenile';
 
   @override
+  String get engagementPlanClose => 'Planı kapat';
+
+  @override
+  String get engagementPlanChip => 'Plan';
+
+  @override
+  String get engagementPlanChipWarning =>
+      'Bugünün planı kapalı. Günlük pay duruyor.';
+
+  @override
   String get engagementTodayTitle => 'Bugünün planı';
 
   @override

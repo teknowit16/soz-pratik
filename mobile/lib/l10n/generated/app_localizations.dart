@@ -1931,6 +1931,24 @@ abstract class AppLocalizations {
   /// **'Planı yenile'**
   String get engagementPlanRetry;
 
+  /// Closes today's plan into a corner chip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planı kapat'**
+  String get engagementPlanClose;
+
+  /// Short label on the collapsed daily-plan chip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan'**
+  String get engagementPlanChip;
+
+  /// Screen reader label when the collapsed plan still needs attention.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün planı kapalı. Günlük pay duruyor.'**
+  String get engagementPlanChipWarning;
+
   /// Heading of the daily plan card on the journey.
   ///
   /// In tr, this message translates to:

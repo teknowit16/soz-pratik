@@ -21,6 +21,7 @@ abstract final class EngagementDocument {
     'notificationsGranted': memory.notificationsGranted,
     if (memory.bannerDismissedOn != null)
       'bannerDismissedOn': memory.bannerDismissedOn,
+    'planCollapsed': memory.planCollapsed,
   });
 
   static EngagementMemory decode(String? raw) {
@@ -57,6 +58,7 @@ abstract final class EngagementDocument {
           : EngagementMemory.defaultReminderMinutes,
       notificationsGranted: json['notificationsGranted'] == true,
       bannerDismissedOn: _day(json['bannerDismissedOn']),
+      planCollapsed: json['planCollapsed'] != false,
     );
   }
 

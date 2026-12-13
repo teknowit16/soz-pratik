@@ -1088,6 +1088,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get engagementPlanRetry => 'Refresh the plan';
 
   @override
+  String get engagementPlanClose => 'Close the plan';
+
+  @override
+  String get engagementPlanChip => 'Plan';
+
+  @override
+  String get engagementPlanChipWarning =>
+      'Today\'s plan is closed. The daily share is still open.';
+
+  @override
   String get engagementTodayTitle => 'Today\'s plan';
 
   @override

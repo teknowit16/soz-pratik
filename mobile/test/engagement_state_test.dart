@@ -43,6 +43,7 @@ void main() {
       expect(partial.welcomeDismissedFor, isNull);
       expect(partial.bannerDismissedOn, '2026-06-15');
       expect(partial.notificationsGranted, isTrue);
+      expect(partial.planCollapsed, isTrue);
     });
 
     test('round-trips a full document', () {
@@ -54,6 +55,7 @@ void main() {
         reminderMinutes: 8 * 60,
         notificationsGranted: true,
         bannerDismissedOn: '2026-06-15',
+        planCollapsed: true,
       );
       final decoded = EngagementDocument.decode(
         EngagementDocument.encode(memory),
@@ -65,6 +67,13 @@ void main() {
       expect(decoded.reminderMinutes, 8 * 60);
       expect(decoded.notificationsGranted, isTrue);
       expect(decoded.bannerDismissedOn, '2026-06-15');
+      expect(decoded.planCollapsed, isTrue);
+      expect(
+        EngagementDocument.decode(
+          EngagementDocument.encode(EngagementMemory(planCollapsed: false)),
+        ).planCollapsed,
+        isFalse,
+      );
     });
   });
 

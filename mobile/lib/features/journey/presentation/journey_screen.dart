@@ -109,16 +109,29 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
               Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 560),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const JourneyHeader(),
-                      TodayPlanCard(onOpenLevel: _openLevel),
-                    ],
-                  ),
+                  child: const JourneyHeader(),
                 ),
               ),
-              Expanded(child: _body(context, progress)),
+              Expanded(
+                child: Stack(
+                  children: [
+                    _body(context, progress),
+                    PositionedDirectional(
+                      top: 8,
+                      end: 8,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: 340,
+                          maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+                        ),
+                        child: SingleChildScrollView(
+                          child: TodayPlanCard(onOpenLevel: _openLevel),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

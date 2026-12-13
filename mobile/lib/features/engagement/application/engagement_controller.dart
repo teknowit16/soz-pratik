@@ -76,6 +76,14 @@ class EngagementController extends AsyncNotifier<EngagementView> {
     await _publish(memory);
   }
 
+  /// Parks today's plan in the corner, or opens it again.
+  Future<void> setPlanCollapsed(bool collapsed) async {
+    final memory = await ref
+        .read(engagementRepositoryProvider)
+        .update((current) => current.copyWith(planCollapsed: collapsed));
+    await _publish(memory);
+  }
+
   Future<void> dismissReminderBanner() async {
     final day = CalendarDay.of(ref.read(clockProvider)()).iso;
     final memory = await ref

@@ -17,6 +17,7 @@ final class EngagementMemory {
     this.reminderMinutes = defaultReminderMinutes,
     this.notificationsGranted = false,
     this.bannerDismissedOn,
+    this.planCollapsed = true,
   }) : seen = Set.unmodifiable(seen),
        assert(
          reminderMinutes >= 0 && reminderMinutes < minutesPerDay,
@@ -49,6 +50,9 @@ final class EngagementMemory {
   /// [CalendarDay.iso] when the in-app banner was dismissed.
   final String? bannerDismissedOn;
 
+  /// The daily plan sits as a corner chip instead of the open card.
+  final bool planCollapsed;
+
   EngagementMemory seedCelebrations(Set<AchievementId> unlocked) =>
       copyWith(celebrationsSeeded: true, seen: unlocked);
 
@@ -64,6 +68,7 @@ final class EngagementMemory {
     bool? notificationsGranted,
     String? bannerDismissedOn,
     bool clearBanner = false,
+    bool? planCollapsed,
   }) => EngagementMemory(
     celebrationsSeeded: celebrationsSeeded ?? this.celebrationsSeeded,
     seen: seen ?? this.seen,
@@ -76,5 +81,6 @@ final class EngagementMemory {
     bannerDismissedOn: clearBanner
         ? null
         : bannerDismissedOn ?? this.bannerDismissedOn,
+    planCollapsed: planCollapsed ?? this.planCollapsed,
   );
 }

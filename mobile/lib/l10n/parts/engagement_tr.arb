@@ -11,6 +11,18 @@
   "@engagementPlanRetry": {
     "description": "Button that retries loading the engagement plan."
   },
+  "engagementPlanClose": "Planı kapat",
+  "@engagementPlanClose": {
+    "description": "Closes today's plan into a corner chip."
+  },
+  "engagementPlanChip": "Plan",
+  "@engagementPlanChip": {
+    "description": "Short label on the collapsed daily-plan chip."
+  },
+  "engagementPlanChipWarning": "Bugünün planı kapalı. Günlük pay duruyor.",
+  "@engagementPlanChipWarning": {
+    "description": "Screen reader label when the collapsed plan still needs attention."
+  },
   "engagementTodayTitle": "Bugünün planı",
   "@engagementTodayTitle": {
     "description": "Heading of the daily plan card on the journey."
