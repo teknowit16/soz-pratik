@@ -281,6 +281,420 @@ abstract class AppLocalizations {
   /// **'söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.'**
   String get commonNotTherapy;
 
+  /// Accessibility label for the scrollable planet map on the journey tab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galaksi haritası'**
+  String get journeyMapLabel;
+
+  /// Shown while the journey content and progress load.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galaksi haritan hazırlanıyor…'**
+  String get journeyLoading;
+
+  /// Headline when the journey map cannot be loaded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita yüklenemedi'**
+  String get journeyErrorTitle;
+
+  /// Body text when the journey map cannot be loaded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk içeriği okunurken bir sorun oldu. Yeniden denemek çoğu zaman işe yarar.'**
+  String get journeyErrorBody;
+
+  /// Headline when the curriculum contains no levels.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz gezegen yok'**
+  String get journeyEmptyTitle;
+
+  /// Body text when the curriculum contains no levels.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk içeriği şu an boş görünüyor. Uygulamayı güncelleyip yeniden dene.'**
+  String get journeyEmptyBody;
+
+  /// Number of planets (levels) in a galaxy, shown on the galaxy banner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gezegen'**
+  String journeyGalaxyPlanets(int count);
+
+  /// Compact completed/total planets inside the galaxy progress ring.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total}'**
+  String journeyGalaxyProgress(int done, int total);
+
+  /// Screen-reader text for the galaxy progress ring.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} gezegenden {done} tanesi tamamlandı'**
+  String journeyGalaxyProgressSemantics(int done, int total);
+
+  /// Label before the learning goal on a galaxy banner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef'**
+  String get journeyGalaxyGoal;
+
+  /// Shown on a locked galaxy banner; number is the level that unlocks it.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {number} tamamlanınca açılır'**
+  String journeyGalaxyLocked(int number);
+
+  /// Badge on a galaxy banner once all its levels are completed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galaksi tamamlandı'**
+  String get journeyGalaxyCompleted;
+
+  /// Speech bubble above the planet the learner should start next.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get journeyBubbleStart;
+
+  /// Speech bubble above a planet the learner has started but not finished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get journeyBubbleContinue;
+
+  /// Tooltip/accessibility text for the rocket marker on the current planet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buradasın'**
+  String get journeyMarkerHere;
+
+  /// Screen-reader label for a planet on the map, e.g. 'Level 3, Relaxed body, completed, 2 of 3 stars'.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {number}, {title}, {status}'**
+  String journeyLevelSemantics(int number, String title, String status);
+
+  /// Level status for screen readers: not yet unlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'kilitli'**
+  String get journeyStatusLocked;
+
+  /// Level status for screen readers: unlocked and not started.
+  ///
+  /// In tr, this message translates to:
+  /// **'başlamaya hazır'**
+  String get journeyStatusAvailable;
+
+  /// Level status for screen readers: started but not finished.
+  ///
+  /// In tr, this message translates to:
+  /// **'devam ediyor, {total} egzersizden {done} tanesi tamamlandı'**
+  String journeyStatusInProgress(int done, int total);
+
+  /// Level status for screen readers: finished, with stars earned out of the maximum.
+  ///
+  /// In tr, this message translates to:
+  /// **'tamamlandı, {max} yıldızdan {stars} tanesi kazanıldı'**
+  String journeyStatusCompleted(int stars, int max);
+
+  /// Floating button that scrolls the map back to the current planet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldığın yere git'**
+  String get journeyJumpToCurrent;
+
+  /// Finish-line marker at the end of the map before the journey is complete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son durak: tüm gezegenleri tamamla'**
+  String get journeyFinishPending;
+
+  /// Finish-line marker at the end of the map once every level is completed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuğu tamamladın!'**
+  String get journeyFinishDone;
+
+  /// Consecutive practice days, used as tooltip and screen-reader text for the flame.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} günlük seri'**
+  String journeyHeaderStreak(int count);
+
+  /// Short caption under the streak count on wide screens.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri'**
+  String get journeyHeaderStreakLabel;
+
+  /// Total experience points in the journey header.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} XP'**
+  String journeyHeaderXp(int count);
+
+  /// Screen-reader text for total experience points.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam {count} XP'**
+  String journeyHeaderXpSemantics(int count);
+
+  /// Short caption under the XP total on wide screens.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam'**
+  String get journeyHeaderXpLabel;
+
+  /// Minutes practised this week out of the weekly goal, next to the goal ring.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes}/{target} dk'**
+  String journeyHeaderWeek(int minutes, int target);
+
+  /// Screen-reader text for the weekly goal ring.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık hedef: {target} dakikanın {minutes} dakikası tamamlandı'**
+  String journeyHeaderWeekSemantics(int minutes, int target);
+
+  /// Short caption under the weekly minutes on wide screens.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get journeyHeaderWeekLabel;
+
+  /// Section title above the exercise list in the level sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Egzersizler'**
+  String get journeySheetExercises;
+
+  /// Exercises completed in this level, next to the exercise list title.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} tamamlandı'**
+  String journeySheetProgress(int done, int total);
+
+  /// Primary button in the level sheet when no exercise has been done yet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviyeye başla'**
+  String get journeySheetStartLevel;
+
+  /// Primary button in the level sheet when some exercises are done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki egzersize başla'**
+  String get journeySheetStartNext;
+
+  /// Primary button in the level sheet for a completed level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviyeyi yeniden oyna'**
+  String get journeySheetReplay;
+
+  /// Names the exercise the primary button will open.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki: {title}'**
+  String journeySheetNextUp(String title);
+
+  /// Explains how replays earn stars, shown for completed levels below the maximum.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviyeyi baştan sona her tekrarlayışın bir yıldız daha kazandırır (en fazla {max}).'**
+  String journeySheetReplayHint(int max);
+
+  /// Shown in the level sheet once a level has the maximum stars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm yıldızları topladın. Tekrar etmek becerilerini taze tutar.'**
+  String get journeySheetAllStars;
+
+  /// How many times an exercise has been completed, under its check mark.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kez'**
+  String journeySheetDoneCount(int count);
+
+  /// Level sheet headline for a locked level.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gezegen henüz kilitli'**
+  String get journeySheetLockedTitle;
+
+  /// Explains why a level is locked; number is the level to finish first.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {number} tamamlanınca burası açılır. Seviyeler sırayla açılır, böylece her beceri bir öncekinin üzerine kurulur.'**
+  String journeySheetLockedBody(int number);
+
+  /// Screen-reader label for an exercise row in the level sheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}, {kind}, {minutes} dakika, {xp} XP, {status}'**
+  String journeyExerciseSemantics(
+    String title,
+    String kind,
+    int minutes,
+    int xp,
+    String status,
+  );
+
+  /// Exercise status for screen readers: completed this many times.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kez tamamlandı'**
+  String journeyExerciseDone(int count);
+
+  /// Exercise status for screen readers: not completed yet.
+  ///
+  /// In tr, this message translates to:
+  /// **'henüz yapılmadı'**
+  String get journeyExerciseTodo;
+
+  /// Exercise type: short information cards with a quiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgi'**
+  String get journeyKindLearn;
+
+  /// Exercise type: 0–8 stuttering severity self-rating.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öz değerlendirme'**
+  String get journeyKindSelfRating;
+
+  /// Exercise type: paced breathing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes'**
+  String get journeyKindBreathing;
+
+  /// Exercise type: timed, narrated steps such as relaxation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberli çalışma'**
+  String get journeyKindGuided;
+
+  /// Exercise type: easy onset and light contact with microphone feedback.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses başlangıcı'**
+  String get journeyKindOnset;
+
+  /// Exercise type: syllable-paced speech.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tempo'**
+  String get journeyKindPacing;
+
+  /// Exercise type: reading with planned pauses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama'**
+  String get journeyKindPhrasing;
+
+  /// Exercise type: reading aloud with optional recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli okuma'**
+  String get journeyKindReading;
+
+  /// Exercise type: describing a picture aloud.
+  ///
+  /// In tr, this message translates to:
+  /// **'Resim anlatma'**
+  String get journeyKindPicture;
+
+  /// Exercise type: animated technique demonstration to watch and try.
+  ///
+  /// In tr, this message translates to:
+  /// **'Video model'**
+  String get journeyKindVideo;
+
+  /// Exercise type: step-by-step speech technique practice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teknik'**
+  String get journeyKindTechnique;
+
+  /// Exercise type: desensitisation ladder rated 0–100.
+  ///
+  /// In tr, this message translates to:
+  /// **'Korku merdiveni'**
+  String get journeyKindLadder;
+
+  /// Exercise type: CBT thought record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünce kaydı'**
+  String get journeyKindThoughtRecord;
+
+  /// Exercise type: conversation rehearsal with the AI coach.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rol oyunu'**
+  String get journeyKindRoleplay;
+
+  /// Celebration headline when a level is completed for the first time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gezegen tamamlandı!'**
+  String get journeyCelebrateComplete;
+
+  /// Celebration headline when a replay earns another star.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir yıldız kazandın!'**
+  String get journeyCelebrateNewStar;
+
+  /// Celebration headline when a level reaches the maximum stars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üç yıldızın hepsi senin!'**
+  String get journeyCelebrateAllStars;
+
+  /// Experience points gained by the run that finished the level.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{count} XP'**
+  String journeyCelebrateXp(int count);
+
+  /// Screen-reader text for the stars shown in the celebration.
+  ///
+  /// In tr, this message translates to:
+  /// **'{max} yıldızdan {stars} tanesi'**
+  String journeyCelebrateStars(int stars, int max);
+
+  /// Caption above the next level that the completion unlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni gezegen açıldı'**
+  String get journeyCelebrateUnlockedPlanet;
+
+  /// Caption when the completion opened the next galaxy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni galaksi açıldı: {title}'**
+  String journeyCelebrateUnlockedGalaxy(String title);
+
+  /// Celebration text after the final level of the journey.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuğun tamamını bitirdin! Becerilerini taze tutmak için istediğin gezegene geri dönebilirsin.'**
+  String get journeyCelebrateJourneyDone;
+
+  /// Celebration button that closes it and scrolls to the unlocked planet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki gezegene uç'**
+  String get journeyCelebrateFlyNext;
+
   /// Position in the onboarding flow.
   ///
   /// In tr, this message translates to:

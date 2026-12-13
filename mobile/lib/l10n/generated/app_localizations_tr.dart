@@ -112,6 +112,272 @@ class AppLocalizationsTr extends AppLocalizations {
       'söz. bir tedavi değildir ve dil ve konuşma terapistinin yerini tutmaz.';
 
   @override
+  String get journeyMapLabel => 'Galaksi haritası';
+
+  @override
+  String get journeyLoading => 'Galaksi haritan hazırlanıyor…';
+
+  @override
+  String get journeyErrorTitle => 'Harita yüklenemedi';
+
+  @override
+  String get journeyErrorBody =>
+      'Yolculuk içeriği okunurken bir sorun oldu. Yeniden denemek çoğu zaman işe yarar.';
+
+  @override
+  String get journeyEmptyTitle => 'Henüz gezegen yok';
+
+  @override
+  String get journeyEmptyBody =>
+      'Yolculuk içeriği şu an boş görünüyor. Uygulamayı güncelleyip yeniden dene.';
+
+  @override
+  String journeyGalaxyPlanets(int count) {
+    return '$count gezegen';
+  }
+
+  @override
+  String journeyGalaxyProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String journeyGalaxyProgressSemantics(int done, int total) {
+    return '$total gezegenden $done tanesi tamamlandı';
+  }
+
+  @override
+  String get journeyGalaxyGoal => 'Hedef';
+
+  @override
+  String journeyGalaxyLocked(int number) {
+    return 'Seviye $number tamamlanınca açılır';
+  }
+
+  @override
+  String get journeyGalaxyCompleted => 'Galaksi tamamlandı';
+
+  @override
+  String get journeyBubbleStart => 'Başla';
+
+  @override
+  String get journeyBubbleContinue => 'Devam';
+
+  @override
+  String get journeyMarkerHere => 'Buradasın';
+
+  @override
+  String journeyLevelSemantics(int number, String title, String status) {
+    return 'Seviye $number, $title, $status';
+  }
+
+  @override
+  String get journeyStatusLocked => 'kilitli';
+
+  @override
+  String get journeyStatusAvailable => 'başlamaya hazır';
+
+  @override
+  String journeyStatusInProgress(int done, int total) {
+    return 'devam ediyor, $total egzersizden $done tanesi tamamlandı';
+  }
+
+  @override
+  String journeyStatusCompleted(int stars, int max) {
+    return 'tamamlandı, $max yıldızdan $stars tanesi kazanıldı';
+  }
+
+  @override
+  String get journeyJumpToCurrent => 'Kaldığın yere git';
+
+  @override
+  String get journeyFinishPending => 'Son durak: tüm gezegenleri tamamla';
+
+  @override
+  String get journeyFinishDone => 'Yolculuğu tamamladın!';
+
+  @override
+  String journeyHeaderStreak(int count) {
+    return '$count günlük seri';
+  }
+
+  @override
+  String get journeyHeaderStreakLabel => 'Seri';
+
+  @override
+  String journeyHeaderXp(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString XP';
+  }
+
+  @override
+  String journeyHeaderXpSemantics(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Toplam $countString XP';
+  }
+
+  @override
+  String get journeyHeaderXpLabel => 'Toplam';
+
+  @override
+  String journeyHeaderWeek(int minutes, int target) {
+    return '$minutes/$target dk';
+  }
+
+  @override
+  String journeyHeaderWeekSemantics(int minutes, int target) {
+    return 'Haftalık hedef: $target dakikanın $minutes dakikası tamamlandı';
+  }
+
+  @override
+  String get journeyHeaderWeekLabel => 'Bu hafta';
+
+  @override
+  String get journeySheetExercises => 'Egzersizler';
+
+  @override
+  String journeySheetProgress(int done, int total) {
+    return '$done/$total tamamlandı';
+  }
+
+  @override
+  String get journeySheetStartLevel => 'Seviyeye başla';
+
+  @override
+  String get journeySheetStartNext => 'Sıradaki egzersize başla';
+
+  @override
+  String get journeySheetReplay => 'Seviyeyi yeniden oyna';
+
+  @override
+  String journeySheetNextUp(String title) {
+    return 'Sıradaki: $title';
+  }
+
+  @override
+  String journeySheetReplayHint(int max) {
+    return 'Seviyeyi baştan sona her tekrarlayışın bir yıldız daha kazandırır (en fazla $max).';
+  }
+
+  @override
+  String get journeySheetAllStars =>
+      'Tüm yıldızları topladın. Tekrar etmek becerilerini taze tutar.';
+
+  @override
+  String journeySheetDoneCount(int count) {
+    return '$count kez';
+  }
+
+  @override
+  String get journeySheetLockedTitle => 'Bu gezegen henüz kilitli';
+
+  @override
+  String journeySheetLockedBody(int number) {
+    return 'Seviye $number tamamlanınca burası açılır. Seviyeler sırayla açılır, böylece her beceri bir öncekinin üzerine kurulur.';
+  }
+
+  @override
+  String journeyExerciseSemantics(
+    String title,
+    String kind,
+    int minutes,
+    int xp,
+    String status,
+  ) {
+    return '$title, $kind, $minutes dakika, $xp XP, $status';
+  }
+
+  @override
+  String journeyExerciseDone(int count) {
+    return '$count kez tamamlandı';
+  }
+
+  @override
+  String get journeyExerciseTodo => 'henüz yapılmadı';
+
+  @override
+  String get journeyKindLearn => 'Bilgi';
+
+  @override
+  String get journeyKindSelfRating => 'Öz değerlendirme';
+
+  @override
+  String get journeyKindBreathing => 'Nefes';
+
+  @override
+  String get journeyKindGuided => 'Rehberli çalışma';
+
+  @override
+  String get journeyKindOnset => 'Ses başlangıcı';
+
+  @override
+  String get journeyKindPacing => 'Tempo';
+
+  @override
+  String get journeyKindPhrasing => 'Duraklama';
+
+  @override
+  String get journeyKindReading => 'Sesli okuma';
+
+  @override
+  String get journeyKindPicture => 'Resim anlatma';
+
+  @override
+  String get journeyKindVideo => 'Video model';
+
+  @override
+  String get journeyKindTechnique => 'Teknik';
+
+  @override
+  String get journeyKindLadder => 'Korku merdiveni';
+
+  @override
+  String get journeyKindThoughtRecord => 'Düşünce kaydı';
+
+  @override
+  String get journeyKindRoleplay => 'Rol oyunu';
+
+  @override
+  String get journeyCelebrateComplete => 'Gezegen tamamlandı!';
+
+  @override
+  String get journeyCelebrateNewStar => 'Yeni bir yıldız kazandın!';
+
+  @override
+  String get journeyCelebrateAllStars => 'Üç yıldızın hepsi senin!';
+
+  @override
+  String journeyCelebrateXp(int count) {
+    return '+$count XP';
+  }
+
+  @override
+  String journeyCelebrateStars(int stars, int max) {
+    return '$max yıldızdan $stars tanesi';
+  }
+
+  @override
+  String get journeyCelebrateUnlockedPlanet => 'Yeni gezegen açıldı';
+
+  @override
+  String journeyCelebrateUnlockedGalaxy(String title) {
+    return 'Yeni galaksi açıldı: $title';
+  }
+
+  @override
+  String get journeyCelebrateJourneyDone =>
+      'Yolculuğun tamamını bitirdin! Becerilerini taze tutmak için istediğin gezegene geri dönebilirsin.';
+
+  @override
+  String get journeyCelebrateFlyNext => 'Sıradaki gezegene uç';
+
+  @override
   String onboardingStepLabel(int current, int total) {
     return 'Adım $current / $total';
   }

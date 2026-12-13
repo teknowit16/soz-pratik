@@ -14,6 +14,10 @@ Future<ProviderContainer> bootApp(
   AppLanguage language = AppLanguage.tr,
   bool onboarded = true,
 }) async {
+  // The current planet pulses forever; reduce-motion keeps pumpAndSettle finite.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   final database = LocalDatabase(NativeDatabase.memory());
   final container = ProviderContainer(
     overrides: [
