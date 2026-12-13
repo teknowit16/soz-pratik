@@ -124,7 +124,7 @@ final class IntakeCoachProfile {
 }
 
 String intakeProfileLocale(String languageCode) =>
-    languageCode == 'tr' ? 'tr' : 'en';
+    languageCode.toLowerCase() == 'tr' ? 'tr' : 'en';
 
 /// Plain single-line text, capped at 600 characters. Used for both the
 /// local summary and a model summary before it is stored.
