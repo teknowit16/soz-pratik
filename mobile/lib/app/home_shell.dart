@@ -5,9 +5,8 @@ import 'package:soz_pratik/features/auth/auth.dart';
 import 'package:soz_pratik/features/coach/coach.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/practice/practice.dart';
-import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
-import 'package:soz_pratik/routes/recordings_screen.dart';
+import 'package:soz_pratik/features/settings/settings.dart';
 
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
@@ -50,20 +49,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                 onOpenDaily: () => setState(() => _tab = 0),
                 describeEntry: _describe,
               ),
-              _ => _SettingsList(
-                openProfile: () => _open(
-                  Scaffold(
-                    appBar: AppBar(),
-                    body: const ProfileSettingsScreen(),
-                  ),
-                ),
-                openOnboarding: () => _open(
-                  GuestOnboardingScreen(
-                    onDone: () => Navigator.of(context).pop(),
-                  ),
-                ),
-                openRecordings: () => _open(const RecordingsScreen()),
-              ),
+              _ => const SettingsScreen(),
             },
           ),
         ),
@@ -134,71 +120,6 @@ class _JourneyList extends ConsumerWidget {
           ],
         ],
       ),
-    );
-  }
-}
-
-class _SettingsList extends ConsumerWidget {
-  const _SettingsList({
-    required this.openProfile,
-    required this.openOnboarding,
-    required this.openRecordings,
-  });
-
-  final VoidCallback openProfile;
-  final VoidCallback openOnboarding;
-  final VoidCallback openRecordings;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final language = ref.watch(appLanguageProvider).value ?? AppLanguage.system;
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        const WeeklyTargetTile(),
-        ListTile(
-          leading: const Icon(Icons.translate),
-          title: Text(l10n.commonLanguageTitle),
-          trailing: DropdownButton<AppLanguage>(
-            value: language,
-            onChanged: (value) {
-              if (value != null) {
-                ref.read(appLanguageProvider.notifier).select(value);
-              }
-            },
-            items: [
-              DropdownMenuItem(
-                value: AppLanguage.system,
-                child: Text(l10n.commonLanguageSystem),
-              ),
-              DropdownMenuItem(
-                value: AppLanguage.tr,
-                child: Text(l10n.commonLanguageTurkish),
-              ),
-              DropdownMenuItem(
-                value: AppLanguage.en,
-                child: Text(l10n.commonLanguageEnglish),
-              ),
-            ],
-          ),
-        ),
-        ListTile(
-          leading: const Icon(Icons.person_outline),
-          onTap: openProfile,
-          title: Text(l10n.appTabSettings),
-        ),
-        ListTile(
-          leading: const Icon(Icons.flag_outlined),
-          onTap: openOnboarding,
-          title: Text(l10n.appTabJourney),
-        ),
-        ListTile(
-          leading: const Icon(Icons.mic_none),
-          onTap: openRecordings,
-          title: Text(l10n.appTabProgress),
-        ),
-      ],
     );
   }
 }

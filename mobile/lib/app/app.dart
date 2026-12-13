@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/features/auth/auth.dart';
 
 import 'home_shell.dart';
 
@@ -19,7 +20,7 @@ class SozApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       localeListResolutionCallback: (locales, _) => resolveAppLocale(locales),
       theme: sozTheme(),
-      home: const HomeShell(),
+      home: const FirstRunGate(child: HomeShell()),
     );
   }
 }
