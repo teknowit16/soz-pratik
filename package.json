@@ -6,7 +6,8 @@
     "dev": "next dev -H 127.0.0.1 -p 43173",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:mobile-web": "bash scripts/build-mobile-web.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

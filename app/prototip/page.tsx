@@ -1,4 +1,4 @@
-import SozApp from "./soz-app";
+import SozApp from "../soz-app";
 
 export default function Home() {
   return <SozApp />;
