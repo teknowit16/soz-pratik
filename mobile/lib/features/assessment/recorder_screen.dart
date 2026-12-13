@@ -2,14 +2,17 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/features/analysis/analysis.dart';
 import 'package:soz_pratik/features/audio/audio.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
+import 'package:soz_pratik/features/voice/voice.dart';
 
 import 'analysis_result_screen.dart';
 import 'assessment_controller.dart';
 import 'assessment_layout.dart';
+import 'assessment_messages.dart';
 
 class RecorderScreen extends ConsumerStatefulWidget {
   const RecorderScreen({super.key, this.exerciseTitle, this.onCompleted});
@@ -21,8 +24,7 @@ class RecorderScreen extends ConsumerStatefulWidget {
   ConsumerState<RecorderScreen> createState() => _RecorderScreenState();
 }
 
-class _RecorderScreenState extends ConsumerState<RecorderScreen>
-    with WidgetsBindingObserver {
+class _RecorderScreenState extends ConsumerState<RecorderScreen> {
   final _route = Object();
   bool _completed = false;
   bool _showingResult = false;
@@ -30,56 +32,25 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
   AssessmentController get _controller =>
       ref.read(assessmentProvider(_route).notifier);
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    switch (state) {
-      case AppLifecycleState.resumed:
-        _controller.updateAppVisibility(backgrounded: false);
-      case AppLifecycleState.hidden:
-      case AppLifecycleState.paused:
-      case AppLifecycleState.detached:
-        _controller.updateAppVisibility(backgrounded: true);
-      case AppLifecycleState.inactive:
-        // The system permission prompt itself can make the app inactive.
-        break;
-    }
-  }
-
   Future<void> _submit({Uri? endpoint}) async {
     if (_showingResult) return;
     _showingResult = true;
     try {
       if (endpoint != null) {
+        final l10n = context.l10n;
         final approved = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Bu ses kaydı gönderilsin mi?'),
-            content: Text(
-              'Yalnız bu kayıt, analiz için ${endpoint.host} sunucusuna '
-              'HTTPS üzerinden gönderilir. Örnek sonuç için ses gönderilmez. '
-              'Sonuç cihazında saklanır. Kaydın kalıcı olarak saklanması, '
-              'ayrı ses saklama iznine bağlıdır.',
-            ),
+            title: Text(l10n.assessmentSendTitle),
+            content: Text(l10n.assessmentSendBody(endpoint.host)),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Vazgeç'),
+                child: Text(l10n.commonCancel),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Gönder ve analiz et'),
+                child: Text(l10n.assessmentSendConfirm),
               ),
             ],
           ),
@@ -111,6 +82,8 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
     final state = ref.watch(assessmentProvider(_route));
     final endpoint = ref
         .watch(analysisConfigProvider)
@@ -123,100 +96,123 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
     final isBaseline = widget.exerciseTitle == null;
     final audio = state.audio;
     final isRecording = state.phase == AssessmentPhase.recording;
+    final draftStore = ref.watch(draftTakeStoreProvider);
+    final error = assessmentIssueMessage(l10n, state);
 
     return AssessmentLayout(
-      title: widget.exerciseTitle ?? 'Başlangıç değerlendirmesi',
+      title: widget.exerciseTitle ?? l10n.assessmentBaselineTitle,
       step: isBaseline ? 3 : null,
       busy: state.isBusy,
       sections: [
-        if (state.error case final error?) ...[
+        if (error != null) ...[
           AssessmentNote(
-            icon: Icons.error_outline,
-            title: 'İşlem tamamlanamadı',
+            icon: Icons.error_outline_rounded,
+            title: l10n.assessmentErrorTitle,
             message: error,
             isError: true,
           ),
           if (state.settingsRequired)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 onPressed: _controller.openSettings,
-                child: const Text('Uygulama ayarlarını aç'),
+                child: Text(l10n.voiceOpenSettings),
               ),
             ),
-          const SizedBox(height: 16),
+          SizedBox(height: tokens.space4),
         ],
         if (state.isBusy) ...[
-          const AssessmentHeading(
-            label: 'BİR AN BEKLE',
-            title: 'İşlem sürüyor',
-            description: 'Mikrofon ya da sonuç hazırlanıyor.',
+          AssessmentHeading(
+            label: l10n.assessmentBusyLabel,
+            title: l10n.assessmentBusyTitle,
+            description: l10n.assessmentBusyBody,
           ),
           Semantics(
             liveRegion: true,
-            label: 'İşlem sürüyor',
+            label: l10n.assessmentBusyTitle,
             child: const LinearProgressIndicator(),
           ),
         ] else if (isRecording) ...[
-          const AssessmentHeading(
-            label: 'KAYIT ALINIYOR',
-            title: 'Kendi hızında konuş',
-            description:
-                'Hazır olduğunda durdur. Kayıt 30 saniye sonra otomatik durur.',
+          AssessmentHeading(
+            label: l10n.assessmentRecordingLabel,
+            title: l10n.assessmentRecordingTitle,
+            description: l10n.assessmentRecordingBody(recordingLimit.inSeconds),
           ),
-          _RecordingPrompt(isBaseline: isBaseline),
-          const SizedBox(height: 16),
-          Text(
-            formatAudioDuration(state.elapsed, padMinutes: true),
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-        ] else if (audio != null) ...[
-          const AssessmentHeading(
-            label: 'KAYIT ÖNİZLEMESİ',
-            title: 'Ses örneğini dinle',
-            description: 'İstersen kaydını dinle veya yeniden al. Kaydı saklamak zorunda değilsin.',
-          ),
-          AudioPreview(key: ValueKey(audio.fileName), audio: audio),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: SozColors.error,
-              backgroundColor: Colors.white,
-              alignment: Alignment.centerLeft,
+          _PromptCard(isBaseline: isBaseline),
+          SizedBox(height: tokens.space4),
+          Semantics(
+            liveRegion: true,
+            label: l10n.voiceRecordingStatus(state.elapsed.inSeconds),
+            excludeSemantics: true,
+            child: Text(
+              formatClock(state.elapsed),
+              style: Theme.of(context).textTheme.displaySmall,
             ),
-            onPressed: _controller.discard,
-            icon: const Icon(Icons.delete_outline),
-            label: const Text('Kaydı sil'),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: tokens.space3),
+          LevelMeterView(level: _controller.level, label: l10n.voiceMeterLabel),
+        ] else if (audio != null) ...[
+          AssessmentHeading(
+            label: l10n.assessmentPreviewLabel,
+            title: l10n.assessmentPreviewTitle,
+            description: l10n.assessmentPreviewBody,
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: SozPalette.space,
+              borderRadius: BorderRadius.circular(tokens.radiusLg),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(tokens.space4),
+              child: TakePlayerBar(
+                key: ValueKey(audio.takeId),
+                store: draftStore,
+                takeId: audio.takeId,
+                duration: audio.duration,
+                onDark: true,
+              ),
+            ),
+          ),
+          SizedBox(height: tokens.space4),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(foregroundColor: SozPalette.danger),
+            onPressed: _controller.discard,
+            icon: const Icon(Icons.delete_outline_rounded),
+            label: Text(l10n.assessmentDiscard),
+          ),
+          SizedBox(height: tokens.space4),
           AssessmentNote(
-            icon: Icons.info_outline,
-            title: 'Kayıt ve gizlilik',
+            icon: Icons.info_outline_rounded,
+            title: l10n.assessmentPrivacyTitle,
             message: [
               canAnalyze
-                  ? 'Bu kayda özel onay vermedikçe ses cihazından çıkmaz.'
-                  : 'Ses cihazından çıkmaz; örnek sonuç konuşmanı analiz etmez.',
-              canRetain
-                  ? 'Sonucu açtığında kayıt cihazında saklanır.'
-                  : 'Saklama izni kapalı; önizlemedeki ses geçicidir.',
+                  ? l10n.assessmentPreviewPrivacyAnalysis
+                  : l10n.assessmentPreviewPrivacyLocal,
+              canRetain ? l10n.assessmentRetainOn : l10n.assessmentRetainOff,
+              if (!ref.watch(draftTakeStoreProvider).keepsTakesAfterSession)
+                l10n.voiceStoredInTab,
             ].join(' '),
           ),
         ] else ...[
           AssessmentHeading(
-            label: isBaseline ? 'İSTEĞE BAĞLI' : 'KONUŞMA PRATİĞİ',
-            title: isBaseline ? 'Kısa bir ses örneği ver' : 'Kısa bir kayıt al',
+            label: isBaseline
+                ? l10n.assessmentOptionalLabel
+                : l10n.assessmentPracticeLabel,
+            title: isBaseline
+                ? l10n.assessmentBaselineIntroTitle
+                : l10n.assessmentPracticeIntroTitle,
             description: isBaseline
-                ? 'İstersen aşağıdaki cümleyi kendi hızında oku. Kayıt vermeden de örnek sonucu görebilirsin.'
-                : 'Kendi hızında oku veya konu hakkında konuş. Hazır hissettiğinde kayda başla.',
+                ? l10n.assessmentBaselineIntroBody
+                : l10n.assessmentPracticeIntroBody,
           ),
-          _RecordingPrompt(isBaseline: isBaseline),
-          const SizedBox(height: 16),
+          _PromptCard(isBaseline: isBaseline),
+          SizedBox(height: tokens.space4),
           AssessmentNote(
-            icon: Icons.lock_outline,
-            title: 'Mikrofon ve gizlilik',
+            icon: Icons.lock_outline_rounded,
+            title: l10n.assessmentMicPrivacyTitle,
             message: canAnalyze
-                ? 'İzin yalnızca kayıt başlatırken istenir. Ses ancak bu kayda özel onayınla analiz için gönderilir.'
-                : 'İzin yalnızca kayıt başlatırken istenir. Ses cihazında kalır; örnek sonuç konuşmanı analiz etmez.',
+                ? l10n.assessmentMicPrivacyAnalysis
+                : l10n.assessmentMicPrivacyLocal,
           ),
         ],
       ],
@@ -225,35 +221,35 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
           FilledButton.icon(
             onPressed: _controller.stop,
             icon: const Icon(Icons.stop_circle_outlined),
-            label: const Text('Kaydı durdur'),
+            label: Text(l10n.voiceRecordStop),
           )
         else if (!state.isBusy && audio != null) ...[
           if (canAnalyze)
             FilledButton.icon(
               onPressed: () => _submit(endpoint: endpoint),
-              icon: const Icon(Icons.arrow_forward),
-              label: const Text('Gerçek analizi seç'),
+              icon: const Icon(Icons.arrow_forward_rounded),
+              label: Text(l10n.assessmentRealAnalysis),
             ),
           FilledButton.tonalIcon(
             onPressed: _submit,
-            icon: const Icon(Icons.arrow_forward),
-            label: const Text('Örnek sonucu gör'),
+            icon: const Icon(Icons.arrow_forward_rounded),
+            label: Text(l10n.assessmentExampleResult),
           ),
           OutlinedButton.icon(
             onPressed: _controller.start,
-            icon: const Icon(Icons.replay),
-            label: const Text('Yeniden kaydet'),
+            icon: const Icon(Icons.replay_rounded),
+            label: Text(l10n.voiceRecordAgain),
           ),
         ] else if (!state.isBusy) ...[
           FilledButton.icon(
             onPressed: _controller.start,
-            icon: const Icon(Icons.mic_none),
-            label: const Text('Kayda başla'),
+            icon: const Icon(Icons.mic_none_rounded),
+            label: Text(l10n.assessmentStart),
           ),
           if (isBaseline)
             OutlinedButton(
               onPressed: _submit,
-              child: const Text('Kayıt olmadan devam et'),
+              child: Text(l10n.assessmentSkip),
             ),
         ],
       ],
@@ -261,55 +257,66 @@ class _RecorderScreenState extends ConsumerState<RecorderScreen>
   }
 }
 
-class _RecordingPrompt extends StatelessWidget {
-  const _RecordingPrompt({required this.isBaseline});
+class _PromptCard extends StatelessWidget {
+  const _PromptCard({required this.isBaseline});
 
   final bool isBaseline;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(22),
-    child: CustomPaint(
-      painter: const _PromptRings(),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 180),
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: SozColors.green,
-                borderRadius: BorderRadius.circular(14),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(context.tokens.radiusLg),
+      child: CustomPaint(
+        painter: const _PromptRings(),
+        child: Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 180),
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: SozPalette.violet,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: Icon(
+                    Icons.mic_none_rounded,
+                    size: 22,
+                    color: Colors.white,
+                  ),
+                ),
               ),
-              child: const Padding(
-                padding: EdgeInsets.all(12),
-                child: Icon(Icons.mic_none, size: 21, color: SozColors.mint),
+              const SizedBox(height: 12),
+              Text(
+                (isBaseline
+                        ? l10n.assessmentPromptBaselineLabel
+                        : l10n.assessmentPromptTipLabel)
+                    .toUpperCase(),
+                style: const TextStyle(
+                  color: SozPalette.mint,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.4,
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              isBaseline ? 'OKUMA ÖRNEĞİ' : 'KAYIT İPUCU',
-              style: const TextStyle(
-                color: SozColors.mint,
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
+              const SizedBox(height: 10),
+              Text(
+                isBaseline
+                    ? l10n.assessmentPromptBaseline
+                    : l10n.assessmentPromptTip,
+                style: Theme.of(context).textTheme.headlineSmall
+                    ?.copyWith(color: Colors.white),
               ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              isBaseline
-                  ? '“Merhaba, yarın için bir randevu almak istiyorum.”'
-                  : 'Bir cümleyle başla. Duraklaman sorun değil.',
-              style: Theme.of(context).textTheme.headlineMedium
-                  ?.copyWith(color: Colors.white, fontSize: 27),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _PromptRings extends CustomPainter {
@@ -317,11 +324,11 @@ class _PromptRings extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = SozColors.deep);
+    canvas.drawRect(Offset.zero & size, Paint()..color = SozPalette.space);
     final center = Offset(size.width - 30, 58);
     for (var index = 0; index < 6; index++) {
       final paint = Paint()
-        ..color = SozColors.mint.withValues(alpha: .36 - index * .037)
+        ..color = SozPalette.mint.withValues(alpha: .36 - index * .037)
         ..style = PaintingStyle.stroke;
       canvas.drawCircle(center, 20 + index * 14, paint);
     }

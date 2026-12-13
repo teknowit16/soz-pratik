@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
+import 'package:soz_pratik/core/ui/ui.dart';
 import 'package:soz_pratik/features/audio/audio.dart';
+import 'package:soz_pratik/features/voice/voice.dart';
 
 import 'assessment_layout.dart';
 import 'session_repository.dart';
@@ -23,19 +26,20 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
   bool _deleteFailed = false;
 
   Future<void> _delete() async {
+    final l10n = context.l10n;
     final approved = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Bu oturum silinsin mi?'),
-        content: const Text('Varsa ses kaydı ve bu sonuç cihazından silinir.'),
+        title: Text(l10n.assessmentDeleteTitle),
+        content: Text(l10n.assessmentDeleteBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Vazgeç'),
+            child: Text(l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Sil'),
+            child: Text(l10n.commonDelete),
           ),
         ],
       ),
@@ -59,98 +63,127 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
     final record = widget.record;
     final report = record.report;
     final confidence = report.confidence;
+    final store = ref.watch(takeStoreProvider);
 
     return AssessmentLayout(
-      title: record.exerciseTitle ?? 'Başlangıç değerlendirmesi',
+      title: record.exerciseTitle ?? l10n.assessmentBaselineTitle,
       step: record.exerciseTitle == null ? 4 : null,
       busy: _deleting,
       sections: [
         AssessmentHeading(
-          label: report.isExample ? 'ÖRNEK GERİ BİLDİRİM' : 'KONUŞMA PRATİĞİ',
-          title: report.isExample ? 'Örnek sonuç' : 'Analiz sonucu',
+          label: report.isExample
+              ? l10n.assessmentExampleLabel
+              : l10n.assessmentPracticeLabel,
+          title: report.isExample
+              ? l10n.assessmentExampleTitle
+              : l10n.assessmentResultTitle,
           description: report.isExample
-              ? 'Örnek puanlar sonucun nasıl görüneceğini gösterir. Performansını ölçmez.'
-              : 'Bu geri bildirim yalnızca bu ses örneğine aittir.',
+              ? l10n.assessmentExampleBody
+              : l10n.assessmentResultBody,
         ),
         if (report.isExample)
-          const AssessmentNote(
-            icon: Icons.info_outline,
-            title: 'Örnek sonuç · konuşman analiz edilmedi',
-            message: 'Gösterilen puanlar sabittir; sesin kullanılmadığı için güven düzeyi yoktur.',
+          AssessmentNote(
+            icon: Icons.info_outline_rounded,
+            title: l10n.assessmentExampleNoteTitle,
+            message: l10n.assessmentExampleNoteBody,
           )
         else if (report.hasLowConfidence)
-          const AssessmentNote(
-            icon: Icons.info_outline,
-            title: 'Güven düzeyi düşük',
-            message: 'Puan gösterilmiyor. Daha sessiz bir yerde mikrofonu yaklaştır, birkaç cümle söyle ve yeniden dene.',
+          AssessmentNote(
+            icon: Icons.info_outline_rounded,
+            title: l10n.assessmentLowConfidenceTitle,
+            message: l10n.assessmentLowConfidenceBody,
           ),
         if (confidence != null) ...[
-          const SizedBox(height: 12),
-          Text('Analizin güven düzeyi: %${(confidence * 100).round()}'),
+          SizedBox(height: tokens.space3),
+          Text(l10n.assessmentConfidence((confidence * 100).round())),
         ],
         if (!report.hasLowConfidence) ...[
-          const SizedBox(height: 16),
-          Card(
-            margin: EdgeInsets.zero,
-            elevation: 0,
-            color: SozColors.deep,
+          SizedBox(height: tokens.space4),
+          SozCard(
+            gradient: const LinearGradient(
+              colors: [SozPalette.space, SozPalette.violetDark],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            child: Column(
+              children: [
+                _RatingRow(
+                  label: report.isExample
+                      ? l10n.assessmentScoreExample
+                      : l10n.assessmentScoreOverall,
+                  rating: report.score,
+                  prominent: true,
+                ),
+                const Divider(color: Colors.white24),
+                _RatingRow(
+                  label: l10n.assessmentFluency,
+                  rating: report.fluency,
+                ),
+                _RatingRow(label: l10n.assessmentPace, rating: report.pace),
+                _RatingRow(label: l10n.assessmentPauses, rating: report.pauses),
+              ],
+            ),
+          ),
+        ],
+        SizedBox(height: tokens.space3),
+        Text(
+          l10n.assessmentDisclaimer,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: SozPalette.muted),
+        ),
+        if (record.audio case final audio? when !_deleting) ...[
+          SizedBox(height: tokens.space4),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: SozPalette.space,
+              borderRadius: BorderRadius.circular(tokens.radiusLg),
+            ),
             child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                children: [
-                  _RatingRow(
-                    label: report.isExample ? 'Örnek puan' : 'Genel puan',
-                    rating: report.score,
-                    prominent: true,
-                  ),
-                  const Divider(color: SozColors.muted),
-                  _RatingRow(label: 'Akıcılık', rating: report.fluency),
-                  _RatingRow(label: 'Konuşma temposu', rating: report.pace),
-                  _RatingRow(label: 'Duraklamalar', rating: report.pauses),
-                ],
+              padding: EdgeInsets.all(tokens.space4),
+              child: TakePlayerBar(
+                key: ValueKey(audio.takeId),
+                store: store,
+                takeId: audio.takeId,
+                duration: audio.duration,
+                onDark: true,
               ),
             ),
           ),
         ],
-        const SizedBox(height: 14),
-        const Text(
-          'Bu bir pratik geri bildirimidir; seviye tespiti veya tıbbi tanı değildir.',
-          style: TextStyle(color: SozColors.muted, fontSize: 13),
-        ),
-        if (record.audio case final audio? when !_deleting) ...[
-          const SizedBox(height: 16),
-          AudioPreview(key: ValueKey(audio.fileName), audio: audio),
-        ],
-        const SizedBox(height: 14),
-        const Text(
-          'Söz sonucu ve varsa ses kaydını cihazında saklar. İstediğinde ikisini de silebilirsin.',
-          style: TextStyle(color: SozColors.muted, fontSize: 13),
+        SizedBox(height: tokens.space3),
+        Text(
+          store.keepsTakesAfterSession
+              ? l10n.assessmentStoredNote
+              : l10n.assessmentStoredNoteTab,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: SozPalette.muted),
         ),
         if (_deleteFailed) ...[
-          const SizedBox(height: 12),
-          const AssessmentNote(
-            icon: Icons.error_outline,
-            title: 'Oturum silinemedi',
-            message: 'Silme işlemini yeniden dene.',
+          SizedBox(height: tokens.space3),
+          AssessmentNote(
+            icon: Icons.error_outline_rounded,
+            title: l10n.assessmentDeleteFailedTitle,
+            message: l10n.assessmentDeleteFailedBody,
             isError: true,
           ),
         ],
-        const SizedBox(height: 12),
+        SizedBox(height: tokens.space3),
         if (_deleting)
-          const LinearProgressIndicator(semanticsLabel: 'Oturum siliniyor')
+          LinearProgressIndicator(semanticsLabel: l10n.assessmentDeleting)
         else
           OutlinedButton.icon(
             onPressed: _delete,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: SozColors.error,
-              backgroundColor: Colors.white,
-            ),
-            icon: const Icon(Icons.delete_outline),
+            style: OutlinedButton.styleFrom(foregroundColor: SozPalette.danger),
+            icon: const Icon(Icons.delete_outline_rounded),
             label: Text(
-              record.audio == null ? 'Sonucu sil' : 'Kaydı ve sonucu sil',
+              record.audio == null
+                  ? l10n.assessmentDeleteResult
+                  : l10n.assessmentDeleteRecordingAndResult,
             ),
           ),
       ],
@@ -160,25 +193,25 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
             FilledButton.icon(
               onPressed: () =>
                   Navigator.pop(context, AssessmentResultAction.repeat),
-              icon: const Icon(Icons.replay),
-              label: const Text('Yeniden kaydet'),
+              icon: const Icon(Icons.replay_rounded),
+              label: Text(l10n.voiceRecordAgain),
             )
           else
             FilledButton(
               onPressed: () => Navigator.maybePop(context),
-              child: const Text('Sonucu kapat'),
+              child: Text(l10n.assessmentCloseResult),
             ),
           if (report.hasLowConfidence)
             OutlinedButton(
               onPressed: () => Navigator.maybePop(context),
-              child: const Text('Sonucu kapat'),
+              child: Text(l10n.assessmentCloseResult),
             )
           else
             OutlinedButton.icon(
               onPressed: () =>
                   Navigator.pop(context, AssessmentResultAction.repeat),
-              icon: const Icon(Icons.replay),
-              label: const Text('Yeniden kaydet'),
+              icon: const Icon(Icons.replay_rounded),
+              label: Text(l10n.voiceRecordAgain),
             ),
         ],
       ],
@@ -206,17 +239,17 @@ class _RatingRow extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: SozColors.mint,
-              fontSize: prominent ? 16 : 14,
-              fontWeight: prominent ? FontWeight.w700 : FontWeight.w400,
+              color: SozPalette.violetSoft,
+              fontSize: prominent ? 17 : 15,
+              fontWeight: prominent ? FontWeight.w800 : FontWeight.w600,
             ),
           ),
         ),
         Text(
-          '$rating / 100',
+          context.l10n.assessmentRatingOutOf(rating),
           style: const TextStyle(
             color: Colors.white,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ],
