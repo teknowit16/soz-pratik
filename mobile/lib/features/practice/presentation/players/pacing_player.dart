@@ -335,10 +335,13 @@ class _SyllableBoard extends StatelessWidget {
       }
       offset += word.length;
       words.add(
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: cells,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: cells,
+          ),
         ),
       );
     }
@@ -401,19 +404,12 @@ class _SyllableCell extends StatelessWidget {
               if (showBar)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: ClipRRect(
+                  child: LinearProgressIndicator(
+                    value: fill.clamp(0.0, 1.0),
+                    minHeight: 8,
                     borderRadius: BorderRadius.circular(6),
-                    child: SizedBox(
-                      height: 8,
-                      child: ColoredBox(
-                        color: palette.light.withValues(alpha: 0.4),
-                        child: FractionallySizedBox(
-                          alignment: Alignment.centerLeft,
-                          widthFactor: fill.clamp(0.0, 1.0),
-                          child: ColoredBox(color: palette.base),
-                        ),
-                      ),
-                    ),
+                    color: palette.base,
+                    backgroundColor: palette.light.withValues(alpha: 0.4),
                   ),
                 ),
             ],

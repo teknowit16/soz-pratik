@@ -366,7 +366,10 @@ class _LadderEditorViewState extends State<_LadderEditorView> {
                   editor.length,
                   widget.spec.minSteps,
                 ),
-                trailing: TextButton.icon(
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
                   onPressed: editor.length < 2 ? null : editor.sortBySuds,
                   icon: const Icon(Icons.sort_rounded),
                   label: Text(l10n.practiceLadderSort),
@@ -450,7 +453,9 @@ class _StepEditorCard extends StatelessWidget {
               onChangeEnd: (_) => editor.sortBySuds(),
             ),
           ),
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (suds == null)
                 SozPill(
@@ -464,7 +469,6 @@ class _StepEditorCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: SozPalette.muted),
                 ),
-              const Spacer(),
               IconButton(
                 tooltip: l10n.practiceLadderMoveUp,
                 onPressed: index == 0 ? null : () => editor.move(step.id, -1),
