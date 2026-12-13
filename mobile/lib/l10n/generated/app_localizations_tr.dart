@@ -3022,6 +3022,20 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye\'de 112\'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.';
 
   @override
+  String get settingsShareTitle => 'Herkese aç';
+
+  @override
+  String get settingsShareBody =>
+      'Bunu uygulama içinden değiştiremiyorum. Açılan sayfada Access bölümüne gir, Who can access altında Public\'i seç. Public görünmüyorsa ekip yöneticisinin Apps panosunda herkese açık uygulamalara izin vermesi gerekir.';
+
+  @override
+  String get settingsShareAction => 'Erişim sayfasını aç';
+
+  @override
+  String get settingsShareFailed =>
+      'Sayfa açılamadı. Tarayıcıda cursor.com/dashboard/apps adresini aç.';
+
+  @override
   String get voiceTitle => 'Sesli deneme';
 
   @override

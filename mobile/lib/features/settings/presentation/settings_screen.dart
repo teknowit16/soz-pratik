@@ -8,6 +8,7 @@ import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/routes/recordings_screen.dart';
 
+import '../application/external_link.dart';
 import '../application/local_data_eraser.dart';
 import 'safety_screen.dart';
 import 'settings_widgets.dart';
@@ -47,6 +48,8 @@ class SettingsScreen extends ConsumerWidget {
           style: text.bodyLarge?.copyWith(color: SozPalette.muted),
         ),
         SizedBox(height: tokens.space5),
+        const _ShareCard(),
+        SizedBox(height: tokens.space3),
         const _LanguageCard(),
         SizedBox(height: tokens.space3),
         const WeeklyTargetTile(),
@@ -197,6 +200,51 @@ class _LanguageCard extends ConsumerWidget {
           Text(
             l10n.settingsLanguageHint,
             style: text.bodySmall?.copyWith(color: SozPalette.muted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Opens the hosting dashboard where the owner sets who can open the app.
+/// The app itself cannot change that setting.
+class _ShareCard extends ConsumerWidget {
+  const _ShareCard();
+
+  static final _accessPage = Uri.parse(
+    'https://cursor.com/dashboard/apps/soz-pratik.apps.grok.bot',
+  );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    return SozCard(
+      key: const ValueKey('settings-share'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.settingsShareTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          SizedBox(height: tokens.space2),
+          Text(l10n.settingsShareBody),
+          SizedBox(height: tokens.space3),
+          FilledButton(
+            key: const ValueKey('settings-share-open'),
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final failed = l10n.settingsShareFailed;
+              final opened = await ref
+                  .read(externalLinkLauncherProvider)
+                  .open(_accessPage);
+              if (!opened) {
+                messenger.showSnackBar(SnackBar(content: Text(failed)));
+              }
+            },
+            child: Text(l10n.settingsShareAction),
           ),
         ],
       ),

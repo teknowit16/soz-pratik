@@ -48,14 +48,14 @@ function transcribeRequest(
   return new Request("https://soz.test/api/coach/transcribe", {
     method: "POST",
     body: form,
-    headers,
+    headers: { origin: "https://soz.test", ...headers },
   });
 }
 
 function speakRequest(body: unknown, headers: Record<string, string> = {}, raw?: string): Request {
   return new Request("https://soz.test/api/coach/speak", {
     method: "POST",
-    headers: { "content-type": "application/json", ...headers },
+    headers: { "content-type": "application/json", origin: "https://soz.test", ...headers },
     body: raw ?? JSON.stringify(body),
   });
 }
@@ -161,7 +161,7 @@ describe("handleTranscribeRequest", () => {
   it("rejects non-multipart bodies, cross-site calls and rate-limit overflow", async () => {
     const json = new Request("https://soz.test/api/coach/transcribe", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", origin: "https://soz.test" },
       body: "{}",
     });
     expect((await handleTranscribeRequest(json, deps())).status).toBe(415);

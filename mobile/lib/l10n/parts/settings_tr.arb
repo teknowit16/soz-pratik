@@ -225,5 +225,21 @@
   "settingsSafetyCrisisBody": "Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye'de 112'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.",
   "@settingsSafetyCrisisBody": {
     "description": "Safety page crisis guidance with emergency numbers."
+  },
+  "settingsShareTitle": "Herkese aç",
+  "@settingsShareTitle": {
+    "description": "Settings card title for making the published app public."
+  },
+  "settingsShareBody": "Bunu uygulama içinden değiştiremiyorum. Açılan sayfada Access bölümüne gir, Who can access altında Public'i seç. Public görünmüyorsa ekip yöneticisinin Apps panosunda herkese açık uygulamalara izin vermesi gerekir.",
+  "@settingsShareBody": {
+    "description": "Explains that public access is changed on the apps dashboard, not in the app."
+  },
+  "settingsShareAction": "Erişim sayfasını aç",
+  "@settingsShareAction": {
+    "description": "Button that opens the app's access settings in the browser."
+  },
+  "settingsShareFailed": "Sayfa açılamadı. Tarayıcıda cursor.com/dashboard/apps adresini aç.",
+  "@settingsShareFailed": {
+    "description": "Snackbar when the access settings page could not be opened."
   }
 }

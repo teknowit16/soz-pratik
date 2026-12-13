@@ -35,12 +35,16 @@ export function error(status: number, code: CoachErrorCode, headers?: Record<str
 
 /**
  * Browsers send Sec-Fetch-Site on every request. A value other than
- * same-origin/none means another site triggered the request. Native mobile
- * clients send no header and are allowed.
+ * same-origin/none means another site triggered the request. A request that
+ * omits the header (a script, or an old client) is refused unless it also
+ * sends an Origin that is not the literal "null". The native app sends that
+ * Origin; the value is not compared with the host, because a proxy rewrites it.
  */
 export function isCrossSite(headers: Headers): boolean {
   const site = headers.get("sec-fetch-site");
-  return site !== null && !ALLOWED_FETCH_SITES.has(site.trim().toLowerCase());
+  if (site !== null) return !ALLOWED_FETCH_SITES.has(site.trim().toLowerCase());
+  const origin = headers.get("origin")?.trim().toLowerCase();
+  return !origin || origin === "null";
 }
 
 /**

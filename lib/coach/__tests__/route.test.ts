@@ -33,7 +33,7 @@ const roleplayBody = {
 function post(body: unknown, headers: Record<string, string> = {}, raw?: string) {
   return new Request("https://soz.test/api/coach", {
     method: "POST",
-    headers: { "content-type": "application/json", ...headers },
+    headers: { "content-type": "application/json", origin: "https://soz.test", ...headers },
     body: raw ?? JSON.stringify(body),
   });
 }
@@ -162,12 +162,22 @@ describe("handleCoachRequest", () => {
       expect(await response.json()).toEqual({ error: "forbidden" });
     });
 
-    it.each([["same-origin"], ["none"], [undefined]])("allows Sec-Fetch-Site %s", async (site) => {
+    it.each([["same-origin"], ["none"]])("allows Sec-Fetch-Site %s", async (site) => {
       const response = await handleCoachRequest(
-        post(roleplayBody, site ? { "sec-fetch-site": site } : {}),
+        post(roleplayBody, { "sec-fetch-site": site }),
         deps(),
       );
       expect(response.status).toBe(200);
+    });
+
+    it("rejects a caller that sends neither Sec-Fetch-Site nor an Origin", async () => {
+      const response = await handleCoachRequest(post(roleplayBody, { origin: "" }), deps());
+      expect(response.status).toBe(403);
+    });
+
+    it("rejects a null Origin when Sec-Fetch-Site is absent", async () => {
+      const response = await handleCoachRequest(post(roleplayBody, { origin: "null" }), deps());
+      expect(response.status).toBe(403);
     });
 
     it("ignores the Origin header, which proxies rewrite", async () => {
@@ -242,9 +252,12 @@ describe("handleCoachRequest", () => {
 });
 
 describe("helpers", () => {
-  it("isCrossSite only flags present, foreign values", () => {
-    expect(isCrossSite(new Headers())).toBe(false);
+  it("isCrossSite flags foreign sites and headerless callers", () => {
+    expect(isCrossSite(new Headers())).toBe(true);
+    expect(isCrossSite(new Headers({ origin: "null" }))).toBe(true);
+    expect(isCrossSite(new Headers({ origin: "https://phone.local" }))).toBe(false);
     expect(isCrossSite(new Headers({ "sec-fetch-site": "Same-Origin" }))).toBe(false);
+    expect(isCrossSite(new Headers({ "sec-fetch-site": "none" }))).toBe(false);
     expect(isCrossSite(new Headers({ "sec-fetch-site": "cross-site" }))).toBe(true);
   });
 

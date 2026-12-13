@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import '../domain/coach_models.dart';
 import 'coach_repository.dart';
+import 'native_origin.dart';
 
 /// Talks to the söz. server's `POST /api/coach` proxy. Strictly validates
 /// both directions and maps every failure to a [CoachException].
@@ -55,6 +56,7 @@ class HttpCoachRepository implements CoachRepository {
       ..headers['Content-Type'] = 'application/json'
       ..headers['Accept'] = 'application/json'
       ..bodyBytes = body;
+    stampNativeOrigin(outgoing.headers, endpoint);
     final response = await client.send(outgoing);
 
     if (response.statusCode == 429) {

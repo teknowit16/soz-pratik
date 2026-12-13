@@ -5129,6 +5129,30 @@ abstract class AppLocalizations {
   /// **'Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye\'de 112\'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.'**
   String get settingsSafetyCrisisBody;
 
+  /// Settings card title for making the published app public.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkese aç'**
+  String get settingsShareTitle;
+
+  /// Explains that public access is changed on the apps dashboard, not in the app.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu uygulama içinden değiştiremiyorum. Açılan sayfada Access bölümüne gir, Who can access altında Public\'i seç. Public görünmüyorsa ekip yöneticisinin Apps panosunda herkese açık uygulamalara izin vermesi gerekir.'**
+  String get settingsShareBody;
+
+  /// Button that opens the app's access settings in the browser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erişim sayfasını aç'**
+  String get settingsShareAction;
+
+  /// Snackbar when the access settings page could not be opened.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa açılamadı. Tarayıcıda cursor.com/dashboard/apps adresini aç.'**
+  String get settingsShareFailed;
+
   /// Title of the recording panel used inside exercises.
   ///
   /// In tr, this message translates to:

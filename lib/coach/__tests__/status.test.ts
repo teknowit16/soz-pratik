@@ -15,7 +15,9 @@ function limiter(limit = 10) {
 }
 
 const get = (headers: Record<string, string> = {}) =>
-  new Request("https://app.test/api/coach/status", { headers });
+  new Request("https://app.test/api/coach/status", {
+    headers: { origin: "https://app.test", ...headers },
+  });
 
 describe("handleStatusRequest", () => {
   it("reports a missing key without calling xAI", async () => {

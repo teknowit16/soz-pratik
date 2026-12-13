@@ -129,6 +129,7 @@ void main() {
         await _pumpSettings(tester, locale);
         expect(find.text(l10n.settingsTitle), findsOneWidget);
         for (final key in [
+          'settings-share',
           'settings-language',
           'weekly-target-tile',
           'settings-profile',
@@ -149,6 +150,21 @@ void main() {
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the share button opens the access page', (tester) async {
+        final launcher = _FakeLauncher();
+        await _pumpSettings(
+          tester,
+          locale,
+          overrides: [externalLinkLauncherProvider.overrideWithValue(launcher)],
+        );
+        await tester.tap(_key('settings-share-open'));
+        await tester.pumpAndSettle();
+        expect(
+          launcher.opened.single.toString(),
+          'https://cursor.com/dashboard/apps/soz-pratik.apps.grok.bot',
+        );
       });
 
       testWidgets('switching the language relabels the screen at once', (

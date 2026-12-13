@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import '../domain/coach_models.dart';
+import 'native_origin.dart';
 
 /// Speech to text and text to speech through the söz. server, which forwards
 /// to xAI. Failures are always a [CoachException] subtype.
@@ -57,6 +58,7 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
       ..files.add(
         http.MultipartFile.fromBytes('audio', wav, filename: 'speech.wav'),
       );
+    stampNativeOrigin(request.headers, _transcribe);
     final bytes = await _run(request, maxBytes: 64 * 1024);
     final Object? json;
     try {
@@ -84,6 +86,7 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
       ..bodyBytes = utf8.encode(
         jsonEncode({'text': clipped, 'locale': locale}),
       );
+    stampNativeOrigin(request.headers, _speak);
     final bytes = await _run(
       request,
       maxBytes: CoachVoiceLimits.maxSpeechAudioBytes,

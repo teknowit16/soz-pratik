@@ -3080,6 +3080,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you have thoughts of harming yourself or you aren\'t safe: in Türkiye call 112. If you\'re in another country, call your local emergency number. If you can, ask someone you trust to be with you now. The AI coach cannot provide emergency support.';
 
   @override
+  String get settingsShareTitle => 'Open it to everyone';
+
+  @override
+  String get settingsShareBody =>
+      'This cannot be changed from inside the app. On the page that opens, go to Access and choose Public under Who can access. If Public is missing, a team admin has to allow public apps in the Apps dashboard.';
+
+  @override
+  String get settingsShareAction => 'Open the access page';
+
+  @override
+  String get settingsShareFailed =>
+      'The page could not be opened. Go to cursor.com/dashboard/apps in a browser.';
+
+  @override
   String get voiceTitle => 'Voice take';
 
   @override
