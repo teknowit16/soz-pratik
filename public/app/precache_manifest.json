@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "url": "assets/AssetManifest.b33242fb.bin",
+      "hash": "b33242fb",
+      "size": 2212,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/AssetManifest.bin.b66d3156.json",
+      "hash": "b66d3156",
+      "size": 2954,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/FontManifest.b7fc12fc.json",
+      "hash": "b7fc12fc",
+      "size": 516,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/NOTICES.6513f1e0",
+      "hash": "6513f1e0",
+      "size": 1431987,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/config.ae0b555d.json",
+      "hash": "ae0b555d",
+      "size": 50,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Nunito-400.c3b25885.ttf",
+      "hash": "c3b25885",
+      "size": 132328,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Nunito-600.abfdc0c6.ttf",
+      "hash": "abfdc0c6",
+      "size": 132300,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Nunito-700.8c179e5b.ttf",
+      "hash": "8c179e5b",
+      "size": 132268,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Nunito-800.a738bab4.ttf",
+      "hash": "a738bab4",
+      "size": 132224,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Nunito-900.baa4a931.ttf",
+      "hash": "baa4a931",
+      "size": 132164,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Nunito-OFL.580df76c.txt",
+      "hash": "580df76c",
+      "size": 4385,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/birthday-party.fd939e70.webp",
+      "hash": "fd939e70",
+      "size": 91848,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/cafe-counter.4669603f.webp",
+      "hash": "4669603f",
+      "size": 71666,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/city-market.8578efc8.webp",
+      "hash": "8578efc8",
+      "size": 164978,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/family-kitchen.a9ae3228.webp",
+      "hash": "a9ae3228",
+      "size": 106920,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/night-sky-camp.645aec2c.webp",
+      "hash": "645aec2c",
+      "size": 120822,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/office-meeting.c9c80cb7.webp",
+      "hash": "c9c80cb7",
+      "size": 65816,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/park-picnic.a3e7f990.webp",
+      "hash": "a3e7f990",
+      "size": 145542,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/images/scenes/train-station.ca2a404d.webp",
+      "hash": "ca2a404d",
+      "size": 76836,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/galaxy_1.69968670.json",
+      "hash": "69968670",
+      "size": 46624,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/galaxy_2.ca6e2f95.json",
+      "hash": "ca6e2f95",
+      "size": 31675,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/galaxy_3.cf3f0a7b.json",
+      "hash": "cf3f0a7b",
+      "size": 35157,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/galaxy_4.f7fe8568.json",
+      "hash": "f7fe8568",
+      "size": 49750,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/galaxy_5.640c73b1.json",
+      "hash": "640c73b1",
+      "size": 49374,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/galaxy_6.770a7409.json",
+      "hash": "770a7409",
+      "size": 47309,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/journey.3e249b6a.json",
+      "hash": "3e249b6a",
+      "size": 200,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/journey/sources.8bac8343.json",
+      "hash": "8bac8343",
+      "size": 7704,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/MaterialIcons-Regular.36bf98c2.otf",
+      "hash": "36bf98c2",
+      "size": 25060,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/fallback/Roboto-Regular.79e85140.ttf",
+      "hash": "79e85140",
+      "size": 171676,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/material_ui/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/record_web/assets/js/record.worklet.21b830de.js",
+      "hash": "21b830de",
+      "size": 11762,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/stretch_effect.ab412f07.frag",
+      "hash": "ab412f07",
+      "size": 6737,
+      "urlHashed": true
+    },
+    {
+      "url": "canvaskit/canvaskit.js",
+      "hash": "4719b51c",
+      "size": 87031,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/canvaskit.wasm",
+      "hash": "f3c2ff16",
+      "size": 7315452,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/chromium/canvaskit.js",
+      "hash": "b836e30a",
+      "size": 86270,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/chromium/canvaskit.wasm",
+      "hash": "e269e717",
+      "size": 5463539,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm.js",
+      "hash": "02e82120",
+      "size": 63987,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm.wasm",
+      "hash": "eee8d996",
+      "size": 3612593,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm_heavy.js",
+      "hash": "545e678b",
+      "size": 64100,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm_heavy.wasm",
+      "hash": "7f038b46",
+      "size": 5232730,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/webparagraph/canvaskit.js",
+      "hash": "6a95972e",
+      "size": 76114,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/webparagraph/canvaskit.wasm",
+      "hash": "01f0337c",
+      "size": 3753480,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/wimp.js",
+      "hash": "7a8fd95f",
+      "size": 59634,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/wimp.wasm",
+      "hash": "ff8c68c4",
+      "size": 3605233,
+      "urlHashed": false
+    },
+    {
+      "url": "drift_worker.js",
+      "hash": "cebb509d",
+      "size": 359033,
+      "urlHashed": false
+    },
+    {
+      "url": "favicon.png",
+      "hash": "533d35cb",
+      "size": 5717,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter.js",
+      "hash": "d2e7708f",
+      "size": 13169,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter_bootstrap.js",
+      "hash": "4cd1cce5",
+      "size": 14626,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-192.png",
+      "hash": "a4e20966",
+      "size": 27627,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-512.png",
+      "hash": "0729b6d9",
+      "size": 134851,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-192.png",
+      "hash": "6d5b3086",
+      "size": 19299,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-512.png",
+      "hash": "b03c30a2",
+      "size": 99558,
+      "urlHashed": false
+    },
+    {
+      "url": "index.html",
+      "hash": "78b6928a",
+      "size": 2857,
+      "urlHashed": false
+    },
+    {
+      "url": "main.dart.716353e5.js",
+      "hash": "716353e5",
+      "size": 4449496,
+      "urlHashed": true
+    },
+    {
+      "url": "manifest.json",
+      "hash": "701e8849",
+      "size": 1012,
+      "urlHashed": false
+    },
+    {
+      "url": "sqlite3.wasm",
+      "hash": "e7451780",
+      "size": 758836,
+      "urlHashed": false
+    },
+    {
+      "url": "version.json",
+      "hash": "5c4f11c2",
+      "size": 90,
+      "urlHashed": false
+    }
+  ]
+}

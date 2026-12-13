@@ -23,4 +23,14 @@ cd "$root/public/app"
 rm -f .last_build_id flutter.js.map flutter_service_worker.js
 rm -f canvaskit/skwasm* canvaskit/wimp*
 find canvaskit -name '*.symbols' -delete
+# record_web loads its AudioWorklet by a fixed, unhashed asset path.
+worklet_dir=assets/packages/record_web/assets/js
+hashed_worklet="$(find "$worklet_dir" -name 'record.worklet.*.js' | head -n 1)"
+if [[ ! -f "$worklet_dir/record.worklet.js" ]]; then
+  if [[ -z "$hashed_worklet" ]]; then
+    echo "record_web worklet missing from the build" >&2
+    exit 1
+  fi
+  cp "$hashed_worklet" "$worklet_dir/record.worklet.js"
+fi
 echo "Flutter web build copied to public/app ($(du -sh "$root/public/app" | cut -f1))."

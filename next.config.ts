@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
       { source: "/app/flutter_bootstrap.js", headers: revalidate },
       { source: "/app/manifest.json", headers: revalidate },
       { source: "/app/canvaskit/:path*", headers: revalidate },
+      { source: "/app/drift_worker.js", headers: revalidate },
+      { source: "/app/sqlite3.wasm", headers: revalidate },
+      {
+        source: "/app/assets/packages/record_web/assets/js/record.worklet.js",
+        headers: revalidate,
+      },
     ];
   },
 };

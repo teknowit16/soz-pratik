@@ -1,0 +1,204 @@
+{
+  "sources": [
+    {
+      "id": "florence-home",
+      "title": "Evde kekemelik egzersizleri nasıl yapılır?",
+      "publisher": "Florence Nightingale Hastaneleri",
+      "url": "https://www.florence.com.tr/guncel-saglik/evde-kekemelik-egzersizleri-nasil-yapilir",
+      "language": "tr",
+      "type": "clinic"
+    },
+    {
+      "id": "dilgem-exercises",
+      "title": "Çocuklarda kekemeliğin şiddetini azaltmak için egzersizler",
+      "publisher": "DİLGEM",
+      "url": "https://www.dilgem.com.tr/tr/makaleler/cocuklarda-kekemeligin-siddetini-azaltmak-icin-egzersizler/",
+      "language": "tr",
+      "type": "clinic"
+    },
+    {
+      "id": "cocukla-akademi",
+      "title": "Kekemelik Egzersizleri: Çocuklar İçin Evde 9 Oyun ve 5 Kural",
+      "publisher": "Çocukla Akademi",
+      "url": "https://www.cocuklaakademi.com/kekemelik-egzersizleri/",
+      "language": "tr",
+      "type": "clinic"
+    },
+    {
+      "id": "asimeren-home",
+      "title": "Evde basit kekemelik egzersizleri",
+      "publisher": "psikologasimeren.com",
+      "url": "https://psikologasimeren.com/evde-basit-kekemelik-egzersizleri/",
+      "language": "tr",
+      "type": "article"
+    },
+    {
+      "id": "acibadem-stuttering",
+      "title": "Kekemelik neden olur, nasıl geçer?",
+      "publisher": "Acıbadem Sağlık Grubu",
+      "url": "https://www.acibadem.com.tr/hastaliklar-ve-belirtiler/kekemelik-neden-olur-nasil-gecer/",
+      "language": "tr",
+      "type": "clinic"
+    },
+    {
+      "id": "kekemeler-dernegi",
+      "title": "Kekeliyor musun? Yalnız değilsin!",
+      "publisher": "Kekemeler Derneği",
+      "url": "https://www.kekemelerdernegi.com/new/kekeliyor-musun-yalniz-degilsin/",
+      "language": "tr",
+      "type": "organization"
+    },
+    {
+      "id": "kekemeler-duyarsizlasma",
+      "title": "Duyarsızlaşma Çalışmaları",
+      "publisher": "Kekemeler Derneği",
+      "url": "https://www.kekemelerdernegi.com/new/duyarsizlasma-calismalari/",
+      "language": "tr",
+      "type": "organization"
+    },
+    {
+      "id": "kekemeler-oz-yardim",
+      "title": "Özgürce Kekele Öz Yardım Grubu Olan İllerimiz",
+      "publisher": "Kekemeler Derneği",
+      "url": "https://www.kekemelerdernegi.com/new/ozgurce-kekele-oz-yardim-grubu-olan-illerimiz/",
+      "language": "tr",
+      "type": "organization"
+    },
+    {
+      "id": "asha-fluency",
+      "title": "Stuttering, Cluttering, and Fluency (Practice Portal)",
+      "publisher": "American Speech-Language-Hearing Association",
+      "url": "https://www.asha.org/practice-portal/clinical-topics/fluency-disorders/",
+      "language": "en",
+      "type": "guideline"
+    },
+    {
+      "id": "neumann-guideline-2017",
+      "title": "The Pathogenesis, Assessment and Treatment of Speech Fluency Disorders (S3 guideline summary)",
+      "publisher": "Deutsches Ärzteblatt International (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5504509/",
+      "language": "en",
+      "type": "guideline"
+    },
+    {
+      "id": "nidcd-stuttering",
+      "title": "Stuttering",
+      "publisher": "National Institute on Deafness and Other Communication Disorders (NIH)",
+      "url": "https://www.nidcd.nih.gov/health/stuttering",
+      "language": "en",
+      "type": "guideline"
+    },
+    {
+      "id": "camperdown-guide",
+      "title": "The Camperdown Program Stuttering Treatment Guide",
+      "publisher": "Australian Stuttering Research Centre",
+      "url": "https://www.uts.edu.au/globalassets/sites/default/files/2021-08/camperdown-program-treatment-guide-14-june2018_mod_20210812.pdf",
+      "language": "en",
+      "type": "guideline"
+    },
+    {
+      "id": "adult-interventions-review-2020",
+      "title": "A systematic review of interventions for adults who stutter",
+      "publisher": "Journal of Fluency Disorders (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32438123/",
+      "language": "en",
+      "type": "research"
+    },
+    {
+      "id": "menzies-cbt-2008",
+      "title": "An Experimental Clinical Trial of a Cognitive-Behavior Therapy Package for Chronic Stuttering",
+      "publisher": "Journal of Speech, Language, and Hearing Research",
+      "url": "https://pubs.asha.org/doi/10.1044/1092-4388(2008/07-0070)",
+      "language": "en",
+      "type": "research"
+    },
+    {
+      "id": "sfa-self-therapy",
+      "title": "Self-Therapy for the Stutterer",
+      "publisher": "Stuttering Foundation",
+      "url": "https://www.stutteringhelp.org/sites/default/files/Book0012_2024.pdf",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "sfa-advice",
+      "title": "Advice to Those Who Stutter",
+      "publisher": "Stuttering Foundation",
+      "url": "https://stutteringhelp.org/sites/default/files/Migrate/book0009_may2010.pdf",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-self-help",
+      "title": "Self-help for stammering",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/people-who-stammer/therapy-courses-self-help/self-help-stammering",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "nhs-desensitisation",
+      "title": "Adult speech and language therapy: stammering",
+      "publisher": "County Durham and Darlington NHS Foundation Trust",
+      "url": "https://www.cddft.nhs.uk/services/adult-speech-and-language-therapy/stammering",
+      "language": "en",
+      "type": "clinic"
+    },
+    {
+      "id": "mayo-stuttering",
+      "title": "Stuttering – Diagnosis and treatment",
+      "publisher": "Mayo Clinic",
+      "url": "https://www.mayoclinic.org/diseases-conditions/stuttering/diagnosis-treatment/drc-20353577",
+      "language": "en",
+      "type": "clinic"
+    },
+    {
+      "id": "nsa-adults",
+      "title": "Stuttering Support for Adults",
+      "publisher": "National Stuttering Association",
+      "url": "https://www.westutter.org/adults",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "vanriper-review",
+      "title": "Van Riper's block modification techniques: might they sometimes do more harm than good?",
+      "publisher": "stammeringresearch.org",
+      "url": "https://www.stammeringresearch.org/articles/VanRiper-block-modification-review.pdf",
+      "language": "en",
+      "type": "research"
+    },
+    {
+      "id": "stamma-phone-calls",
+      "title": "Using the phone if you stammer",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/help-speaking-situations/using-phone-if-you-stammer",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-cafes-shops",
+      "title": "Stammering in cafés, shops, services, etc",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/help-speaking-situations/stammering-cafes-shops-services-etc",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-presentations",
+      "title": "Presentations & public speaking if you stammer",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/help-speaking-situations/presentations-public-speaking-if-you-stammer",
+      "language": "en",
+      "type": "organization"
+    },
+    {
+      "id": "stamma-job-interviews",
+      "title": "Job interviews & stammering",
+      "publisher": "STAMMA – The British Stammering Association",
+      "url": "https://stamma.org/get-help/people-who-stammer/work-job-hunting/job-interviews",
+      "language": "en",
+      "type": "organization"
+    }
+  ]
+}

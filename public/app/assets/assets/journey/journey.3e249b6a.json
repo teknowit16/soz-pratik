@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "sources": "sources.json",
+  "galaxies": [
+    "galaxy_1.json",
+    "galaxy_2.json",
+    "galaxy_3.json",
+    "galaxy_4.json",
+    "galaxy_5.json",
+    "galaxy_6.json"
+  ]
+}

@@ -1,0 +1,689 @@
+{
+  "id": "discovery-nebula",
+  "number": 1,
+  "palette": "sky",
+  "title": {"tr": "Keşif Bulutsusu", "en": "Discovery Nebula"},
+  "subtitle": {"tr": "Konuşmanı tanı, temeli kur", "en": "Know your speech, build the base"},
+  "goal": {
+    "tr": "Kekemeliği doğru tanı, başlangıç ölçümünü al ve beden, nefes ve ses arasındaki bağı kur.",
+    "en": "Understand stuttering, record your starting point and connect body, breath and voice."
+  },
+  "levels": [
+    {
+      "id": "l01",
+      "number": 1,
+      "title": {"tr": "Merhaba konuşmam", "en": "Hello, my speech"},
+      "summary": {
+        "tr": "Kekemeliğin ne olduğunu öğren, ilk kaydını al ve konuşmanı puanla.",
+        "en": "Learn what stuttering is, make your first recording and rate your speech."
+      },
+      "planet": {"palette": "sky", "style": "rocky"},
+      "exercises": [
+        {
+          "id": "l01-what-is-stuttering",
+          "kind": "learn",
+          "title": {"tr": "Kekemelik nedir?", "en": "What is stuttering?"},
+          "goal": {
+            "tr": "Yolculuğa doğru bilgiyle başlamak, gereksiz suçluluk ve korkuyu azaltır.",
+            "en": "Starting with accurate facts reduces needless guilt and fear."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları kendi hızında oku.", "en": "Read the cards at your own pace."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["asha-fluency", "nidcd-stuttering", "adult-interventions-review-2020", "asimeren-home"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Konuşmanın akışı", "en": "The flow of speech"},
+                "body": {
+                  "tr": "Kekemelik; ses ya da hece tekrarları (b-b-bardak), uzatmalar (sssabah) ve sesin hiç çıkmadığı bloklarla konuşmanın akışının kesilmesidir. Ne söylemek istediğini bilirsin; zorluk, sözcüğün akmasındadır.",
+                  "en": "Stuttering interrupts the flow of speech with repeated sounds or syllables (b-b-book), prolonged sounds (ssssun) and blocks where no sound comes out. You know exactly what you want to say; the difficulty is in getting it to flow."
+                }
+              },
+              {
+                "title": {"tr": "Senin suçun değil", "en": "It is not your fault"},
+                "body": {
+                  "tr": "Kekemelik zekâ, kişilik ya da \"sinirlilik\" sorunu değildir. Beynin konuşmayı zamanlamasıyla ilgili, çoğu zaman çocuklukta başlayan bir durumdur. Yetişkinlerin yaklaşık yüzde biri kekeler.",
+                  "en": "Stuttering is not about intelligence, personality or \"nerves\". It relates to how the brain times speech and usually begins in childhood. About one in a hundred adults stutters."
+                }
+              },
+              {
+                "title": {"tr": "Kanıt ne diyor?", "en": "What does the evidence say?"},
+                "body": {
+                  "tr": "Yetişkinlerde en güçlü kanıt, konuşmayı yeniden yapılandıran tekniklerdedir: yumuşak başlangıç, hafif dokunuş, uzatılmış konuşma ve duraklama. Bilişsel-davranışçı çalışma ise kaygıyı ve kaçınmayı azaltır. Bu yolculuk ikisini birleştirir.",
+                  "en": "For adults, the strongest evidence supports speech restructuring: easy onset, light contact, prolonged speech and pausing. Cognitive-behavioural work reduces anxiety and avoidance. This journey combines both."
+                }
+              },
+              {
+                "title": {"tr": "Gerçekçi hedef", "en": "A realistic goal"},
+                "body": {
+                  "tr": "Amaç kusursuz akıcılık değil; daha az zorlanarak konuşmak ve istediğin her yerde söz alabilmek. Günde 10–15 dakikalık düzenli çalışma, ara sıra yapılan uzun çalışmalardan daha etkilidir.",
+                  "en": "The goal is not perfect fluency; it is speaking with less struggle and taking part wherever you want. Ten to fifteen minutes a day works better than occasional long sessions."
+                }
+              },
+              {
+                "title": {"tr": "Bir uzmanla çalış", "en": "Work with a professional"},
+                "body": {
+                  "tr": "söz. bir tedavi değildir. Mümkünse bir dil ve konuşma terapistiyle çalış; buradaki pratikler terapide öğrendiklerini günlük hayata taşımana yardım eder.",
+                  "en": "söz. is not a treatment. If you can, work with a speech-language therapist; these practices help you carry what you learn in therapy into daily life."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Kekemeliğin nedeni aşağıdakilerden hangisidir?", "en": "Which of these causes stuttering?"},
+                "options": [
+                  {"tr": "Düşük zekâ", "en": "Low intelligence"},
+                  {"tr": "Beynin konuşmayı zamanlamasındaki farklılık", "en": "Differences in how the brain times speech"},
+                  {"tr": "Kötü ebeveynlik", "en": "Bad parenting"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Kekemelik nörolojik ve gelişimsel bir durumdur; zekâ ya da yetiştirilme biçimiyle ilgili değildir.",
+                  "en": "Stuttering is a neurological and developmental condition; it is not about intelligence or upbringing."
+                }
+              },
+              {
+                "question": {"tr": "Hangi çalışma düzeni daha etkilidir?", "en": "Which practice routine works better?"},
+                "options": [
+                  {"tr": "Haftada bir, iki saat", "en": "Two hours once a week"},
+                  {"tr": "Her gün 10–15 dakika", "en": "Ten to fifteen minutes every day"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Kısa ve düzenli tekrar, becerilerin kalıcı olmasını sağlar.",
+                  "en": "Short, regular repetition makes skills stick."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l01-baseline-reading",
+          "kind": "reading",
+          "title": {"tr": "Başlangıç kaydı", "en": "Starting recording"},
+          "goal": {
+            "tr": "Bugünkü konuşmanı kaydetmek, ilerlemeni ileride karşılaştırmanı sağlar.",
+            "en": "Recording today's speech lets you compare your progress later."
+          },
+          "minutes": 3,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Sessiz bir yerde, her zamanki gibi oku. Teknik kullanmaya çalışma.", "en": "In a quiet place, read as you normally would. Do not try to use any technique."},
+            {"tr": "Kaydı dinle ama kendini yargılama; bu yalnızca bir başlangıç noktası.", "en": "Listen back without judging yourself; this is only a starting point."}
+          ],
+          "sources": ["camperdown-guide", "acibadem-stuttering"],
+          "params": {
+            "text": {
+              "tr": "Sabah erkenden kalktım ve pencereyi açtım. Hava serindi, sokakta simitçinin sesi duyuluyordu. Önce bir bardak çay demledim, sonra kahvaltı için peynir ve zeytin hazırladım. Kahvaltıdan sonra otobüse binip işe gittim. Yolda eski bir arkadaşıma rastladım; birlikte kısa bir sohbet ettik ve hafta sonu buluşmaya karar verdik. Öğle arasında iş arkadaşlarımla yemeğe çıktık ve yeni projeyi konuştuk. Akşam eve dönerken markete uğrayıp ekmek, süt ve biraz meyve aldım. Eve gelince ailemi aradım; annem hafta sonu için bize yemeğe gelmemizi istedi. Yorgundum ama gün güzel geçmişti. Yarın için küçük bir liste yaptım ve erkenden uyudum.",
+              "en": "I woke up early this morning and opened the window. The air was cool and I could hear the street vendor calling. First I made a cup of tea, then I set out cheese and olives for breakfast. After breakfast I took the bus to work. On the way I ran into an old friend; we had a short chat and decided to meet at the weekend. In the evening I stopped at the shop on my way home and bought bread and some fruit. I was tired, but the day had gone well. I wrote a small list for tomorrow and went to bed early."
+            },
+            "record": true
+          }
+        },
+        {
+          "id": "l01-first-rating",
+          "kind": "selfRating",
+          "title": {"tr": "İlk puanın", "en": "Your first rating"},
+          "goal": {
+            "tr": "0–8 ölçeğiyle kendi konuşmanı değerlendirmeyi öğrenmek, ilerlemeni görünür kılar.",
+            "en": "Learning to rate your speech on a 0–8 scale makes your progress visible."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 kekemelik yok, 1 çok hafif, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 1 extremely mild and 8 extremely severe."},
+            {"tr": "Bugünkü tipik konuşmanı düşünerek bir puan seç.", "en": "Pick a score for your typical speech today."}
+          ],
+          "sources": ["camperdown-guide"],
+          "params": {
+            "prompt": {
+              "tr": "Bugün genel olarak konuşman 0–8 arasında kaç puandı?",
+              "en": "On a 0–8 scale, how was your speech today overall?"
+            },
+            "record": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "l02",
+      "number": 2,
+      "title": {"tr": "Nefesin ritmi", "en": "Rhythm of breath"},
+      "summary": {"tr": "Nefesin konuşmadaki yerini öğren ve yavaş, rahat bir nefes ritmi kur.", "en": "Learn where breath fits into speech and build a slow, easy breathing rhythm."},
+      "planet": {"palette": "sky", "style": "gas"},
+      "exercises": [
+        {
+          "id": "l02-breath-support",
+          "kind": "learn",
+          "title": {"tr": "Nefes bir destektir", "en": "Breath is support"},
+          "goal": {"tr": "Nefesin konuşmadaki gerçek rolünü bilmek, nefes çalışmasından aşırı şey beklemeni önler.", "en": "Knowing breath's real role in speech keeps you from expecting too much of breathing exercises."},
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları kendi hızında oku.", "en": "Read the cards at your own pace."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["asimeren-home", "florence-home", "cocukla-akademi", "dilgem-exercises"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Nefes sesin yakıtıdır", "en": "Breath fuels the voice"},
+                "body": {"tr": "Ses, nefes verirken ses tellerinin titreşmesiyle oluşur. Rahat ve düzenli bir hava akışı, sesin kesintisiz başlamasına yardım eder. Bu yüzden nefesi, konuşmanın taşıyıcısı olarak çalışacağız.", "en": "Voice is made when the air you breathe out sets your vocal folds vibrating. A calm, steady airflow helps the voice start and keep going. That is why we treat breath as the carrier of speech."}
+              },
+              {
+                "title": {"tr": "Tek başına tedavi değil", "en": "Not a treatment on its own"},
+                "body": {"tr": "Araştırmalar, yalnızca nefese ya da gevşemeye dayanan yaklaşımları güçlü biçimde desteklemiyor. Nefes, konuşma tekniklerinin küçük ama yararlı bir parçasıdır. Bu yüzden burada nefes çalışmalarını kısa ve sade tutuyoruz.", "en": "Research does not strongly support approaches built on breathing or relaxation alone. Breath is a small but useful part of speech techniques. That is why we keep breathing practice short and simple here."}
+              },
+              {
+                "title": {"tr": "Karından, rahat nefes", "en": "Easy belly breathing"},
+                "body": {"tr": "Rahat nefes alırken omuzların yükselmez, karın hafifçe şişer. Amaç çok derin nefes almak değil; gerginlik olmadan yeterli havayı almak. Zorlama, sakin ve yavaş ol.", "en": "When you breathe easily your shoulders stay down and your belly rises a little. The aim is not a huge breath; it is enough air without tension. Do not force it; stay calm and slow."}
+              },
+              {
+                "title": {"tr": "Nefes ritüeli yok", "en": "No breathing ritual"},
+                "body": {"tr": "Her kelimeden önce derin nefes alma alışkanlığı edinme. Bu, konuşmayı daha da kasılmış hâle getirebilir. Nefes çalışmasını sakin anlarda, ayrı bir pratik olarak yap; konuşurken yalnızca rahat nefes al.", "en": "Do not make a habit of taking a deep breath before every word. It can make speech even more tense. Practise breathing in calm moments as a separate exercise; when you talk, simply breathe comfortably."}
+              },
+              {
+                "title": {"tr": "Rahatsızsan bırak", "en": "Stop if it feels wrong"},
+                "body": {"tr": "Baş dönmesi, sıkışma ya da rahatsızlık hissedersen çalışmayı bırak ve normal nefesine dön. Sağlık sorunun varsa nefes çalışmalarından önce doktoruna danış. Nefes çalışmaları her zaman rahat sınırlarında kalmalı.", "en": "If you feel dizzy, tight or uncomfortable, stop and return to normal breathing. If you have a health condition, check with your doctor first. Breathing practice should always stay within your comfort zone."}
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Bu uygulamada nefes çalışmasının yeri nedir?", "en": "What is the place of breathing practice in this app?"},
+                "options": [
+                  {"tr": "Kekemeliği tek başına tedavi eder", "en": "It treats stuttering on its own"},
+                  {"tr": "Sesin rahat başlamasına yardım eden bir destektir", "en": "It is a support that helps the voice start easily"},
+                  {"tr": "Her kelimeden önce yapılması gereken bir ritüeldir", "en": "It is a ritual to do before every word"}
+                ],
+                "answer": 1,
+                "explanation": {"tr": "Nefes, sesin taşıyıcısıdır; ama tek başına tedavi değildir ve konuşurken ritüele dönüştürülmemelidir.", "en": "Breath carries the voice, but it is not a treatment by itself and should not become a ritual while speaking."}
+              },
+              {
+                "question": {"tr": "Karından nefes alırken ne olması gerekir?", "en": "What should happen when you breathe from the belly?"},
+                "options": [
+                  {"tr": "Omuzlar yukarı kalkar", "en": "Your shoulders lift"},
+                  {"tr": "Karın hafifçe şişer, omuzlar gevşek kalır", "en": "Your belly rises slightly and your shoulders stay loose"},
+                  {"tr": "Nefes birkaç saniye sıkıca tutulur", "en": "You hold the breath tightly for several seconds"}
+                ],
+                "answer": 1,
+                "explanation": {"tr": "Rahat nefeste karın hafifçe hareket eder; omuz kalkması ve sıkma gerginlik işaretidir.", "en": "In easy breathing the belly moves gently; lifted shoulders and squeezing are signs of tension."}
+              }
+            ]
+          }
+        },
+        {
+          "id": "l02-belly-breath",
+          "kind": "breathing",
+          "title": {"tr": "Karın nefesi", "en": "Belly breathing"},
+          "goal": {"tr": "Yavaş ve rahat bir nefes ritmi, konuşma öncesi gerginliği azaltmana yardım eder.", "en": "A slow, easy breathing rhythm can help ease tension before speaking."},
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Sırtın dik ama rahat otur; bir elini karnına koy.", "en": "Sit comfortably upright and rest one hand on your belly."},
+            {"tr": "Burnundan sayarak nefes al; karının elini hafifçe ittiğini hisset.", "en": "Breathe in through your nose as you count and feel your belly nudge your hand."},
+            {"tr": "Kısa beklemede nefesi sıkıştırma, yalnızca bekle. Rahatsız ederse bu adımı atla.", "en": "During the short pause do not squeeze the breath, just wait. Skip it if it bothers you."},
+            {"tr": "Ağzından, uzun ve yumuşak bir akışla ver. Omuzlar ve çene gevşek kalsın.", "en": "Breathe out through your mouth in a long, soft stream. Keep shoulders and jaw loose."}
+          ],
+          "sources": ["florence-home", "asimeren-home", "dilgem-exercises"],
+          "caution": {"tr": "Baş dönmesi, sıkışma ya da rahatsızlık hissedersen dur ve normal nefesine dön. Astım, kalp ya da tansiyon gibi bir sağlık sorunun varsa nefes çalışmalarından önce doktoruna danış.", "en": "If you feel dizzy, tight or uncomfortable, stop and return to normal breathing. If you have asthma, a heart condition or blood-pressure problems, check with your doctor before breathing exercises."},
+          "params": {
+            "inhale": 4,
+            "hold": 2,
+            "exhale": 6,
+            "rest": 2,
+            "rounds": 8
+          }
+        },
+        {
+          "id": "l02-sss-exhale",
+          "kind": "breathing",
+          "title": {"tr": "Uzun \"sss\" nefesi", "en": "Long \"sss\" breath"},
+          "goal": {"tr": "Sesli nefes vermek, havayı düzgün ve kesintisiz akıtmanı kolaylaştırır.", "en": "Breathing out on a sound helps you let air flow smoothly and without breaks."},
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Rahat bir nefes al; omuzlar yerinde kalsın.", "en": "Take an easy breath and keep your shoulders still."},
+            {"tr": "Dişlerin hafifçe yakın, \"sss\" sesiyle havayı eşit ve düzgün bırak.", "en": "With teeth lightly close, let the air out on a smooth, even \"sss\"."},
+            {"tr": "Hedef uzunluk değil, düzgünlük. Ses titremeye başlarsa dur ve yeniden başla.", "en": "The goal is smoothness, not length. If the sound starts to wobble, stop and begin again."},
+            {"tr": "Süre kendiliğinden uzar; zorlama.", "en": "The duration will grow by itself; do not force it."}
+          ],
+          "sources": ["asimeren-home", "cocukla-akademi", "florence-home"],
+          "caution": {"tr": "Baş dönmesi, sıkışma ya da rahatsızlık hissedersen dur ve normal nefesine dön. Astım, kalp ya da tansiyon gibi bir sağlık sorunun varsa nefes çalışmalarından önce doktoruna danış.", "en": "If you feel dizzy, tight or uncomfortable, stop and return to normal breathing. If you have asthma, a heart condition or blood-pressure problems, check with your doctor before breathing exercises."},
+          "params": {
+            "inhale": 3,
+            "hold": 0,
+            "exhale": 8,
+            "rest": 2,
+            "rounds": 8,
+            "voicing": {"tr": "sss", "en": "sss"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "l03",
+      "number": 3,
+      "title": {"tr": "Gevşek beden", "en": "Relaxed body"},
+      "summary": {"tr": "Bedenindeki gerginliği fark et ve bırakmayı öğren; konuşma kaslarına nazik davran.", "en": "Notice tension in your body and learn to let go; be gentle with your speech muscles."},
+      "planet": {"palette": "sky", "style": "ice"},
+      "exercises": [
+        {
+          "id": "l03-muscle-relaxation",
+          "kind": "guided",
+          "title": {"tr": "Kas gevşetme turu", "en": "Muscle relaxation tour"},
+          "goal": {"tr": "Kasları önce kısaca sıkıp sonra bırakmak, gerginlik ile gevşekliğin farkını hissettirir.", "en": "Briefly tensing and then releasing muscles teaches you the difference between tension and ease."},
+          "minutes": 5,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Rahat bir yere otur ya da uzan. Telefonu sessize al.", "en": "Sit or lie down comfortably and silence your phone."},
+            {"tr": "Her adımda kası yaklaşık 5 saniye hafifçe sık, sonra bırak ve farkı hisset.", "en": "At each step, tense the muscle gently for about 5 seconds, then release and notice the difference."},
+            {"tr": "Nefesini tutma; sıkarken normal, bırakırken yavaşça nefes ver.", "en": "Do not hold your breath; breathe normally as you tense and let the air out slowly as you release."}
+          ],
+          "sources": ["florence-home", "acibadem-stuttering", "asha-fluency"],
+          "caution": {"tr": "Kas ya da eklem ağrın varsa o bölgeyi atla. Kasları ağrı yapacak kadar sıkma; hafif gerginlik yeter.", "en": "If you have muscle or joint pain, skip that area. Never tense so hard that it hurts; mild tension is enough."},
+          "params": {
+            "steps": [
+              {
+                "text": {"tr": "Üç yavaş nefes al. Her nefeste omuzlarının biraz daha indiğini hayal et.", "en": "Take three slow breaths. With each one, imagine your shoulders sinking a little lower."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Ellerini yumruk yap, hafifçe sık. Sonra bırak ve parmaklarındaki rahatlığı hisset.", "en": "Make loose fists and squeeze gently. Then release and feel the ease in your fingers."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Kollarını hafifçe bük, kaslarını sık. Sonra kollarını gevşekçe bırak.", "en": "Bend your arms slightly and tighten the muscles. Then let your arms drop loosely."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Omuzlarını kulaklarına doğru kaldır, tut. Sonra bırak ve omuzların ağırlaşsın.", "en": "Lift your shoulders towards your ears and hold. Then release and let them grow heavy."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Alnını hafifçe kırıştır, tut. Sonra bırak ve alnının düzleştiğini hisset.", "en": "Wrinkle your forehead gently and hold. Then release and feel it smooth out."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Karnını hafifçe içeri çek, tut. Sonra bırak ve karnının yumuşadığını hisset.", "en": "Draw your belly in slightly and hold. Then release and feel it soften."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Bacaklarını ve kalçalarını hafifçe sık, tut. Sonra bırak.", "en": "Tighten your legs and hips lightly and hold. Then release."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Ayak parmaklarını kıvır, tut. Sonra bırak ve ayaklarının yere yaslandığını hisset.", "en": "Curl your toes and hold. Then release and feel your feet rest on the floor."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Tüm bedenine bir kez tara. Hâlâ gergin bir yer var mı? Nefes verirken o yeri bırak.", "en": "Scan your whole body once. Is any spot still tense? Let it go as you breathe out."},
+                "seconds": 25
+              }
+            ]
+          }
+        },
+        {
+          "id": "l03-speech-muscle-scan",
+          "kind": "guided",
+          "title": {"tr": "Konuşma kası taraması", "en": "Speech-muscle scan"},
+          "goal": {"tr": "Çene, dudak, dil ve boğazdaki gereksiz gerginliği fark etmek, daha rahat konuşmanın ilk adımıdır.", "en": "Noticing needless tension in jaw, lips, tongue and throat is the first step towards easier speech."},
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Bu bir güçlendirme egzersizi değil; yalnızca fark edip bırakacaksın.", "en": "This is not a strengthening exercise; you only notice and let go."},
+            {"tr": "Hiçbir bölgeyi zorlamadan, sessizce ve dikkatle ilerle.", "en": "Move through each area quietly and attentively without forcing anything."},
+            {"tr": "Gerginlik bulursan nefes verirken bırak.", "en": "If you find tension, release it as you breathe out."}
+          ],
+          "sources": ["florence-home", "acibadem-stuttering", "asha-fluency"],
+          "params": {
+            "steps": [
+              {
+                "text": {"tr": "Sırtını dikleştir, ayaklarını yere bas. Normal nefes al.", "en": "Sit tall with your feet on the floor. Breathe normally."},
+                "seconds": 10
+              },
+              {
+                "text": {"tr": "Çenene dikkat et. Dişlerin birbirine değmesin; çene hafifçe sarkık olsun.", "en": "Notice your jaw. Let your teeth be apart and the jaw hang a little loose."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Dudaklarına dikkat et. Hafifçe kapalı olsunlar, sıkılı değil.", "en": "Notice your lips. Let them rest lightly closed, not pressed."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Diline dikkat et. Dil ağzının tabanında rahatça yatsın; damağa itme.", "en": "Notice your tongue. Let it lie easily on the floor of your mouth; do not push it up."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Boğazına dikkat et. Yutkun ve boğazının yumuşadığını hisset.", "en": "Notice your throat. Swallow and feel it soften."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Yüzünün tamamını bir kez daha tara; kaşlar, gözler, yanaklar yumuşasın.", "en": "Scan your whole face once more; let brows, eyes and cheeks soften."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Rahat bir nefes ver. Gerginlik varsa nefesle birlikte bırak.", "en": "Let out an easy breath. If any tension remains, release it with the air."},
+                "seconds": 15
+              }
+            ]
+          }
+        },
+        {
+          "id": "l03-yawn-sigh",
+          "kind": "guided",
+          "title": {"tr": "Esne ve iç çek", "en": "Yawn and sigh"},
+          "goal": {"tr": "Esneme ve iç çekme, boğazı açar ve rahat, gerilimsiz bir sesi hissettirir.", "en": "A yawn and a sigh open the throat and let you feel an easy, tension-free voice."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Esnemeyi zorlama; doğal bir esneme gelirse bırak.", "en": "Do not force a yawn; if a natural one comes, let it happen."},
+            {"tr": "İç çekerken sesin yüksekten alçağa, yumuşakça düşsün.", "en": "As you sigh, let your voice glide softly from high to low."}
+          ],
+          "sources": ["florence-home", "acibadem-stuttering", "asha-fluency"],
+          "caution": {"tr": "Çenende ağrı ya da kilitlenme varsa esnemeyi zorlama; yalnızca iç çekme adımlarını yap.", "en": "If you have jaw pain or locking, do not force the yawn; do only the sighing steps."},
+          "params": {
+            "steps": [
+              {
+                "text": {"tr": "Rahat otur. Esneme isteği duyarsan ağzını kendiliğinden açmasına izin ver.", "en": "Sit comfortably. If you feel a yawn coming, let your mouth open by itself."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Esnerken boğazının nasıl açıldığını ve karnının nasıl hareket ettiğini fark et.", "en": "As you yawn, notice how your throat opens and how your belly moves."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Burnundan rahat bir nefes al.", "en": "Breathe in easily through your nose."},
+                "seconds": 6
+              },
+              {
+                "text": {"tr": "İç çekerek \"haaa\" sesiyle ver. Ses yüksekten alçağa, kendiliğinden insin.", "en": "Sigh out on \"haaa\". Let the voice slide from high to low on its own."},
+                "seconds": 10
+              },
+              {
+                "text": {"tr": "Aynısını yavaşça yinele; her seferinde sesin daha yumuşak başlasın.", "en": "Repeat slowly; let the voice begin a little softer each time."},
+                "seconds": 25
+              },
+              {
+                "text": {"tr": "Şimdi \"haaa\" ardından \"ana\" de. Sesin aynı yumuşaklıkta kalsın.", "en": "Now say \"haaa\" followed by \"ah-nah\". Keep the same softness in your voice."},
+                "seconds": 20
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l04",
+      "number": 4,
+      "title": {"tr": "Ses nefese biner", "en": "Voice rides the breath"},
+      "summary": {"tr": "Nefes akışına yumuşakça ses ekle; mırıltıyla sesin rahat başladığını hisset.", "en": "Add voice gently to the airflow and feel it start easily through humming."},
+      "planet": {"palette": "sky", "style": "ocean"},
+      "exercises": [
+        {
+          "id": "l04-video-breath-flow",
+          "kind": "video",
+          "title": {"tr": "Nefes ve ses akışı", "en": "Breath and voice flow"},
+          "goal": {"tr": "Önce izleyerek, sesin nefes akışına nasıl eklendiğini görürsün; sonra kendin denersin.", "en": "Watching first shows you how voice joins the airflow before you try it yourself."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Videoyu izle: bir model nefesle sesi birleştiriyor.", "en": "Watch the video: a model joins breath and voice."},
+            {"tr": "Ardından aynı akışı kendin dene.", "en": "Then try the same flow yourself."}
+          ],
+          "sources": ["florence-home", "acibadem-stuttering", "asimeren-home"],
+          "params": {
+            "technique": "breathFlow",
+            "segments": [
+              {
+                "caption": {"tr": "Sakin bir nefes al.", "en": "Take a calm breath."},
+                "action": "inhale",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Havayı yumuşakça bırak.", "en": "Let the air out softly."},
+                "action": "exhale",
+                "ms": 3500
+              },
+              {
+                "caption": {"tr": "Bir nefes daha.", "en": "One more breath."},
+                "action": "inhale",
+                "ms": 2500
+              },
+              {
+                "caption": {"tr": "Önce yalnızca hava: hhh.", "en": "First just air: hhh."},
+                "action": "exhale",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Havaya ses ekle: hhh-aaa.", "en": "Add voice to the air: hhh-ah."},
+                "action": "voiceOn",
+                "ms": 3500
+              },
+              {
+                "caption": {"tr": "Aynı akışla mırılda: mmm.", "en": "Same flow, hum: mmm."},
+                "action": "hum",
+                "ms": 3500
+              },
+              {
+                "caption": {"tr": "Aynı akışla bir söz: anne.", "en": "Same flow, one word: mama."},
+                "action": "speak",
+                "ms": 3000
+              },
+              {
+                "caption": {"tr": "Dur, nefesi serbest bırak.", "en": "Stop and let the breath go."},
+                "action": "pause",
+                "ms": 1800
+              }
+            ],
+            "tryItems": [
+              {"tr": "hhh-aaa", "en": "hhh-ah"},
+              {"tr": "mmm-aaa", "en": "mmm-ah"},
+              {"tr": "hhh-ooo", "en": "hhh-oh"},
+              {"tr": "anne", "en": "mama"},
+              {"tr": "ela", "en": "easy"}
+            ]
+          }
+        },
+        {
+          "id": "l04-voiced-exhale",
+          "kind": "breathing",
+          "title": {"tr": "\"hhh-aaa\" nefesi", "en": "\"hhh-aaa\" breath"},
+          "goal": {"tr": "Sesi havanın üzerine yavaşça yerleştirmek, yumuşak başlangıcın ilk provasıdır.", "en": "Laying the voice on top of the air is the first rehearsal of an easy onset."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Rahat bir nefes al.", "en": "Take an easy breath."},
+            {"tr": "Verirken önce yalnızca \"hhh\" ile hava akıt.", "en": "As you breathe out, first let air flow on \"hhh\"."},
+            {"tr": "Hava akarken ses ekle: \"hhh-aaa\". Ses nefesin üstüne binsin.", "en": "While the air flows, add voice: \"hhh-ah\". Let the voice ride the breath."},
+            {"tr": "Gırtlağını sıkma, ses yüksek olmasın.", "en": "Do not squeeze your throat, and keep the volume low."}
+          ],
+          "sources": ["florence-home", "acibadem-stuttering", "asimeren-home"],
+          "caution": {"tr": "Baş dönmesi, sıkışma ya da rahatsızlık hissedersen dur ve normal nefesine dön. Astım, kalp ya da tansiyon gibi bir sağlık sorunun varsa nefes çalışmalarından önce doktoruna danış.", "en": "If you feel dizzy, tight or uncomfortable, stop and return to normal breathing. If you have asthma, a heart condition or blood-pressure problems, check with your doctor before breathing exercises."},
+          "params": {
+            "inhale": 3,
+            "hold": 0,
+            "exhale": 6,
+            "rest": 2,
+            "rounds": 8,
+            "voicing": {"tr": "hhh-aaa", "en": "hhh-ah"}
+          }
+        },
+        {
+          "id": "l04-humming",
+          "kind": "guided",
+          "title": {"tr": "Mırıldan", "en": "Hum"},
+          "goal": {"tr": "Mırıltı, sesin yumuşak ve titreşimle başlamasını kolay ve gerilimsiz hissettirir.", "en": "Humming makes a soft, vibrating start of voice feel easy and tension-free."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Dudaklar hafifçe kapalı, dişler ayrık olsun.", "en": "Keep your lips lightly closed and teeth apart."},
+            {"tr": "Ses hafif olsun; yüzünde ve burnunda gıdıklanma hissetmeye çalış.", "en": "Keep the sound light and try to feel a tickle in your face and nose."}
+          ],
+          "sources": ["florence-home", "acibadem-stuttering", "asimeren-home"],
+          "caution": {"tr": "Boğazını ya da yüzünü zorlama; mırıltı rahat ve hafif kalsın. Baş dönmesi olursa dur.", "en": "Do not strain your throat or face; keep the hum easy and light. Stop if you feel dizzy."},
+          "params": {
+            "steps": [
+              {
+                "text": {"tr": "Rahat bir nefes al. Dudaklar hafifçe kapalı, \"mmm\" diye mırılda. Sesi hafif tut.", "en": "Take an easy breath. With lips lightly closed, hum \"mmm\". Keep the sound light."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Dudaklarında ve burnunda hafif bir titreşim hisset. Titreşimi artırmaya çalışma.", "en": "Feel a gentle vibration in your lips and nose. Do not try to make it stronger."},
+                "seconds": 15
+              },
+              {
+                "text": {"tr": "Nefes bitmeden mırıltıyı durdur; nefesin sonuna zorlama.", "en": "Stop humming before your breath runs out; do not push to the very end."},
+                "seconds": 10
+              },
+              {
+                "text": {"tr": "Mırıltıyı açık bir sese bırak: \"mmm-aaa\". Geçiş kesintisiz olsun.", "en": "Release the hum into an open sound: \"mmm-ah\". Keep the change smooth."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Aynısını \"mmm-ooo\" ve \"mmm-eee\" ile yap.", "en": "Do the same with \"mmm-oh\" and \"mmm-ee\"."},
+                "seconds": 20
+              },
+              {
+                "text": {"tr": "Şimdi mırıltıdan bir söze geç: \"mmm-anne\". Ses, mırıltıdaki gibi akıcı kalsın.", "en": "Now move from the hum into a word: \"mmm-mama\". Keep the sound as smooth as in the hum."},
+                "seconds": 20
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l05",
+      "number": 5,
+      "title": {"tr": "Konuşmamı tanıyorum", "en": "Getting to know my speech"},
+      "summary": {"tr": "Takılma türlerini tanı, kendi konuşmanı yargılamadan dinle ve ikinci puanını ver.", "en": "Learn the types of disfluency, listen to your own speech without judging, and give your second rating."},
+      "planet": {"palette": "sky", "style": "crystal"},
+      "exercises": [
+        {
+          "id": "l05-disfluency-types",
+          "kind": "learn",
+          "title": {"tr": "Takılmaların türleri", "en": "Types of disfluency"},
+          "goal": {"tr": "Takılmaları adlandırabilmek, onları tanımanın ve zamanla değiştirmenin ilk adımıdır.", "en": "Being able to name disfluencies is the first step to recognising and, in time, changing them."},
+          "minutes": 5,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku ve kendi konuşmandan örnekler düşün.", "en": "Read the cards and think of examples from your own speech."},
+            {"tr": "Sonda üç kısa soruyu yanıtla.", "en": "Answer three short questions at the end."}
+          ],
+          "sources": ["asha-fluency", "sfa-self-therapy", "camperdown-guide"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Tekrar", "en": "Repetition"},
+                "body": {"tr": "Bir ses, hece ya da kelime tekrarlanır: \"b-b-bardak\", \"ba-ba-bardak\", \"ben ben ben\". Tekrarlar kısa ve rahat olabilir ya da gerginlikle birlikte gelebilir.", "en": "A sound, syllable or word is repeated: \"b-b-book\", \"ba-ba-book\", \"I I I\". Repetitions can be short and easy, or come with tension."}
+              },
+              {
+                "title": {"tr": "Uzatma", "en": "Prolongation"},
+                "body": {"tr": "Bir ses gereğinden uzun sürer: \"sssssu\", \"mmmmama\". Vurgu için yapılan uzatma kekemelik sayılmaz; kekemelikte uzatma istemeden olur.", "en": "A sound lasts longer than intended: \"ssssun\", \"mmmmom\". Stretching for emphasis is not stuttering; in stuttering the stretch happens unintentionally."}
+              },
+              {
+                "title": {"tr": "Blok", "en": "Block"},
+                "body": {"tr": "Ağız konuşmaya hazırdır ama ses çıkmaz. Hava ve ses durur, bazen yüz ve boğaz kasılır. Bloklar çoğu kişi için en zor takılma türüdür.", "en": "The mouth is ready to speak but no sound comes out. Air and voice stop, and sometimes the face or throat tightens. Blocks are the hardest type for many people."}
+              },
+              {
+                "title": {"tr": "İkincil davranışlar", "en": "Secondary behaviours"},
+                "body": {"tr": "Takılmayı bitirmek ya da gizlemek için eklenen davranışlardır: göz kırpma, baş sallama, ayak vurma, boğaz temizleme. Çoğu zaman farkında olmadan yapılır; fark etmek onları azaltmanın ilk adımıdır.", "en": "These are behaviours added to push through or hide a moment: eye blinking, head nodding, foot tapping, throat clearing. They are often unconscious; noticing them is the first step to reducing them."}
+              },
+              {
+                "title": {"tr": "Kaçınma", "en": "Avoidance"},
+                "body": {"tr": "Zor kelimeyi değiştirmek, \"şey\" demek ya da konuşmaktan kaçınmak kaçınma davranışıdır. Kısa vadede rahatlatır, uzun vadede korkuyu besler. Galaksi 5'te bunu ele alacağız.", "en": "Swapping a hard word, saying \"um\" or avoiding speaking altogether are avoidance behaviours. They bring short-term relief but feed fear in the long run. We will work on this in Galaxy 5."}
+              },
+              {
+                "title": {"tr": "Her gün aynı değil", "en": "Not the same every day"},
+                "body": {"tr": "Takılmaların sıklığı ve şiddeti günden güne, duruma göre değişir. Yorgunluk, heyecan ve telefon gibi durumlar artırabilir. Bu dalgalanma normaldir; tek bir güne göre karar verme.", "en": "The frequency and severity of stuttering change from day to day and situation to situation. Tiredness, excitement and phone calls can raise it. This fluctuation is normal; do not judge yourself on a single day."}
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "\"sssssu\" hangi takılma türüdür?", "en": "Which type is \"ssssun\"?"},
+                "options": [
+                  {"tr": "Tekrar", "en": "Repetition"},
+                  {"tr": "Uzatma", "en": "Prolongation"},
+                  {"tr": "Blok", "en": "Block"}
+                ],
+                "answer": 1,
+                "explanation": {"tr": "Ses gereğinden uzun sürüyorsa uzatma denir.", "en": "A sound that lasts longer than intended is a prolongation."}
+              },
+              {
+                "question": {"tr": "Aşağıdakilerden hangisi ikincil davranıştır?", "en": "Which of these is a secondary behaviour?"},
+                "options": [
+                  {"tr": "Sesin hiç çıkmaması", "en": "No sound coming out"},
+                  {"tr": "Takılırken göz kırpmak", "en": "Blinking while stuck"},
+                  {"tr": "Bir sesi tekrarlamak", "en": "Repeating a sound"}
+                ],
+                "answer": 1,
+                "explanation": {"tr": "İkincil davranışlar takılmaya eşlik eden ek hareketlerdir; göz kırpmak bir örnektir.", "en": "Secondary behaviours are extra movements that accompany a moment of stuttering; blinking is one."}
+              },
+              {
+                "question": {"tr": "Takılmaların sıklığı hakkında hangisi doğrudur?", "en": "Which statement about how often stuttering happens is true?"},
+                "options": [
+                  {"tr": "Her gün ve her durumda aynıdır", "en": "It is the same every day and in every situation"},
+                  {"tr": "Günden güne ve duruma göre değişir", "en": "It changes from day to day and by situation"},
+                  {"tr": "Yalnızca yorgunken görülür", "en": "It only happens when you are tired"}
+                ],
+                "answer": 1,
+                "explanation": {"tr": "Dalgalanma kekemeliğin tipik bir özelliğidir.", "en": "Fluctuation is a typical feature of stuttering."}
+              }
+            ]
+          }
+        },
+        {
+          "id": "l05-identify-moments",
+          "kind": "technique",
+          "title": {"tr": "Takılma anlarını bul", "en": "Find the moments"},
+          "goal": {"tr": "Kendi konuşmanı yargılamadan dinlemek, hangi anların zor olduğunu görmeni sağlar.", "en": "Listening to your own speech without judgement shows you which moments are difficult."},
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Önce aşağıdaki konulardan birini seç ve kısaca kaydet.", "en": "First pick one of the topics below and record a short take."},
+            {"tr": "Kaydı dinlerken takıldığın anları not et. Kendini suçlama; bu bir araştırma.", "en": "As you listen back, note the moments where you got stuck. No blame; this is research."},
+            {"tr": "Her an için türü belirle: tekrar, uzatma ya da blok.", "en": "For each moment, decide the type: repetition, prolongation or block."},
+            {"tr": "Bedeninde nerede gerginlik vardı? Çene, dudak, boğaz, omuz? Kısaca not al.", "en": "Where was the tension in your body? Jaw, lips, throat, shoulders? Make a quick note."}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "acibadem-stuttering"],
+          "params": {
+            "steps": [
+              {"tr": "Konuşmanı bir dakika kaydet; teknik kullanma, her zamanki gibi konuş.", "en": "Record about a minute of speech; use no technique, speak as you normally do."},
+              {"tr": "Kaydı bir kez gözlerini kapatarak, bir kez de konuşma anını hatırlayarak dinle.", "en": "Listen once with your eyes closed and once recalling how it felt to speak."},
+              {"tr": "Takılma anlarını say ve türlerini yaz.", "en": "Count the moments and write down their types."},
+              {"tr": "En çok gerginliğin olduğu yeri bir cümleyle tarif et.", "en": "Describe in one sentence where the tension was strongest."}
+            ],
+            "items": [
+              {"tr": "Bugünkü planını anlat.", "en": "Tell me about your plans for today."},
+              {"tr": "Evinden işe ya da okula giden yolu tarif et.", "en": "Describe the way from your home to work or school."},
+              {"tr": "En sevdiğin yemeği ve nasıl yapıldığını anlat.", "en": "Describe your favourite meal and how it is made."},
+              {"tr": "Kendini tanıt: adın, işin ve boş zaman uğraşların.", "en": "Introduce yourself: your name, your work and your hobbies."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l05-rating",
+          "kind": "selfRating",
+          "title": {"tr": "İkinci puanın", "en": "Your second rating"},
+          "goal": {"tr": "Aynı ölçekle tekrar puan vermek, kendi değerlendirmeni keskinleştirir ve ilerlemeni izler.", "en": "Rating on the same scale again sharpens your own judgement and tracks your progress."},
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Camperdown ölçeği: 0 kekemelik yok, 1 sıradan bir dinleyicinin fark etmeyeceği kadar hafif, 8 aşırı şiddetli.", "en": "Camperdown scale: 0 no stuttering, 1 so mild a casual listener would not notice, 8 extremely severe."},
+            {"tr": "Puanı önce dinlemeden, sonra kaydı dinleyerek ver. İkisi arasında fark varsa nedenini düşün.", "en": "Give your score first without listening back, then again after listening. If they differ, think about why."}
+          ],
+          "sources": ["camperdown-guide", "asha-fluency"],
+          "params": {
+            "prompt": {"tr": "Az önce kaydettiğin konuşmanı 0–8 arasında kaç puanla değerlendirirsin? (0 = kekemelik yok, 8 = aşırı şiddetli)", "en": "How would you rate the speech you just recorded on the 0–8 scale? (0 = no stuttering, 8 = extremely severe)"},
+            "record": true
+          }
+        }
+      ]
+    }
+  ]
+}
