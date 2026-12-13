@@ -114,6 +114,7 @@ class _ScaleGrid extends StatelessWidget {
           value++
         )
           _ScaleButton(
+            key: ValueKey('rating-score-$value'),
             value: value,
             selected: selected == value,
             onTap: () => onSelect(value),
@@ -125,6 +126,7 @@ class _ScaleGrid extends StatelessWidget {
 
 class _ScaleButton extends StatelessWidget {
   const _ScaleButton({
+    super.key,
     required this.value,
     required this.selected,
     required this.onTap,

@@ -117,16 +117,22 @@ class _CardsStage extends StatelessWidget {
                       : session.previousCard,
                   child: Text(l10n.commonBack),
                 ),
-                const Spacer(),
-                FilledButton(
-                  key: const ValueKey('learn-next-card'),
-                  onPressed: session.nextCard,
-                  child: Text(
-                    !isLast
-                        ? l10n.commonNext
-                        : hasQuiz
-                        ? l10n.practiceLearnToQuiz
-                        : l10n.practiceLearnFinishCards,
+                SizedBox(width: tokens.space3),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: FilledButton(
+                      key: const ValueKey('learn-next-card'),
+                      onPressed: session.nextCard,
+                      child: Text(
+                        !isLast
+                            ? l10n.commonNext
+                            : hasQuiz
+                            ? l10n.practiceLearnToQuiz
+                            : l10n.practiceLearnFinishCards,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -267,7 +273,9 @@ class _QuizStage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            spacing: tokens.space2,
+            runSpacing: tokens.space2,
             children: [
               SozPill(
                 label: l10n.practiceLearnQuestionPosition(
@@ -277,14 +285,12 @@ class _QuizStage extends StatelessWidget {
                 icon: Icons.quiz_rounded,
                 color: SozPalette.violetDark,
               ),
-              if (session.isRetry) ...[
-                SizedBox(width: tokens.space2),
+              if (session.isRetry)
                 SozPill(
                   label: l10n.practiceLearnRetryTag,
                   icon: Icons.replay_rounded,
                   color: SozPalette.warning,
                 ),
-              ],
             ],
           ),
           SizedBox(height: tokens.space4),

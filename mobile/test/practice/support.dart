@@ -80,8 +80,8 @@ Widget testApp({
   home: Scaffold(body: home),
 );
 
-void useNarrowScreen(WidgetTester tester, {double height = 700}) {
-  tester.view.physicalSize = Size(360, height);
+void useNarrowScreen(WidgetTester tester, {double height = 700, Size? size}) {
+  tester.view.physicalSize = size ?? Size(360, height);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
