@@ -88,11 +88,11 @@ hafif dokunuş ve sürekli seslendirmeyi kurmak.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
-| 6 | Yumuşak başlangıç: sesliler / Easy onset: vowels | `l06-video-easy-onset` video easyOnset · `l06-onset-vowels` onset vowel (a e ı i o ö u ü) · `l06-onset-syllables` onset vowel (ana, ela, ova…) | asha-fluency, cocukla-akademi, florence-home |
-| 7 | Sesliyle başlayan kelimeler / Vowel-initial words | `l07-onset-words` onset vowel · `l07-onset-phrases` onset vowel · `l07-easy-onset-reading` reading (odak: yumuşak başlangıç) | asha-fluency, camperdown-guide |
-| 8 | Hafif dokunuş / Light contact | `l08-video-light-contact` video lightContact · `l08-contact-words` onset contact (p b t d k g ç c) · `l08-contact-phrases` onset contact | asha-fluency, florence-home |
-| 9 | Sürekli ses / Continuous voicing | `l09-video-continuous` video continuousPhonation · `l09-linking` pacing stretch 70 · `l09-linking-phrasing` phrasing | asha-fluency, camperdown-guide |
-| 10 | Kelimeden cümleye / From words to sentences | `l10-word-ladder` pacing stretch 90 (1→5 kelimelik merdiven) · `l10-picture-kitchen` picture (family-kitchen) · `l10-rating` selfRating | cocukla-akademi, asha-fluency, camperdown-guide |
+| 6 | Yumuşak başlangıç: sesliler / Easy onset: vowels | `l06-video-easy-onset` video easyOnset · `l06-onset-vowels` onset vowel (a e ı i o ö u ü) · `l06-onset-syllables` onset vowel (ana, ela, ova…) · `l06-real-world` technique (gerçek hayat görevi) | asha-fluency, cocukla-akademi, florence-home |
+| 7 | Sesliyle başlayan kelimeler / Vowel-initial words | `l07-onset-words` onset vowel · `l07-onset-phrases` onset vowel · `l07-easy-onset-reading` reading (odak: yumuşak başlangıç) · `l07-real-world` technique (gerçek hayat görevi) | asha-fluency, camperdown-guide |
+| 8 | Hafif dokunuş / Light contact | `l08-video-light-contact` video lightContact · `l08-contact-words` onset contact (p b t d k g ç c) · `l08-contact-phrases` onset contact · `l08-real-world` technique (gerçek hayat görevi) | asha-fluency, florence-home |
+| 9 | Sürekli ses / Continuous voicing | `l09-video-continuous` video continuousPhonation · `l09-linking` pacing stretch 70 · `l09-linking-phrasing` phrasing · `l09-real-world` technique (gerçek hayat görevi) | asha-fluency, camperdown-guide |
+| 10 | Kelimeden cümleye / From words to sentences | `l10-word-ladder` pacing stretch 90 (1→5 kelimelik merdiven) · `l10-picture-kitchen` picture (family-kitchen) · `l10-rating` selfRating · `l10-real-world` technique (gerçek hayat görevi) | cocukla-akademi, asha-fluency, camperdown-guide |
 
 ### Galaksi 3 · Akış Halkası / Flow Ring (`sun`)
 
