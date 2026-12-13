@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soz_pratik/features/journey/journey.dart';
 import 'package:soz_pratik/features/journey/presentation/map/planet_node.dart';
 import 'package:soz_pratik/features/practice/practice.dart';
 
@@ -7,7 +8,7 @@ import '../support/journey_harness.dart' as harness;
 import '../support/journey_map_fixture.dart';
 import 'support.dart';
 
-Widget _runner(exercise, level) =>
+Widget _runner(JourneyExercise exercise, JourneyLevel level) =>
     ExerciseRunnerScreen(exercise: exercise, level: level);
 
 void main() {
