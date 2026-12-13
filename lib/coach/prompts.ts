@@ -63,7 +63,9 @@ function bullet(lines: readonly string[]): string {
   return lines.map((line) => `- ${line}`).join("\n");
 }
 
-function knowledgeBlock(request: Exclude<CoachRequest, { mode: "sceneQuestions" }>): string {
+function knowledgeBlock(
+  request: Extract<CoachRequest, { mode: "roleplay" | "freeChat" }>,
+): string {
   const profile = request.profile;
   const cards = renderKnowledge(
     selectKnowledge({
