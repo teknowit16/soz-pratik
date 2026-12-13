@@ -114,11 +114,11 @@ Amaç: Kekemelik anını tanımak, ona yaklaşmak ve daha kolay kekelemeyi
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
-| 16 | Takılmayı yakından tanı / Meet your stutter | `l16-core-and-secondary` learn (çekirdek ve ikincil davranışlar, buzdağı, terapist önerisi) · `l16-video-identification` video identification · `l16-mirror-practice` technique (ayna) · `l16-freeze-and-feel` guided | asha-fluency, sfa-self-therapy, asimeren-home, vanriper-review, nhs-desensitisation |
-| 17 | Gönüllü kekeleme / Voluntary stuttering | `l17-video-voluntary` video voluntaryStuttering · `l17-voluntary-alone` technique, kayıt · `l17-voluntary-reading` reading | stamma-self-help, sfa-advice, sfa-self-therapy, nhs-desensitisation |
-| 18 | İptal / Cancellation | `l18-video-cancellation` video cancellation · `l18-cancellation` technique, kayıt · `l18-picture-market` picture (city-market) | sfa-self-therapy, asha-fluency, nhs-desensitisation, vanriper-review, kekemeler-duyarsizlasma |
-| 19 | Bloktan sıyrılma / Pull-out | `l19-video-pull-out` video pullOut · `l19-pull-out` technique, kayıt · `l19-pull-out-sentences` technique | sfa-self-therapy, asha-fluency, vanriper-review |
-| 20 | Hazırlık / Preparatory set | `l20-video-preparatory-set` video preparatorySet · `l20-feared-words` technique, kayıt · `l20-picture-station` picture (train-station, yapay zekâ) · `l20-rating` selfRating | sfa-self-therapy, vanriper-review, asha-fluency, camperdown-guide |
+| 16 | Takılmayı yakından tanı / Meet your stutter | `l16-core-and-secondary` learn (çekirdek ve ikincil davranışlar, buzdağı, terapist önerisi) · `l16-video-identification` video identification · `l16-mirror-practice` technique (ayna) · `l16-freeze-and-feel` guided · `l16-real-world` technique (gerçek hayat görevi) | asha-fluency, sfa-self-therapy, asimeren-home, vanriper-review, nhs-desensitisation |
+| 17 | Gönüllü kekeleme / Voluntary stuttering | `l17-video-voluntary` video voluntaryStuttering · `l17-voluntary-alone` technique, kayıt · `l17-voluntary-reading` reading · `l17-real-world` technique (gerçek hayat görevi) | stamma-self-help, sfa-advice, sfa-self-therapy, nhs-desensitisation |
+| 18 | İptal / Cancellation | `l18-video-cancellation` video cancellation · `l18-cancellation` technique, kayıt · `l18-picture-market` picture (city-market) · `l18-real-world` technique (gerçek hayat görevi) | sfa-self-therapy, asha-fluency, nhs-desensitisation, vanriper-review, kekemeler-duyarsizlasma |
+| 19 | Bloktan sıyrılma / Pull-out | `l19-video-pull-out` video pullOut · `l19-pull-out` technique, kayıt · `l19-pull-out-sentences` technique · `l19-real-world` technique (gerçek hayat görevi) | sfa-self-therapy, asha-fluency, vanriper-review |
+| 20 | Hazırlık / Preparatory set | `l20-video-preparatory-set` video preparatorySet · `l20-feared-words` technique, kayıt · `l20-picture-station` picture (train-station, yapay zekâ) · `l20-rating` selfRating · `l20-real-world` technique (gerçek hayat görevi) | sfa-self-therapy, vanriper-review, asha-fluency, camperdown-guide |
 
 ### Galaksi 5 · Cesaret Takımyıldızı / Courage Constellation (`violet`)
 
