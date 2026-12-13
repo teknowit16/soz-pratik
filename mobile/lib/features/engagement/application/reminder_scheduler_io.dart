@@ -22,17 +22,25 @@ final class LocalNotificationScheduler implements PracticeReminderScheduler {
   bool _ready = false;
   bool _zonesReady = false;
 
+  /// A missing or stuck platform channel must not freeze delete-all or the
+  /// reminder switch. Widget tests have no notification plugin.
+  static const _pluginLimit = Duration(seconds: 3);
+
+  Future<T> _bounded<T>(Future<T> future) => future.timeout(_pluginLimit);
+
   @override
   Future<ReminderPermission> ensurePermission() async {
     if (!_supported) return ReminderPermission.unsupported;
     try {
-      await _ensureReady();
+      await _bounded(_ensureReady());
       final android = _plugin
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
           >();
       if (android != null) {
-        final allowed = await android.requestNotificationsPermission();
+        final allowed = await _bounded(
+          android.requestNotificationsPermission(),
+        );
         if (allowed == false) return ReminderPermission.denied;
         return ReminderPermission.granted;
       }
@@ -41,10 +49,8 @@ final class LocalNotificationScheduler implements PracticeReminderScheduler {
             IOSFlutterLocalNotificationsPlugin
           >();
       if (ios != null) {
-        final allowed = await ios.requestPermissions(
-          alert: true,
-          sound: true,
-          badge: false,
+        final allowed = await _bounded(
+          ios.requestPermissions(alert: true, sound: true, badge: false),
         );
         return allowed == false
             ? ReminderPermission.denied
@@ -65,38 +71,40 @@ final class LocalNotificationScheduler implements PracticeReminderScheduler {
     if (!_supported) {
       throw UnsupportedError('Local notifications are not available here.');
     }
-    await _ensureReady();
+    await _bounded(_ensureReady());
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
         >();
     var exact = false;
     if (android != null) {
-      await android.requestExactAlarmsPermission();
-      exact = await android.canScheduleExactNotifications() ?? false;
+      await _bounded(android.requestExactAlarmsPermission());
+      exact = await _bounded(android.canScheduleExactNotifications()) ?? false;
     }
-    await _plugin.cancel(id: notificationId);
-    await _plugin.zonedSchedule(
-      id: notificationId,
-      title: title,
-      body: body,
-      scheduledDate: _next(minutesFromMidnight),
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          channelId,
-          'söz.',
-          channelDescription: body,
+    await _bounded(_plugin.cancel(id: notificationId));
+    await _bounded(
+      _plugin.zonedSchedule(
+        id: notificationId,
+        title: title,
+        body: body,
+        scheduledDate: _next(minutesFromMidnight),
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            channelId,
+            'söz.',
+            channelDescription: body,
+          ),
+          iOS: const DarwinNotificationDetails(
+            presentAlert: true,
+            presentSound: true,
+            presentBadge: false,
+          ),
         ),
-        iOS: const DarwinNotificationDetails(
-          presentAlert: true,
-          presentSound: true,
-          presentBadge: false,
-        ),
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
       ),
-      androidScheduleMode: exact
-          ? AndroidScheduleMode.exactAllowWhileIdle
-          : AndroidScheduleMode.inexactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time,
     );
   }
 
@@ -104,8 +112,8 @@ final class LocalNotificationScheduler implements PracticeReminderScheduler {
   Future<void> cancel() async {
     if (!_supported) return;
     try {
-      await _ensureReady();
-      await _plugin.cancel(id: notificationId);
+      await _bounded(_ensureReady());
+      await _bounded(_plugin.cancel(id: notificationId));
     } catch (_) {
       // A missing plugin during teardown should not block erasing data.
     }
@@ -121,7 +129,7 @@ final class LocalNotificationScheduler implements PracticeReminderScheduler {
     if (!_zonesReady) {
       tzdata.initializeTimeZones();
       try {
-        final info = await FlutterTimezone.getLocalTimezone();
+        final info = await _bounded(FlutterTimezone.getLocalTimezone());
         tz.setLocalLocation(tz.getLocation(info.identifier));
       } catch (_) {
         tz.setLocalLocation(tz.UTC);
@@ -129,13 +137,15 @@ final class LocalNotificationScheduler implements PracticeReminderScheduler {
       _zonesReady = true;
     }
     if (_ready) return;
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
+    await _bounded(
+      _plugin.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          iOS: DarwinInitializationSettings(
+            requestAlertPermission: false,
+            requestBadgePermission: false,
+            requestSoundPermission: false,
+          ),
         ),
       ),
     );
