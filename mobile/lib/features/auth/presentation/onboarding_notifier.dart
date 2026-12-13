@@ -1,53 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
+import 'package:soz_pratik/features/progress/progress.dart';
 
-enum OnboardingStep { age, goal, privacy }
+import '../domain/onboarding_draft.dart';
 
 final onboardingDraftProvider =
     NotifierProvider.autoDispose<OnboardingNotifier, OnboardingDraft>(
       OnboardingNotifier.new,
     );
-
-final class OnboardingDraft {
-  const OnboardingDraft({
-    this.step = OnboardingStep.age,
-    this.ageGroup,
-    this.goal,
-    this.acceptLocalProfile = false,
-    this.allowLocalAudio = false,
-    this.allowSpeechAnalysis = false,
-  });
-
-  final OnboardingStep step;
-  final AgeGroup? ageGroup;
-  final PracticeGoal? goal;
-  final bool acceptLocalProfile;
-  final bool allowLocalAudio;
-  final bool allowSpeechAnalysis;
-
-  bool get canContinue => switch (step) {
-    OnboardingStep.age => ageGroup != null,
-    OnboardingStep.goal => goal != null,
-    OnboardingStep.privacy =>
-      ageGroup != null && goal != null && acceptLocalProfile,
-  };
-
-  OnboardingDraft _copyWith({
-    OnboardingStep? step,
-    AgeGroup? ageGroup,
-    PracticeGoal? goal,
-    bool? acceptLocalProfile,
-    bool? allowLocalAudio,
-    bool? allowSpeechAnalysis,
-  }) => OnboardingDraft(
-    step: step ?? this.step,
-    ageGroup: ageGroup ?? this.ageGroup,
-    goal: goal ?? this.goal,
-    acceptLocalProfile: acceptLocalProfile ?? this.acceptLocalProfile,
-    allowLocalAudio: allowLocalAudio ?? this.allowLocalAudio,
-    allowSpeechAnalysis: allowSpeechAnalysis ?? this.allowSpeechAnalysis,
-  );
-}
 
 /// Edits are temporary until the final confirmation; leaving discards them.
 final class OnboardingNotifier extends Notifier<OnboardingDraft> {
@@ -64,42 +24,39 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
   }
 
   void selectAge(AgeGroup? ageGroup) {
-    if (ageGroup != null) state = state._copyWith(ageGroup: ageGroup);
+    if (ageGroup != null) state = state.withAgeGroup(ageGroup);
   }
 
   void selectGoal(PracticeGoal? goal) {
-    if (goal != null) state = state._copyWith(goal: goal);
+    if (goal != null) state = state.withGoal(goal);
   }
 
   void setProfileConsent(bool? accepted) =>
-      state = state._copyWith(acceptLocalProfile: accepted ?? false);
+      state = state.withLocalProfileConsent(accepted ?? false);
 
-  void setLocalAudio(bool allowed) {
-    if (state.ageGroup == AgeGroup.adult) {
-      state = state._copyWith(allowLocalAudio: allowed);
-    }
-  }
+  void setLocalAudio(bool allowed) => state = state.withLocalAudio(allowed);
 
-  void setSpeechAnalysis(bool allowed) {
-    if (state.ageGroup == AgeGroup.adult) {
-      state = state._copyWith(allowSpeechAnalysis: allowed);
-    }
-  }
+  void setSpeechAnalysis(bool allowed) =>
+      state = state.withSpeechAnalysis(allowed);
 
-  void back() {
-    if (state.step == OnboardingStep.age) return;
-    state = state._copyWith(step: OnboardingStep.values[state.step.index - 1]);
-  }
+  void selectWeeklyTarget(int minutes) =>
+      state = state.withWeeklyTarget(minutes);
 
-  void advance() {
-    if (!state.canContinue || state.step == OnboardingStep.privacy) return;
-    state = state._copyWith(step: OnboardingStep.values[state.step.index + 1]);
-  }
+  void back() => state = state.back();
 
+  void advance() => state = state.advance();
+
+  /// Saves the weekly target first: it is safe to repeat, so a failed
+  /// profile write can simply be retried without a half-finished setup.
   Future<void> save() async {
     final draft = state;
-    if (draft.step != OnboardingStep.privacy || !draft.canContinue) {
-      throw StateError('Kurulum tercihleri tamamlanmadı.');
+    if (!draft.isLastStep || !draft.isComplete) {
+      throw StateError('Onboarding is not complete.');
+    }
+    final target = draft.weeklyTarget;
+    final stored = ref.read(progressProvider).asData?.value.weeklyTarget;
+    if (target != null && target != stored) {
+      await ref.read(progressProvider.notifier).setWeeklyTarget(target);
     }
     await ref
         .read(profileStateProvider.notifier)
@@ -107,8 +64,8 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
           ageGroup: draft.ageGroup!,
           goal: draft.goal!,
           acceptLocalProfile: draft.acceptLocalProfile,
-          allowLocalAudio: draft.allowLocalAudio,
-          allowSpeechAnalysis: draft.allowSpeechAnalysis,
+          allowLocalAudio: draft.effectiveLocalAudio,
+          allowSpeechAnalysis: draft.effectiveSpeechAnalysis,
         );
   }
 }

@@ -47,7 +47,7 @@ final class ProfileState extends AsyncNotifier<UserModel> {
     bool? allowSpeechAnalysis,
   }) async {
     if (!acceptLocalProfile) {
-      throw ArgumentError('Cihazdaki profil işlemesine onay gerekli.');
+      throw ArgumentError('Local profile consent is required.');
     }
 
     await _update((current) {
@@ -101,11 +101,11 @@ final class ProfileState extends AsyncNotifier<UserModel> {
 
   Future<void> updateName(String input) async {
     final validation = validateDisplayName(input);
-    if (validation != null) throw ArgumentError(validation);
+    if (validation != null) throw ArgumentError.value(input, 'input', validation.name);
     final name = input.trim();
     await _update((current) {
       if (!current.onboardingCompleted) {
-        throw StateError('Misafir kurulumu tamamlanmadı.');
+        throw StateError('Onboarding is not complete.');
       }
       if (current.displayName == name) return current;
       return current.copyWith(displayName: name);
@@ -122,7 +122,7 @@ final class ProfileState extends AsyncNotifier<UserModel> {
       _update((current) {
         if (!current.onboardingCompleted ||
             (allowed && current.ageGroup != AgeGroup.adult)) {
-          throw StateError('Bu profil için izin değiştirilemiyor.');
+          throw StateError('This profile cannot change that permission.');
         }
         if (current.consent.allows(kind) == allowed) return current;
         return current.copyWith(
@@ -154,9 +154,13 @@ final class ProfileState extends AsyncNotifier<UserModel> {
   }
 }
 
-String? validateDisplayName(String? input) {
+const maxDisplayNameLength = 50;
+
+enum DisplayNameError { empty, tooLong }
+
+DisplayNameError? validateDisplayName(String? input) {
   final name = input?.trim() ?? '';
-  if (name.isEmpty) return 'Bir ad ya da takma ad yaz.';
-  if (name.runes.length > 50) return 'En fazla 50 karakter yazabilirsin.';
+  if (name.isEmpty) return DisplayNameError.empty;
+  if (name.runes.length > maxDisplayNameLength) return DisplayNameError.tooLong;
   return null;
 }
