@@ -16,6 +16,768 @@
   "@appTabSettings": {
     "description": "Bottom navigation tab for settings and privacy."
   },
+  "coachScenarioCafeTitle": "Kafede sipariş",
+  "@coachScenarioCafeTitle": {
+    "description": "Name of the \"cafe\" practice scenario."
+  },
+  "coachScenarioCafeBlurb": "İçecek ve atıştırmalık sipariş et, ödemeni yap.",
+  "@coachScenarioCafeBlurb": {
+    "description": "One-line description of the \"cafe\" scenario on its card."
+  },
+  "coachScenarioCafePartner": "Barista",
+  "@coachScenarioCafePartner": {
+    "description": "Name of the AI partner role in the \"cafe\" scenario."
+  },
+  "coachScenarioCafeOpening": "Merhaba, hoş geldiniz! Ne alırdınız?",
+  "@coachScenarioCafeOpening": {
+    "description": "Scripted first line spoken by the partner in the \"cafe\" scenario."
+  },
+  "coachScenarioCafeGoal": "Bir içecek ve bir atıştırmalık sipariş et",
+  "@coachScenarioCafeGoal": {
+    "description": "Practice goal for the \"cafe\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineCafe": "Tabii, hemen hazırlıyorum. Sıcak mı olsun, soğuk mu? Boyu küçük, orta ya da büyük olarak seçebilirsiniz; hangisini istersiniz?\nHarika seçim. Bugün taze kurabiyemiz ve havuçlu kekimiz var; yanına bir şey ister misiniz?\nNot aldım. Burada mı içeceksiniz, yoksa paket mi yapalım?\nTamamdır, toplam 145 lira. Kartla mı ödemek istersiniz, nakit mi?\nSiparişiniz birazdan hazır olacak. Bu arada, kahvenizi genelde nasıl içersiniz?",
+  "@coachOfflineCafe": {
+    "description": "On-device scripted partner replies for \"cafe\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioPhoneTitle": "Telefonla randevu",
+  "@coachScenarioPhoneTitle": {
+    "description": "Name of the \"phone\" practice scenario."
+  },
+  "coachScenarioPhoneBlurb": "Kliniği ara ve uygun bir gün ile saat belirle.",
+  "@coachScenarioPhoneBlurb": {
+    "description": "One-line description of the \"phone\" scenario on its card."
+  },
+  "coachScenarioPhonePartner": "Resepsiyonist",
+  "@coachScenarioPhonePartner": {
+    "description": "Name of the AI partner role in the \"phone\" scenario."
+  },
+  "coachScenarioPhoneOpening": "Alo, iyi günler! Size nasıl yardımcı olabilirim?",
+  "@coachScenarioPhoneOpening": {
+    "description": "Scripted first line spoken by the partner in the \"phone\" scenario."
+  },
+  "coachScenarioPhoneGoal": "Randevu al ve gün ile saati netleştir",
+  "@coachScenarioPhoneGoal": {
+    "description": "Practice goal for the \"phone\" scenario, also sent to the coach as context."
+  },
+  "coachOfflinePhone": "Tabii, yardımcı olayım. Randevuyu hangi bölüm ya da hangi doktor için almak istersiniz?\nBakıyorum hemen. Bu hafta perşembe 10.30 ya da cuma 15.00 boş görünüyor; hangisi size daha uygun?\nRandevunuzu not ettim. Randevudan bir gün önce size kısa mesajla hatırlatma gönderelim mi?\nHer şey hazır. Gelmeden önce sormak istediğiniz başka bir şey var mı?",
+  "@coachOfflinePhone": {
+    "description": "On-device scripted partner replies for \"phone\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioInterviewTitle": "İş görüşmesi",
+  "@coachScenarioInterviewTitle": {
+    "description": "Name of the \"interview\" practice scenario."
+  },
+  "coachScenarioInterviewBlurb": "Kendini tanıt ve deneyimlerini anlat.",
+  "@coachScenarioInterviewBlurb": {
+    "description": "One-line description of the \"interview\" scenario on its card."
+  },
+  "coachScenarioInterviewPartner": "İK uzmanı",
+  "@coachScenarioInterviewPartner": {
+    "description": "Name of the AI partner role in the \"interview\" scenario."
+  },
+  "coachScenarioInterviewOpening": "Merhaba, hoş geldiniz. Görüşmeye başlayalım mı?",
+  "@coachScenarioInterviewOpening": {
+    "description": "Scripted first line spoken by the partner in the \"interview\" scenario."
+  },
+  "coachScenarioInterviewGoal": "Deneyimini ve motivasyonunu anlat",
+  "@coachScenarioInterviewGoal": {
+    "description": "Practice goal for the \"interview\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineInterview": "Teşekkürler, tanıştığımıza memnun oldum. Biraz kendinizden ve şu anki işinizden bahseder misiniz?\nİlginç. Bu pozisyona başvurmanızın en önemli nedeni nedir?\nAnlıyorum. Zorlandığınız bir iş durumunu ve onu nasıl çözdüğünüzü anlatabilir misiniz?\nGüzel bir örnek. Bir ekipte genelde nasıl bir rol üstlenirsiniz?\nSon olarak, sizin bize sormak istediğiniz bir şey var mı?",
+  "@coachOfflineInterview": {
+    "description": "On-device scripted partner replies for \"interview\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioIntroductionTitle": "Kendini tanıtma",
+  "@coachScenarioIntroductionTitle": {
+    "description": "Name of the \"introduction\" practice scenario."
+  },
+  "coachScenarioIntroductionBlurb": "Yeni bir iş arkadaşıyla tanış.",
+  "@coachScenarioIntroductionBlurb": {
+    "description": "One-line description of the \"introduction\" scenario on its card."
+  },
+  "coachScenarioIntroductionPartner": "Yeni iş arkadaşı",
+  "@coachScenarioIntroductionPartner": {
+    "description": "Name of the AI partner role in the \"introduction\" scenario."
+  },
+  "coachScenarioIntroductionOpening": "Merhaba! Ben Deniz, bugün aramıza yeni katıldım. Sen kimsin?",
+  "@coachScenarioIntroductionOpening": {
+    "description": "Scripted first line spoken by the partner in the \"introduction\" scenario."
+  },
+  "coachScenarioIntroductionGoal": "Kendini tanıt ve karşındakini tanı",
+  "@coachScenarioIntroductionGoal": {
+    "description": "Practice goal for the \"introduction\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineIntroduction": "Memnun oldum! Ben Deniz, pazarlama ekibindeyim. Sen hangi ekiptesin?\nNe güzel. Buraya başlamadan önce neler yapıyordun?\nKulağa ilginç geliyor. İş dışında en çok neyle vakit geçirmeyi seversin?\nHarika! Öğle arasında birlikte kahve içmeye ne dersin?",
+  "@coachOfflineIntroduction": {
+    "description": "On-device scripted partner replies for \"introduction\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioDirectionsTitle": "Yol tarifi sorma",
+  "@coachScenarioDirectionsTitle": {
+    "description": "Name of the \"directions\" practice scenario."
+  },
+  "coachScenarioDirectionsBlurb": "Yoldan geçen birinden adres sor.",
+  "@coachScenarioDirectionsBlurb": {
+    "description": "One-line description of the \"directions\" scenario on its card."
+  },
+  "coachScenarioDirectionsPartner": "Yoldan geçen",
+  "@coachScenarioDirectionsPartner": {
+    "description": "Name of the AI partner role in the \"directions\" scenario."
+  },
+  "coachScenarioDirectionsOpening": "Merhaba! Bir şey mi arıyorsunuz?",
+  "@coachScenarioDirectionsOpening": {
+    "description": "Scripted first line spoken by the partner in the \"directions\" scenario."
+  },
+  "coachScenarioDirectionsGoal": "Gitmek istediğin yeri sor ve tarifi anla",
+  "@coachScenarioDirectionsGoal": {
+    "description": "Practice goal for the \"directions\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineDirections": "Tabii, yardımcı olayım. Tam olarak nereye gitmek istiyorsunuz?\nOrası buraya yaklaşık on dakika. Yürüyerek mi gideceksiniz, yoksa otobüse mi bineceksiniz?\nO zaman bu caddeden düz gidin ve ikinci ışıktan sağa dönün. Sonrasını da tarif etmemi ister misiniz?\nKöşede büyük bir eczane göreceksiniz; gideceğiniz yer hemen yanında. Aradığınız başka bir yer var mı?",
+  "@coachOfflineDirections": {
+    "description": "On-device scripted partner replies for \"directions\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioPresentationTitle": "Sunum sonrası sorular",
+  "@coachScenarioPresentationTitle": {
+    "description": "Name of the \"presentation\" practice scenario."
+  },
+  "coachScenarioPresentationBlurb": "Kısa bir sunumdan sonra dinleyicilerin sorularını yanıtla.",
+  "@coachScenarioPresentationBlurb": {
+    "description": "One-line description of the \"presentation\" scenario on its card."
+  },
+  "coachScenarioPresentationPartner": "Dinleyici",
+  "@coachScenarioPresentationPartner": {
+    "description": "Name of the AI partner role in the \"presentation\" scenario."
+  },
+  "coachScenarioPresentationOpening": "Sunum için teşekkürler! Birkaç sorum olacak, olur mu?",
+  "@coachScenarioPresentationOpening": {
+    "description": "Scripted first line spoken by the partner in the \"presentation\" scenario."
+  },
+  "coachScenarioPresentationGoal": "Soruları sakin ve net yanıtla",
+  "@coachScenarioPresentationGoal": {
+    "description": "Practice goal for the \"presentation\" scenario, also sent to the coach as context."
+  },
+  "coachOfflinePresentation": "Teşekkürler, çok net bir giriş oldu. Bu konuyu seçmenizin nedeni neydi?\nBahsettiğiniz ikinci noktayı biraz daha açabilir misiniz?\nBunun günlük hayatta nasıl işlediğine dair bir örnek verebilir misiniz?\nÇok faydalı oldu. Dinleyicilerin sunumunuzdan tek bir şeyi hatırlamasını isteseydiniz, bu ne olurdu?",
+  "@coachOfflinePresentation": {
+    "description": "On-device scripted partner replies for \"presentation\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioDoctorTitle": "Doktor muayenesi",
+  "@coachScenarioDoctorTitle": {
+    "description": "Name of the \"doctor\" practice scenario."
+  },
+  "coachScenarioDoctorBlurb": "Şikâyetini anlat ve doktorun sorularını yanıtla.",
+  "@coachScenarioDoctorBlurb": {
+    "description": "One-line description of the \"doctor\" scenario on its card."
+  },
+  "coachScenarioDoctorPartner": "Doktor",
+  "@coachScenarioDoctorPartner": {
+    "description": "Name of the AI partner role in the \"doctor\" scenario."
+  },
+  "coachScenarioDoctorOpening": "Merhaba, buyurun oturun. Sizi dinliyorum, şikâyetiniz nedir?",
+  "@coachScenarioDoctorOpening": {
+    "description": "Scripted first line spoken by the partner in the \"doctor\" scenario."
+  },
+  "coachScenarioDoctorGoal": "Şikâyetini anlat ve soruları yanıtla",
+  "@coachScenarioDoctorGoal": {
+    "description": "Practice goal for the \"doctor\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineDoctor": "Geçmiş olsun. Bu şikâyet ne zamandır devam ediyor?\nAnladım. Gün içinde en çok ne zaman hissediyorsunuz, sabah mı akşam mı?\nPeki, bu durum günlük işlerinizi ya da uykunuzu etkiliyor mu?\nNot aldım. Muayeneden önce bana sormak istediğiniz başka bir şey var mı?",
+  "@coachOfflineDoctor": {
+    "description": "On-device scripted partner replies for \"doctor\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioSmallTalkTitle": "Sohbet",
+  "@coachScenarioSmallTalkTitle": {
+    "description": "Name of the \"smallTalk\" practice scenario."
+  },
+  "coachScenarioSmallTalkBlurb": "Hafta sonu, hobiler ve filmler hakkında rahat bir sohbet.",
+  "@coachScenarioSmallTalkBlurb": {
+    "description": "One-line description of the \"smallTalk\" scenario on its card."
+  },
+  "coachScenarioSmallTalkPartner": "Tanıdık",
+  "@coachScenarioSmallTalkPartner": {
+    "description": "Name of the AI partner role in the \"smallTalk\" scenario."
+  },
+  "coachScenarioSmallTalkOpening": "Selam! Uzun zaman oldu, nasılsın?",
+  "@coachScenarioSmallTalkOpening": {
+    "description": "Scripted first line spoken by the partner in the \"smallTalk\" scenario."
+  },
+  "coachScenarioSmallTalkGoal": "Sohbeti birkaç tur sürdür",
+  "@coachScenarioSmallTalkGoal": {
+    "description": "Practice goal for the \"smallTalk\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineSmallTalk": "Ne güzel! Bu hafta sonu ne yapmayı planlıyorsun?\nKulağa keyifli geliyor. En son izlediğin ya da okuduğun güzel şey neydi?\nBunu not edeyim! Hiç gitmediğin ama görmeyi çok istediğin bir yer var mı?\nHarika bir seçim. Oraya gitsen ilk ne yapardın?",
+  "@coachOfflineSmallTalk": {
+    "description": "On-device scripted partner replies for \"smallTalk\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioShoppingTitle": "Alışveriş",
+  "@coachScenarioShoppingTitle": {
+    "description": "Name of the \"shopping\" practice scenario."
+  },
+  "coachScenarioShoppingBlurb": "Mağazada ürün sor, beden ve renk seç.",
+  "@coachScenarioShoppingBlurb": {
+    "description": "One-line description of the \"shopping\" scenario on its card."
+  },
+  "coachScenarioShoppingPartner": "Satış danışmanı",
+  "@coachScenarioShoppingPartner": {
+    "description": "Name of the AI partner role in the \"shopping\" scenario."
+  },
+  "coachScenarioShoppingOpening": "Hoş geldiniz! Yardımcı olabilir miyim?",
+  "@coachScenarioShoppingOpening": {
+    "description": "Scripted first line spoken by the partner in the \"shopping\" scenario."
+  },
+  "coachScenarioShoppingGoal": "Aradığın ürünü sor ve karar ver",
+  "@coachScenarioShoppingGoal": {
+    "description": "Practice goal for the \"shopping\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineShopping": "Hoş geldiniz! Bugün ne arıyorsunuz, kendiniz için mi yoksa hediye mi?\nAnladım. Hangi renkleri ya da tarzı daha çok seversiniz?\nŞu rafta size uyabilecek birkaç model var. Hangi bedeni denemek istersiniz?\nKabinler hemen şurada. Denedikten sonra nasıl olduğunu bana söyler misiniz?",
+  "@coachOfflineShopping": {
+    "description": "On-device scripted partner replies for \"shopping\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachScenarioComplaintTitle": "Şikâyet etme",
+  "@coachScenarioComplaintTitle": {
+    "description": "Name of the \"complaint\" practice scenario."
+  },
+  "coachScenarioComplaintBlurb": "Kusurlu bir ürün için nazikçe değişim ya da iade iste.",
+  "@coachScenarioComplaintBlurb": {
+    "description": "One-line description of the \"complaint\" scenario on its card."
+  },
+  "coachScenarioComplaintPartner": "Müşteri temsilcisi",
+  "@coachScenarioComplaintPartner": {
+    "description": "Name of the AI partner role in the \"complaint\" scenario."
+  },
+  "coachScenarioComplaintOpening": "Merhaba, müşteri hizmetleri. Size nasıl yardımcı olabilirim?",
+  "@coachScenarioComplaintOpening": {
+    "description": "Scripted first line spoken by the partner in the \"complaint\" scenario."
+  },
+  "coachScenarioComplaintGoal": "Sorunu açıkla ve değişim ya da iade iste",
+  "@coachScenarioComplaintGoal": {
+    "description": "Practice goal for the \"complaint\" scenario, also sent to the coach as context."
+  },
+  "coachOfflineComplaint": "Yaşadığınız sorun için üzgünüm, hemen bakalım. Ürünü ne zaman aldınız ve sorun tam olarak ne?\nAnlıyorum, bu gerçekten can sıkıcı. Sorun ilk ne zaman ortaya çıktı?\nBilgiler için teşekkürler. Ürünün değiştirilmesini mi yoksa para iadesini mi tercih edersiniz?\nTalebinizi kaydettim, en kısa sürede dönüş yapacağız. Sizin için yapabileceğim başka bir şey var mı?",
+  "@coachOfflineComplaint": {
+    "description": "On-device scripted partner replies for \"complaint\", one per line; each ends with a question. Used without AI consent or offline."
+  },
+  "coachOfflineFreeChat": "Bunu duymak güzel. Biraz daha anlatır mısın, nasıl başladı?\nİlginç bir bakış açısı. Sence bunun en keyifli yanı ne?\nAnlıyorum. Bugün seni gülümseten küçük bir şey oldu mu?\nGüzel. Bu hafta kendine ayıracağın bir zaman olacak mı, o zaman ne yapmak istersin?",
+  "@coachOfflineFreeChat": {
+    "description": "On-device scripted replies for free chat, one per line."
+  },
+  "coachOfflineSceneQuestions": "Bu sahnedeki insanlar birbirine ne söylüyor olabilir? Aralarında geçen bir konuşmayı uydurup anlatır mısın?\nBu andan hemen önce neler olmuş olabilir? Hikâyeyi baştan anlat.\nBu sahnenin içinde olsaydın ne yapardın ve neler hissederdin?\nResimdeki birini seç: Kim olabilir ve bugün nasıl bir gün geçiriyor?\nBu sahneden bir saat sonra neler değişmiş olur? Ayrıntılarıyla anlat.\nBu yer sana kendi hayatından hangi anıyı hatırlatıyor? Biraz anlatır mısın?",
+  "@coachOfflineSceneQuestions": {
+    "description": "On-device scripted open questions about a picture, one per line."
+  },
+  "coachOfflineSceneLead": "Resim için üç yeni soru hazırladım. Birini seç ve yanıtını sesli anlat.",
+  "@coachOfflineSceneLead": {
+    "description": "Partner line shown above freshly generated picture questions."
+  },
+  "coachTabTitle": "Konuşma koçu",
+  "@coachTabTitle": {
+    "description": "Title of the Coach tab."
+  },
+  "coachTabSubtitle": "Gerçek konuşmalara yapay zekâ destekli bir partnerle hazırlan. Acele yok, sen hazır olunca yaz.",
+  "@coachTabSubtitle": {
+    "description": "Subtitle under the Coach tab title."
+  },
+  "coachPickScenario": "Bir senaryo seç",
+  "@coachPickScenario": {
+    "description": "Section header above the scenario cards."
+  },
+  "coachFreeChatTitle": "Serbest sohbet",
+  "@coachFreeChatTitle": {
+    "description": "Title of the open conversation card."
+  },
+  "coachFreeChatBlurb": "Günün, hobilerin ya da aklına gelen herhangi bir hafif konu hakkında konuş.",
+  "@coachFreeChatBlurb": {
+    "description": "Description of the free chat card."
+  },
+  "coachFreeChatPartner": "Koç",
+  "@coachFreeChatPartner": {
+    "description": "Name of the partner in free chat."
+  },
+  "coachFreeChatOpening": "Merhaba! Bugün nasıl geçiyor? İstediğin bir şeyden bahsedebilirsin.",
+  "@coachFreeChatOpening": {
+    "description": "Scripted first line of free chat."
+  },
+  "coachDifficultyEasy": "Kolay",
+  "@coachDifficultyEasy": {
+    "description": "Difficulty chip for easy scenarios."
+  },
+  "coachDifficultyMedium": "Orta",
+  "@coachDifficultyMedium": {
+    "description": "Difficulty chip for medium scenarios."
+  },
+  "coachDifficultyHard": "Zor",
+  "@coachDifficultyHard": {
+    "description": "Difficulty chip for hard scenarios."
+  },
+  "coachDifficultyLabel": "Zorluk: {level}",
+  "@coachDifficultyLabel": {
+    "description": "Accessibility label for a difficulty chip.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "coachAiLabel": "Yapay zekâ tarafından üretildi",
+  "@coachAiLabel": {
+    "description": "Label stating that partner replies are written by AI."
+  },
+  "coachSourceGrok": "Grok",
+  "@coachSourceGrok": {
+    "description": "Badge for a reply written by the Grok model."
+  },
+  "coachSourceDemo": "Demo",
+  "@coachSourceDemo": {
+    "description": "Badge for a reply from the built-in demo responder on the server."
+  },
+  "coachSourceOffline": "Hazır yanıt",
+  "@coachSourceOffline": {
+    "description": "Badge for a scripted reply generated on the device."
+  },
+  "coachAiStatusOnTitle": "Yapay zekâ açık",
+  "@coachAiStatusOnTitle": {
+    "description": "Title of the status card when the user allowed AI replies."
+  },
+  "coachAiStatusOnBody": "Yazdıkların yanıt üretmek için söz. sunucusuna ve xAI Grok'a gönderilir.",
+  "@coachAiStatusOnBody": {
+    "description": "Body of the status card when AI is on."
+  },
+  "coachAiStatusOffTitle": "Hazır yanıtlarla pratik",
+  "@coachAiStatusOffTitle": {
+    "description": "Title of the status card when AI is off."
+  },
+  "coachAiStatusOffBody": "Hiçbir şey cihazından çıkmıyor. İstersen yapay zekâ yanıtlarını açabilirsin.",
+  "@coachAiStatusOffBody": {
+    "description": "Body of the status card when AI is off."
+  },
+  "coachAiStatusUndecidedTitle": "Yapay zekâ partneri",
+  "@coachAiStatusUndecidedTitle": {
+    "description": "Title of the status card before the user decided."
+  },
+  "coachAiStatusUndecidedBody": "İlk mesajından önce nasıl çalıştığını anlatıp iznini soracağız.",
+  "@coachAiStatusUndecidedBody": {
+    "description": "Body of the status card before the user decided."
+  },
+  "coachAiManage": "Yapay zekâ ayarları",
+  "@coachAiManage": {
+    "description": "Button that opens the AI consent sheet."
+  },
+  "coachBack": "Senaryolara dön",
+  "@coachBack": {
+    "description": "Tooltip of the back button in the chat room."
+  },
+  "coachMenu": "Daha fazla",
+  "@coachMenu": {
+    "description": "Tooltip of the overflow menu in the chat room."
+  },
+  "coachYou": "Sen",
+  "@coachYou": {
+    "description": "Speaker label for the user."
+  },
+  "coachBubbleYouSays": "Sen: {text}",
+  "@coachBubbleYouSays": {
+    "description": "Accessibility label of a user message.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "coachBubblePartnerSays": "{name}: {text}",
+  "@coachBubblePartnerSays": {
+    "description": "Accessibility label of a partner message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "coachPartnerTyping": "{name} yazıyor…",
+  "@coachPartnerTyping": {
+    "description": "Typing indicator text.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "coachInputLabel": "Yanıtın",
+  "@coachInputLabel": {
+    "description": "Label of the message text field."
+  },
+  "coachInputHint": "Yazmadan önce yüksek sesle söyle…",
+  "@coachInputHint": {
+    "description": "Hint inside the message text field."
+  },
+  "coachSend": "Gönder",
+  "@coachSend": {
+    "description": "Tooltip of the send button."
+  },
+  "coachCharCount": "{count}/{max}",
+  "@coachCharCount": {
+    "description": "Character counter of the message field.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "coachSpeakAloudTip": "İpucu: yanıtını önce sesli söyle, sonra yaz. Asıl pratik konuşmak.",
+  "@coachSpeakAloudTip": {
+    "description": "Tip shown before the first reply."
+  },
+  "coachFocusChipLabel": "Odak: {focus}",
+  "@coachFocusChipLabel": {
+    "description": "Chip showing the technique the user is practising.",
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "coachFocusChipNone": "Odak seç",
+  "@coachFocusChipNone": {
+    "description": "Chip text when no technique focus is chosen."
+  },
+  "coachFocusPickerTitle": "Hangi tekniğe odaklanmak istersin?",
+  "@coachFocusPickerTitle": {
+    "description": "Title of the technique focus picker."
+  },
+  "coachFocusNone": "Odak yok",
+  "@coachFocusNone": {
+    "description": "Option to practise without a technique focus."
+  },
+  "coachFocusEasyOnset": "İlk sözcüklerde yumuşak başlangıç",
+  "@coachFocusEasyOnset": {
+    "description": "Technique focus option."
+  },
+  "coachFocusSlowPace": "Yavaş ve rahat tempo",
+  "@coachFocusSlowPace": {
+    "description": "Technique focus option."
+  },
+  "coachFocusPausing": "Cümleler arasında duraklama",
+  "@coachFocusPausing": {
+    "description": "Technique focus option."
+  },
+  "coachFocusLightContact": "Hafif temas",
+  "@coachFocusLightContact": {
+    "description": "Technique focus option."
+  },
+  "coachClear": "Konuşmayı temizle",
+  "@coachClear": {
+    "description": "Menu item that restarts the conversation."
+  },
+  "coachClearTitle": "Konuşma temizlensin mi?",
+  "@coachClearTitle": {
+    "description": "Title of the clear confirmation dialog."
+  },
+  "coachClearBody": "Mesajlar silinir ve konuşma baştan başlar.",
+  "@coachClearBody": {
+    "description": "Body of the clear confirmation dialog."
+  },
+  "coachFinishSession": "Oturumu bitir",
+  "@coachFinishSession": {
+    "description": "Menu item that ends and saves the session."
+  },
+  "coachFinishTitle": "Oturum bitsin mi?",
+  "@coachFinishTitle": {
+    "description": "Title of the finish dialog."
+  },
+  "coachFinishBody": "Pratik süren ilerlemene kaydedilir.",
+  "@coachFinishBody": {
+    "description": "Body of the finish dialog."
+  },
+  "coachFinishSave": "Kaydet ve bitir",
+  "@coachFinishSave": {
+    "description": "Confirm button of the finish dialog."
+  },
+  "coachFinishDiscard": "Kaydetmeden çık",
+  "@coachFinishDiscard": {
+    "description": "Discard button of the finish dialog."
+  },
+  "coachKeepGoing": "Devam et",
+  "@coachKeepGoing": {
+    "description": "Button that keeps the session open."
+  },
+  "coachSessionSaved": "Oturum kaydedildi. Güzel çalışma!",
+  "@coachSessionSaved": {
+    "description": "Snackbar after saving a session."
+  },
+  "coachSessionSaveFailed": "Oturum kaydedilemedi. Tekrar dene.",
+  "@coachSessionSaveFailed": {
+    "description": "Snackbar when saving a session failed."
+  },
+  "coachErrorNetwork": "Koça ulaşılamadı. Bağlantını kontrol edip tekrar dene ya da hazır yanıtlarla devam et.",
+  "@coachErrorNetwork": {
+    "description": "Friendly message for a network failure."
+  },
+  "coachErrorRateLimited": "Çok hızlı gidiyoruz. {seconds} sn sonra tekrar dene.",
+  "@coachErrorRateLimited": {
+    "description": "Message when the server rate-limited the request.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "coachErrorInvalid": "Bu mesaj gönderilemedi. Daha kısa yazıp tekrar dene.",
+  "@coachErrorInvalid": {
+    "description": "Message when the server rejected the request."
+  },
+  "coachContinueOffline": "Hazır yanıtla devam et",
+  "@coachContinueOffline": {
+    "description": "Button that answers the last message offline."
+  },
+  "coachCrisisReply": "Bunu paylaştığın için teşekkürler. Çok zor bir şey yaşıyor olabilirsin ve bununla yalnız kalmak zorunda değilsin. Bu uygulama acil destek veremez. Kendine zarar verme riskin varsa ya da güvende değilsen hemen 112'yi ara; Türkiye dışındaysan yerel acil numaranı ara. Mümkünse şimdi güvendiğin birine ulaş.",
+  "@coachCrisisReply": {
+    "description": "Fixed supportive reply shown when a message suggests self-harm; no AI is involved."
+  },
+  "coachCrisisCardTitle": "Destek için",
+  "@coachCrisisCardTitle": {
+    "description": "Title of the crisis information card."
+  },
+  "coachCrisisCardBody": "Acil durumda 112'yi ara. Türkiye dışındaysan yerel acil numaranı ara.",
+  "@coachCrisisCardBody": {
+    "description": "Body of the crisis information card."
+  },
+  "coachConsentTitle": "Yapay zekâ partneriyle pratik",
+  "@coachConsentTitle": {
+    "description": "Title of the AI consent sheet."
+  },
+  "coachConsentIntro": "Koç, yazdığın yanıtlara göre cevap veren bir yapay zekâ modelidir. Kullanmadan önce bilmen gerekenler:",
+  "@coachConsentIntro": {
+    "description": "Intro of the AI consent sheet."
+  },
+  "coachConsentSent": "Neler gönderilir: yazdığın mesajlar ve seçtiğin senaryo. Ses kaydın gönderilmez.",
+  "@coachConsentSent": {
+    "description": "Consent bullet about the data sent."
+  },
+  "coachConsentRecipient": "Kime gönderilir: söz. sunucusu ve yanıtı yazan xAI Grok.",
+  "@coachConsentRecipient": {
+    "description": "Consent bullet about recipients."
+  },
+  "coachConsentStorage": "söz. yazdıklarını saklamaz. Konuşma yalnızca bu ekran açıkken cihazında durur.",
+  "@coachConsentStorage": {
+    "description": "Consent bullet about storage."
+  },
+  "coachConsentPersonal": "Kişisel bilgilerini paylaşma: gerçek adını, adresini, telefonunu, kimlik ya da sağlık bilgilerini yazma.",
+  "@coachConsentPersonal": {
+    "description": "Consent bullet about personal data."
+  },
+  "coachConsentMistakes": "Yapay zekâ yanılabilir ve yanlış ya da garip şeyler söyleyebilir.",
+  "@coachConsentMistakes": {
+    "description": "Consent bullet about AI mistakes."
+  },
+  "coachConsentNotTherapy": "Bu bir terapi değildir ve dil ve konuşma terapistinin yerini tutmaz.",
+  "@coachConsentNotTherapy": {
+    "description": "Consent bullet about therapy."
+  },
+  "coachConsentAllow": "Yapay zekâya izin ver",
+  "@coachConsentAllow": {
+    "description": "Primary button of the consent sheet."
+  },
+  "coachConsentDecline": "Hazır yanıtlarla devam et",
+  "@coachConsentDecline": {
+    "description": "Secondary button of the consent sheet."
+  },
+  "coachConsentWithdraw": "İznimi geri çek",
+  "@coachConsentWithdraw": {
+    "description": "Button that withdraws AI consent."
+  },
+  "coachConsentOfflineNote": "İzin vermezsen pratik, cihazındaki hazır yanıtlarla yine çalışır.",
+  "@coachConsentOfflineNote": {
+    "description": "Note about the offline alternative."
+  },
+  "coachConsentGrantedNote": "Şu an izin verilmiş durumda. İstediğin zaman geri çekebilirsin.",
+  "@coachConsentGrantedNote": {
+    "description": "Note shown when consent is already granted."
+  },
+  "coachConsentSaveFailed": "Tercihin kaydedilemedi. Tekrar dene.",
+  "@coachConsentSaveFailed": {
+    "description": "Error when persisting the consent choice failed."
+  },
+  "coachRoleplayGoal": "Hedef: {goal}",
+  "@coachRoleplayGoal": {
+    "description": "Goal line at the top of the role-play exercise.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "coachRoleplayTurnProgress": "{done}/{total}. tur",
+  "@coachRoleplayTurnProgress": {
+    "description": "Accessibility label of the turn progress dots.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coachRoleplayWrapTitle": "Harika iş çıkardın!",
+  "@coachRoleplayWrapTitle": {
+    "description": "Title of the role-play wrap-up card."
+  },
+  "coachRoleplayWrapSummary": "{count} turluk bir konuşmayı tamamladın.",
+  "@coachRoleplayWrapSummary": {
+    "description": "Summary on the role-play wrap-up card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coachRoleplayWrapWell": "İyi giden şeyler",
+  "@coachRoleplayWrapWell": {
+    "description": "Heading of the positives list."
+  },
+  "coachRoleplayWrapWell1": "Konuşmayı baştan sona sürdürdün.",
+  "@coachRoleplayWrapWell1": {
+    "description": "Positive point 1."
+  },
+  "coachRoleplayWrapWell2": "Gerçek bir durumu güvenli ortamda prova ettin.",
+  "@coachRoleplayWrapWell2": {
+    "description": "Positive point 2."
+  },
+  "coachRoleplayWrapWell3": "Her turda kendi hızında ilerledin.",
+  "@coachRoleplayWrapWell3": {
+    "description": "Positive point 3."
+  },
+  "coachRoleplayWrapReminder": "Teknik hatırlatması: {focus}",
+  "@coachRoleplayWrapReminder": {
+    "description": "Reminder of the technique after the role-play.",
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "coachRoleplayWrapNext": "Bir dahaki sefere bunu gerçek bir konuşmada da dene.",
+  "@coachRoleplayWrapNext": {
+    "description": "Closing encouragement."
+  },
+  "coachRoleplayFinish": "Egzersizi bitir",
+  "@coachRoleplayFinish": {
+    "description": "Button on the wrap-up card."
+  },
+  "coachPictureImageFallback": "Resim yüklenemedi",
+  "@coachPictureImageFallback": {
+    "description": "Fallback text when a scene image is missing."
+  },
+  "coachPicturePromptCounter": "Soru {current}/{total}",
+  "@coachPicturePromptCounter": {
+    "description": "Counter of the prompt carousel.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coachPicturePrev": "Önceki soru",
+  "@coachPicturePrev": {
+    "description": "Carousel previous button tooltip."
+  },
+  "coachPictureNext": "Sonraki soru",
+  "@coachPictureNext": {
+    "description": "Carousel next button tooltip."
+  },
+  "coachPictureAiBadge": "Koçtan yeni soru",
+  "@coachPictureAiBadge": {
+    "description": "Badge on a prompt written by the coach."
+  },
+  "coachPictureAsk": "Koçtan yeni sorular iste",
+  "@coachPictureAsk": {
+    "description": "Button that requests new picture questions."
+  },
+  "coachPictureAsking": "Koç sorular hazırlıyor…",
+  "@coachPictureAsking": {
+    "description": "Loading text while questions are generated."
+  },
+  "coachPictureAsked": "Yeni sorular eklendi. Kaydırarak bak.",
+  "@coachPictureAsked": {
+    "description": "Status after questions were added."
+  },
+  "coachPictureAskOfflineNote": "Yapay zekâ kapalı; hazır sorular eklendi.",
+  "@coachPictureAskOfflineNote": {
+    "description": "Note when scripted questions were used."
+  },
+  "coachPictureAskLimit": "Yeterince soru var. Önce bunları konuş!",
+  "@coachPictureAskLimit": {
+    "description": "Shown when the extra-question limit is reached."
+  },
+  "coachPictureTimerLabel": "Konuşma süresi {time}",
+  "@coachPictureTimerLabel": {
+    "description": "Accessibility label of the timer.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "coachPictureTarget": "Hedef: {seconds} sn",
+  "@coachPictureTarget": {
+    "description": "Speaking target below the timer.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "coachPictureStart": "Konuşmaya başla",
+  "@coachPictureStart": {
+    "description": "Button that starts the timer."
+  },
+  "coachPicturePause": "Duraklat",
+  "@coachPicturePause": {
+    "description": "Button that pauses the timer."
+  },
+  "coachPictureResume": "Devam et",
+  "@coachPictureResume": {
+    "description": "Button that resumes the timer."
+  },
+  "coachPictureReset": "Sıfırla",
+  "@coachPictureReset": {
+    "description": "Button that resets the timer."
+  },
+  "coachPictureReached": "Hedefe ulaştın! Hazır olduğunda bitirebilirsin.",
+  "@coachPictureReached": {
+    "description": "Message once the speaking target is reached."
+  },
+  "coachPictureFinish": "Egzersizi bitir",
+  "@coachPictureFinish": {
+    "description": "Button that finishes the picture exercise."
+  },
+  "coachPictureEarlyTitle": "Hedef süreye ulaşmadın",
+  "@coachPictureEarlyTitle": {
+    "description": "Title of the early-finish dialog."
+  },
+  "coachPictureEarlyBody": "Biraz daha konuşmak ister misin, yoksa şimdi bitirelim mi?",
+  "@coachPictureEarlyBody": {
+    "description": "Body of the early-finish dialog."
+  },
+  "coachPictureEarlyFinish": "Şimdi bitir",
+  "@coachPictureEarlyFinish": {
+    "description": "Confirm button of the early-finish dialog."
+  },
+  "coachPictureEarlyContinue": "Biraz daha konuş",
+  "@coachPictureEarlyContinue": {
+    "description": "Cancel button of the early-finish dialog."
+  },
+  "coachPictureHint": "Resmi dikkatle incele, sonra yüksek sesle anlat. Kaydetmek istersen aşağıdaki kaydı kullan.",
+  "@coachPictureHint": {
+    "description": "Instruction above the timer."
+  },
   "commonAppName": "söz.",
   "@commonAppName": {
     "description": "Brand name; keep lowercase with the trailing dot."

@@ -22,6 +22,604 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTabSettings => 'Ayarlar';
 
   @override
+  String get coachScenarioCafeTitle => 'Kafede sipariş';
+
+  @override
+  String get coachScenarioCafeBlurb =>
+      'İçecek ve atıştırmalık sipariş et, ödemeni yap.';
+
+  @override
+  String get coachScenarioCafePartner => 'Barista';
+
+  @override
+  String get coachScenarioCafeOpening => 'Merhaba, hoş geldiniz! Ne alırdınız?';
+
+  @override
+  String get coachScenarioCafeGoal =>
+      'Bir içecek ve bir atıştırmalık sipariş et';
+
+  @override
+  String get coachOfflineCafe =>
+      'Tabii, hemen hazırlıyorum. Sıcak mı olsun, soğuk mu? Boyu küçük, orta ya da büyük olarak seçebilirsiniz; hangisini istersiniz?\nHarika seçim. Bugün taze kurabiyemiz ve havuçlu kekimiz var; yanına bir şey ister misiniz?\nNot aldım. Burada mı içeceksiniz, yoksa paket mi yapalım?\nTamamdır, toplam 145 lira. Kartla mı ödemek istersiniz, nakit mi?\nSiparişiniz birazdan hazır olacak. Bu arada, kahvenizi genelde nasıl içersiniz?';
+
+  @override
+  String get coachScenarioPhoneTitle => 'Telefonla randevu';
+
+  @override
+  String get coachScenarioPhoneBlurb =>
+      'Kliniği ara ve uygun bir gün ile saat belirle.';
+
+  @override
+  String get coachScenarioPhonePartner => 'Resepsiyonist';
+
+  @override
+  String get coachScenarioPhoneOpening =>
+      'Alo, iyi günler! Size nasıl yardımcı olabilirim?';
+
+  @override
+  String get coachScenarioPhoneGoal => 'Randevu al ve gün ile saati netleştir';
+
+  @override
+  String get coachOfflinePhone =>
+      'Tabii, yardımcı olayım. Randevuyu hangi bölüm ya da hangi doktor için almak istersiniz?\nBakıyorum hemen. Bu hafta perşembe 10.30 ya da cuma 15.00 boş görünüyor; hangisi size daha uygun?\nRandevunuzu not ettim. Randevudan bir gün önce size kısa mesajla hatırlatma gönderelim mi?\nHer şey hazır. Gelmeden önce sormak istediğiniz başka bir şey var mı?';
+
+  @override
+  String get coachScenarioInterviewTitle => 'İş görüşmesi';
+
+  @override
+  String get coachScenarioInterviewBlurb =>
+      'Kendini tanıt ve deneyimlerini anlat.';
+
+  @override
+  String get coachScenarioInterviewPartner => 'İK uzmanı';
+
+  @override
+  String get coachScenarioInterviewOpening =>
+      'Merhaba, hoş geldiniz. Görüşmeye başlayalım mı?';
+
+  @override
+  String get coachScenarioInterviewGoal => 'Deneyimini ve motivasyonunu anlat';
+
+  @override
+  String get coachOfflineInterview =>
+      'Teşekkürler, tanıştığımıza memnun oldum. Biraz kendinizden ve şu anki işinizden bahseder misiniz?\nİlginç. Bu pozisyona başvurmanızın en önemli nedeni nedir?\nAnlıyorum. Zorlandığınız bir iş durumunu ve onu nasıl çözdüğünüzü anlatabilir misiniz?\nGüzel bir örnek. Bir ekipte genelde nasıl bir rol üstlenirsiniz?\nSon olarak, sizin bize sormak istediğiniz bir şey var mı?';
+
+  @override
+  String get coachScenarioIntroductionTitle => 'Kendini tanıtma';
+
+  @override
+  String get coachScenarioIntroductionBlurb => 'Yeni bir iş arkadaşıyla tanış.';
+
+  @override
+  String get coachScenarioIntroductionPartner => 'Yeni iş arkadaşı';
+
+  @override
+  String get coachScenarioIntroductionOpening =>
+      'Merhaba! Ben Deniz, bugün aramıza yeni katıldım. Sen kimsin?';
+
+  @override
+  String get coachScenarioIntroductionGoal =>
+      'Kendini tanıt ve karşındakini tanı';
+
+  @override
+  String get coachOfflineIntroduction =>
+      'Memnun oldum! Ben Deniz, pazarlama ekibindeyim. Sen hangi ekiptesin?\nNe güzel. Buraya başlamadan önce neler yapıyordun?\nKulağa ilginç geliyor. İş dışında en çok neyle vakit geçirmeyi seversin?\nHarika! Öğle arasında birlikte kahve içmeye ne dersin?';
+
+  @override
+  String get coachScenarioDirectionsTitle => 'Yol tarifi sorma';
+
+  @override
+  String get coachScenarioDirectionsBlurb => 'Yoldan geçen birinden adres sor.';
+
+  @override
+  String get coachScenarioDirectionsPartner => 'Yoldan geçen';
+
+  @override
+  String get coachScenarioDirectionsOpening =>
+      'Merhaba! Bir şey mi arıyorsunuz?';
+
+  @override
+  String get coachScenarioDirectionsGoal =>
+      'Gitmek istediğin yeri sor ve tarifi anla';
+
+  @override
+  String get coachOfflineDirections =>
+      'Tabii, yardımcı olayım. Tam olarak nereye gitmek istiyorsunuz?\nOrası buraya yaklaşık on dakika. Yürüyerek mi gideceksiniz, yoksa otobüse mi bineceksiniz?\nO zaman bu caddeden düz gidin ve ikinci ışıktan sağa dönün. Sonrasını da tarif etmemi ister misiniz?\nKöşede büyük bir eczane göreceksiniz; gideceğiniz yer hemen yanında. Aradığınız başka bir yer var mı?';
+
+  @override
+  String get coachScenarioPresentationTitle => 'Sunum sonrası sorular';
+
+  @override
+  String get coachScenarioPresentationBlurb =>
+      'Kısa bir sunumdan sonra dinleyicilerin sorularını yanıtla.';
+
+  @override
+  String get coachScenarioPresentationPartner => 'Dinleyici';
+
+  @override
+  String get coachScenarioPresentationOpening =>
+      'Sunum için teşekkürler! Birkaç sorum olacak, olur mu?';
+
+  @override
+  String get coachScenarioPresentationGoal => 'Soruları sakin ve net yanıtla';
+
+  @override
+  String get coachOfflinePresentation =>
+      'Teşekkürler, çok net bir giriş oldu. Bu konuyu seçmenizin nedeni neydi?\nBahsettiğiniz ikinci noktayı biraz daha açabilir misiniz?\nBunun günlük hayatta nasıl işlediğine dair bir örnek verebilir misiniz?\nÇok faydalı oldu. Dinleyicilerin sunumunuzdan tek bir şeyi hatırlamasını isteseydiniz, bu ne olurdu?';
+
+  @override
+  String get coachScenarioDoctorTitle => 'Doktor muayenesi';
+
+  @override
+  String get coachScenarioDoctorBlurb =>
+      'Şikâyetini anlat ve doktorun sorularını yanıtla.';
+
+  @override
+  String get coachScenarioDoctorPartner => 'Doktor';
+
+  @override
+  String get coachScenarioDoctorOpening =>
+      'Merhaba, buyurun oturun. Sizi dinliyorum, şikâyetiniz nedir?';
+
+  @override
+  String get coachScenarioDoctorGoal => 'Şikâyetini anlat ve soruları yanıtla';
+
+  @override
+  String get coachOfflineDoctor =>
+      'Geçmiş olsun. Bu şikâyet ne zamandır devam ediyor?\nAnladım. Gün içinde en çok ne zaman hissediyorsunuz, sabah mı akşam mı?\nPeki, bu durum günlük işlerinizi ya da uykunuzu etkiliyor mu?\nNot aldım. Muayeneden önce bana sormak istediğiniz başka bir şey var mı?';
+
+  @override
+  String get coachScenarioSmallTalkTitle => 'Sohbet';
+
+  @override
+  String get coachScenarioSmallTalkBlurb =>
+      'Hafta sonu, hobiler ve filmler hakkında rahat bir sohbet.';
+
+  @override
+  String get coachScenarioSmallTalkPartner => 'Tanıdık';
+
+  @override
+  String get coachScenarioSmallTalkOpening =>
+      'Selam! Uzun zaman oldu, nasılsın?';
+
+  @override
+  String get coachScenarioSmallTalkGoal => 'Sohbeti birkaç tur sürdür';
+
+  @override
+  String get coachOfflineSmallTalk =>
+      'Ne güzel! Bu hafta sonu ne yapmayı planlıyorsun?\nKulağa keyifli geliyor. En son izlediğin ya da okuduğun güzel şey neydi?\nBunu not edeyim! Hiç gitmediğin ama görmeyi çok istediğin bir yer var mı?\nHarika bir seçim. Oraya gitsen ilk ne yapardın?';
+
+  @override
+  String get coachScenarioShoppingTitle => 'Alışveriş';
+
+  @override
+  String get coachScenarioShoppingBlurb =>
+      'Mağazada ürün sor, beden ve renk seç.';
+
+  @override
+  String get coachScenarioShoppingPartner => 'Satış danışmanı';
+
+  @override
+  String get coachScenarioShoppingOpening =>
+      'Hoş geldiniz! Yardımcı olabilir miyim?';
+
+  @override
+  String get coachScenarioShoppingGoal => 'Aradığın ürünü sor ve karar ver';
+
+  @override
+  String get coachOfflineShopping =>
+      'Hoş geldiniz! Bugün ne arıyorsunuz, kendiniz için mi yoksa hediye mi?\nAnladım. Hangi renkleri ya da tarzı daha çok seversiniz?\nŞu rafta size uyabilecek birkaç model var. Hangi bedeni denemek istersiniz?\nKabinler hemen şurada. Denedikten sonra nasıl olduğunu bana söyler misiniz?';
+
+  @override
+  String get coachScenarioComplaintTitle => 'Şikâyet etme';
+
+  @override
+  String get coachScenarioComplaintBlurb =>
+      'Kusurlu bir ürün için nazikçe değişim ya da iade iste.';
+
+  @override
+  String get coachScenarioComplaintPartner => 'Müşteri temsilcisi';
+
+  @override
+  String get coachScenarioComplaintOpening =>
+      'Merhaba, müşteri hizmetleri. Size nasıl yardımcı olabilirim?';
+
+  @override
+  String get coachScenarioComplaintGoal =>
+      'Sorunu açıkla ve değişim ya da iade iste';
+
+  @override
+  String get coachOfflineComplaint =>
+      'Yaşadığınız sorun için üzgünüm, hemen bakalım. Ürünü ne zaman aldınız ve sorun tam olarak ne?\nAnlıyorum, bu gerçekten can sıkıcı. Sorun ilk ne zaman ortaya çıktı?\nBilgiler için teşekkürler. Ürünün değiştirilmesini mi yoksa para iadesini mi tercih edersiniz?\nTalebinizi kaydettim, en kısa sürede dönüş yapacağız. Sizin için yapabileceğim başka bir şey var mı?';
+
+  @override
+  String get coachOfflineFreeChat =>
+      'Bunu duymak güzel. Biraz daha anlatır mısın, nasıl başladı?\nİlginç bir bakış açısı. Sence bunun en keyifli yanı ne?\nAnlıyorum. Bugün seni gülümseten küçük bir şey oldu mu?\nGüzel. Bu hafta kendine ayıracağın bir zaman olacak mı, o zaman ne yapmak istersin?';
+
+  @override
+  String get coachOfflineSceneQuestions =>
+      'Bu sahnedeki insanlar birbirine ne söylüyor olabilir? Aralarında geçen bir konuşmayı uydurup anlatır mısın?\nBu andan hemen önce neler olmuş olabilir? Hikâyeyi baştan anlat.\nBu sahnenin içinde olsaydın ne yapardın ve neler hissederdin?\nResimdeki birini seç: Kim olabilir ve bugün nasıl bir gün geçiriyor?\nBu sahneden bir saat sonra neler değişmiş olur? Ayrıntılarıyla anlat.\nBu yer sana kendi hayatından hangi anıyı hatırlatıyor? Biraz anlatır mısın?';
+
+  @override
+  String get coachOfflineSceneLead =>
+      'Resim için üç yeni soru hazırladım. Birini seç ve yanıtını sesli anlat.';
+
+  @override
+  String get coachTabTitle => 'Konuşma koçu';
+
+  @override
+  String get coachTabSubtitle =>
+      'Gerçek konuşmalara yapay zekâ destekli bir partnerle hazırlan. Acele yok, sen hazır olunca yaz.';
+
+  @override
+  String get coachPickScenario => 'Bir senaryo seç';
+
+  @override
+  String get coachFreeChatTitle => 'Serbest sohbet';
+
+  @override
+  String get coachFreeChatBlurb =>
+      'Günün, hobilerin ya da aklına gelen herhangi bir hafif konu hakkında konuş.';
+
+  @override
+  String get coachFreeChatPartner => 'Koç';
+
+  @override
+  String get coachFreeChatOpening =>
+      'Merhaba! Bugün nasıl geçiyor? İstediğin bir şeyden bahsedebilirsin.';
+
+  @override
+  String get coachDifficultyEasy => 'Kolay';
+
+  @override
+  String get coachDifficultyMedium => 'Orta';
+
+  @override
+  String get coachDifficultyHard => 'Zor';
+
+  @override
+  String coachDifficultyLabel(String level) {
+    return 'Zorluk: $level';
+  }
+
+  @override
+  String get coachAiLabel => 'Yapay zekâ tarafından üretildi';
+
+  @override
+  String get coachSourceGrok => 'Grok';
+
+  @override
+  String get coachSourceDemo => 'Demo';
+
+  @override
+  String get coachSourceOffline => 'Hazır yanıt';
+
+  @override
+  String get coachAiStatusOnTitle => 'Yapay zekâ açık';
+
+  @override
+  String get coachAiStatusOnBody =>
+      'Yazdıkların yanıt üretmek için söz. sunucusuna ve xAI Grok\'a gönderilir.';
+
+  @override
+  String get coachAiStatusOffTitle => 'Hazır yanıtlarla pratik';
+
+  @override
+  String get coachAiStatusOffBody =>
+      'Hiçbir şey cihazından çıkmıyor. İstersen yapay zekâ yanıtlarını açabilirsin.';
+
+  @override
+  String get coachAiStatusUndecidedTitle => 'Yapay zekâ partneri';
+
+  @override
+  String get coachAiStatusUndecidedBody =>
+      'İlk mesajından önce nasıl çalıştığını anlatıp iznini soracağız.';
+
+  @override
+  String get coachAiManage => 'Yapay zekâ ayarları';
+
+  @override
+  String get coachBack => 'Senaryolara dön';
+
+  @override
+  String get coachMenu => 'Daha fazla';
+
+  @override
+  String get coachYou => 'Sen';
+
+  @override
+  String coachBubbleYouSays(String text) {
+    return 'Sen: $text';
+  }
+
+  @override
+  String coachBubblePartnerSays(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String coachPartnerTyping(String name) {
+    return '$name yazıyor…';
+  }
+
+  @override
+  String get coachInputLabel => 'Yanıtın';
+
+  @override
+  String get coachInputHint => 'Yazmadan önce yüksek sesle söyle…';
+
+  @override
+  String get coachSend => 'Gönder';
+
+  @override
+  String coachCharCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get coachSpeakAloudTip =>
+      'İpucu: yanıtını önce sesli söyle, sonra yaz. Asıl pratik konuşmak.';
+
+  @override
+  String coachFocusChipLabel(String focus) {
+    return 'Odak: $focus';
+  }
+
+  @override
+  String get coachFocusChipNone => 'Odak seç';
+
+  @override
+  String get coachFocusPickerTitle => 'Hangi tekniğe odaklanmak istersin?';
+
+  @override
+  String get coachFocusNone => 'Odak yok';
+
+  @override
+  String get coachFocusEasyOnset => 'İlk sözcüklerde yumuşak başlangıç';
+
+  @override
+  String get coachFocusSlowPace => 'Yavaş ve rahat tempo';
+
+  @override
+  String get coachFocusPausing => 'Cümleler arasında duraklama';
+
+  @override
+  String get coachFocusLightContact => 'Hafif temas';
+
+  @override
+  String get coachClear => 'Konuşmayı temizle';
+
+  @override
+  String get coachClearTitle => 'Konuşma temizlensin mi?';
+
+  @override
+  String get coachClearBody => 'Mesajlar silinir ve konuşma baştan başlar.';
+
+  @override
+  String get coachFinishSession => 'Oturumu bitir';
+
+  @override
+  String get coachFinishTitle => 'Oturum bitsin mi?';
+
+  @override
+  String get coachFinishBody => 'Pratik süren ilerlemene kaydedilir.';
+
+  @override
+  String get coachFinishSave => 'Kaydet ve bitir';
+
+  @override
+  String get coachFinishDiscard => 'Kaydetmeden çık';
+
+  @override
+  String get coachKeepGoing => 'Devam et';
+
+  @override
+  String get coachSessionSaved => 'Oturum kaydedildi. Güzel çalışma!';
+
+  @override
+  String get coachSessionSaveFailed => 'Oturum kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get coachErrorNetwork =>
+      'Koça ulaşılamadı. Bağlantını kontrol edip tekrar dene ya da hazır yanıtlarla devam et.';
+
+  @override
+  String coachErrorRateLimited(int seconds) {
+    return 'Çok hızlı gidiyoruz. $seconds sn sonra tekrar dene.';
+  }
+
+  @override
+  String get coachErrorInvalid =>
+      'Bu mesaj gönderilemedi. Daha kısa yazıp tekrar dene.';
+
+  @override
+  String get coachContinueOffline => 'Hazır yanıtla devam et';
+
+  @override
+  String get coachCrisisReply =>
+      'Bunu paylaştığın için teşekkürler. Çok zor bir şey yaşıyor olabilirsin ve bununla yalnız kalmak zorunda değilsin. Bu uygulama acil destek veremez. Kendine zarar verme riskin varsa ya da güvende değilsen hemen 112\'yi ara; Türkiye dışındaysan yerel acil numaranı ara. Mümkünse şimdi güvendiğin birine ulaş.';
+
+  @override
+  String get coachCrisisCardTitle => 'Destek için';
+
+  @override
+  String get coachCrisisCardBody =>
+      'Acil durumda 112\'yi ara. Türkiye dışındaysan yerel acil numaranı ara.';
+
+  @override
+  String get coachConsentTitle => 'Yapay zekâ partneriyle pratik';
+
+  @override
+  String get coachConsentIntro =>
+      'Koç, yazdığın yanıtlara göre cevap veren bir yapay zekâ modelidir. Kullanmadan önce bilmen gerekenler:';
+
+  @override
+  String get coachConsentSent =>
+      'Neler gönderilir: yazdığın mesajlar ve seçtiğin senaryo. Ses kaydın gönderilmez.';
+
+  @override
+  String get coachConsentRecipient =>
+      'Kime gönderilir: söz. sunucusu ve yanıtı yazan xAI Grok.';
+
+  @override
+  String get coachConsentStorage =>
+      'söz. yazdıklarını saklamaz. Konuşma yalnızca bu ekran açıkken cihazında durur.';
+
+  @override
+  String get coachConsentPersonal =>
+      'Kişisel bilgilerini paylaşma: gerçek adını, adresini, telefonunu, kimlik ya da sağlık bilgilerini yazma.';
+
+  @override
+  String get coachConsentMistakes =>
+      'Yapay zekâ yanılabilir ve yanlış ya da garip şeyler söyleyebilir.';
+
+  @override
+  String get coachConsentNotTherapy =>
+      'Bu bir terapi değildir ve dil ve konuşma terapistinin yerini tutmaz.';
+
+  @override
+  String get coachConsentAllow => 'Yapay zekâya izin ver';
+
+  @override
+  String get coachConsentDecline => 'Hazır yanıtlarla devam et';
+
+  @override
+  String get coachConsentWithdraw => 'İznimi geri çek';
+
+  @override
+  String get coachConsentOfflineNote =>
+      'İzin vermezsen pratik, cihazındaki hazır yanıtlarla yine çalışır.';
+
+  @override
+  String get coachConsentGrantedNote =>
+      'Şu an izin verilmiş durumda. İstediğin zaman geri çekebilirsin.';
+
+  @override
+  String get coachConsentSaveFailed => 'Tercihin kaydedilemedi. Tekrar dene.';
+
+  @override
+  String coachRoleplayGoal(String goal) {
+    return 'Hedef: $goal';
+  }
+
+  @override
+  String coachRoleplayTurnProgress(int done, int total) {
+    return '$done/$total. tur';
+  }
+
+  @override
+  String get coachRoleplayWrapTitle => 'Harika iş çıkardın!';
+
+  @override
+  String coachRoleplayWrapSummary(int count) {
+    return '$count turluk bir konuşmayı tamamladın.';
+  }
+
+  @override
+  String get coachRoleplayWrapWell => 'İyi giden şeyler';
+
+  @override
+  String get coachRoleplayWrapWell1 => 'Konuşmayı baştan sona sürdürdün.';
+
+  @override
+  String get coachRoleplayWrapWell2 =>
+      'Gerçek bir durumu güvenli ortamda prova ettin.';
+
+  @override
+  String get coachRoleplayWrapWell3 => 'Her turda kendi hızında ilerledin.';
+
+  @override
+  String coachRoleplayWrapReminder(String focus) {
+    return 'Teknik hatırlatması: $focus';
+  }
+
+  @override
+  String get coachRoleplayWrapNext =>
+      'Bir dahaki sefere bunu gerçek bir konuşmada da dene.';
+
+  @override
+  String get coachRoleplayFinish => 'Egzersizi bitir';
+
+  @override
+  String get coachPictureImageFallback => 'Resim yüklenemedi';
+
+  @override
+  String coachPicturePromptCounter(int current, int total) {
+    return 'Soru $current/$total';
+  }
+
+  @override
+  String get coachPicturePrev => 'Önceki soru';
+
+  @override
+  String get coachPictureNext => 'Sonraki soru';
+
+  @override
+  String get coachPictureAiBadge => 'Koçtan yeni soru';
+
+  @override
+  String get coachPictureAsk => 'Koçtan yeni sorular iste';
+
+  @override
+  String get coachPictureAsking => 'Koç sorular hazırlıyor…';
+
+  @override
+  String get coachPictureAsked => 'Yeni sorular eklendi. Kaydırarak bak.';
+
+  @override
+  String get coachPictureAskOfflineNote =>
+      'Yapay zekâ kapalı; hazır sorular eklendi.';
+
+  @override
+  String get coachPictureAskLimit => 'Yeterince soru var. Önce bunları konuş!';
+
+  @override
+  String coachPictureTimerLabel(String time) {
+    return 'Konuşma süresi $time';
+  }
+
+  @override
+  String coachPictureTarget(int seconds) {
+    return 'Hedef: $seconds sn';
+  }
+
+  @override
+  String get coachPictureStart => 'Konuşmaya başla';
+
+  @override
+  String get coachPicturePause => 'Duraklat';
+
+  @override
+  String get coachPictureResume => 'Devam et';
+
+  @override
+  String get coachPictureReset => 'Sıfırla';
+
+  @override
+  String get coachPictureReached =>
+      'Hedefe ulaştın! Hazır olduğunda bitirebilirsin.';
+
+  @override
+  String get coachPictureFinish => 'Egzersizi bitir';
+
+  @override
+  String get coachPictureEarlyTitle => 'Hedef süreye ulaşmadın';
+
+  @override
+  String get coachPictureEarlyBody =>
+      'Biraz daha konuşmak ister misin, yoksa şimdi bitirelim mi?';
+
+  @override
+  String get coachPictureEarlyFinish => 'Şimdi bitir';
+
+  @override
+  String get coachPictureEarlyContinue => 'Biraz daha konuş';
+
+  @override
+  String get coachPictureHint =>
+      'Resmi dikkatle incele, sonra yüksek sesle anlat. Kaydetmek istersen aşağıdaki kaydı kullan.';
+
+  @override
   String get commonAppName => 'söz.';
 
   @override

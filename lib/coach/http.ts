@@ -1,0 +1,113 @@
+import type { GrokFailure } from "./grok";
+import { grokConfigFromEnv, readLimited } from "./grok";
+import { COACH_RATE_LIMIT, SlidingWindowRateLimiter } from "./rate-limit";
+import { coachRequestSchema, LIMITS, type CoachErrorCode } from "./schema";
+import { generateCoachReply } from "./service";
+
+export interface CoachHttpDeps {
+  env: Record<string, string | undefined>;
+  rateLimiter: SlidingWindowRateLimiter;
+  fetch?: typeof fetch;
+  timeoutMs?: number;
+  retryDelayMs?: number;
+  sleep?: (ms: number) => Promise<void>;
+  log?: (message: string) => void;
+}
+
+const BASE_HEADERS = {
+  "Cache-Control": "no-store",
+  "Content-Type": "application/json; charset=utf-8",
+} as const;
+
+const ALLOWED_FETCH_SITES = new Set(["same-origin", "none"]);
+const IP_LIKE = /^[0-9A-Fa-f:.]{2,45}$/;
+
+function json(status: number, body: unknown, headers: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...BASE_HEADERS, ...headers },
+  });
+}
+
+function error(status: number, code: CoachErrorCode, headers?: Record<string, string>): Response {
+  return json(status, { error: code }, headers);
+}
+
+/**
+ * Browsers send Sec-Fetch-Site on every request. A value other than
+ * same-origin/none means another site triggered the request. Native mobile
+ * clients send no header and are allowed.
+ */
+export function isCrossSite(headers: Headers): boolean {
+  const site = headers.get("sec-fetch-site");
+  return site !== null && !ALLOWED_FETCH_SITES.has(site.trim().toLowerCase());
+}
+
+/** First X-Forwarded-For hop, then X-Real-IP; shared bucket when neither is usable. */
+export function clientKey(headers: Headers): string {
+  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (forwarded && IP_LIKE.test(forwarded)) return forwarded;
+  const real = headers.get("x-real-ip")?.trim();
+  if (real && IP_LIKE.test(real)) return real;
+  return "unknown";
+}
+
+function isJson(headers: Headers): boolean {
+  const type = headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+  return type === "application/json";
+}
+
+export async function handleCoachRequest(
+  request: Request,
+  deps: CoachHttpDeps,
+): Promise<Response> {
+  if (isCrossSite(request.headers)) return error(403, "forbidden");
+
+  const limit = deps.rateLimiter.check(clientKey(request.headers));
+  if (!limit.allowed) {
+    return error(429, "rate_limited", { "Retry-After": String(limit.retryAfterSeconds) });
+  }
+
+  if (!isJson(request.headers)) return error(415, "unsupported_media_type");
+
+  const declared = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declared) && declared > LIMITS.maxBodyBytes) {
+    return error(413, "payload_too_large");
+  }
+  const raw = await readLimited(request, LIMITS.maxBodyBytes);
+  if (raw === null) return error(413, "payload_too_large");
+
+  let body: unknown;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return error(400, "invalid_json");
+  }
+  const parsed = coachRequestSchema.safeParse(body);
+  if (!parsed.success) return error(400, "invalid_request");
+
+  try {
+    const reply = await generateCoachReply(parsed.data, {
+      grok: grokConfigFromEnv(deps.env),
+      fetch: deps.fetch,
+      signal: request.signal,
+      timeoutMs: deps.timeoutMs,
+      retryDelayMs: deps.retryDelayMs,
+      sleep: deps.sleep,
+      onUpstreamFailure: (reason: GrokFailure, status?: number) =>
+        deps.log?.(`[coach] upstream ${reason}${status ? ` ${status}` : ""}; using mock reply`),
+    });
+    return json(200, reply);
+  } catch {
+    deps.log?.("[coach] unexpected failure");
+    return error(500, "internal");
+  }
+}
+
+let sharedLimiter: SlidingWindowRateLimiter | null = null;
+
+/** One limiter per server process, created on first use. */
+export function coachRateLimiter(): SlidingWindowRateLimiter {
+  sharedLimiter ??= new SlidingWindowRateLimiter(COACH_RATE_LIMIT);
+  return sharedLimiter;
+}
