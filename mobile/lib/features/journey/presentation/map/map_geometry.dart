@@ -17,14 +17,18 @@ final class NodeMetrics {
   }) : assert(width >= planetSize),
        assert(planetSize >= 48);
 
-  /// Sizes the label for two lines of [fontSize] text after the platform text
-  /// scaler has been applied ([scaledFontSize]).
+  /// Sizes the speech bubble and the two-line label for text whose font size
+  /// is [scaledFontSize] after the platform text scaler has been applied.
   factory NodeMetrics.forText({
     required double scaledFontSize,
     double lineHeight = 1.25,
-  }) => NodeMetrics(
-    labelHeight: (scaledFontSize * lineHeight * 2).ceilToDouble() + 4,
-  );
+  }) {
+    final line = scaledFontSize * lineHeight;
+    return NodeMetrics(
+      bubbleZone: math.max(44, (line + 28).ceilToDouble()),
+      labelHeight: (line * 2).ceilToDouble() + 4,
+    );
+  }
 
   final double width;
   final double bubbleZone;
