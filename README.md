@@ -50,6 +50,11 @@ Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Kek
 | `POST /api/coach` | Anahtarı sunucuda tutan bir proxy olarak xAI Grok'a bağlanır (Responses API, varsayılan model `grok-4.7`). Rol yapma, serbest sohbet ve resim sorusu üretme kipleri vardır. |
 | `POST /api/coach/transcribe` | Çok parçalı `audio` (WAV, en fazla 8 MB) ve `locale` alır; xAI konuşmadan yazıya servisiyle (`/v1/stt`) `{"text": "..."}` döner. Konuşma bulunamazsa `422 no_speech`. |
 | `POST /api/coach/speak` | `{"text", "locale"}` alır (en fazla 1200 karakter); xAI yazıdan sese servisiyle (`/v1/tts`) MP3 döner. |
+| `POST /api/session` | Boş gövdeyle kısa ömürlü anonim bir oturum verir. Tanıma uçları bu jetonu `X-Soz-Session` başlığıyla geri gönderir. |
+| `POST /api/intake/followups` | Puanlar ve kısa bir nottan üç soru üretir. Sohbet ağırlığında, maliyet 1. |
+| `POST /api/intake/analyze` | Aynı gövdeden yapılandırılmış bir anlatı üretir. Maliyet yine 1. Ses kaydı bu gövdede yoktur. |
+
+Tanıma uçları anahtar yoksa `503 {"error":"ai_unavailable"}` döner ve bu yanıt kotadan düşülmez. Kriz ifadesi modele gitmez; yanıt `200 {"crisis":true}` olur. Bozuk model çıktısı uydurulmaz, `503` döner. Anlatının uyarı cümlesi sabittir.
 
 Tüm uç noktalar zod ile doğrulanır, başka bir siteden gelen istekleri (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) reddeder. Başlık hiç yoksa istek yalnızca gerçek bir `Origin` ile kabul edilir (telefon uygulaması bunu gönderir; `null` ya da boş değer reddedilir). İstemci, ara sunucunun eklediği son `X-Forwarded-For` adresiyle tanınır. Sohbet, yazıya çevirme ve seslendirme aynı kotayı paylaşır: bir kişi dakikada en fazla 10 istek, herkes birlikte en fazla 30. Bir kişi kotanın tamamını dolduramaz. `/api/coach/status` yoktur; anahtarın tanımlı olup olmadığı dışarıya söylenmez. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
 

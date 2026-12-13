@@ -2,6 +2,10 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../coach/data/coach_endpoint.dart';
+
+import '../data/http_intake_client.dart';
+import '../data/soz_session.dart';
 import '../domain/intake_narrative.dart';
 
 /// Why a paid intake call did not return a narrative or a transcript.
@@ -13,8 +17,8 @@ final class IntakeAiException implements Exception {
   final IntakeAiFailure failure;
 }
 
-/// Follow-up questions and the narrative. Null provider means the app has
-/// no network client yet; local scores still save.
+/// Follow-up questions and the narrative. A null provider means this build
+/// has no server; local scores still save.
 abstract interface class IntakeAiClient {
   Future<List<String>> followups({
     required String locale,
@@ -31,9 +35,22 @@ abstract interface class IntakeTranscriber {
   Future<String> transcribe({required Uint8List wav, required String locale});
 }
 
-final intakeAiClientProvider = Provider<IntakeAiClient?>((ref) => null);
+/// Null while the coach server is unknown, and on builds with no base URL.
+/// Widget tests that pass their own client override this.
+final intakeAiClientProvider = Provider<IntakeAiClient?>((ref) {
+  final endpoint = ref.watch(coachEndpointProvider).asData?.value;
+  if (endpoint == null) return null;
+  return HttpIntakeClient(
+    coachEndpoint: endpoint,
+    session: ref.watch(sozSessionProvider(endpoint)),
+  );
+});
 
-final intakeTranscriberProvider = Provider<IntakeTranscriber?>((ref) => null);
+final intakeTranscriberProvider = Provider<IntakeTranscriber?>((ref) {
+  final client = ref.watch(intakeAiClientProvider);
+  if (client is! HttpIntakeClient) return null;
+  return client;
+});
 
 /// What the model may see. Scores, a clipped note, and follow-up answers.
 /// Recordings and full transcripts stay on the device.

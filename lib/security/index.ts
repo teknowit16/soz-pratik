@@ -23,7 +23,7 @@
  */
 
 export { PAID_COSTS, PAID_LIMITS, dailyBudget, type SecurityDeps } from "./quota";
-export { createSecurityBooks, sharedSecurityBooks } from "./quota";
+export { createSecurityBooks, sharedSecurityBooks, type SecurityBooks } from "./quota";
 
 export {
   admitPaidRequest,

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 
+import '../../intake/data/soz_session.dart';
 import 'coach_code_controller.dart';
 import '../data/coach_consent_repository.dart';
 import '../data/coach_endpoint.dart';
@@ -99,6 +100,13 @@ final coachVoiceRepositoryProvider = FutureProvider<CoachVoiceRepository>((
   return HttpCoachVoiceRepository(
     coachEndpoint: endpoint,
     readAccessCode: () => ref.read(coachCodeProvider.notifier).current(),
+    readSessionToken: () async {
+      try {
+        return await ref.read(sozSessionProvider(endpoint)).token();
+      } on Exception {
+        return null;
+      }
+    },
   );
 });
 

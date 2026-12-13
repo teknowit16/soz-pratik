@@ -30,6 +30,7 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
     required Uri coachEndpoint,
     http.Client Function()? createClient,
     this.readAccessCode,
+    this.readSessionToken,
     this.timeout = const Duration(seconds: 45),
   }) : _transcribe = _child(coachEndpoint, 'transcribe'),
        _speak = _child(coachEndpoint, 'speak'),
@@ -41,11 +42,17 @@ class HttpCoachVoiceRepository implements CoachVoiceRepository {
   final http.Client Function() _createClient;
   final Future<String?> Function()? readAccessCode;
 
+  /// Optional `X-Soz-Session` from `POST /api/session`. Existing call sites
+  /// omit it and keep sending only the practice code.
+  final Future<String?> Function()? readSessionToken;
+
   static const _defaultRetryAfter = Duration(seconds: 30);
 
   Future<void> _stampAccessCode(Map<String, String> headers) async {
     final code = await readAccessCode?.call();
     if (code != null && code.isNotEmpty) headers['X-Coach-Code'] = code;
+    final token = await readSessionToken?.call();
+    if (token != null && token.isNotEmpty) headers['X-Soz-Session'] = token;
   }
 
   static Uri _child(Uri coachEndpoint, String name) {
