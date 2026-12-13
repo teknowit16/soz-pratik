@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -216,7 +215,7 @@ void main() {
 }
 
 class _FlakyProgress extends MemoryProgressRepository {
-  _FlakyProgress(PracticeProgress initial) : super(initial);
+  _FlakyProgress(super.initial);
 
   bool failed = false;
 

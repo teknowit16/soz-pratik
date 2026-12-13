@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -269,9 +268,7 @@ void main() {
           const Offset(0, -3000),
         );
         await tester.pumpAndSettle();
-        final error = tester.takeException();
-        if (error != null)
-          fail(error is FlutterError ? error.toStringDeep() : '$error');
+        expect(tester.takeException(), isNull);
       });
     });
   }
