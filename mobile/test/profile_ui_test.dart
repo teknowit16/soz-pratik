@@ -1,242 +1,305 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:soz_pratik/core/theme/soz_theme.dart';
-import 'package:soz_pratik/features/auth/auth.dart';
+import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
+import 'package:soz_pratik/features/settings/settings.dart';
 
-void main() {
-  testWidgets('guest can finish without optional permissions', (tester) async {
-    final repository = _MemoryProfileRepository();
-    var finished = false;
-    await _pump(
-      tester,
-      repository,
-      GuestOnboardingScreen(onDone: () => finished = true),
-    );
+import 'support/account_harness.dart';
 
-    expect(find.byType(TextFormField), findsNothing);
-    final continueButton = find.byKey(const ValueKey('onboarding-continue'));
-    expect(tester.widget<FilledButton>(continueButton).onPressed, isNull);
-    await tester.tap(find.text('18 yaş ve üzeri'));
-    await tester.pumpAndSettle();
-    await tester.tap(continueButton);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Günlük sohbet'));
-    await tester.pumpAndSettle();
-    await tester.tap(continueButton);
-    await tester.pumpAndSettle();
-    expect(find.text('Verilerin, senin kararın.'), findsOneWidget);
+class _Strings {
+  const _Strings({
+    required this.locale,
+    required this.nameEmpty,
+    required this.nameSave,
+    required this.withdraw,
+    required this.withdrawBody,
+    required this.withdrawConfirm,
+    required this.cancel,
+    required this.minorNotice,
+    required this.deleteAll,
+    required this.deleteAllConfirm,
+    required this.deleteAllDone,
+    required this.deleteAllError,
+    required this.setupMissing,
+    required this.audioError,
+  });
 
-    final policy = find.text('KVKK ve gizlilik metnini oku');
-    await tester.tap(policy);
-    await tester.pumpAndSettle();
-    expect(find.text('KVKK ve gizlilik'), findsOneWidget);
+  final Locale locale;
+  final String nameEmpty;
+  final String nameSave;
+  final String withdraw;
+  final String withdrawBody;
+  final String withdrawConfirm;
+  final String cancel;
+  final String minorNotice;
+  final String deleteAll;
+  final String deleteAllConfirm;
+  final String deleteAllDone;
+  final String deleteAllError;
+  final String setupMissing;
+  final String audioError;
+}
+
+const _tr = _Strings(
+  locale: trLocale,
+  nameEmpty: 'Bir ad ya da takma ad yaz.',
+  nameSave: 'Adı kaydet',
+  withdraw: 'Profil onayını geri al',
+  withdrawBody: 'Pratik geçmişin ve ses kayıtların bu cihazda kalır',
+  withdrawConfirm: 'Onayı geri al',
+  cancel: 'Vazgeç',
+  minorNotice: 'Yazılı pratikleri kullanabilirsin.',
+  deleteAll: 'Tüm verileri sil',
+  deleteAllConfirm: 'Evet, hepsini sil',
+  deleteAllDone: 'Tüm yerel veriler silindi.',
+  deleteAllError: 'Hiçbir şey kaybolmadı',
+  setupMissing: 'Kurulum tamamlanmadı',
+  audioError: 'Ses saklama tercihin güncellenemedi',
+);
+
+const _en = _Strings(
+  locale: enLocale,
+  nameEmpty: 'Enter a name or nickname.',
+  nameSave: 'Save name',
+  withdraw: 'Withdraw profile consent',
+  withdrawBody: 'practice history and recordings stay on this device',
+  withdrawConfirm: 'Withdraw consent',
+  cancel: 'Cancel',
+  minorNotice: 'You can still use the written practices.',
+  deleteAll: 'Delete all data',
+  deleteAllConfirm: 'Yes, delete everything',
+  deleteAllDone: 'All local data was deleted.',
+  deleteAllError: 'Nothing was lost',
+  setupMissing: 'Setup not finished',
+  audioError: 'couldn\'t be updated',
+);
+
+Finder _key(String key) => find.byKey(ValueKey(key));
+
+Finder _switchOf(String key) =>
+    find.descendant(of: _key(key), matching: find.byType(Switch));
+
+SwitchListTile _tile(WidgetTester tester, String key) =>
+    tester.widget<SwitchListTile>(_key(key));
+
+Future<void> _reveal(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
     await tester.scrollUntilVisible(
-      find.text('Kapat'),
-      180,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tester.tap(find.text('Kapat'));
-    await tester.pumpAndSettle();
-
-    final analysis = find.byKey(const ValueKey('privacy-analysis'));
-    final localAudio = find.byKey(const ValueKey('privacy-local-audio'));
-    expect(tester.widget<SwitchListTile>(analysis).value, isFalse);
-    expect(tester.widget<SwitchListTile>(localAudio).value, isFalse);
-    expect(tester.widget<FilledButton>(continueButton).onPressed, isNull);
-
-    await tester.tap(
-      find.byKey(const ValueKey('onboarding-local-profile-consent')),
-    );
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(continueButton);
-    await tester.tap(continueButton);
-    await tester.pumpAndSettle();
-    expect(finished, isTrue);
-    expect(repository.user.onboardingCompleted, isTrue);
-    expect(repository.user.speechAnalysisAllowed, isFalse);
-    expect(repository.user.localAudioAllowed, isFalse);
-  });
-
-  testWidgets('completed onboarding opens for editing with saved permissions', (
-    tester,
-  ) async {
-    final repository = _MemoryProfileRepository(
-      ageGroup: AgeGroup.adult,
-      allowLocalAudio: true,
-    );
-    var saved = false;
-    await _pump(
-      tester,
-      repository,
-      GuestOnboardingScreen(onDone: () => saved = true),
-    );
-    expect(find.text('Başlangıç tercihleri'), findsOneWidget);
-    final next = find.byKey(const ValueKey('onboarding-continue'));
-    await tester.tap(next);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Telefon görüşmesi'));
-    await tester.pumpAndSettle();
-    await tester.tap(next);
-    await tester.pumpAndSettle();
-    expect(find.text('Tercihleri kaydet'), findsOneWidget);
-    await tester.tap(next);
-    await tester.pumpAndSettle();
-    expect(saved, isTrue);
-    expect(repository.user.goal, PracticeGoal.phone);
-    expect(repository.user.localAudioAllowed, isTrue);
-    expect(repository.user.speechAnalysisAllowed, isFalse);
-  });
-
-  testWidgets('profile validates name and can revoke just speech analysis', (
-    tester,
-  ) async {
-    final repository = _MemoryProfileRepository(
-      ageGroup: AgeGroup.adult,
-      allowLocalAudio: true,
-      allowSpeechAnalysis: true,
-    );
-    final container = await _pump(
-      tester,
-      repository,
-      const Scaffold(body: ProfileSettingsScreen()),
-    );
-
-    final save = find.text('Adı kaydet');
-    await tester.tap(save);
-    await tester.pumpAndSettle();
-    expect(find.text('Bir ad ya da takma ad yaz.'), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('profile-name')), 'Ada');
-    await tester.tap(save);
-    await tester.pumpAndSettle();
-    expect(repository.user.displayName, 'Ada');
-
-    final analysis = find.byKey(const ValueKey('privacy-analysis'));
-    await tester.ensureVisible(analysis);
-    await tester.pumpAndSettle();
-    await tester.tap(analysis);
-    await tester.pumpAndSettle();
-    expect(container.read(speechAnalysisAllowedProvider), isFalse);
-    expect(container.read(localAudioAllowedProvider), isTrue);
-    expect(
-      tester
-          .widget<SwitchListTile>(find.byKey(const ValueKey('privacy-cloud')))
-          .onChanged,
-      isNull,
-    );
-  });
-
-  testWidgets('minor sees disabled controls and can use written practices', (
-    tester,
-  ) async {
-    final repository = _MemoryProfileRepository(ageGroup: AgeGroup.minor);
-    await _pump(
-      tester,
-      repository,
-      const Scaffold(body: ProfileSettingsScreen()),
-    );
-
-    expect(
-      find.textContaining('Yazılı provaları kullanabilirsin.'),
-      findsOneWidget,
-    );
-    final analysis = find.byKey(const ValueKey('privacy-analysis'));
-    final audio = find.byKey(const ValueKey('privacy-local-audio'));
-    expect(tester.widget<SwitchListTile>(analysis).onChanged, isNull);
-    expect(tester.widget<SwitchListTile>(audio).onChanged, isNull);
-  });
-
-  testWidgets('profile withdrawal asks before clearing profile', (
-    tester,
-  ) async {
-    final repository = _MemoryProfileRepository(ageGroup: AgeGroup.adult);
-    await _pump(
-      tester,
-      repository,
-      const Scaffold(body: ProfileSettingsScreen()),
-    );
-    final withdrawal = find.text('Profil onayını geri al');
-    await tester.scrollUntilVisible(
-      withdrawal,
+      finder,
       220,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<SwitchListTile>(
-            find.byKey(const ValueKey('privacy-usage-logs')),
-          )
-          .onChanged,
-      isNull,
-    );
-    await tester.tap(withdrawal);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Mevcut ses kayıtların kalır'), findsOneWidget);
-    await tester.tap(find.text('Vazgeç'));
-    await tester.pumpAndSettle();
-    expect(repository.user.onboardingCompleted, isTrue);
-    await tester.tap(withdrawal);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Onayı geri al'));
-    await tester.pumpAndSettle();
-    expect(repository.user.onboardingCompleted, isFalse);
-    expect(repository.user.id, 'test-guest');
-  });
-}
-
-Future<ProviderContainer> _pump(
-  WidgetTester tester,
-  ProfileRepository repository,
-  Widget home,
-) async {
-  tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = const Size(390, 844);
-  addTearDown(tester.view.resetDevicePixelRatio);
-  addTearDown(tester.view.resetPhysicalSize);
-  final container = ProviderContainer.test(
-    overrides: [profileRepositoryProvider.overrideWithValue(repository)],
-  );
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: MaterialApp(theme: sozTheme(), home: home),
-    ),
-  );
+  }
+  await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
-  return container;
 }
 
-class _MemoryProfileRepository implements ProfileRepository {
-  _MemoryProfileRepository({
-    AgeGroup? ageGroup,
-    bool allowLocalAudio = false,
-    bool allowSpeechAnalysis = false,
-  }) : user = UserModel(
-         id: 'test-guest',
-         ageGroup: ageGroup,
-         goal: ageGroup == null ? null : PracticeGoal.daily,
-         consent: PrivacyConsent([
-           if (ageGroup != null)
-             for (final (kind, accepted) in [
-               (ConsentKind.localProfile, true),
-               (ConsentKind.localAudio, allowLocalAudio),
-               (ConsentKind.speechAnalysis, allowSpeechAnalysis),
-             ])
-               ConsentDecision(
-                 kind: kind,
-                 accepted: accepted,
-                 recordedAt: DateTime.utc(2026),
-               ),
-         ]),
-       );
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await _reveal(tester, finder);
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
 
-  UserModel user;
+Widget _profileWithErase() => Consumer(
+  builder: (context, ref, _) => Scaffold(
+    body: ProfileSettingsScreen(
+      onDeleteAllData: ref.read(localDataEraserProvider).eraseAll,
+    ),
+  ),
+);
 
-  @override
-  Future<UserModel> loadOrCreateGuest() async => user;
+void main() {
+  for (final s in [_tr, _en]) {
+    group(s.locale.languageCode, () {
+      testWidgets('validates the name and saves a valid one', (tester) async {
+        final repository = MemoryProfileRepository(ageGroup: AgeGroup.adult);
+        await pumpAccountScreen(
+          tester,
+          const Scaffold(body: ProfileSettingsScreen()),
+          locale: s.locale,
+          profile: repository,
+        );
 
-  @override
-  Future<void> save(UserModel user) async => this.user = user;
+        await _tap(tester, find.text(s.nameSave));
+        expect(find.text(s.nameEmpty), findsOneWidget);
+        expect(repository.user.displayName, isNull);
+
+        await tester.enterText(_key('profile-name'), 'Ada');
+        await _tap(tester, find.text(s.nameSave));
+        expect(repository.user.displayName, 'Ada');
+      });
+
+      testWidgets('revokes only speech analysis', (tester) async {
+        final repository = MemoryProfileRepository(
+          ageGroup: AgeGroup.adult,
+          allowLocalAudio: true,
+          allowSpeechAnalysis: true,
+        );
+        final container = await pumpAccountScreen(
+          tester,
+          const Scaffold(body: ProfileSettingsScreen()),
+          locale: s.locale,
+          profile: repository,
+        );
+
+        await _reveal(tester, _key('privacy-analysis'));
+        expect(
+          tester.widget<Switch>(_switchOf('privacy-analysis')).value,
+          isTrue,
+        );
+        await tester.tap(_switchOf('privacy-analysis'));
+        await tester.pumpAndSettle();
+        expect(container.read(speechAnalysisAllowedProvider), isFalse);
+        expect(container.read(localAudioAllowedProvider), isTrue);
+        expect(repository.user.speechAnalysisAllowed, isFalse);
+        expect(_tile(tester, 'privacy-cloud').onChanged, isNull);
+        expect(_tile(tester, 'privacy-usage-logs').onChanged, isNull);
+      });
+
+      testWidgets('a failed save keeps the previous permission', (
+        tester,
+      ) async {
+        final repository = MemoryProfileRepository(
+          ageGroup: AgeGroup.adult,
+          allowLocalAudio: true,
+        );
+        await pumpAccountScreen(
+          tester,
+          const Scaffold(body: ProfileSettingsScreen()),
+          locale: s.locale,
+          profile: repository,
+        );
+
+        await _reveal(tester, _key('privacy-local-audio'));
+        repository.failNextSave = true;
+        await tester.tap(_switchOf('privacy-local-audio'));
+        await tester.pumpAndSettle();
+        expect(repository.user.localAudioAllowed, isTrue);
+        expect(
+          tester.widget<Switch>(_switchOf('privacy-local-audio')).value,
+          isTrue,
+        );
+        expect(find.textContaining(s.audioError), findsOneWidget);
+      });
+
+      testWidgets('minors see disabled voice controls', (tester) async {
+        await pumpAccountScreen(
+          tester,
+          const Scaffold(body: ProfileSettingsScreen()),
+          locale: s.locale,
+          profile: MemoryProfileRepository(ageGroup: AgeGroup.minor),
+        );
+
+        expect(find.textContaining(s.minorNotice), findsOneWidget);
+        await _reveal(tester, _key('privacy-analysis'));
+        expect(_tile(tester, 'privacy-analysis').onChanged, isNull);
+        expect(_tile(tester, 'privacy-local-audio').onChanged, isNull);
+      });
+
+      testWidgets('withdrawal asks first and can be cancelled', (tester) async {
+        final repository = MemoryProfileRepository(ageGroup: AgeGroup.adult);
+        await pumpAccountScreen(
+          tester,
+          const Scaffold(body: ProfileSettingsScreen()),
+          locale: s.locale,
+          profile: repository,
+        );
+
+        await _tap(tester, _key('profile-withdraw'));
+        expect(find.textContaining(s.withdrawBody), findsOneWidget);
+        await tester.tap(find.text(s.cancel));
+        await tester.pumpAndSettle();
+        expect(repository.user.onboardingCompleted, isTrue);
+
+        await _tap(tester, _key('profile-withdraw'));
+        await tester.tap(find.text(s.withdrawConfirm));
+        await tester.pumpAndSettle();
+        expect(repository.user.onboardingCompleted, isFalse);
+        expect(repository.user.id, 'test-guest');
+      });
+
+      testWidgets('an unfinished setup offers to open it', (tester) async {
+        var opened = false;
+        await pumpAccountScreen(
+          tester,
+          Scaffold(
+            body: ProfileSettingsScreen(onOpenOnboarding: () => opened = true),
+          ),
+          locale: s.locale,
+          profile: MemoryProfileRepository(),
+        );
+
+        expect(find.text(s.setupMissing), findsOneWidget);
+        await tester.tap(find.byType(FilledButton).first);
+        expect(opened, isTrue);
+      });
+
+      testWidgets('delete-all asks first, then erases every store', (
+        tester,
+      ) async {
+        var extraErased = 0;
+        final container = await pumpAccountScreen(
+          tester,
+          _profileWithErase(),
+          locale: s.locale,
+          overrides: [
+            extraDataErasersProvider.overrideWithValue([
+              () async => extraErased++,
+            ]),
+          ],
+        );
+        final database = container.read(localDatabaseProvider);
+        await tester.runAsync(() => database.write('probe', 'value'));
+
+        await _tap(tester, _key('profile-delete-all'));
+        await tester.tap(find.text(s.cancel));
+        await tester.pumpAndSettle();
+        expect(extraErased, 0);
+        expect(await tester.runAsync(() => database.read('probe')), 'value');
+
+        await _tap(tester, _key('profile-delete-all'));
+        await tester.runAsync(() async {
+          await tester.tap(_key('profile-delete-all-confirm'));
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        });
+        await tester.pumpAndSettle();
+        expect(extraErased, 1);
+        expect(await tester.runAsync(() => database.read('probe')), isNull);
+        expect(find.text(s.deleteAllDone), findsOneWidget);
+      });
+
+      testWidgets('a failing eraser reports the error and keeps data', (
+        tester,
+      ) async {
+        final container = await pumpAccountScreen(
+          tester,
+          _profileWithErase(),
+          locale: s.locale,
+          overrides: [
+            extraDataErasersProvider.overrideWithValue([
+              () async => throw StateError('disk'),
+            ]),
+          ],
+        );
+        final database = container.read(localDatabaseProvider);
+        await tester.runAsync(() => database.write('probe', 'value'));
+
+        await _tap(tester, _key('profile-delete-all'));
+        await tester.runAsync(() async {
+          await tester.tap(_key('profile-delete-all-confirm'));
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        });
+        await tester.pumpAndSettle();
+        expect(find.textContaining(s.deleteAllError), findsOneWidget);
+        expect(await tester.runAsync(() => database.read('probe')), 'value');
+        expect(_key('profile-delete-all'), findsOneWidget);
+        expect(
+          tester.widget<FilledButton>(_key('profile-delete-all')).onPressed,
+          isNotNull,
+        );
+      });
+    });
+  }
 }
