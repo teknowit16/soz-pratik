@@ -5,7 +5,10 @@ import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/core/ui/ui.dart';
 import 'package:soz_pratik/features/coach/application/coach_insight_controller.dart';
+import 'package:soz_pratik/features/coach/application/session_review_controller.dart';
 import 'package:soz_pratik/features/coach/domain/coach_insight.dart';
+import 'package:soz_pratik/features/coach/domain/session_review.dart';
+import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 import 'package:soz_pratik/features/coach/domain/speaking_situation.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 
@@ -64,6 +67,7 @@ class ProgressScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _CoachNotes(now: now),
+              const _SessionNotes(),
               _EmptyState(onOpenDaily: onOpenDaily),
               SizedBox(height: tokens.space4),
               const WeeklyTargetTile(),
@@ -184,6 +188,7 @@ class _Dashboard extends ConsumerWidget {
         _RatingCard(data: ratings),
         SizedBox(height: tokens.space5),
         _CoachNotes(now: now),
+        const _SessionNotes(),
         SectionHeader(title: l10n.progressRecentTitle),
         for (final entry in recent)
           Padding(
@@ -563,6 +568,110 @@ String _relativeLabel(BuildContext context, DateTime date, DateTime now) {
     ).format(date.toLocal()),
   };
 }
+
+/// Structured session reviews. Hidden until one exists, and separate from
+/// the situation notes above.
+class _SessionNotes extends ConsumerWidget {
+  const _SessionNotes();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final reviews = ref.watch(sessionReviewsProvider).asData?.value ?? const [];
+    if (reviews.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final latest = reviews.first;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.coachSessionNotesTitle),
+        SozCard(
+          key: const ValueKey('progress-session-notes'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(latest.summary),
+              if (latest.techniquesNoticed.isNotEmpty) ...[
+                SizedBox(height: tokens.space2),
+                Text(
+                  latest.techniquesNoticed
+                      .map((id) => techniqueLabel(l10n, id))
+                      .join(', '),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: SozPalette.muted),
+                ),
+              ],
+              if (latest.nextSteps.isNotEmpty) ...[
+                SizedBox(height: tokens.space2),
+                Text(
+                  l10n.coachSessionNotesNext,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                for (final step in latest.nextSteps) Text(step),
+              ],
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: const ValueKey('progress-session-history'),
+                  onPressed: () => showModalBottomSheet<void>(
+                    context: context,
+                    useSafeArea: true,
+                    builder: (context) => _SessionHistory(reviews: reviews),
+                  ),
+                  child: Text(l10n.coachSessionNotesHistory),
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: tokens.space5),
+      ],
+    );
+  }
+}
+
+class _SessionHistory extends StatelessWidget {
+  const _SessionHistory({required this.reviews});
+
+  final List<SessionReview> reviews;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+      children: [
+        Text(
+          l10n.coachSessionNotesTitle,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 12),
+        for (final review in reviews) ...[
+          Text(review.summary, style: Theme.of(context).textTheme.titleSmall),
+          if (review.nextSteps.isNotEmpty) Text(review.nextSteps.join('\n')),
+          const SizedBox(height: 16),
+        ],
+      ],
+    );
+  }
+}
+
+String techniqueLabel(AppLocalizations l10n, String id) => switch (id) {
+  'easyOnset' => l10n.coachTechniqueEasyOnset,
+  'lightContact' => l10n.coachTechniqueLightContact,
+  'continuousVoicing' => l10n.coachTechniqueContinuousVoicing,
+  'prolongedSpeech' => l10n.coachTechniqueProlongedSpeech,
+  'pausing' => l10n.coachTechniquePausing,
+  'rateControl' => l10n.coachTechniqueRateControl,
+  'cancellation' => l10n.coachTechniqueCancellation,
+  'pullOut' => l10n.coachTechniquePullOut,
+  'preparatorySet' => l10n.coachTechniquePreparatorySet,
+  'voluntaryStuttering' => l10n.coachTechniqueVoluntaryStuttering,
+  'desensitization' => l10n.coachTechniqueDesensitization,
+  'selfDisclosure' => l10n.coachTechniqueSelfDisclosure,
+  'cognitiveRestructuring' => l10n.coachTechniqueCognitiveRestructuring,
+  _ => id,
+};
 
 /// Practice notes from coach chats. Hidden until a conversation names a
 /// speaking situation, and never shows the words the user typed.

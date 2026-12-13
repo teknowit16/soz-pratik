@@ -3,7 +3,7 @@ import 'package:soz_pratik/features/journey/journey.dart';
 
 import 'learner_profile.dart';
 
-enum CoachMode { roleplay, freeChat, sceneQuestions }
+enum CoachMode { roleplay, freeChat, sceneQuestions, sessionReview }
 
 enum CoachSource {
   /// Written by the Grok model on the server.
@@ -119,6 +119,12 @@ final class CoachRequest {
         'scene': {'alt': sceneAlt, 'prompts': scenePrompts},
         ...learner,
         'messages': const <Object?>[],
+      },
+      CoachMode.sessionReview => {
+        'locale': locale,
+        'mode': 'sessionReview',
+        ...learner,
+        'messages': [for (final m in messages) m.toJson()],
       },
     };
   }

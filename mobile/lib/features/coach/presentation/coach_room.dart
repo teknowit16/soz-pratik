@@ -136,6 +136,9 @@ class _CoachRoomState extends ConsumerState<CoachRoom> {
     setState(() => _saving = true);
     try {
       await ref
+          .read(chatControllerProvider(_config(context)).notifier)
+          .captureReview();
+      await ref
           .read(progressProvider.notifier)
           .recordCoachSession(
             scenario: widget.scenario?.name ?? 'freeChat',

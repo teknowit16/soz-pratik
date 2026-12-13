@@ -918,6 +918,57 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coachErrorSession => 'Bağlantı kısa bir an koptu. Tekrar dene.';
 
   @override
+  String get coachSessionNotesTitle => 'Koç notları';
+
+  @override
+  String get coachSessionNotesHistory => 'Geçmiş';
+
+  @override
+  String get coachSessionNotesNext => 'Sıradaki adım';
+
+  @override
+  String get coachNextStepsTitle => 'Sıradaki adım';
+
+  @override
+  String get coachTechniqueEasyOnset => 'Yumuşak başlangıç';
+
+  @override
+  String get coachTechniqueLightContact => 'Hafif dokunuş';
+
+  @override
+  String get coachTechniqueContinuousVoicing => 'Sürekli ses';
+
+  @override
+  String get coachTechniqueProlongedSpeech => 'Uzatılmış konuşma';
+
+  @override
+  String get coachTechniquePausing => 'Duraklama';
+
+  @override
+  String get coachTechniqueRateControl => 'Hız ayarı';
+
+  @override
+  String get coachTechniqueCancellation => 'Düzeltme';
+
+  @override
+  String get coachTechniquePullOut => 'Bloktan sıyrılma';
+
+  @override
+  String get coachTechniquePreparatorySet => 'Hazırlık';
+
+  @override
+  String get coachTechniqueVoluntaryStuttering => 'Gönüllü kekeleme';
+
+  @override
+  String get coachTechniqueDesensitization => 'Duyarsızlaşma';
+
+  @override
+  String get coachTechniqueSelfDisclosure => 'Kendini açma';
+
+  @override
+  String get coachTechniqueCognitiveRestructuring => 'Düşünceyi yeniden kurma';
+
+  @override
   String get commonAppName => 'söz.';
 
   @override

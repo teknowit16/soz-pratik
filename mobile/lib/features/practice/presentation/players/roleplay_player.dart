@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
@@ -52,6 +54,11 @@ class _RoleplayPlayerState extends ConsumerState<RoleplayPlayer> {
   void _finish() {
     if (_finishing) return;
     setState(() => _finishing = true);
+    unawaited(
+      ref
+          .read(chatControllerProvider(_config(context)).notifier)
+          .captureReview(),
+    );
     widget.run.finish();
   }
 

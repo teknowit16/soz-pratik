@@ -171,5 +171,22 @@
   "coachVoiceTooShort": "That recording was too short. Press the button and speak a little longer.",
   "coachVoiceNoSpeech": "I could not hear you. Move a little closer to the microphone and try again.",
   "coachErrorBusy": "The coach is busy right now. Try again in {seconds} s.",
-  "coachErrorSession": "The connection dropped for a moment. Try again."
+  "coachErrorSession": "The connection dropped for a moment. Try again.",
+  "coachSessionNotesTitle": "Session notes",
+  "coachSessionNotesHistory": "History",
+  "coachSessionNotesNext": "Next step",
+  "coachNextStepsTitle": "Your next step",
+  "coachTechniqueEasyOnset": "Easy onset",
+  "coachTechniqueLightContact": "Light contact",
+  "coachTechniqueContinuousVoicing": "Continuous voicing",
+  "coachTechniqueProlongedSpeech": "Prolonged speech",
+  "coachTechniquePausing": "Pausing",
+  "coachTechniqueRateControl": "Rate control",
+  "coachTechniqueCancellation": "Cancellation",
+  "coachTechniquePullOut": "Pull-out",
+  "coachTechniquePreparatorySet": "Preparatory set",
+  "coachTechniqueVoluntaryStuttering": "Voluntary stuttering",
+  "coachTechniqueDesensitization": "Desensitization",
+  "coachTechniqueSelfDisclosure": "Self-disclosure",
+  "coachTechniqueCognitiveRestructuring": "Thought check"
 }

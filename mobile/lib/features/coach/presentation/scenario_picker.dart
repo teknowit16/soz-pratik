@@ -6,6 +6,7 @@ import 'package:soz_pratik/core/ui/ui.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
 
 import '../application/coach_providers.dart';
+import '../application/session_review_controller.dart';
 import '../domain/coach_scenarios.dart';
 import 'consent_sheet.dart';
 import 'widgets/coach_avatar.dart';
@@ -46,6 +47,7 @@ class CoachScenarioPicker extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             const _AiStatusCard(),
+            const _NextStepsCard(),
             const SizedBox(height: 20),
             SectionHeader(title: l10n.coachPickScenario),
             Wrap(
@@ -133,6 +135,41 @@ class _ScenarioCard extends StatelessWidget {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NextStepsCard extends ConsumerWidget {
+  const _NextStepsCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final steps =
+        ref
+            .watch(sessionReviewsProvider)
+            .asData
+            ?.value
+            .firstOrNull
+            ?.nextSteps ??
+        const <String>[];
+    if (steps.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: SozCard(
+        key: const ValueKey('coach-next-steps'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.coachNextStepsTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            for (final step in steps) Text(step),
           ],
         ),
       ),

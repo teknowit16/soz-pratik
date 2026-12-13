@@ -13,6 +13,7 @@ import '../data/coach_voice_repository.dart';
 import '../data/http_coach_repository.dart';
 import '../domain/coach_models.dart';
 import '../domain/learner_profile.dart';
+import '../domain/session_review.dart';
 
 final coachConsentRepositoryProvider = Provider<CoachConsentRepository>(
   (ref) => LocalCoachConsentRepository(ref.watch(localDatabaseProvider)),
@@ -116,6 +117,12 @@ class CoachGateway {
   Future<CoachReply> ask(CoachRequest request) async {
     if (!await consentGranted()) throw const CoachConsentRequiredException();
     return (await online()).send(request);
+  }
+
+  /// Asks for a session note. Same consent rule as [ask].
+  Future<SessionReview> review(CoachRequest request) async {
+    if (!await consentGranted()) throw const CoachConsentRequiredException();
+    return (await online()).review(request);
   }
 }
 

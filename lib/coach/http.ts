@@ -8,6 +8,7 @@ import {
 import type { GrokFailure } from "./grok";
 import { grokConfigFromEnv, readLimited } from "./grok";
 import { coachRequestSchema, LIMITS, type CoachErrorCode } from "./schema";
+import { ReviewUnavailableError, generateSessionReview } from "./review";
 import { CoachUnavailableError, generateCoachReply } from "./service";
 
 export type { SecurityBooks };
@@ -80,6 +81,19 @@ export async function handleCoachRequest(
   if (!admitted.ok) return admitted.response;
 
   try {
+    if (parsed.data.mode === "sessionReview") {
+      const review = await generateSessionReview(parsed.data, {
+        grok: grokConfigFromEnv(deps.env),
+        fetch: deps.fetch,
+        signal: request.signal,
+        timeoutMs: deps.timeoutMs,
+        retryDelayMs: deps.retryDelayMs,
+        sleep: deps.sleep,
+        onUpstreamFailure: (reason, status) =>
+          deps.log?.(`[coach] review ${reason}${status ? ` ${status}` : ""}`),
+      });
+      return json(200, review);
+    }
     const reply = await generateCoachReply(parsed.data, {
       grok: grokConfigFromEnv(deps.env),
       fetch: deps.fetch,
@@ -92,7 +106,7 @@ export async function handleCoachRequest(
     });
     return json(200, reply);
   } catch (failure) {
-    if (failure instanceof CoachUnavailableError) {
+    if (failure instanceof CoachUnavailableError || failure instanceof ReviewUnavailableError) {
       deps.log?.(`[coach] unavailable: ${failure.reason}`);
       return error(503, "ai_unavailable");
     }

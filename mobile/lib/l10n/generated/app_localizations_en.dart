@@ -931,6 +931,57 @@ class AppLocalizationsEn extends AppLocalizations {
       'The connection dropped for a moment. Try again.';
 
   @override
+  String get coachSessionNotesTitle => 'Session notes';
+
+  @override
+  String get coachSessionNotesHistory => 'History';
+
+  @override
+  String get coachSessionNotesNext => 'Next step';
+
+  @override
+  String get coachNextStepsTitle => 'Your next step';
+
+  @override
+  String get coachTechniqueEasyOnset => 'Easy onset';
+
+  @override
+  String get coachTechniqueLightContact => 'Light contact';
+
+  @override
+  String get coachTechniqueContinuousVoicing => 'Continuous voicing';
+
+  @override
+  String get coachTechniqueProlongedSpeech => 'Prolonged speech';
+
+  @override
+  String get coachTechniquePausing => 'Pausing';
+
+  @override
+  String get coachTechniqueRateControl => 'Rate control';
+
+  @override
+  String get coachTechniqueCancellation => 'Cancellation';
+
+  @override
+  String get coachTechniquePullOut => 'Pull-out';
+
+  @override
+  String get coachTechniquePreparatorySet => 'Preparatory set';
+
+  @override
+  String get coachTechniqueVoluntaryStuttering => 'Voluntary stuttering';
+
+  @override
+  String get coachTechniqueDesensitization => 'Desensitization';
+
+  @override
+  String get coachTechniqueSelfDisclosure => 'Self-disclosure';
+
+  @override
+  String get coachTechniqueCognitiveRestructuring => 'Thought check';
+
+  @override
   String get commonAppName => 'söz.';
 
   @override

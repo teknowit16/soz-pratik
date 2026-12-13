@@ -1,6 +1,9 @@
 export 'application/coach_data_eraser.dart';
 export 'application/chat_controller.dart';
 export 'application/coach_insight_controller.dart';
+export 'application/session_review_controller.dart';
+export 'data/session_review_repository.dart';
+export 'domain/session_review.dart';
 export 'data/coach_insight_repository.dart';
 export 'domain/coach_insight.dart';
 export 'domain/speaking_situation.dart';

@@ -76,6 +76,13 @@ const freeChat = z.strictObject({
   ...learner,
 });
 
+const sessionReview = z.strictObject({
+  locale,
+  mode: z.literal("sessionReview"),
+  messages: messages.refine((list) => list.some((item) => item.role === "user"), "needs a user turn"),
+  ...learner,
+});
+
 const sceneQuestions = z.strictObject({
   locale,
   mode: z.literal("sceneQuestions"),
@@ -91,6 +98,7 @@ export const coachRequestSchema = z.discriminatedUnion("mode", [
   roleplay,
   freeChat,
   sceneQuestions,
+  sessionReview,
 ]);
 
 export type CoachRequest = z.output<typeof coachRequestSchema>;

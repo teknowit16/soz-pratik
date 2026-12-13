@@ -38,6 +38,21 @@ class FakeCoachRepository implements CoachRepository {
     requests.add(request);
     return handler(request);
   }
+
+  final reviews = <CoachRequest>[];
+
+  @override
+  Future<SessionReview> review(CoachRequest request) async {
+    reviews.add(request);
+    return SessionReview(
+      createdAt: DateTime.utc(2026, 12, 14),
+      summary: 'You stayed with the line.',
+      strengths: const ['You said the real item.'],
+      techniquesNoticed: const ['easyOnset'],
+      nextSteps: const ['Try the same line once more.'],
+      suggestedLevels: const [6],
+    );
+  }
 }
 
 class MemoryConsentRepository implements CoachConsentRepository {
@@ -142,6 +157,19 @@ class FakeCoachVoiceRepository implements CoachVoiceRepository {
   }
 }
 
+class MemorySessionReviewRepository implements SessionReviewRepository {
+  List<SessionReview> reviews = const [];
+
+  @override
+  Future<List<SessionReview>> load() async => reviews;
+
+  @override
+  Future<List<SessionReview>> save(List<SessionReview> next) async {
+    reviews = next;
+    return next;
+  }
+}
+
 class MemoryCoachInsightRepository implements CoachInsightRepository {
   List<CoachInsight> insights = const [];
 
@@ -163,6 +191,7 @@ List<Override> coachOverrides({
   FakeVoiceRecorder? recorder,
   FakeTakePlayer? player,
   LearnerContext? learner,
+  SessionReviewRepository? reviews,
 }) => [
   if (voice != null) ...[
     coachEndpointProvider.overrideWith(
@@ -191,6 +220,9 @@ List<Override> coachOverrides({
   ),
   learnerContextLoaderProvider.overrideWithValue(
     () async => learner ?? const LearnerContext(),
+  ),
+  sessionReviewRepositoryProvider.overrideWithValue(
+    reviews ?? MemorySessionReviewRepository(),
   ),
 ];
 

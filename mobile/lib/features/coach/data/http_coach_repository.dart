@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../domain/coach_models.dart';
+import '../domain/session_review.dart';
 import 'coach_http_error.dart';
 import 'coach_repository.dart';
 import 'coach_session_client.dart';
@@ -38,11 +39,33 @@ class HttpCoachRepository implements CoachRepository {
     if (body.length > CoachLimits.maxRequestBytes) {
       throw const CoachInvalidException('request too large');
     }
+    return _attempt(body, (client) async {
+      return parseReply(await _readBody(client, body), request.mode);
+    });
+  }
+
+  @override
+  Future<SessionReview> review(CoachRequest request) async {
+    final body = utf8.encode(jsonEncode(request.toJson()));
+    if (body.length > CoachLimits.maxRequestBytes) {
+      throw const CoachInvalidException('request too large');
+    }
+    return _attempt(body, (client) async {
+      final review = SessionReview.tryParse(await _readBody(client, body));
+      if (review == null) throw const CoachInvalidException('invalid review');
+      return review;
+    });
+  }
+
+  Future<T> _attempt<T>(
+    List<int> body,
+    Future<T> Function(http.Client client) parse,
+  ) async {
     var refreshed = false;
     while (true) {
       final client = _createClient();
       try {
-        return await _exchange(client, request, body).timeout(timeout);
+        return await parse(client).timeout(timeout);
       } on CoachSessionInvalidException {
         if (refreshed || sessions == null) rethrow;
         refreshed = true;
@@ -61,11 +84,7 @@ class HttpCoachRepository implements CoachRepository {
     }
   }
 
-  Future<CoachReply> _exchange(
-    http.Client client,
-    CoachRequest request,
-    List<int> body,
-  ) async {
+  Future<String> _readBody(http.Client client, List<int> body) async {
     final outgoing = http.Request('POST', endpoint)
       ..headers['Content-Type'] = 'application/json'
       ..headers['Accept'] = 'application/json'
@@ -112,7 +131,7 @@ class HttpCoachRepository implements CoachRepository {
       }
       bytes.addAll(chunk);
     }
-    return parseReply(utf8.decode(bytes), request.mode);
+    return utf8.decode(bytes);
   }
 
   static Duration _retryAfter(String? header) {

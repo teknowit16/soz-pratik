@@ -1649,6 +1649,108 @@ abstract class AppLocalizations {
   /// **'Bağlantı kısa bir an koptu. Tekrar dene.'**
   String get coachErrorSession;
 
+  /// Title of the structured session-review card on Progress. Distinct from the situation notes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç notları'**
+  String get coachSessionNotesTitle;
+
+  /// Opens the list of earlier session notes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş'**
+  String get coachSessionNotesHistory;
+
+  /// Label above the next practice steps in a session note.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki adım'**
+  String get coachSessionNotesNext;
+
+  /// Title of the latest next-step card on the coach home.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki adım'**
+  String get coachNextStepsTitle;
+
+  /// Name of the easy-onset technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak başlangıç'**
+  String get coachTechniqueEasyOnset;
+
+  /// Name of the light-contact technique.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif dokunuş'**
+  String get coachTechniqueLightContact;
+
+  /// Name of continuous voicing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürekli ses'**
+  String get coachTechniqueContinuousVoicing;
+
+  /// Name of prolonged speech.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzatılmış konuşma'**
+  String get coachTechniqueProlongedSpeech;
+
+  /// Name of pausing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklama'**
+  String get coachTechniquePausing;
+
+  /// Name of rate control.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız ayarı'**
+  String get coachTechniqueRateControl;
+
+  /// Name of cancellation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzeltme'**
+  String get coachTechniqueCancellation;
+
+  /// Name of a pull-out.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bloktan sıyrılma'**
+  String get coachTechniquePullOut;
+
+  /// Name of a preparatory set.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlık'**
+  String get coachTechniquePreparatorySet;
+
+  /// Name of voluntary stuttering.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönüllü kekeleme'**
+  String get coachTechniqueVoluntaryStuttering;
+
+  /// Name of desensitization.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duyarsızlaşma'**
+  String get coachTechniqueDesensitization;
+
+  /// Name of self-disclosure.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini açma'**
+  String get coachTechniqueSelfDisclosure;
+
+  /// Name of cognitive restructuring.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünceyi yeniden kurma'**
+  String get coachTechniqueCognitiveRestructuring;
+
   /// Brand name; keep lowercase with the trailing dot.
   ///
   /// In tr, this message translates to:

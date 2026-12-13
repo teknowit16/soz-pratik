@@ -1,4 +1,5 @@
 import { redFlagNote, renderKnowledge, selectKnowledge } from "./knowledge";
+import { reviewSystemPrompt } from "./review";
 import type { CoachRequest } from "./schema";
 import { SCENARIO_BRIEFS, type Locale } from "./scenarios";
 
@@ -128,6 +129,8 @@ export function buildSystemPrompt(request: CoachRequest): string {
       ]
         .filter((line) => line.length > 0)
         .join("\n");
+    case "sessionReview":
+      return reviewSystemPrompt(request.locale);
     case "sceneQuestions":
       return [
         intro,

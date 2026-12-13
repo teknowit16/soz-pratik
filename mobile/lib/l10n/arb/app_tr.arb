@@ -1156,6 +1156,74 @@
   "@coachErrorSession": {
     "description": "Shown when the anonymous session could not be refreshed."
   },
+  "coachSessionNotesTitle": "Koç notları",
+  "@coachSessionNotesTitle": {
+    "description": "Title of the structured session-review card on Progress. Distinct from the situation notes."
+  },
+  "coachSessionNotesHistory": "Geçmiş",
+  "@coachSessionNotesHistory": {
+    "description": "Opens the list of earlier session notes."
+  },
+  "coachSessionNotesNext": "Sıradaki adım",
+  "@coachSessionNotesNext": {
+    "description": "Label above the next practice steps in a session note."
+  },
+  "coachNextStepsTitle": "Sıradaki adım",
+  "@coachNextStepsTitle": {
+    "description": "Title of the latest next-step card on the coach home."
+  },
+  "coachTechniqueEasyOnset": "Yumuşak başlangıç",
+  "@coachTechniqueEasyOnset": {
+    "description": "Name of the easy-onset technique."
+  },
+  "coachTechniqueLightContact": "Hafif dokunuş",
+  "@coachTechniqueLightContact": {
+    "description": "Name of the light-contact technique."
+  },
+  "coachTechniqueContinuousVoicing": "Sürekli ses",
+  "@coachTechniqueContinuousVoicing": {
+    "description": "Name of continuous voicing."
+  },
+  "coachTechniqueProlongedSpeech": "Uzatılmış konuşma",
+  "@coachTechniqueProlongedSpeech": {
+    "description": "Name of prolonged speech."
+  },
+  "coachTechniquePausing": "Duraklama",
+  "@coachTechniquePausing": {
+    "description": "Name of pausing."
+  },
+  "coachTechniqueRateControl": "Hız ayarı",
+  "@coachTechniqueRateControl": {
+    "description": "Name of rate control."
+  },
+  "coachTechniqueCancellation": "Düzeltme",
+  "@coachTechniqueCancellation": {
+    "description": "Name of cancellation."
+  },
+  "coachTechniquePullOut": "Bloktan sıyrılma",
+  "@coachTechniquePullOut": {
+    "description": "Name of a pull-out."
+  },
+  "coachTechniquePreparatorySet": "Hazırlık",
+  "@coachTechniquePreparatorySet": {
+    "description": "Name of a preparatory set."
+  },
+  "coachTechniqueVoluntaryStuttering": "Gönüllü kekeleme",
+  "@coachTechniqueVoluntaryStuttering": {
+    "description": "Name of voluntary stuttering."
+  },
+  "coachTechniqueDesensitization": "Duyarsızlaşma",
+  "@coachTechniqueDesensitization": {
+    "description": "Name of desensitization."
+  },
+  "coachTechniqueSelfDisclosure": "Kendini açma",
+  "@coachTechniqueSelfDisclosure": {
+    "description": "Name of self-disclosure."
+  },
+  "coachTechniqueCognitiveRestructuring": "Düşünceyi yeniden kurma",
+  "@coachTechniqueCognitiveRestructuring": {
+    "description": "Name of cognitive restructuring."
+  },
   "commonAppName": "söz.",
   "@commonAppName": {
     "description": "Brand name; keep lowercase with the trailing dot."
