@@ -1,0 +1,229 @@
+{
+  "settingsTitle": "Ayarlar",
+  "@settingsTitle": {
+    "description": "Heading of the settings page."
+  },
+  "settingsSubtitle": "Dil, hedef, gizlilik ve kaynaklar.",
+  "@settingsSubtitle": {
+    "description": "Subtitle of the settings page."
+  },
+  "settingsLanguageTitle": "Uygulama dili",
+  "@settingsLanguageTitle": {
+    "description": "Settings section title for language."
+  },
+  "settingsLanguageHint": "Arayüz ve egzersiz metinleri seçtiğin dilde gösterilir.",
+  "@settingsLanguageHint": {
+    "description": "Hint under the language selector."
+  },
+  "settingsProfileTitle": "Profil ve gizlilik",
+  "@settingsProfileTitle": {
+    "description": "Settings entry for profile and privacy."
+  },
+  "settingsProfileBody": "İzinler, onay geri alma ve verilerini silme",
+  "@settingsProfileBody": {
+    "description": "Description of the profile and privacy entry."
+  },
+  "settingsRecordingsTitle": "Ses kayıtları",
+  "@settingsRecordingsTitle": {
+    "description": "Settings entry for recordings."
+  },
+  "settingsRecordingsBody": "Kayıtlarını dinle, sonuçları aç ya da sil",
+  "@settingsRecordingsBody": {
+    "description": "Description of the recordings entry."
+  },
+  "settingsRedoTitle": "Kurulumu yeniden yap",
+  "@settingsRedoTitle": {
+    "description": "Settings entry to repeat onboarding."
+  },
+  "settingsRedoBody": "Yaş grubunu, hedefini ve izinlerini güncelle",
+  "@settingsRedoBody": {
+    "description": "Description of the redo onboarding entry."
+  },
+  "settingsSourcesTitle": "Kaynaklar ve yöntem",
+  "@settingsSourcesTitle": {
+    "description": "Settings entry and page title for sources."
+  },
+  "settingsSourcesBody": "Egzersizlerin dayandığı kılavuzlar ve makaleler",
+  "@settingsSourcesBody": {
+    "description": "Description of the sources entry."
+  },
+  "settingsSafetyTitle": "Güvenlik ve terapi değil",
+  "@settingsSafetyTitle": {
+    "description": "Settings entry and page title for safety."
+  },
+  "settingsSafetyBody": "Ne zaman uzmana başvurmalı, acil durumlar",
+  "@settingsSafetyBody": {
+    "description": "Description of the safety entry."
+  },
+  "settingsAboutTitle": "Hakkında",
+  "@settingsAboutTitle": {
+    "description": "Settings section title for about."
+  },
+  "settingsAboutVersion": "Sürüm {version}",
+  "@settingsAboutVersion": {
+    "description": "App version text.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAboutLicenses": "Açık kaynak lisansları",
+  "@settingsAboutLicenses": {
+    "description": "Entry that opens the licence page."
+  },
+  "settingsAboutLicensesBody": "Kullandığımız yazı tipi ve yazılım paketleri",
+  "@settingsAboutLicensesBody": {
+    "description": "Description of the licences entry."
+  },
+  "settingsAboutLegalese": "Verilerin bu cihazda kalır. Reklam, analitik ya da izleme yok.",
+  "@settingsAboutLegalese": {
+    "description": "Short legal line on the licence page."
+  },
+  "settingsSourcesIntroTitle": "Yöntemimiz",
+  "@settingsSourcesIntroTitle": {
+    "description": "Heading of the evidence explanation on the sources page."
+  },
+  "settingsSourcesIntroLead": "söz. yalnızca kanıtı olan ya da klinik olarak yaygın kabul gören çalışmaları içerir. Aşağıdaki kaynaklar egzersizlerin dayanağıdır.",
+  "@settingsSourcesIntroLead": {
+    "description": "Lead sentence of the evidence explanation."
+  },
+  "settingsMethodRestructuringTitle": "Konuşmayı yeniden yapılandırma",
+  "@settingsMethodRestructuringTitle": {
+    "description": "Method title: speech restructuring."
+  },
+  "settingsMethodRestructuringBody": "Yumuşak başlangıç, hafif dokunuş, sürekli seslendirme, uzatılmış konuşma, hız kontrolü ve duraklama. Yetişkinlerde en güçlü kanıta sahip yaklaşımdır; yolculuğun omurgasını oluşturur.",
+  "@settingsMethodRestructuringBody": {
+    "description": "Method description: speech restructuring."
+  },
+  "settingsMethodModificationTitle": "Kekemeliği değiştirme",
+  "@settingsMethodModificationTitle": {
+    "description": "Method title: stuttering modification."
+  },
+  "settingsMethodModificationBody": "Takılmayı tanıma, duyarsızlaşma ve daha kolay kekeleme (iptal, bloktan sıyrılma, hazırlık). Bu teknikleri bir terapistle birlikte çalışman önerilir.",
+  "@settingsMethodModificationBody": {
+    "description": "Method description: stuttering modification."
+  },
+  "settingsMethodCbtTitle": "Bilişsel-davranışçı çalışma",
+  "@settingsMethodCbtTitle": {
+    "description": "Method title: CBT."
+  },
+  "settingsMethodCbtBody": "Kaygıyı ve kaçınmayı azaltmaya yardım eder. Akıcılığı doğrudan değiştirmez; bu yüzden konuşma teknikleriyle birlikte verilir.",
+  "@settingsMethodCbtBody": {
+    "description": "Method description: CBT."
+  },
+  "settingsMethodExcludedTitle": "Neden dudak-dil egzersizi yok?",
+  "@settingsMethodExcludedTitle": {
+    "description": "Method title: excluded practices."
+  },
+  "settingsMethodExcludedBody": "Pipetle üfleme, çene ve dil jimnastiği gibi oral-motor egzersizlerin yetişkin kekemeliğinde kanıtı yoktur. Nefes tek başına bir tedavi değildir; yalnızca sesin taşıyıcısı olarak sınırlı kullanılır. Mucize tedavi vaatleri ve elektronik cihaz önerileri kapsam dışıdır.",
+  "@settingsMethodExcludedBody": {
+    "description": "Method description: why oral-motor drills are excluded."
+  },
+  "settingsMethodMeasureTitle": "İlerlemeyi ölçme",
+  "@settingsMethodMeasureTitle": {
+    "description": "Method title: measurement."
+  },
+  "settingsMethodMeasureBody": "Camperdown 0–8 ölçeğiyle kendi kendini değerlendirirsin. Bu bir tanı ya da tıbbi puan değil, yalnızca senin gözlemin.",
+  "@settingsMethodMeasureBody": {
+    "description": "Method description: measurement."
+  },
+  "settingsSourcesCount": "{count, plural, =1{1 kaynak} other{{count} kaynak}}",
+  "@settingsSourcesCount": {
+    "description": "Number of sources in a group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSourceTypeGuideline": "Kılavuzlar",
+  "@settingsSourceTypeGuideline": {
+    "description": "Source group: guidelines."
+  },
+  "settingsSourceTypeResearch": "Araştırmalar",
+  "@settingsSourceTypeResearch": {
+    "description": "Source group: research."
+  },
+  "settingsSourceTypeOrganization": "Dernekler ve kuruluşlar",
+  "@settingsSourceTypeOrganization": {
+    "description": "Source group: organisations."
+  },
+  "settingsSourceTypeClinic": "Klinikler ve hastaneler",
+  "@settingsSourceTypeClinic": {
+    "description": "Source group: clinics."
+  },
+  "settingsSourceTypeArticle": "Makaleler",
+  "@settingsSourceTypeArticle": {
+    "description": "Source group: articles."
+  },
+  "settingsSourceOpen": "Aç",
+  "@settingsSourceOpen": {
+    "description": "Button that opens a source in the browser."
+  },
+  "settingsSourceOpenLabel": "{title} kaynağını tarayıcıda aç",
+  "@settingsSourceOpenLabel": {
+    "description": "Screen reader label for the open-source button.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSourceOpenError": "Bağlantı açılamadı. Daha sonra tekrar dene.",
+  "@settingsSourceOpenError": {
+    "description": "Snackbar when a source link fails to open."
+  },
+  "settingsSourcesLoadErrorTitle": "Kaynaklar yüklenemedi",
+  "@settingsSourcesLoadErrorTitle": {
+    "description": "Error title on the sources page."
+  },
+  "settingsSourcesEmpty": "Henüz kaynak yok.",
+  "@settingsSourcesEmpty": {
+    "description": "Empty state on the sources page."
+  },
+  "settingsSafetyLead": "söz. bir tedavi değildir ve tanı koymaz; dil ve konuşma terapistinin (DKT) yerini tutmaz. Konuşma pratiğini destekleyen bir araçtır.",
+  "@settingsSafetyLead": {
+    "description": "Lead of the safety page."
+  },
+  "settingsSafetySlpTitle": "Ne zaman bir terapiste başvurmalı?",
+  "@settingsSafetySlpTitle": {
+    "description": "Safety page section title."
+  },
+  "settingsSafetySlpBody1": "Kekemelik yetişkinlikte yeni başladıysa ya da birden değiştiyse.",
+  "@settingsSafetySlpBody1": {
+    "description": "Safety page reason to see an SLP."
+  },
+  "settingsSafetySlpBody2": "Konuşman iş, okul ya da ilişkilerini belirgin biçimde etkiliyorsa ya da konuşmaktan kaçınıyorsan.",
+  "@settingsSafetySlpBody2": {
+    "description": "Safety page reason to see an SLP."
+  },
+  "settingsSafetySlpBody3": "Kişisel bir plan, teknikleri doğru uygulama ya da düzenli geri bildirim istiyorsan.",
+  "@settingsSafetySlpBody3": {
+    "description": "Safety page reason to see an SLP."
+  },
+  "settingsSafetyMedicalTitle": "Bu belirtilerde hemen tıbbi yardım al",
+  "@settingsSafetyMedicalTitle": {
+    "description": "Safety page section title for medical warning signs."
+  },
+  "settingsSafetyMedicalBody": "Konuşma bozulması yüz, kol ya da bacakta güçsüzlük, uyuşma, ani baş ağrısı, görme sorunu ya da baş travması ile birlikte ortaya çıktıysa acil yardım iste.",
+  "@settingsSafetyMedicalBody": {
+    "description": "Safety page warning about neurological signs."
+  },
+  "settingsSafetyStopTitle": "Egzersiz sırasında",
+  "@settingsSafetyStopTitle": {
+    "description": "Safety page section title for stopping exercises."
+  },
+  "settingsSafetyStopBody": "Baş dönmesi, ağrı, nefes darlığı ya da belirgin sıkıntı hissedersen egzersizi bırak ve dinlen. Hiçbir egzersiz tamamlanmak zorunda değil.",
+  "@settingsSafetyStopBody": {
+    "description": "Safety page guidance to stop exercises."
+  },
+  "settingsSafetyCrisisTitle": "Acil durum ve kriz",
+  "@settingsSafetyCrisisTitle": {
+    "description": "Safety page section title for crisis."
+  },
+  "settingsSafetyCrisisBody": "Kendine zarar verme düşüncelerin varsa ya da güvende değilsen: Türkiye'de 112'yi ara. Başka bir ülkedeysen yerel acil numarayı ara. Mümkünse güvendiğin birinden şimdi yanında olmasını iste. Yapay zekâ koçu acil destek veremez.",
+  "@settingsSafetyCrisisBody": {
+    "description": "Safety page crisis guidance with emergency numbers."
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "onboardingStepLabel": "Adım {current} / {total}",
+  "@onboardingStepLabel": {
+    "description": "Position in the onboarding flow.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStepSemantics": "{total} adımdan {current}. adım",
+  "@onboardingStepSemantics": {
+    "description": "Screen reader label for the progress dots.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWelcomeTitle": "söz.'e hoş geldin",
+  "@onboardingWelcomeTitle": {
+    "description": "Title of the first onboarding step."
+  },
+  "onboardingWelcomeBody": "Akıcı konuşma pratiği için kanıta dayalı, adım adım bir yolculuk.",
+  "@onboardingWelcomeBody": {
+    "description": "Subtitle of the first onboarding step."
+  },
+  "onboardingWelcomeEvidenceTitle": "Kanıta dayalı",
+  "@onboardingWelcomeEvidenceTitle": {
+    "description": "Welcome fact title: evidence."
+  },
+  "onboardingWelcomeEvidenceBody": "Egzersizler, kekemelik alanındaki kılavuz ve araştırmalara dayanır. Kaynakları Ayarlar'da görebilirsin.",
+  "@onboardingWelcomeEvidenceBody": {
+    "description": "Welcome fact body: evidence."
+  },
+  "onboardingWelcomeNotTherapyTitle": "Terapi ya da tanı değil",
+  "@onboardingWelcomeNotTherapyTitle": {
+    "description": "Welcome fact title: not therapy."
+  },
+  "onboardingWelcomeNotTherapyBody": "söz. bir tedavi değildir ve tanı koymaz. Bir dil ve konuşma terapistinin yerini tutmaz.",
+  "@onboardingWelcomeNotTherapyBody": {
+    "description": "Welcome fact body: not therapy."
+  },
+  "onboardingWelcomeSlpTitle": "Terapistinle birlikte",
+  "@onboardingWelcomeSlpTitle": {
+    "description": "Welcome fact title: works with an SLP."
+  },
+  "onboardingWelcomeSlpBody": "Bir terapistle çalışıyorsan, söz. pratiklerini onun önerileriyle birlikte kullanabilirsin.",
+  "@onboardingWelcomeSlpBody": {
+    "description": "Welcome fact body: works with an SLP."
+  },
+  "onboardingWelcomePaceTitle": "Kendi hızında",
+  "@onboardingWelcomePaceTitle": {
+    "description": "Welcome fact title: own pace."
+  },
+  "onboardingWelcomePaceBody": "Günde 10–15 dakika yeterli. Hesap açman gerekmez.",
+  "@onboardingWelcomePaceBody": {
+    "description": "Welcome fact body: own pace."
+  },
+  "onboardingWelcomeAction": "Başlayalım",
+  "@onboardingWelcomeAction": {
+    "description": "Primary button on the welcome step."
+  },
+  "onboardingLanguageTitle": "Hangi dilde devam edelim?",
+  "@onboardingLanguageTitle": {
+    "description": "Title of the language step."
+  },
+  "onboardingLanguageBody": "Seçimin hemen uygulanır. Ayarlar'dan istediğin zaman değiştirebilirsin.",
+  "@onboardingLanguageBody": {
+    "description": "Body of the language step."
+  },
+  "onboardingAgeTitle": "Hangi yaş grubundasın?",
+  "@onboardingAgeTitle": {
+    "description": "Title of the age step."
+  },
+  "onboardingAgeBody": "söz. 18 yaş ve üzeri yetişkinler için tasarlandı. Doğum tarihini sormuyoruz; yalnızca yaş grubunu seç.",
+  "@onboardingAgeBody": {
+    "description": "Body of the age step."
+  },
+  "onboardingAgeAdultHint": "Tüm pratikler; izin verirsen sesli olanlar da",
+  "@onboardingAgeAdultHint": {
+    "description": "Hint under the adult age option."
+  },
+  "onboardingAgeMinorHint": "Yalnızca yazılı pratikler",
+  "@onboardingAgeMinorHint": {
+    "description": "Hint under the under-18 option."
+  },
+  "onboardingAgeMinorNotice": "18 yaş altı seçersen yine devam edebilirsin: ses saklama ve konuşma analizi kapalı kalır. Mümkünse güvendiğin bir yetişkinle ve terapistinle birlikte kullan.",
+  "@onboardingAgeMinorNotice": {
+    "description": "Notice shown when the under-18 option is chosen."
+  },
+  "onboardingGoalTitle": "Önce neyi prova etmek istersin?",
+  "@onboardingGoalTitle": {
+    "description": "Title of the goal step."
+  },
+  "onboardingGoalBody": "Günlük hayatından bir durum seç. İlk önerilerin buna göre şekillenir; sonra değiştirebilirsin.",
+  "@onboardingGoalBody": {
+    "description": "Body of the goal step."
+  },
+  "onboardingPrivacyTitle": "Verilerin, senin kararın",
+  "@onboardingPrivacyTitle": {
+    "description": "Title of the privacy step."
+  },
+  "onboardingPrivacyBody": "Önce kısa özet. Ayrıntılar gizlilik bildiriminde.",
+  "@onboardingPrivacyBody": {
+    "description": "Body of the privacy step."
+  },
+  "onboardingConsentTitle": "Profilimin bu cihazda saklanmasını kabul ediyorum",
+  "@onboardingConsentTitle": {
+    "description": "Required consent checkbox."
+  },
+  "onboardingConsentBody": "Devam etmek için gerekli. Ses izinlerini kapsamaz.",
+  "@onboardingConsentBody": {
+    "description": "Explanation under the required consent checkbox."
+  },
+  "onboardingConsentRequired": "Devam etmek için onay kutusunu işaretle.",
+  "@onboardingConsentRequired": {
+    "description": "Hint while the required consent is not given."
+  },
+  "onboardingOptionalTitle": "İsteğe bağlı izinler",
+  "@onboardingOptionalTitle": {
+    "description": "Heading for the optional permissions."
+  },
+  "onboardingOptionalBody": "Bunları şimdi açmak zorunda değilsin. Ayarlar'dan istediğin zaman değiştirebilirsin.",
+  "@onboardingOptionalBody": {
+    "description": "Explanation of the optional permissions."
+  },
+  "onboardingTargetTitle": "Haftalık hedefin",
+  "@onboardingTargetTitle": {
+    "description": "Title of the weekly target step."
+  },
+  "onboardingTargetBody": "Kısa ve düzenli pratik en iyisidir. Hedefi sonra değiştirebilirsin.",
+  "@onboardingTargetBody": {
+    "description": "Body of the weekly target step."
+  },
+  "onboardingFinishAction": "Yolculuğa başla",
+  "@onboardingFinishAction": {
+    "description": "Final button on first-run onboarding."
+  },
+  "onboardingSaveAction": "Tercihleri kaydet",
+  "@onboardingSaveAction": {
+    "description": "Final button when onboarding is redone from settings."
+  },
+  "onboardingSaving": "Kaydediliyor…",
+  "@onboardingSaving": {
+    "description": "Screen reader label while saving."
+  },
+  "onboardingSaveError": "Tercihlerin kaydedilemedi. Hiçbir şey kaybolmadı; yeniden deneyebilirsin.",
+  "@onboardingSaveError": {
+    "description": "Error when saving onboarding fails."
+  },
+  "onboardingLoadErrorTitle": "Profilin açılamadı",
+  "@onboardingLoadErrorTitle": {
+    "description": "Error title when the profile cannot be loaded."
+  },
+  "onboardingLoadErrorBody": "Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.",
+  "@onboardingLoadErrorBody": {
+    "description": "Error body when the profile cannot be loaded."
+  }
+}

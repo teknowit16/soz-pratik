@@ -116,4 +116,823 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commonNotTherapy =>
       'söz. is not a treatment and does not replace a speech-language therapist.';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String onboardingStepSemantics(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to söz.';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'A step-by-step, evidence-based journey for practising fluent speech.';
+
+  @override
+  String get onboardingWelcomeEvidenceTitle => 'Evidence-based';
+
+  @override
+  String get onboardingWelcomeEvidenceBody =>
+      'The exercises are based on stuttering guidelines and research. You can see the sources in Settings.';
+
+  @override
+  String get onboardingWelcomeNotTherapyTitle => 'Not therapy or a diagnosis';
+
+  @override
+  String get onboardingWelcomeNotTherapyBody =>
+      'söz. is not a treatment and does not diagnose. It does not replace a speech-language pathologist.';
+
+  @override
+  String get onboardingWelcomeSlpTitle => 'Alongside your therapist';
+
+  @override
+  String get onboardingWelcomeSlpBody =>
+      'If you work with a therapist, you can use söz. alongside their guidance.';
+
+  @override
+  String get onboardingWelcomePaceTitle => 'At your own pace';
+
+  @override
+  String get onboardingWelcomePaceBody =>
+      '10 to 15 minutes a day is enough. No account needed.';
+
+  @override
+  String get onboardingWelcomeAction => 'Let\'s begin';
+
+  @override
+  String get onboardingLanguageTitle => 'Which language should we use?';
+
+  @override
+  String get onboardingLanguageBody =>
+      'Your choice applies right away. You can change it any time in Settings.';
+
+  @override
+  String get onboardingAgeTitle => 'Which age group are you in?';
+
+  @override
+  String get onboardingAgeBody =>
+      'söz. is designed for adults aged 18 and over. We don\'t ask for your date of birth; just choose your age group.';
+
+  @override
+  String get onboardingAgeAdultHint =>
+      'All practices, including voice ones if you allow them';
+
+  @override
+  String get onboardingAgeMinorHint => 'Written practices only';
+
+  @override
+  String get onboardingAgeMinorNotice =>
+      'If you choose under 18 you can still continue: voice storage and speech analysis stay off. If possible, use söz. together with a trusted adult and your therapist.';
+
+  @override
+  String get onboardingGoalTitle => 'What would you like to practise first?';
+
+  @override
+  String get onboardingGoalBody =>
+      'Pick a situation from your daily life. Your first suggestions follow it, and you can change it later.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Your data, your decision';
+
+  @override
+  String get onboardingPrivacyBody =>
+      'A short summary first. Details are in the privacy notice.';
+
+  @override
+  String get onboardingConsentTitle =>
+      'I agree to my profile being stored on this device';
+
+  @override
+  String get onboardingConsentBody =>
+      'Required to continue. It does not cover voice permissions.';
+
+  @override
+  String get onboardingConsentRequired => 'Tick the box to continue.';
+
+  @override
+  String get onboardingOptionalTitle => 'Optional permissions';
+
+  @override
+  String get onboardingOptionalBody =>
+      'You don\'t have to turn these on now. You can change them in Settings any time.';
+
+  @override
+  String get onboardingTargetTitle => 'Your weekly target';
+
+  @override
+  String get onboardingTargetBody =>
+      'Short, regular practice works best. You can change the target later.';
+
+  @override
+  String get onboardingFinishAction => 'Start my journey';
+
+  @override
+  String get onboardingSaveAction => 'Save preferences';
+
+  @override
+  String get onboardingSaving => 'Saving…';
+
+  @override
+  String get onboardingSaveError =>
+      'Your preferences couldn\'t be saved. Nothing was lost; you can try again.';
+
+  @override
+  String get onboardingLoadErrorTitle => 'We couldn\'t open your profile';
+
+  @override
+  String get onboardingLoadErrorBody =>
+      'The profile on this device couldn\'t be read. You can try again.';
+
+  @override
+  String get profileTitle => 'Profile & privacy';
+
+  @override
+  String get profileSubtitle =>
+      'Manage your guest profile and permissions here.';
+
+  @override
+  String get profileGuestName => 'Guest';
+
+  @override
+  String get profileLoadError =>
+      'We couldn\'t read your profile on this device.';
+
+  @override
+  String get profileAgeAdult => '18 or older';
+
+  @override
+  String get profileAgeMinor => 'Under 18';
+
+  @override
+  String get profileGoalPhone => 'Phone calls';
+
+  @override
+  String get profileGoalPhoneHint => 'Making calls or answering the phone';
+
+  @override
+  String get profileGoalWork => 'Speaking at work';
+
+  @override
+  String get profileGoalWorkHint =>
+      'Speaking up in meetings and sharing your ideas';
+
+  @override
+  String get profileGoalDaily => 'Everyday conversations';
+
+  @override
+  String get profileGoalDailyHint =>
+      'Meeting people, ordering, starting a chat';
+
+  @override
+  String get profileNameLabel => 'Name or nickname';
+
+  @override
+  String get profileNameHelper => 'Optional. Only stored on this device.';
+
+  @override
+  String get profileNameSave => 'Save name';
+
+  @override
+  String get profileNameEmpty => 'Enter a name or nickname.';
+
+  @override
+  String profileNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get profileNameSaved => 'Your name was saved.';
+
+  @override
+  String get profileNameSaveError =>
+      'Your name couldn\'t be saved. Please try again.';
+
+  @override
+  String get profilePrivacyTitle => 'Privacy preferences';
+
+  @override
+  String get profilePrivacyBody =>
+      'You can turn optional permissions on or off at any time.';
+
+  @override
+  String get profileMinorNotice =>
+      'Voice storage and speech analysis are off for under-18s. You can still use the written practices.';
+
+  @override
+  String get profileLocalAudioTitle => 'Keep recordings on this device';
+
+  @override
+  String get profileLocalAudioBody =>
+      'Listen back to your recordings later. Nothing is uploaded to the cloud.';
+
+  @override
+  String get profileLocalAudioSaved => 'Your recording preference was updated.';
+
+  @override
+  String get profileLocalAudioError =>
+      'Your recording preference couldn\'t be updated. Please try again.';
+
+  @override
+  String get profileAnalysisTitle => 'Allow speech analysis';
+
+  @override
+  String get profileAnalysisBody =>
+      'You\'ll confirm each recording separately; only the recording you approve is sent to the analysis service.';
+
+  @override
+  String get profileAnalysisSaved =>
+      'Your speech analysis preference was updated.';
+
+  @override
+  String get profileAnalysisError =>
+      'Your speech analysis preference couldn\'t be updated. Please try again.';
+
+  @override
+  String get profileCloudTitle => 'Store audio in the cloud';
+
+  @override
+  String get profileCloudBody =>
+      'Not available · This version has no cloud storage.';
+
+  @override
+  String get profileUsageLogsTitle => 'Usage logs';
+
+  @override
+  String get profileUsageLogsBody =>
+      'This version collects no usage logs or analytics.';
+
+  @override
+  String profileConsentRecorded(String date, int version) {
+    return 'Profile consent: $date · Notice version $version';
+  }
+
+  @override
+  String get profileReadNotice => 'Read the full privacy notice';
+
+  @override
+  String get profileSetupMissingTitle => 'Setup not finished';
+
+  @override
+  String get profileSetupMissingBody =>
+      'Finish the short setup to manage your profile and permissions. Voice storage and analysis are off for now.';
+
+  @override
+  String get profileOpenSetup => 'Open setup';
+
+  @override
+  String get profileWithdrawSectionTitle => 'Profile consent';
+
+  @override
+  String get profileWithdrawSectionBody =>
+      'If you withdraw your consent, your profile details are deleted and you return to the setup screen.';
+
+  @override
+  String get profileWithdrawAction => 'Withdraw profile consent';
+
+  @override
+  String get profileWithdrawTitle => 'Withdraw profile consent?';
+
+  @override
+  String get profileWithdrawBody =>
+      'Your name, age group and practice goal will be deleted and voice storage and analysis turned off. You\'ll then return to the setup screen. Your practice history and recordings stay on this device; remove them with \"Delete all local data\".';
+
+  @override
+  String get profileWithdrawConfirm => 'Withdraw consent';
+
+  @override
+  String get profileWithdrawDone => 'Your profile consent was withdrawn.';
+
+  @override
+  String get profileWithdrawError =>
+      'Your profile consent couldn\'t be withdrawn. Please try again.';
+
+  @override
+  String get profileDeleteAllTitle => 'Delete all local data';
+
+  @override
+  String get profileDeleteAllBody =>
+      'Permanently removes your profile, consent decisions, practice history, recordings and language preference from this device.';
+
+  @override
+  String get profileDeleteAllAction => 'Delete all data';
+
+  @override
+  String get profileDeleteAllConfirmTitle => 'Delete everything?';
+
+  @override
+  String get profileDeleteAllConfirmBody =>
+      'Your profile, consent decisions, practice history, self-ratings, recordings and language preference will be permanently deleted. This can\'t be undone. söz. will then start as if it were opened for the first time.';
+
+  @override
+  String get profileDeleteAllConfirmAction => 'Yes, delete everything';
+
+  @override
+  String get profileDeleteAllDone => 'All local data was deleted.';
+
+  @override
+  String get profileDeleteAllError =>
+      'Your data couldn\'t be deleted. Nothing was lost; please try again.';
+
+  @override
+  String get profileSummaryDeviceTitle => 'Your data stays on your device';
+
+  @override
+  String get profileSummaryDeviceBody =>
+      'Your age group, goal, progress and consent decisions are stored only on this device. We never ask for an account, email or date of birth.';
+
+  @override
+  String get profileSummaryAudioTitle => 'Recordings only with your permission';
+
+  @override
+  String get profileSummaryAudioBody =>
+      'Recordings are kept on your device only if you allow it, and are never uploaded to the cloud. Speech analysis is a separate permission.';
+
+  @override
+  String get profileSummaryCoachTitle => 'AI coach';
+
+  @override
+  String get profileSummaryCoachBody =>
+      'What you type to the coach is sent to the coach service only after you give separate consent on the coach screen.';
+
+  @override
+  String get profileSummaryTrackingTitle => 'No tracking';
+
+  @override
+  String get profileSummaryTrackingBody => 'No ads, analytics or usage logs.';
+
+  @override
+  String get profileSummaryControlTitle => 'You stay in control';
+
+  @override
+  String get profileSummaryControlBody =>
+      'Withdraw permissions in Settings and delete all your local data whenever you like.';
+
+  @override
+  String get profileNoticeTitle => 'Privacy notice (KVKK & GDPR)';
+
+  @override
+  String get profileNoticeIntro =>
+      'söz. processes as little data as possible, and only on your device. This notice follows the principles of Türkiye\'s Personal Data Protection Law No. 6698 (KVKK) and the EU General Data Protection Regulation (GDPR).';
+
+  @override
+  String get profileNoticeDataTitle => 'What we store';
+
+  @override
+  String get profileNoticeDataBody =>
+      'A randomly generated guest ID, your age group (not your date of birth), practice goal, weekly target, practice history and self-ratings, your consent decisions and, if you add one, a nickname. We never ask for an account, email address or phone number.';
+
+  @override
+  String get profileNoticePurposeTitle => 'Why';
+
+  @override
+  String get profileNoticePurposeBody =>
+      'To show you your journey, progress and preferences. The legal basis is the explicit consent you give during setup. Your data is never used for advertising, profiling or sale, and this version collects no usage logs or analytics.';
+
+  @override
+  String get profileNoticeWhereTitle => 'Where and for how long';
+
+  @override
+  String get profileNoticeWhereBody =>
+      'Only on this device (on the web, in this browser) and until you delete it. Deleting all local data in Settings, or uninstalling the app, removes everything.';
+
+  @override
+  String get profileNoticeAudioTitle => 'Recordings and speech analysis';
+
+  @override
+  String get profileNoticeAudioBody =>
+      'Recordings are kept only if you turn on \"Keep recordings on this device\" and are never uploaded to the cloud. Speech analysis is a separate permission: when it\'s on, you confirm each recording again and only the recording you approve is sent to the analysis service. If no analysis service is configured, nothing is sent.';
+
+  @override
+  String get profileNoticeCoachTitle => 'AI coach';
+
+  @override
+  String get profileNoticeCoachBody =>
+      'What you type to the coach is sent to the coach service only after you give separate consent on the coach screen, and only to generate replies. Without that consent, nothing you type leaves your device. Please don\'t share your name, address or health details with the coach.';
+
+  @override
+  String get profileNoticeMinorsTitle => 'Under 18';
+
+  @override
+  String get profileNoticeMinorsBody =>
+      'söz. is designed for adults. If you choose under 18, voice storage and speech analysis stay off and you can use the written practices.';
+
+  @override
+  String get profileNoticeRightsTitle => 'Your rights';
+
+  @override
+  String get profileNoticeRightsBody =>
+      'Under Article 11 of the KVKK and the GDPR, you have the right to access, correct and delete your data and to withdraw your consent. Because your data lives on your device, you do this directly in the app: in Settings › Profile & privacy you can switch off permissions, withdraw your profile consent or delete all local data.';
+
+  @override
+  String profileNoticeVersion(int version) {
+    return 'Notice version $version';
+  }
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get progressSubtitle => 'The steps you take, at your own pace.';
+
+  @override
+  String get progressLoadErrorTitle => 'We couldn\'t read your progress';
+
+  @override
+  String get progressLoadErrorBody => 'Nothing was deleted. Please try again.';
+
+  @override
+  String get progressEmptyTitle => 'Ready for your first step?';
+
+  @override
+  String get progressEmptyBody =>
+      'Finish Level 1 and your streak, XP and weekly minutes will show up here. Short, regular practice beats long, rare sessions.';
+
+  @override
+  String get progressEmptyAction => 'Start Level 1';
+
+  @override
+  String progressStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day streak',
+      one: '1-day streak',
+      zero: 'No streak yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressStreakHint =>
+      'Keep it going. Taking a day off is fine too.';
+
+  @override
+  String get progressStreakStart =>
+      'Start a new streak with a short practice today.';
+
+  @override
+  String progressXpTotal(int count) {
+    return '$count XP';
+  }
+
+  @override
+  String progressWeekRingLabel(int minutes, int target) {
+    return 'This week $minutes minutes, target $target minutes';
+  }
+
+  @override
+  String get progressLevelsLabel => 'Levels completed';
+
+  @override
+  String get progressStarsLabel => 'Total stars';
+
+  @override
+  String get progressWeekTitle => 'Last 7 days';
+
+  @override
+  String progressWeekLegend(int minutes) {
+    return 'Dashed line: your daily share (about $minutes min)';
+  }
+
+  @override
+  String get progressWeekChartEmpty => 'No practice in the last seven days.';
+
+  @override
+  String progressWeekChartSummary(int total, int days) {
+    return '$total minutes in the last seven days, practising on $days days.';
+  }
+
+  @override
+  String progressWeekChartBest(String day, int minutes) {
+    return 'Most practice: $day, $minutes minutes.';
+  }
+
+  @override
+  String progressDayMinutes(String day, int minutes) {
+    return '$day: $minutes minutes.';
+  }
+
+  @override
+  String get progressRatingTitle => 'Your speech self-ratings';
+
+  @override
+  String get progressRatingEmpty =>
+      'No self-ratings yet. They appear here once you finish a rating exercise on the journey.';
+
+  @override
+  String progressRatingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ratings',
+      one: '1 rating',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressRatingBaseline(int rating) {
+    return 'First rating: $rating';
+  }
+
+  @override
+  String progressRatingLatest(int rating) {
+    return 'Latest rating: $rating';
+  }
+
+  @override
+  String progressRatingEasier(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0 lower than your first rating: speaking feels easier to you.';
+  }
+
+  @override
+  String get progressRatingSame =>
+      'Same as your first rating. Ups and downs are normal.';
+
+  @override
+  String progressRatingHarder(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0 higher than your first rating. Harder stretches happen; that\'s okay, keep going slowly and at your own pace.';
+  }
+
+  @override
+  String get progressRatingExplain =>
+      'The Camperdown scale runs from 0 to 8: a lower number means speaking feels easier. This is not a medical score or a diagnosis; it\'s only your own observation.';
+
+  @override
+  String get progressRecentTitle => 'Recent activity';
+
+  @override
+  String get progressEntryCoach => 'Chat with the AI coach';
+
+  @override
+  String get progressEntryRecording => 'Voice recording';
+
+  @override
+  String get progressKindExercise => 'Exercise';
+
+  @override
+  String get progressKindCoach => 'Coach';
+
+  @override
+  String get progressKindRecording => 'Recording';
+
+  @override
+  String get progressKindLegacy => 'Earlier practice';
+
+  @override
+  String get progressToday => 'Today';
+
+  @override
+  String get progressYesterday => 'Yesterday';
+
+  @override
+  String progressDaysAgo(int count) {
+    return '$count days ago';
+  }
+
+  @override
+  String get progressTargetTitle => 'Weekly target';
+
+  @override
+  String progressTargetValue(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String progressTargetPerDay(int minutes) {
+    return 'per week · about $minutes min a day';
+  }
+
+  @override
+  String progressTargetSummary(int minutes, int perDay) {
+    return '$minutes minutes a week · about $perDay min a day';
+  }
+
+  @override
+  String get progressTargetRecommended => 'Recommended';
+
+  @override
+  String get progressTargetPickerTitle => 'Choose your weekly target';
+
+  @override
+  String get progressTargetPickerBody =>
+      'Short, regular practice of 10 to 15 minutes a day is enough for most people. You can change your target at any time.';
+
+  @override
+  String get progressTargetSaveError =>
+      'Your target couldn\'t be saved. Please try again.';
+
+  @override
+  String get progressTargetLoadError =>
+      'Couldn\'t read your target. Tap to retry.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSubtitle => 'Language, target, privacy and sources.';
+
+  @override
+  String get settingsLanguageTitle => 'App language';
+
+  @override
+  String get settingsLanguageHint =>
+      'The interface and exercise text appear in the language you choose.';
+
+  @override
+  String get settingsProfileTitle => 'Profile & privacy';
+
+  @override
+  String get settingsProfileBody =>
+      'Permissions, withdrawing consent and deleting your data';
+
+  @override
+  String get settingsRecordingsTitle => 'Recordings';
+
+  @override
+  String get settingsRecordingsBody =>
+      'Listen to, open or delete your recordings';
+
+  @override
+  String get settingsRedoTitle => 'Redo setup';
+
+  @override
+  String get settingsRedoBody => 'Update your age group, goal and permissions';
+
+  @override
+  String get settingsSourcesTitle => 'Sources & method';
+
+  @override
+  String get settingsSourcesBody =>
+      'The guidelines and articles behind the exercises';
+
+  @override
+  String get settingsSafetyTitle => 'Safety & not therapy';
+
+  @override
+  String get settingsSafetyBody => 'When to see a specialist, and emergencies';
+
+  @override
+  String get settingsAboutTitle => 'About';
+
+  @override
+  String settingsAboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsAboutLicenses => 'Open-source licences';
+
+  @override
+  String get settingsAboutLicensesBody =>
+      'The typeface and software packages we use';
+
+  @override
+  String get settingsAboutLegalese =>
+      'Your data stays on this device. No ads, analytics or tracking.';
+
+  @override
+  String get settingsSourcesIntroTitle => 'Our approach';
+
+  @override
+  String get settingsSourcesIntroLead =>
+      'söz. includes only practices that have evidence or are widely accepted in clinical work. The sources below are the basis for the exercises.';
+
+  @override
+  String get settingsMethodRestructuringTitle => 'Speech restructuring';
+
+  @override
+  String get settingsMethodRestructuringBody =>
+      'Easy onset, light contact, continuous voicing, prolonged speech, rate control and pausing. It has the strongest evidence in adults and forms the backbone of the journey.';
+
+  @override
+  String get settingsMethodModificationTitle => 'Stuttering modification';
+
+  @override
+  String get settingsMethodModificationBody =>
+      'Recognising your stutter, desensitisation and stuttering more easily (cancellation, pull-out, preparatory set). We recommend practising these techniques with a therapist.';
+
+  @override
+  String get settingsMethodCbtTitle => 'Cognitive behavioural work';
+
+  @override
+  String get settingsMethodCbtBody =>
+      'It helps reduce anxiety and avoidance. It doesn\'t directly change fluency, so it\'s offered together with speech techniques.';
+
+  @override
+  String get settingsMethodExcludedTitle => 'Why no mouth and tongue drills?';
+
+  @override
+  String get settingsMethodExcludedBody =>
+      'Oral-motor drills such as blowing through a straw or jaw and tongue gymnastics have no evidence in adult stuttering. Breathing alone is not a treatment; it\'s used sparingly, only as the carrier of voice. Miracle-cure claims and electronic devices are out of scope.';
+
+  @override
+  String get settingsMethodMeasureTitle => 'Measuring progress';
+
+  @override
+  String get settingsMethodMeasureBody =>
+      'You rate yourself on the Camperdown 0 to 8 scale. It isn\'t a diagnosis or a medical score, just your own observation.';
+
+  @override
+  String settingsSourcesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sources',
+      one: '1 source',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsSourceTypeGuideline => 'Guidelines';
+
+  @override
+  String get settingsSourceTypeResearch => 'Research';
+
+  @override
+  String get settingsSourceTypeOrganization => 'Organisations';
+
+  @override
+  String get settingsSourceTypeClinic => 'Clinics and hospitals';
+
+  @override
+  String get settingsSourceTypeArticle => 'Articles';
+
+  @override
+  String get settingsSourceOpen => 'Open';
+
+  @override
+  String settingsSourceOpenLabel(String title) {
+    return 'Open the source $title in your browser';
+  }
+
+  @override
+  String get settingsSourceOpenError =>
+      'The link couldn\'t be opened. Please try again later.';
+
+  @override
+  String get settingsSourcesLoadErrorTitle => 'Sources couldn\'t be loaded';
+
+  @override
+  String get settingsSourcesEmpty => 'No sources yet.';
+
+  @override
+  String get settingsSafetyLead =>
+      'söz. is not a treatment and doesn\'t diagnose; it doesn\'t replace a speech-language pathologist (SLP). It\'s a tool that supports speech practice.';
+
+  @override
+  String get settingsSafetySlpTitle => 'When should you see a therapist?';
+
+  @override
+  String get settingsSafetySlpBody1 =>
+      'If stuttering started or suddenly changed in adulthood.';
+
+  @override
+  String get settingsSafetySlpBody2 =>
+      'If your speech clearly affects work, study or relationships, or you avoid speaking.';
+
+  @override
+  String get settingsSafetySlpBody3 =>
+      'If you want a personal plan, help applying techniques correctly or regular feedback.';
+
+  @override
+  String get settingsSafetyMedicalTitle =>
+      'Get medical help straight away with these signs';
+
+  @override
+  String get settingsSafetyMedicalBody =>
+      'If a change in speech comes with weakness or numbness in the face, arm or leg, a sudden headache, vision problems or a head injury, seek emergency help.';
+
+  @override
+  String get settingsSafetyStopTitle => 'During exercises';
+
+  @override
+  String get settingsSafetyStopBody =>
+      'If you feel dizzy, in pain, short of breath or clearly distressed, stop and rest. No exercise has to be finished.';
+
+  @override
+  String get settingsSafetyCrisisTitle => 'Emergencies and crisis';
+
+  @override
+  String get settingsSafetyCrisisBody =>
+      'If you have thoughts of harming yourself or you aren\'t safe: in Türkiye call 112. If you\'re in another country, call your local emergency number. If you can, ask someone you trust to be with you now. The AI coach cannot provide emergency support.';
 }
