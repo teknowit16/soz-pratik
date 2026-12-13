@@ -2,6 +2,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 import 'dart:typed_data';
 
+import '../domain/speech_clips.dart';
 import '../domain/take_store.dart';
 
 /// Browser takes stay in memory and end with the tab. Voice recordings are
@@ -48,3 +49,20 @@ external JSString _createObjectUrl(_Blob blob);
 
 @JS('URL.revokeObjectURL')
 external void _revokeObjectUrl(JSString url);
+
+SpeechClips createSpeechClips() => const _BlobSpeechClips();
+
+final class _BlobSpeechClips implements SpeechClips {
+  const _BlobSpeechClips();
+
+  @override
+  Future<Uri> create(Uint8List audio, {required String mimeType}) async =>
+      Uri.parse(
+        _createObjectUrl(
+          _Blob(<JSAny>[audio.toJS].toJS, _BlobOptions(type: mimeType)),
+        ).toDart,
+      );
+
+  @override
+  Future<void> release(Uri uri) async => _revokeObjectUrl(uri.toString().toJS);
+}

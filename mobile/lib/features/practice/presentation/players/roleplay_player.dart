@@ -8,8 +8,9 @@ import 'package:soz_pratik/features/journey/journey.dart';
 
 import '../../domain/exercise_run.dart';
 
-/// A short rehearsal of [RoleplaySpec.turns] typed turns with the AI partner.
-/// Without AI consent the partner is scripted, so the exercise always works.
+/// A short rehearsal of [RoleplaySpec.turns] turns with the AI partner, typed
+/// or spoken. The partner is always the real AI; without consent the exercise
+/// asks for it instead of faking replies.
 class RoleplayPlayer extends ConsumerStatefulWidget {
   const RoleplayPlayer({super.key, required this.run, required this.spec});
 
@@ -39,6 +40,13 @@ class _RoleplayPlayerState extends ConsumerState<RoleplayPlayer> {
       if (!mounted) return;
     }
     await controller.send(text);
+  }
+
+  Future<void> _allowAi(ChatController controller) async {
+    if (!await ensureCoachConsent(context, ref, askAgain: true) || !mounted) {
+      return;
+    }
+    await controller.retry();
   }
 
   void _finish() {
@@ -114,7 +122,8 @@ class _RoleplayPlayerState extends ConsumerState<RoleplayPlayer> {
             partnerName: l10n.scenarioPartner(spec.scenario),
             style: style,
             onRetry: () => controller.retry(),
-            onContinueOffline: () => controller.continueOffline(),
+            onAllowAi: () => _allowAi(controller),
+            voiceConfig: config,
             trailing: [
               if (state.completedTurns == 0 && state.canType)
                 Padding(
@@ -136,9 +145,12 @@ class _RoleplayPlayerState extends ConsumerState<RoleplayPlayer> {
         if (!finished)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: ChatInputBar(
+            child: CoachComposer(
+              config: config,
               enabled: state.canType,
               onSend: (value) => _send(controller, value),
+              ensureConsent: () =>
+                  ensureCoachConsent(context, ref, askAgain: true),
             ),
           ),
       ],

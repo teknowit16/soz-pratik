@@ -7,11 +7,9 @@ enum CoachSource {
   /// Written by the Grok model on the server.
   grok,
 
-  /// Deterministic demo reply from the server (no model key, or a fallback).
-  mock,
-
-  /// Scripted reply produced on the device.
-  offline,
+  /// A fixed safety message (crisis support or a refusal) that never went
+  /// through the model.
+  safety,
 }
 
 enum CoachSafety { crisis, offTopic }
@@ -147,4 +145,29 @@ final class CoachInvalidException extends CoachException {
 
   @override
   String toString() => 'CoachInvalidException($message)';
+}
+
+/// The server answered but the AI could not produce a reply or transcript
+/// (not configured, upstream failure). Nothing is faked in that case.
+final class CoachUnavailableException extends CoachException {
+  const CoachUnavailableException();
+
+  @override
+  String toString() => 'CoachUnavailableException()';
+}
+
+/// The user has not allowed AI replies, so nothing was sent.
+final class CoachConsentRequiredException extends CoachException {
+  const CoachConsentRequiredException();
+
+  @override
+  String toString() => 'CoachConsentRequiredException()';
+}
+
+/// A voice message contained no recognisable speech.
+final class CoachNoSpeechException extends CoachException {
+  const CoachNoSpeechException();
+
+  @override
+  String toString() => 'CoachNoSpeechException()';
 }

@@ -42,11 +42,23 @@ cd mobile && flutter analyze --fatal-infos && flutter test
 
 ## Yapay zekâ koçu
 
-`POST /api/coach`, anahtarı sunucuda tutan bir proxy olarak xAI Grok'a bağlanır (Responses API, varsayılan model `grok-4.7`). İstekler zod ile doğrulanır. Başka bir siteden gelen istekler (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) reddedilir. İstemci başına hız sınırı uygulanır. Mesaj içerikleri loglanmaz ve modelin yanıtı temizlenip kısaltılır.
+Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Anahtar tanımlı değilse ya da xAI hata verirse uç noktalar `503 {"error":"ai_unavailable"}` döner ve uygulama bunu açıkça gösterip "Tekrar dene" sunar. Yalnızca kriz ve konu dışı mesajlar için sabit bir güvenlik yanıtı döner (`source: "safety"`); bu mesajlar modele hiç gitmez.
+
+| Uç nokta | Ne yapar |
+| --- | --- |
+| `POST /api/coach` | Anahtarı sunucuda tutan bir proxy olarak xAI Grok'a bağlanır (Responses API, varsayılan model `grok-4.7`). Rol yapma, serbest sohbet ve resim sorusu üretme kipleri vardır. |
+| `POST /api/coach/transcribe` | Çok parçalı `audio` (WAV, en fazla 8 MB) ve `locale` alır; xAI konuşmadan yazıya servisiyle (`/v1/stt`) `{"text": "..."}` döner. Konuşma bulunamazsa `422 no_speech`. |
+| `POST /api/coach/speak` | `{"text", "locale"}` alır (en fazla 1200 karakter); xAI yazıdan sese servisiyle (`/v1/tts`) MP3 döner. |
+
+Tüm uç noktalar zod ile doğrulanır, başka bir siteden gelen istekleri (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) reddeder ve istemci başına hız sınırı uygular. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
 
 | Değişken | Açıklama |
 | --- | --- |
-| `XAI_API_KEY` | Gizli, yalnızca sunucuda. Tanımlı değilse ya da model hata verirse deterministik demo yanıtları döner; uygulama bunları "Demo" rozetiyle gösterir. |
-| `XAI_MODEL` | İsteğe bağlı, varsayılan `grok-4.7`. |
+| `XAI_API_KEY` | Gizli, yalnızca sunucuda. Üç uç nokta da bunu kullanır; tanımlı değilse hepsi `503` döner. |
+| `XAI_MODEL` | İsteğe bağlı, sohbet modeli; varsayılan `grok-4.7`. |
+| `XAI_STT_MODEL` | İsteğe bağlı, varsayılan `grok-voice-transcribe-2.0`. |
+| `XAI_TTS_VOICE` | İsteğe bağlı, koçun sesi; varsayılan `ara`. |
 
-Web uygulaması uç noktayı aynı adresten çağırır. Mobil derlemeler `mobile/assets/config.json` içindeki `coachBaseUrl` (HTTPS) değerini kullanır; değer boşsa koç çevrimdışı hazır yanıtlarla çalışır.
+Web uygulaması uç noktaları aynı adresten çağırır. Mobil derlemeler `mobile/assets/config.json` içindeki `coachBaseUrl` (HTTPS) değerini kullanır; değer boşsa koç sohbeti ve sesli mesaj kullanılamaz (başka egzersizler çalışır).
+
+**Sesli sohbet:** mikrofon düğmesine basıp konuşursun; kayıt `transcribe` ile yazıya çevrilir, mesaj olarak gönderilir, koçun yanıtı da `speak` ile sesli okunur. Sesli yanıt açma/kapama anahtarı ve her yanıtın altındaki "Dinle" düğmesi vardır. Yapay zekâ izni verilmeden ses gönderilmez.

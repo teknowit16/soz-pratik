@@ -330,10 +330,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir içecek ve bir atıştırmalık sipariş et';
 
   @override
-  String get coachOfflineCafe =>
-      'Tabii, hemen hazırlıyorum. Sıcak mı olsun, soğuk mu? Boyu küçük, orta ya da büyük olarak seçebilirsiniz; hangisini istersiniz?\nHarika seçim. Bugün taze kurabiyemiz ve havuçlu kekimiz var; yanına bir şey ister misiniz?\nNot aldım. Burada mı içeceksiniz, yoksa paket mi yapalım?\nTamamdır, toplam 145 lira. Kartla mı ödemek istersiniz, nakit mi?\nSiparişiniz birazdan hazır olacak. Bu arada, kahvenizi genelde nasıl içersiniz?';
-
-  @override
   String get coachScenarioPhoneTitle => 'Telefonla randevu';
 
   @override
@@ -349,10 +345,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coachScenarioPhoneGoal => 'Randevu al ve gün ile saati netleştir';
-
-  @override
-  String get coachOfflinePhone =>
-      'Tabii, yardımcı olayım. Randevuyu hangi bölüm ya da hangi doktor için almak istersiniz?\nBakıyorum hemen. Bu hafta perşembe 10.30 ya da cuma 15.00 boş görünüyor; hangisi size daha uygun?\nRandevunuzu not ettim. Randevudan bir gün önce size kısa mesajla hatırlatma gönderelim mi?\nHer şey hazır. Gelmeden önce sormak istediğiniz başka bir şey var mı?';
 
   @override
   String get coachScenarioInterviewTitle => 'İş görüşmesi';
@@ -372,10 +364,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coachScenarioInterviewGoal => 'Deneyimini ve motivasyonunu anlat';
 
   @override
-  String get coachOfflineInterview =>
-      'Teşekkürler, tanıştığımıza memnun oldum. Biraz kendinizden ve şu anki işinizden bahseder misiniz?\nİlginç. Bu pozisyona başvurmanızın en önemli nedeni nedir?\nAnlıyorum. Zorlandığınız bir iş durumunu ve onu nasıl çözdüğünüzü anlatabilir misiniz?\nGüzel bir örnek. Bir ekipte genelde nasıl bir rol üstlenirsiniz?\nSon olarak, sizin bize sormak istediğiniz bir şey var mı?';
-
-  @override
   String get coachScenarioIntroductionTitle => 'Kendini tanıtma';
 
   @override
@@ -391,10 +379,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get coachScenarioIntroductionGoal =>
       'Kendini tanıt ve karşındakini tanı';
-
-  @override
-  String get coachOfflineIntroduction =>
-      'Memnun oldum! Ben Deniz, pazarlama ekibindeyim. Sen hangi ekiptesin?\nNe güzel. Buraya başlamadan önce neler yapıyordun?\nKulağa ilginç geliyor. İş dışında en çok neyle vakit geçirmeyi seversin?\nHarika! Öğle arasında birlikte kahve içmeye ne dersin?';
 
   @override
   String get coachScenarioDirectionsTitle => 'Yol tarifi sorma';
@@ -414,10 +398,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gitmek istediğin yeri sor ve tarifi anla';
 
   @override
-  String get coachOfflineDirections =>
-      'Tabii, yardımcı olayım. Tam olarak nereye gitmek istiyorsunuz?\nOrası buraya yaklaşık on dakika. Yürüyerek mi gideceksiniz, yoksa otobüse mi bineceksiniz?\nO zaman bu caddeden düz gidin ve ikinci ışıktan sağa dönün. Sonrasını da tarif etmemi ister misiniz?\nKöşede büyük bir eczane göreceksiniz; gideceğiniz yer hemen yanında. Aradığınız başka bir yer var mı?';
-
-  @override
   String get coachScenarioPresentationTitle => 'Sunum sonrası sorular';
 
   @override
@@ -433,10 +413,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coachScenarioPresentationGoal => 'Soruları sakin ve net yanıtla';
-
-  @override
-  String get coachOfflinePresentation =>
-      'Teşekkürler, çok net bir giriş oldu. Bu konuyu seçmenizin nedeni neydi?\nBahsettiğiniz ikinci noktayı biraz daha açabilir misiniz?\nBunun günlük hayatta nasıl işlediğine dair bir örnek verebilir misiniz?\nÇok faydalı oldu. Dinleyicilerin sunumunuzdan tek bir şeyi hatırlamasını isteseydiniz, bu ne olurdu?';
 
   @override
   String get coachScenarioDoctorTitle => 'Doktor muayenesi';
@@ -456,10 +432,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coachScenarioDoctorGoal => 'Şikâyetini anlat ve soruları yanıtla';
 
   @override
-  String get coachOfflineDoctor =>
-      'Geçmiş olsun. Bu şikâyet ne zamandır devam ediyor?\nAnladım. Gün içinde en çok ne zaman hissediyorsunuz, sabah mı akşam mı?\nPeki, bu durum günlük işlerinizi ya da uykunuzu etkiliyor mu?\nNot aldım. Muayeneden önce bana sormak istediğiniz başka bir şey var mı?';
-
-  @override
   String get coachScenarioSmallTalkTitle => 'Sohbet';
 
   @override
@@ -475,10 +447,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coachScenarioSmallTalkGoal => 'Sohbeti birkaç tur sürdür';
-
-  @override
-  String get coachOfflineSmallTalk =>
-      'Ne güzel! Bu hafta sonu ne yapmayı planlıyorsun?\nKulağa keyifli geliyor. En son izlediğin ya da okuduğun güzel şey neydi?\nBunu not edeyim! Hiç gitmediğin ama görmeyi çok istediğin bir yer var mı?\nHarika bir seçim. Oraya gitsen ilk ne yapardın?';
 
   @override
   String get coachScenarioShoppingTitle => 'Alışveriş';
@@ -498,10 +466,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coachScenarioShoppingGoal => 'Aradığın ürünü sor ve karar ver';
 
   @override
-  String get coachOfflineShopping =>
-      'Hoş geldiniz! Bugün ne arıyorsunuz, kendiniz için mi yoksa hediye mi?\nAnladım. Hangi renkleri ya da tarzı daha çok seversiniz?\nŞu rafta size uyabilecek birkaç model var. Hangi bedeni denemek istersiniz?\nKabinler hemen şurada. Denedikten sonra nasıl olduğunu bana söyler misiniz?';
-
-  @override
   String get coachScenarioComplaintTitle => 'Şikâyet etme';
 
   @override
@@ -518,22 +482,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get coachScenarioComplaintGoal =>
       'Sorunu açıkla ve değişim ya da iade iste';
-
-  @override
-  String get coachOfflineComplaint =>
-      'Yaşadığınız sorun için üzgünüm, hemen bakalım. Ürünü ne zaman aldınız ve sorun tam olarak ne?\nAnlıyorum, bu gerçekten can sıkıcı. Sorun ilk ne zaman ortaya çıktı?\nBilgiler için teşekkürler. Ürünün değiştirilmesini mi yoksa para iadesini mi tercih edersiniz?\nTalebinizi kaydettim, en kısa sürede dönüş yapacağız. Sizin için yapabileceğim başka bir şey var mı?';
-
-  @override
-  String get coachOfflineFreeChat =>
-      'Bunu duymak güzel. Biraz daha anlatır mısın, nasıl başladı?\nİlginç bir bakış açısı. Sence bunun en keyifli yanı ne?\nAnlıyorum. Bugün seni gülümseten küçük bir şey oldu mu?\nGüzel. Bu hafta kendine ayıracağın bir zaman olacak mı, o zaman ne yapmak istersin?';
-
-  @override
-  String get coachOfflineSceneQuestions =>
-      'Bu sahnedeki insanlar birbirine ne söylüyor olabilir? Aralarında geçen bir konuşmayı uydurup anlatır mısın?\nBu andan hemen önce neler olmuş olabilir? Hikâyeyi baştan anlat.\nBu sahnenin içinde olsaydın ne yapardın ve neler hissederdin?\nResimdeki birini seç: Kim olabilir ve bugün nasıl bir gün geçiriyor?\nBu sahneden bir saat sonra neler değişmiş olur? Ayrıntılarıyla anlat.\nBu yer sana kendi hayatından hangi anıyı hatırlatıyor? Biraz anlatır mısın?';
-
-  @override
-  String get coachOfflineSceneLead =>
-      'Resim için üç yeni soru hazırladım. Birini seç ve yanıtını sesli anlat.';
 
   @override
   String get coachTabTitle => 'Konuşma koçu';
@@ -580,24 +528,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coachSourceGrok => 'Grok';
 
   @override
-  String get coachSourceDemo => 'Demo';
-
-  @override
-  String get coachSourceOffline => 'Hazır yanıt';
-
-  @override
   String get coachAiStatusOnTitle => 'Yapay zekâ açık';
 
   @override
   String get coachAiStatusOnBody =>
-      'Yazdıkların yanıt üretmek için söz. sunucusuna ve xAI Grok\'a gönderilir.';
+      'Mesajların ve sesli mesajların yanıt üretmek için söz. sunucusuna ve xAI\'a (Grok) gönderilir.';
 
   @override
-  String get coachAiStatusOffTitle => 'Hazır yanıtlarla pratik';
+  String get coachAiStatusOffTitle => 'Yapay zekâ kapalı';
 
   @override
   String get coachAiStatusOffBody =>
-      'Hiçbir şey cihazından çıkmıyor. İstersen yapay zekâ yanıtlarını açabilirsin.';
+      'Koç yanıt verebilmek için yapay zekâya ihtiyaç duyar. Hiçbir şey cihazından çıkmıyor; istersen izin verebilirsin.';
 
   @override
   String get coachAiStatusUndecidedTitle => 'Yapay zekâ partneri';
@@ -712,7 +654,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coachErrorNetwork =>
-      'Koça ulaşılamadı. Bağlantını kontrol edip tekrar dene ya da hazır yanıtlarla devam et.';
+      'Koça ulaşılamadı. Bağlantını kontrol edip tekrar dene.';
 
   @override
   String coachErrorRateLimited(int seconds) {
@@ -722,9 +664,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get coachErrorInvalid =>
       'Bu mesaj gönderilemedi. Daha kısa yazıp tekrar dene.';
-
-  @override
-  String get coachContinueOffline => 'Hazır yanıtla devam et';
 
   @override
   String get coachCrisisReply =>
@@ -742,19 +681,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coachConsentIntro =>
-      'Koç, yazdığın yanıtlara göre cevap veren bir yapay zekâ modelidir. Kullanmadan önce bilmen gerekenler:';
+      'Koç, söylediklerine ve yazdıklarına göre cevap veren gerçek bir yapay zekâ modelidir. Kullanmadan önce bilmen gerekenler:';
 
   @override
   String get coachConsentSent =>
-      'Neler gönderilir: yazdığın mesajlar ve seçtiğin senaryo. Ses kaydın gönderilmez.';
+      'Neler gönderilir: yazdığın mesajlar ve seçtiğin senaryo. Sesli mesaj gönderirsen ses kaydın yazıya çevrilmek üzere, koçun yanıtını sesli dinlersen yanıt metni de sese çevrilmek üzere gönderilir.';
 
   @override
   String get coachConsentRecipient =>
-      'Kime gönderilir: söz. sunucusu ve yanıtı yazan xAI Grok.';
+      'Kime gönderilir: söz. sunucusu ve yanıtı yazan, sesi yazıya ve yazıyı sese çeviren xAI.';
 
   @override
   String get coachConsentStorage =>
-      'söz. yazdıklarını saklamaz. Konuşma yalnızca bu ekran açıkken cihazında durur.';
+      'söz. yazdıklarını ve ses kayıtlarını saklamaz. Konuşma yalnızca bu ekran açıkken cihazında durur.';
 
   @override
   String get coachConsentPersonal =>
@@ -772,14 +711,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coachConsentAllow => 'Yapay zekâya izin ver';
 
   @override
-  String get coachConsentDecline => 'Hazır yanıtlarla devam et';
+  String get coachConsentDecline => 'Şimdi değil';
 
   @override
   String get coachConsentWithdraw => 'İznimi geri çek';
 
   @override
   String get coachConsentOfflineNote =>
-      'İzin vermezsen pratik, cihazındaki hazır yanıtlarla yine çalışır.';
+      'İzin vermezsen koçla sohbet kapalı kalır; Pratik bölümündeki diğer egzersizler çalışmaya devam eder.';
 
   @override
   String get coachConsentGrantedNote =>
@@ -858,10 +797,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coachPictureAsked => 'Yeni sorular eklendi. Kaydırarak bak.';
 
   @override
-  String get coachPictureAskOfflineNote =>
-      'Yapay zekâ kapalı; hazır sorular eklendi.';
-
-  @override
   String get coachPictureAskLimit => 'Yeterince soru var. Önce bunları konuş!';
 
   @override
@@ -909,6 +844,70 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get coachPictureHint =>
       'Resmi dikkatle incele, sonra yüksek sesle anlat. Kaydetmek istersen aşağıdaki kaydı kullan.';
+
+  @override
+  String get coachErrorUnavailable =>
+      'Yapay zekâ şu an yanıt veremiyor. Biraz sonra tekrar dene.';
+
+  @override
+  String get coachErrorConsentRequired =>
+      'Koçun yanıt verebilmesi için yapay zekâya izin vermen gerekiyor.';
+
+  @override
+  String get coachVoiceStart => 'Sesli mesaj kaydet';
+
+  @override
+  String get coachVoiceStop => 'Durdur ve gönder';
+
+  @override
+  String get coachVoiceRequesting => 'Mikrofon izni bekleniyor…';
+
+  @override
+  String coachVoiceRecording(String time) {
+    return 'Dinliyorum… $time';
+  }
+
+  @override
+  String get coachVoiceTranscribing => 'Sesin yazıya çevriliyor…';
+
+  @override
+  String get coachVoiceRepliesAloud => 'Yanıtları sesli oku';
+
+  @override
+  String get coachVoiceListen => 'Dinle';
+
+  @override
+  String get coachVoiceStopListening => 'Durdur';
+
+  @override
+  String get coachVoiceSpeechLoading => 'Ses hazırlanıyor…';
+
+  @override
+  String get coachVoiceSpeaking => 'Koç konuşuyor…';
+
+  @override
+  String get coachVoiceMicDenied =>
+      'Mikrofon izni verilmedi. Sesli mesaj için izin ver ya da yazarak devam et.';
+
+  @override
+  String get coachVoiceMicBlocked =>
+      'Mikrofon engellenmiş. Tarayıcı ya da cihaz ayarlarından izin verip tekrar dene.';
+
+  @override
+  String get coachVoiceMicUnsupported =>
+      'Bu tarayıcıda mikrofon kullanılamıyor. Güvenli (https) bir bağlantı ve mikrofon izni gerekir.';
+
+  @override
+  String get coachVoiceMicFailed =>
+      'Kayıt başlatılamadı. Mikrofonunu kontrol edip tekrar dene.';
+
+  @override
+  String get coachVoiceTooShort =>
+      'Kayıt çok kısaydı. Düğmeye basıp biraz daha konuş.';
+
+  @override
+  String get coachVoiceNoSpeech =>
+      'Seni duyamadım. Mikrofona biraz daha yaklaşıp tekrar dene.';
 
   @override
   String get commonAppName => 'söz.';

@@ -13,12 +13,16 @@ class ChatInputBar extends StatefulWidget {
     required this.enabled,
     required this.onSend,
     this.hint,
+    this.onMic,
   });
 
   /// False while a reply is pending: typing stays possible, sending does not.
   final bool enabled;
   final ValueChanged<String> onSend;
   final String? hint;
+
+  /// Starts a voice message; null hides the microphone button.
+  final VoidCallback? onMic;
 
   @override
   State<ChatInputBar> createState() => _ChatInputBarState();
@@ -82,6 +86,18 @@ class _ChatInputBarState extends State<ChatInputBar> {
           ),
         ),
         const SizedBox(width: 8),
+        if (widget.onMic != null) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: IconButton.outlined(
+              tooltip: l10n.coachVoiceStart,
+              onPressed: widget.enabled ? widget.onMic : null,
+              icon: const Icon(Icons.mic_rounded),
+              style: IconButton.styleFrom(minimumSize: const Size(52, 52)),
+            ),
+          ),
+          const SizedBox(width: 8),
+        ],
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: ValueListenableBuilder<TextEditingValue>(

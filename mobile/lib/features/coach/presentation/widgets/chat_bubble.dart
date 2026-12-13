@@ -18,6 +18,7 @@ class ChatBubble extends StatelessWidget {
     required this.partnerName,
     required this.style,
     this.announce = false,
+    this.footer,
   });
 
   final ChatEntry entry;
@@ -26,6 +27,9 @@ class ChatBubble extends StatelessWidget {
 
   /// Marks the newest partner reply as a live region for screen readers.
   final bool announce;
+
+  /// Shown under a partner reply, e.g. the button that reads it aloud.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -71,9 +75,13 @@ class ChatBubble extends StatelessWidget {
                 color: isUser ? Colors.white : SozPalette.ink,
               ),
             ),
-            if (!isUser && entry.source != null) ...[
+            if (!isUser && entry.source == CoachSource.grok) ...[
               const SizedBox(height: 8),
-              _SourceLine(source: entry.source!),
+              const _SourceLine(),
+            ],
+            if (!isUser && footer != null) ...[
+              const SizedBox(height: 4),
+              footer!,
             ],
           ],
         ),
@@ -114,30 +122,26 @@ class ChatBubble extends StatelessWidget {
 }
 
 class _SourceLine extends StatelessWidget {
-  const _SourceLine({required this.source});
-
-  final CoachSource source;
+  const _SourceLine();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final (label, color) = switch (source) {
-      CoachSource.grok => (l10n.coachSourceGrok, SozPalette.violetDark),
-      CoachSource.mock => (l10n.coachSourceDemo, SozPalette.warning),
-      CoachSource.offline => (l10n.coachSourceOffline, SozPalette.muted),
-    };
     return Wrap(
       spacing: 8,
       runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        SozPill(label: label, icon: Icons.auto_awesome_rounded, color: color),
-        if (source != CoachSource.offline)
-          Text(
-            l10n.coachAiLabel,
-            style: Theme.of(context).textTheme.labelSmall
-                ?.copyWith(color: SozPalette.muted),
-          ),
+        SozPill(
+          label: l10n.coachSourceGrok,
+          icon: Icons.auto_awesome_rounded,
+          color: SozPalette.violetDark,
+        ),
+        Text(
+          l10n.coachAiLabel,
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: SozPalette.muted),
+        ),
       ],
     );
   }

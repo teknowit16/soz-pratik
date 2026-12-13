@@ -3,6 +3,7 @@ export 'application/audio_providers.dart';
 export 'application/capture_controller.dart';
 export 'application/take_playback.dart';
 export 'domain/level_meter.dart';
+export 'domain/speech_clips.dart';
 export 'domain/take_player.dart';
 export 'domain/take_store.dart';
 export 'domain/voice_recorder.dart';

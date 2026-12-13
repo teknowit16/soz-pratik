@@ -21,6 +21,13 @@ Future<void> _type(
 
 Future<void> _openCafe(WidgetTester tester, AppLocalizations l10n) async {
   final card = find.byKey(const ValueKey('coach-scenario-cafe'));
+  if (card.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      card,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
   await tester.ensureVisible(card);
   await tester.pumpAndSettle();
   await tester.tap(card);
@@ -95,37 +102,42 @@ void main() {
         expect(repository.requests, hasLength(2));
       });
 
-      testWidgets('declining keeps practice offline and is remembered', (
-        tester,
-      ) async {
-        final repository = FakeCoachRepository();
-        final consent = MemoryConsentRepository();
-        await pumpCoach(
-          tester,
-          const PracticeRoomScreen(),
-          locale: locale,
-          overrides: coachOverrides(repository: repository, consent: consent),
-        );
-        await _openCafe(tester, l10n);
-        await _type(tester, l10n, 'A tea, please.');
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(l10n.coachConsentDecline));
-        await tester.pumpAndSettle();
+      testWidgets(
+        'declining sends nothing, is remembered and offers to allow',
+        (tester) async {
+          final repository = FakeCoachRepository();
+          final consent = MemoryConsentRepository();
+          await pumpCoach(
+            tester,
+            const PracticeRoomScreen(),
+            locale: locale,
+            overrides: coachOverrides(repository: repository, consent: consent),
+          );
+          await _openCafe(tester, l10n);
+          await _type(tester, l10n, 'A tea, please.');
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(l10n.coachConsentDecline));
+          await tester.pumpAndSettle();
 
-        expect(consent.value?.granted, isFalse);
-        expect(repository.requests, isEmpty);
-        expect(
-          find.text(l10n.scenarioOfflineReplies(RoleplayScenario.cafe).first),
-          findsOneWidget,
-        );
-        expect(find.text(l10n.coachSourceOffline), findsOneWidget);
+          expect(consent.value?.granted, isFalse);
+          expect(repository.requests, isEmpty);
+          expect(find.text(l10n.coachErrorConsentRequired), findsOneWidget);
+          expect(find.text(l10n.coachConsentAllow), findsOneWidget);
+          expect(find.text('Reply 1'), findsNothing);
 
-        await _type(tester, l10n, 'Thanks.');
-        await tester.pumpAndSettle();
-        expect(find.text(l10n.coachConsentTitle), findsNothing);
-      });
+          await tester.tap(find.text(l10n.coachConsentAllow));
+          await tester.pumpAndSettle();
+          expect(find.text(l10n.coachConsentTitle), findsOneWidget);
+          await tester.tap(find.text(l10n.coachConsentAllow).last);
+          await tester.pumpAndSettle();
+          expect(consent.value?.granted, isTrue);
+          expect(repository.requests, hasLength(1));
+          expect(find.text('Reply 1'), findsOneWidget);
+          expect(find.text(l10n.coachErrorConsentRequired), findsNothing);
+        },
+      );
 
-      testWidgets('dismissing the sheet answers offline without remembering', (
+      testWidgets('dismissing the sheet sends nothing and remembers nothing', (
         tester,
       ) async {
         final repository = FakeCoachRepository();
@@ -144,7 +156,7 @@ void main() {
 
         expect(consent.value, isNull);
         expect(repository.requests, isEmpty);
-        expect(find.text(l10n.coachSourceOffline), findsOneWidget);
+        expect(find.text(l10n.coachErrorConsentRequired), findsOneWidget);
       });
 
       testWidgets('a cleared database makes the sheet appear again', (
@@ -227,7 +239,7 @@ void main() {
         expect(find.text(l10n.coachCrisisCardBody), findsOneWidget);
       });
 
-      testWidgets('failures offer retry and a scripted fallback', (
+      testWidgets('failures offer retry and never a canned reply', (
         tester,
       ) async {
         var calls = 0;
@@ -252,7 +264,6 @@ void main() {
         await _type(tester, l10n, 'Hello');
         await tester.pumpAndSettle();
         expect(find.text(l10n.coachErrorNetwork), findsOneWidget);
-        expect(find.text(l10n.coachContinueOffline), findsOneWidget);
 
         await tester.tap(find.text(l10n.commonRetry));
         await tester.pumpAndSettle();
@@ -264,11 +275,11 @@ void main() {
         expect(find.text(l10n.coachErrorNetwork), findsNothing);
       });
 
-      testWidgets('continuing offline after an error uses the script', (
+      testWidgets('an unavailable AI says so instead of faking a reply', (
         tester,
       ) async {
         final repository = FakeCoachRepository(
-          (_) => throw const CoachNetworkException(),
+          (_) => throw const CoachUnavailableException(),
         );
         await pumpCoach(
           tester,
@@ -282,12 +293,9 @@ void main() {
         await _openCafe(tester, l10n);
         await _type(tester, l10n, 'Hello');
         await tester.pumpAndSettle();
-        await tester.tap(find.text(l10n.coachContinueOffline));
-        await tester.pumpAndSettle();
-        expect(
-          find.text(l10n.scenarioOfflineReplies(RoleplayScenario.cafe).first),
-          findsOneWidget,
-        );
+        expect(find.text(l10n.coachErrorUnavailable), findsOneWidget);
+        expect(find.text(l10n.commonRetry), findsOneWidget);
+        expect(find.text(l10n.coachSourceGrok), findsNothing);
       });
 
       testWidgets('clearing asks first and restarts from the opening', (

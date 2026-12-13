@@ -330,10 +330,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coachScenarioCafeGoal => 'Order a drink and a snack';
 
   @override
-  String get coachOfflineCafe =>
-      'Sure, coming right up. Would you like it hot or iced, and in a small, medium or large?\nGreat choice. We have fresh cookies and carrot cake today; would you like something with it?\nGot it. Is that for here or to go?\nAll right, that\'s 6.50 in total. Would you like to pay by card or cash?\nYour order will be ready in a moment. By the way, how do you usually take your coffee?';
-
-  @override
   String get coachScenarioPhoneTitle => 'Booking by phone';
 
   @override
@@ -350,10 +346,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachScenarioPhoneGoal =>
       'Book an appointment and agree on the day and time';
-
-  @override
-  String get coachOfflinePhone =>
-      'Of course, I can help with that. Which department or doctor would you like the appointment with?\nLet me check. Thursday at 10:30 or Friday at 3 pm are free this week; which one works better for you?\nI\'ve noted your appointment. Would you like a text reminder the day before?\nYou\'re all set. Is there anything else you\'d like to ask before your visit?';
 
   @override
   String get coachScenarioInterviewTitle => 'Job interview';
@@ -374,10 +366,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Talk about your experience and motivation';
 
   @override
-  String get coachOfflineInterview =>
-      'Thank you, nice to meet you. Could you tell me a little about yourself and your current role?\nInteresting. What made you apply for this position?\nI see. Can you describe a difficult situation at work and how you handled it?\nThat\'s a good example. What role do you usually take on in a team?\nFinally, is there anything you\'d like to ask us?';
-
-  @override
   String get coachScenarioIntroductionTitle => 'Introducing yourself';
 
   @override
@@ -393,10 +381,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachScenarioIntroductionGoal =>
       'Introduce yourself and get to know the other person';
-
-  @override
-  String get coachOfflineIntroduction =>
-      'Nice to meet you! I\'m Deniz from the marketing team. Which team are you on?\nOh, nice. What were you doing before you started here?\nThat sounds interesting. What do you like to do outside of work?\nGreat! How about grabbing a coffee together at lunch?';
 
   @override
   String get coachScenarioDirectionsTitle => 'Asking for directions';
@@ -417,10 +401,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ask for a place and understand the directions';
 
   @override
-  String get coachOfflineDirections =>
-      'Sure, happy to help. Where exactly are you trying to go?\nIt\'s about ten minutes from here. Are you walking or taking the bus?\nThen go straight down this street and turn right at the second traffic light. Would you like me to explain the rest of the way?\nYou\'ll see a big pharmacy on the corner; the place is right next to it. Is there anywhere else you\'re looking for?';
-
-  @override
   String get coachScenarioPresentationTitle => 'Questions after a talk';
 
   @override
@@ -437,10 +417,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachScenarioPresentationGoal =>
       'Answer the questions calmly and clearly';
-
-  @override
-  String get coachOfflinePresentation =>
-      'Thank you, that was a clear introduction. Why did you choose this topic?\nCould you say a bit more about your second point?\nCould you give an example of how this works in everyday life?\nVery useful. If the audience remembered just one thing from your talk, what should it be?';
 
   @override
   String get coachScenarioDoctorTitle => 'Doctor appointment';
@@ -461,10 +437,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Describe your complaint and answer the questions';
 
   @override
-  String get coachOfflineDoctor =>
-      'I\'m sorry to hear that. How long has this been going on?\nI see. When do you notice it most during the day, in the morning or in the evening?\nAnd is it affecting your daily routine or your sleep?\nI\'ve made a note of that. Is there anything else you\'d like to ask me before the examination?';
-
-  @override
   String get coachScenarioSmallTalkTitle => 'Small talk';
 
   @override
@@ -481,10 +453,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachScenarioSmallTalkGoal =>
       'Keep the conversation going for a few turns';
-
-  @override
-  String get coachOfflineSmallTalk =>
-      'Nice! What are you planning to do this weekend?\nSounds fun. What\'s the last good thing you watched or read?\nI\'ll note that one! Is there a place you\'ve never been to but would love to visit?\nGreat choice. What would you do first if you went there?';
 
   @override
   String get coachScenarioShoppingTitle => 'Shopping';
@@ -504,10 +472,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coachScenarioShoppingGoal => 'Ask for what you want and decide';
 
   @override
-  String get coachOfflineShopping =>
-      'Welcome! What are you looking for today, something for yourself or a gift?\nI see. Which colours or styles do you usually like?\nWe have a few models on this rack that might suit you. Which size would you like to try?\nThe fitting rooms are just over there. Could you let me know how it fits after you try it?';
-
-  @override
   String get coachScenarioComplaintTitle => 'Making a complaint';
 
   @override
@@ -524,22 +488,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachScenarioComplaintGoal =>
       'Explain the problem and ask for a replacement or refund';
-
-  @override
-  String get coachOfflineComplaint =>
-      'I\'m sorry about the trouble, let\'s sort it out. When did you buy the product, and what exactly is wrong?\nI understand, that\'s really frustrating. When did the problem first start?\nThanks for the details. Would you prefer a replacement or a refund?\nI\'ve logged your request and we\'ll get back to you soon. Is there anything else I can help you with?';
-
-  @override
-  String get coachOfflineFreeChat =>
-      'That\'s good to hear. Could you tell me a bit more about how it started?\nInteresting point of view. What do you enjoy most about it?\nI see. Did anything small make you smile today?\nNice. Will you have some time for yourself this week, and what would you like to do with it?';
-
-  @override
-  String get coachOfflineSceneQuestions =>
-      'What might the people in this scene be saying to each other? Can you make up their conversation?\nWhat might have happened just before this moment? Tell the story from the beginning.\nIf you were in this scene, what would you do and how would you feel?\nPick one person in the picture: who might they be, and what kind of day are they having?\nWhat will have changed an hour after this scene? Describe it in detail.\nWhich memory from your own life does this place remind you of? Tell me about it.';
-
-  @override
-  String get coachOfflineSceneLead =>
-      'Here are three new questions about the picture. Pick one and answer it out loud.';
 
   @override
   String get coachTabTitle => 'Conversation coach';
@@ -586,24 +534,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coachSourceGrok => 'Grok';
 
   @override
-  String get coachSourceDemo => 'Demo';
-
-  @override
-  String get coachSourceOffline => 'Scripted';
-
-  @override
   String get coachAiStatusOnTitle => 'AI is on';
 
   @override
   String get coachAiStatusOnBody =>
-      'What you type is sent to the söz. server and xAI Grok to write replies.';
+      'Your messages and voice messages are sent to the söz. server and xAI (Grok) to write replies.';
 
   @override
-  String get coachAiStatusOffTitle => 'Practising with scripted replies';
+  String get coachAiStatusOffTitle => 'AI is off';
 
   @override
   String get coachAiStatusOffBody =>
-      'Nothing leaves your device. You can turn on AI replies any time.';
+      'The coach needs AI to reply. Nothing leaves your device; you can allow it whenever you like.';
 
   @override
   String get coachAiStatusUndecidedTitle => 'AI practice partner';
@@ -720,7 +662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachErrorNetwork =>
-      'Could not reach the coach. Check your connection and retry, or continue with scripted replies.';
+      'Could not reach the coach. Check your connection and retry.';
 
   @override
   String coachErrorRateLimited(int seconds) {
@@ -730,9 +672,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachErrorInvalid =>
       'This message could not be sent. Try a shorter one.';
-
-  @override
-  String get coachContinueOffline => 'Continue with a scripted reply';
 
   @override
   String get coachCrisisReply =>
@@ -750,19 +689,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachConsentIntro =>
-      'The coach is an AI model that replies to what you type. Before you use it, please know:';
+      'The coach is a real AI model that replies to what you say and type. Before you use it, please know:';
 
   @override
   String get coachConsentSent =>
-      'What is sent: the messages you type and the scenario you chose. Your voice recordings are never sent.';
+      'What is sent: the messages you type and the scenario you chose. If you send a voice message, your recording is sent to be turned into text; if you listen to a reply, its text is sent to be turned into speech.';
 
   @override
   String get coachConsentRecipient =>
-      'Who receives it: the söz. server and xAI Grok, which writes the reply.';
+      'Who receives it: the söz. server and xAI, which writes the reply and converts speech to text and text to speech.';
 
   @override
   String get coachConsentStorage =>
-      'söz. does not store what you type. The conversation only lives on your device while this screen is open.';
+      'söz. does not store what you type or record. The conversation only lives on your device while this screen is open.';
 
   @override
   String get coachConsentPersonal =>
@@ -780,14 +719,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coachConsentAllow => 'Allow AI replies';
 
   @override
-  String get coachConsentDecline => 'Continue with scripted replies';
+  String get coachConsentDecline => 'Not now';
 
   @override
   String get coachConsentWithdraw => 'Withdraw my permission';
 
   @override
   String get coachConsentOfflineNote =>
-      'If you do not allow it, practice still works with scripted replies on your device.';
+      'If you do not allow it, chatting with the coach stays off; the other exercises in Practice keep working.';
 
   @override
   String get coachConsentGrantedNote =>
@@ -869,10 +808,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coachPictureAsked => 'New questions added. Swipe to see them.';
 
   @override
-  String get coachPictureAskOfflineNote =>
-      'AI is off; built-in questions were added.';
-
-  @override
   String get coachPictureAskLimit =>
       'That is plenty of questions. Talk about these first!';
 
@@ -921,6 +856,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachPictureHint =>
       'Look at the picture, then describe it out loud. Use the recorder below if you want to listen back.';
+
+  @override
+  String get coachErrorUnavailable =>
+      'The AI cannot reply right now. Try again in a moment.';
+
+  @override
+  String get coachErrorConsentRequired =>
+      'The coach needs your permission to use AI before it can reply.';
+
+  @override
+  String get coachVoiceStart => 'Record a voice message';
+
+  @override
+  String get coachVoiceStop => 'Stop and send';
+
+  @override
+  String get coachVoiceRequesting => 'Waiting for microphone permission…';
+
+  @override
+  String coachVoiceRecording(String time) {
+    return 'Listening… $time';
+  }
+
+  @override
+  String get coachVoiceTranscribing => 'Turning your voice into text…';
+
+  @override
+  String get coachVoiceRepliesAloud => 'Read replies aloud';
+
+  @override
+  String get coachVoiceListen => 'Listen';
+
+  @override
+  String get coachVoiceStopListening => 'Stop';
+
+  @override
+  String get coachVoiceSpeechLoading => 'Preparing the voice…';
+
+  @override
+  String get coachVoiceSpeaking => 'The coach is speaking…';
+
+  @override
+  String get coachVoiceMicDenied =>
+      'Microphone permission was not given. Allow it to send voice messages, or keep typing.';
+
+  @override
+  String get coachVoiceMicBlocked =>
+      'The microphone is blocked. Allow it in your browser or device settings and try again.';
+
+  @override
+  String get coachVoiceMicUnsupported =>
+      'This browser cannot use the microphone. A secure (https) connection and microphone permission are required.';
+
+  @override
+  String get coachVoiceMicFailed =>
+      'Recording could not start. Check your microphone and try again.';
+
+  @override
+  String get coachVoiceTooShort =>
+      'That recording was too short. Press the button and speak a little longer.';
+
+  @override
+  String get coachVoiceNoSpeech =>
+      'I could not hear you. Move a little closer to the microphone and try again.';
 
   @override
   String get commonAppName => 'söz.';

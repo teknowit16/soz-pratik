@@ -8,6 +8,7 @@ import '../../domain/coach_models.dart';
 import '../../domain/coach_scenarios.dart';
 import 'chat_bubble.dart';
 import 'coach_failure_text.dart';
+import 'listen_button.dart';
 import 'typing_indicator.dart';
 
 /// Scrolling message list with typing indicator and failure banner. Keeps the
@@ -19,7 +20,8 @@ class CoachTranscript extends StatefulWidget {
     required this.partnerName,
     required this.style,
     required this.onRetry,
-    required this.onContinueOffline,
+    required this.onAllowAi,
+    this.voiceConfig,
     this.leading = const [],
     this.trailing = const [],
   });
@@ -28,7 +30,12 @@ class CoachTranscript extends StatefulWidget {
   final String partnerName;
   final CoachScenarioStyle style;
   final VoidCallback onRetry;
-  final VoidCallback onContinueOffline;
+
+  /// Opens the AI consent sheet and retries; offered when AI was not allowed.
+  final VoidCallback onAllowAi;
+
+  /// When set, partner replies get a button that reads them aloud.
+  final ChatConfig? voiceConfig;
 
   /// Shown above the first message and below the last item.
   final List<Widget> leading;
@@ -97,6 +104,12 @@ class _CoachTranscriptState extends State<CoachTranscript> {
             partnerName: widget.partnerName,
             style: widget.style,
             announce: index == lastPartner && index > 0,
+            footer:
+                widget.voiceConfig != null &&
+                    entry.role == CoachRole.partner &&
+                    entry.safety == null
+                ? ListenButton(config: widget.voiceConfig!, text: entry.text)
+                : null,
           ),
         if (state.phase == ChatPhase.sending)
           TypingIndicator(name: widget.partnerName, style: widget.style),
@@ -104,7 +117,8 @@ class _CoachTranscriptState extends State<CoachTranscript> {
           _FailureBanner(
             message: l10n.coachFailureMessage(state.failure!),
             onRetry: widget.onRetry,
-            onContinueOffline: widget.onContinueOffline,
+            consentRequired: state.failure is CoachConsentRequiredException,
+            onAllowAi: widget.onAllowAi,
           ),
         ...widget.trailing,
       ],
@@ -116,12 +130,14 @@ class _FailureBanner extends StatelessWidget {
   const _FailureBanner({
     required this.message,
     required this.onRetry,
-    required this.onContinueOffline,
+    required this.consentRequired,
+    required this.onAllowAi,
   });
 
   final String message;
   final VoidCallback onRetry;
-  final VoidCallback onContinueOffline;
+  final bool consentRequired;
+  final VoidCallback onAllowAi;
 
   @override
   Widget build(BuildContext context) {
@@ -153,15 +169,18 @@ class _FailureBanner extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  FilledButton.icon(
-                    onPressed: onRetry,
-                    icon: const Icon(Icons.refresh_rounded),
-                    label: Text(l10n.commonRetry),
-                  ),
-                  OutlinedButton(
-                    onPressed: onContinueOffline,
-                    child: Text(l10n.coachContinueOffline),
-                  ),
+                  if (consentRequired)
+                    FilledButton.icon(
+                      onPressed: onAllowAi,
+                      icon: const Icon(Icons.auto_awesome_rounded),
+                      label: Text(l10n.coachConsentAllow),
+                    )
+                  else
+                    FilledButton.icon(
+                      onPressed: onRetry,
+                      icon: const Icon(Icons.refresh_rounded),
+                      label: Text(l10n.commonRetry),
+                    ),
                 ],
               ),
             ],

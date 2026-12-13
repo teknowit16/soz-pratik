@@ -11,10 +11,18 @@ import '../application/coach_providers.dart';
 /// The sheet is shown only while no decision is stored. A stored refusal
 /// returns false without asking again; the Coach tab offers a way to change it.
 /// Dismissing the sheet without choosing returns false and stores nothing.
-Future<bool> ensureCoachConsent(BuildContext context, WidgetRef ref) async {
+///
+/// With [askAgain], a stored refusal does not end the question: the user has
+/// just asked for something that needs AI (a voice message, "allow AI"), so
+/// the sheet is shown again.
+Future<bool> ensureCoachConsent(
+  BuildContext context,
+  WidgetRef ref, {
+  bool askAgain = false,
+}) async {
   final notifier = ref.read(coachConsentProvider.notifier);
   if (await notifier.isGranted()) return true;
-  if (ref.read(coachConsentProvider).value != null) return false;
+  if (!askAgain && ref.read(coachConsentProvider).value != null) return false;
   if (!context.mounted) return false;
   return await showCoachConsentSheet(context) ?? false;
 }

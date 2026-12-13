@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/just_audio_take_player.dart';
 import '../data/platform_audio.dart';
 import '../data/record_voice_recorder.dart';
+import '../domain/speech_clips.dart';
 import '../domain/take_player.dart';
 import '../domain/take_store.dart';
 import '../domain/voice_recorder.dart';
@@ -38,6 +39,9 @@ final takeListProvider = StreamProvider.autoDispose<List<TakeInfo>>((
     yield await store.list();
   }
 });
+
+/// Where synthesised speech is written so a player can open it.
+final speechClipsProvider = Provider<SpeechClips>((ref) => createSpeechClips());
 
 final voiceRecorderFactoryProvider = Provider<VoiceRecorder Function()>(
   (ref) => RecordVoiceRecorder.new,

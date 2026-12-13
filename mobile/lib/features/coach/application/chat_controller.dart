@@ -64,6 +64,7 @@ final class ChatEntry {
     this.source,
     this.safety,
     this.inContext = true,
+    this.viaVoice = false,
   });
 
   final CoachRole role;
@@ -76,6 +77,9 @@ final class ChatEntry {
   /// Whether the entry is part of the history sent with later requests.
   /// Crisis exchanges are kept visible but never forwarded.
   final bool inContext;
+
+  /// The user's text came from a voice message.
+  final bool viaVoice;
 }
 
 enum ChatPhase { idle, sending, failed, finished }
@@ -146,22 +150,23 @@ class ChatController extends Notifier<ChatState> {
     state = _initial().copyWith(focus: () => state.focus);
   }
 
-  Future<void> send(String draft) async {
+  Future<void> send(String draft, {bool viaVoice = false}) async {
     final text = draft.trim();
-    if (!state.canType ||
-        text.isEmpty ||
-        text.runes.length > CoachLimits.maxInputChars) {
+    final limit = viaVoice
+        ? CoachLimits.maxMessageChars
+        : CoachLimits.maxInputChars;
+    if (!state.canType || text.isEmpty || text.runes.length > limit) {
       return;
     }
 
     if (detectCoachCrisis(text)) {
-      await _answerCrisis(text);
+      await _answerCrisis(text, viaVoice: viaVoice);
       return;
     }
     state = state.copyWith(
       entries: [
         ...state.entries,
-        ChatEntry(role: CoachRole.user, text: text),
+        ChatEntry(role: CoachRole.user, text: text, viaVoice: viaVoice),
       ],
       phase: ChatPhase.sending,
       failure: () => null,
@@ -176,14 +181,7 @@ class ChatController extends Notifier<ChatState> {
     await _requestReply();
   }
 
-  /// After a failure, answers the last user message with the scripted partner.
-  Future<void> continueOffline() async {
-    if (state.phase != ChatPhase.failed) return;
-    state = state.copyWith(phase: ChatPhase.sending, failure: () => null);
-    await _requestReply(offlineOnly: true);
-  }
-
-  Future<void> _answerCrisis(String text) async {
+  Future<void> _answerCrisis(String text, {bool viaVoice = false}) async {
     final generation = _generation;
     final l10n = await ref.read(coachLocalizationsLoaderProvider)(
       config.locale,
@@ -192,11 +190,16 @@ class ChatController extends Notifier<ChatState> {
     state = state.copyWith(
       entries: [
         ...state.entries,
-        ChatEntry(role: CoachRole.user, text: text, inContext: false),
+        ChatEntry(
+          role: CoachRole.user,
+          text: text,
+          inContext: false,
+          viaVoice: viaVoice,
+        ),
         ChatEntry(
           role: CoachRole.partner,
           text: l10n.coachCrisisReply,
-          source: CoachSource.offline,
+          source: CoachSource.safety,
           safety: CoachSafety.crisis,
           inContext: false,
         ),
@@ -204,13 +207,11 @@ class ChatController extends Notifier<ChatState> {
     );
   }
 
-  Future<void> _requestReply({bool offlineOnly = false}) async {
+  Future<void> _requestReply() async {
     final generation = _generation;
     final request = _buildRequest();
     try {
-      final reply = await ref
-          .read(coachGatewayProvider)
-          .ask(request, offlineOnly: offlineOnly);
+      final reply = await ref.read(coachGatewayProvider).ask(request);
       if (!ref.mounted || generation != _generation) return;
       _accept(reply);
     } on CoachException catch (failure) {
@@ -236,6 +237,7 @@ class ChatController extends Notifier<ChatState> {
           role: CoachRole.user,
           text: entries.last.text,
           inContext: false,
+          viaVoice: entries.last.viaVoice,
         ),
       ];
     }

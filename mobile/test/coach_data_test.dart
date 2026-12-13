@@ -95,7 +95,7 @@ void main() {
         sent = jsonDecode(utf8.decode(body)) as Map<String, Object?>;
         return _json({
           'reply': 'Try these.',
-          'source': 'mock',
+          'source': 'safety',
           'questions': ['A?', 'B?'],
         });
       }).send(_request(mode: CoachMode.sceneQuestions));
@@ -107,14 +107,14 @@ void main() {
       });
       expect(sent['messages'], isEmpty);
       expect(reply.questions, ['A?', 'B?']);
-      expect(reply.source, CoachSource.mock);
+      expect(reply.source, CoachSource.safety);
     });
 
     test('maps a crisis reply', () async {
       final reply = await _repository(
         (_, _) async => _json({
           'reply': 'Please call 112.',
-          'source': 'mock',
+          'source': 'safety',
           'safety': 'crisis',
         }),
       ).send(_request());
@@ -202,9 +202,15 @@ void main() {
         throwsA(isA<CoachNetworkException>()),
       );
       await expectLater(
-        _repository((_, _) async => _json({'error': 'internal'}, status: 503))
+        _repository((_, _) async => _json({'error': 'internal'}, status: 502))
             .send(_request()),
         throwsA(isA<CoachNetworkException>()),
+      );
+      await expectLater(
+        _repository(
+          (_, _) async => _json({'error': 'ai_unavailable'}, status: 503),
+        ).send(_request()),
+        throwsA(isA<CoachUnavailableException>()),
       );
     });
 
@@ -431,105 +437,6 @@ void main() {
       ]) {
         expect(detectCoachCrisis(text), isFalse, reason: text);
       }
-    });
-  });
-
-  group('OfflineCoachRepository', () {
-    const repository = OfflineCoachRepository();
-
-    test(
-      'answers every scenario in both locales with a distinct line',
-      () async {
-        for (final locale in ['tr', 'en']) {
-          for (final scenario in RoleplayScenario.values) {
-            final first = await repository.send(
-              CoachRequest(
-                locale: locale,
-                mode: CoachMode.roleplay,
-                scenario: scenario,
-                messages: const [CoachTurn(CoachRole.user, 'Hello there')],
-              ),
-            );
-            final second = await repository.send(
-              CoachRequest(
-                locale: locale,
-                mode: CoachMode.roleplay,
-                scenario: scenario,
-                messages: const [
-                  CoachTurn(CoachRole.user, 'Hello there'),
-                  CoachTurn(CoachRole.partner, 'Hi'),
-                  CoachTurn(CoachRole.user, 'Thanks'),
-                ],
-              ),
-            );
-            expect(first.source, CoachSource.offline);
-            expect(first.text, isNotEmpty);
-            expect(second.text, isNot(first.text), reason: '$scenario $locale');
-          }
-        }
-      },
-    );
-
-    test('free chat has scripted lines too', () async {
-      final reply = await repository.send(
-        CoachRequest(
-          locale: 'tr',
-          mode: CoachMode.freeChat,
-          messages: const [CoachTurn(CoachRole.user, 'Merhaba')],
-        ),
-      );
-      expect(reply.text, isNotEmpty);
-      expect(reply.safety, isNull);
-    });
-
-    test(
-      'a crisis message gets the crisis reply, never a script line',
-      () async {
-        final reply = await repository.send(
-          CoachRequest(
-            locale: 'en',
-            mode: CoachMode.freeChat,
-            messages: const [
-              CoachTurn(CoachRole.user, 'I want to kill myself'),
-            ],
-          ),
-        );
-        expect(reply.safety, CoachSafety.crisis);
-        expect(reply.text, contains('112'));
-      },
-    );
-
-    test('scene questions avoid the existing prompts', () async {
-      final reply = await repository.send(
-        CoachRequest(
-          locale: 'en',
-          mode: CoachMode.sceneQuestions,
-          sceneAlt: 'A picnic',
-          scenePrompts: const ['Who is there?'],
-        ),
-      );
-      expect(reply.source, CoachSource.offline);
-      expect(reply.questions, hasLength(3));
-      expect(reply.questions.toSet(), hasLength(3));
-      expect(reply.questions, isNot(contains('Who is there?')));
-    });
-
-    test('lines come from the localisation the loader returns', () async {
-      var asked = '';
-      final custom = OfflineCoachRepository(
-        loadLocalizations: (code) {
-          asked = code;
-          return loadCoachLocalizations(code);
-        },
-      );
-      await custom.send(
-        CoachRequest(
-          locale: 'tr',
-          mode: CoachMode.freeChat,
-          messages: const [CoachTurn(CoachRole.user, 'Merhaba')],
-        ),
-      );
-      expect(asked, 'tr');
     });
   });
 }

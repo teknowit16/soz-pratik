@@ -63,6 +63,10 @@ class HttpCoachRepository implements CoachRepository {
         _retryAfter(response.headers['retry-after']),
       );
     }
+    if (response.statusCode == 503) {
+      await response.stream.drain<void>();
+      throw const CoachUnavailableException();
+    }
     if (response.statusCode != 200) {
       await response.stream.drain<void>();
       throw response.statusCode >= 500
@@ -124,7 +128,7 @@ class HttpCoachRepository implements CoachRepository {
     }
     final source = switch (json['source']) {
       'grok' => CoachSource.grok,
-      'mock' => CoachSource.mock,
+      'safety' => CoachSource.safety,
       _ => throw const CoachInvalidException('invalid source'),
     };
     final safety = switch (json['safety']) {

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,8 @@ import 'package:soz_pratik/features/audio/audio.dart';
 import 'package:soz_pratik/features/coach/coach.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
+
+import 'voice_harness.dart';
 
 /// Answers each request with [handler] and records what was sent.
 class FakeCoachRepository implements CoachRepository {
@@ -75,11 +78,55 @@ class MemoryProgressRepository implements ProgressRepository {
       PracticeProgress(entries: entries, weeklyTarget: minutes);
 }
 
+/// Speech to text and text to speech driven by the test.
+class FakeCoachVoiceRepository implements CoachVoiceRepository {
+  String transcript = 'A tea, please.';
+  Object? transcribeError;
+  Object? speakError;
+  Completer<Uint8List>? speakGate;
+  final transcribed = <({Uint8List wav, String locale})>[];
+  final spoken = <({String text, String locale})>[];
+
+  @override
+  Future<String> transcribe(Uint8List wav, {required String locale}) async {
+    transcribed.add((wav: wav, locale: locale));
+    final error = transcribeError;
+    if (error != null) throw error;
+    return transcript;
+  }
+
+  @override
+  Future<Uint8List> speak(String text, {required String locale}) async {
+    spoken.add((text: text, locale: locale));
+    final error = speakError;
+    if (error != null) throw error;
+    final gate = speakGate;
+    if (gate != null) return gate.future;
+    return Uint8List.fromList([1, 2, 3]);
+  }
+}
+
 List<Override> coachOverrides({
   CoachRepository? repository,
   CoachConsentRepository? consent,
   ProgressRepository? progress,
+  CoachVoiceRepository? voice,
+  FakeVoiceRecorder? recorder,
+  FakeTakePlayer? player,
 }) => [
+  if (voice != null) ...[
+    coachEndpointProvider.overrideWith(
+      (ref) async => Uri.parse('https://soz.test/api/coach'),
+    ),
+    coachVoiceRepositoryProvider.overrideWith((ref) async => voice),
+    voiceRecorderFactoryProvider.overrideWithValue(
+      () => recorder ?? FakeVoiceRecorder(),
+    ),
+    takePlayerFactoryProvider.overrideWithValue(
+      () => player ?? FakeTakePlayer(),
+    ),
+    speechClipsProvider.overrideWithValue(const DataSpeechClips()),
+  ],
   coachRepositoryProvider.overrideWith(
     (ref) async => repository ?? FakeCoachRepository(),
   ),

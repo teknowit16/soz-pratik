@@ -11,5 +11,8 @@ extension CoachFailureText on AppLocalizations {
       retryAfter.inSeconds < 1 ? 1 : retryAfter.inSeconds,
     ),
     CoachInvalidException() => coachErrorInvalid,
+    CoachUnavailableException() => coachErrorUnavailable,
+    CoachConsentRequiredException() => coachErrorConsentRequired,
+    CoachNoSpeechException() => coachVoiceNoSpeech,
   };
 }

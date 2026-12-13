@@ -149,33 +149,9 @@ extension CoachScenarioTexts on AppLocalizations {
     RoleplayScenario.complaint => coachScenarioComplaintGoal,
   };
 
-  /// Scripted partner replies, one per line.
-  List<String> scenarioOfflineReplies(RoleplayScenario scenario) =>
-      _lines(switch (scenario) {
-        RoleplayScenario.cafe => coachOfflineCafe,
-        RoleplayScenario.phone => coachOfflinePhone,
-        RoleplayScenario.interview => coachOfflineInterview,
-        RoleplayScenario.introduction => coachOfflineIntroduction,
-        RoleplayScenario.directions => coachOfflineDirections,
-        RoleplayScenario.presentation => coachOfflinePresentation,
-        RoleplayScenario.doctor => coachOfflineDoctor,
-        RoleplayScenario.smallTalk => coachOfflineSmallTalk,
-        RoleplayScenario.shopping => coachOfflineShopping,
-        RoleplayScenario.complaint => coachOfflineComplaint,
-      });
-
-  List<String> get freeChatOfflineReplies => _lines(coachOfflineFreeChat);
-
-  List<String> get sceneOfflineQuestions => _lines(coachOfflineSceneQuestions);
-
   String difficultyLabel(CoachDifficulty level) => switch (level) {
     1 => coachDifficultyEasy,
     2 => coachDifficultyMedium,
     _ => coachDifficultyHard,
   };
-
-  static List<String> _lines(String text) => [
-    for (final line in text.split('\n'))
-      if (line.trim().isNotEmpty) line.trim(),
-  ];
 }

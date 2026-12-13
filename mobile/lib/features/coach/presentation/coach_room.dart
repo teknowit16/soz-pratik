@@ -11,7 +11,7 @@ import '../domain/coach_models.dart';
 import '../domain/coach_safety.dart';
 import '../domain/coach_scenarios.dart';
 import 'consent_sheet.dart';
-import 'widgets/chat_input_bar.dart';
+import 'widgets/coach_composer.dart';
 import 'widgets/coach_avatar.dart';
 import 'widgets/coach_transcript.dart';
 
@@ -59,6 +59,13 @@ class _CoachRoomState extends ConsumerState<CoachRoom> {
       if (!mounted) return;
     }
     await controller.send(text);
+  }
+
+  Future<void> _allowAi(ChatController controller) async {
+    if (!await ensureCoachConsent(context, ref, askAgain: true) || !mounted) {
+      return;
+    }
+    await controller.retry();
   }
 
   Future<void> _confirmClear(ChatController controller) async {
@@ -304,7 +311,8 @@ class _CoachRoomState extends ConsumerState<CoachRoom> {
               partnerName: partner,
               style: style,
               onRetry: () => controller.retry(),
-              onContinueOffline: () => controller.continueOffline(),
+              onAllowAi: () => _allowAi(controller),
+              voiceConfig: config,
               trailing: [
                 if (state.completedTurns == 0 && state.canType)
                   Padding(
@@ -331,9 +339,12 @@ class _CoachRoomState extends ConsumerState<CoachRoom> {
             top: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: ChatInputBar(
+              child: CoachComposer(
+                config: config,
                 enabled: state.canType && !_saving,
                 onSend: (text) => _send(controller, text),
+                ensureConsent: () =>
+                    ensureCoachConsent(context, ref, askAgain: true),
               ),
             ),
           ),

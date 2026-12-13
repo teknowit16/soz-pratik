@@ -166,24 +166,6 @@ void main() {
     expect(container.read(provider).failure, isA<CoachNetworkException>());
   });
 
-  test('continueOffline answers with the scripted partner', () async {
-    final repository = FakeCoachRepository(
-      (_) => throw const CoachNetworkException(),
-    );
-    final container = _container(repository);
-    final provider = chatControllerProvider(_roleplay);
-    container.listen(provider, (_, _) {});
-    final controller = container.read(provider.notifier);
-    await controller.send('Hello');
-    await controller.continueOffline();
-
-    final state = container.read(provider);
-    expect(state.phase, ChatPhase.idle);
-    expect(state.entries.last.source, CoachSource.offline);
-    expect(state.completedTurns, 1);
-    expect(repository.requests, hasLength(1));
-  });
-
   test('without consent nothing reaches the repository', () async {
     final repository = FakeCoachRepository();
     final container = _container(
@@ -194,7 +176,10 @@ void main() {
     container.listen(provider, (_, _) {});
     await container.read(provider.notifier).send('Hello');
     expect(repository.requests, isEmpty);
-    expect(container.read(provider).entries.last.source, CoachSource.offline);
+    final state = container.read(provider);
+    expect(state.phase, ChatPhase.failed);
+    expect(state.failure, isA<CoachConsentRequiredException>());
+    expect(state.entries.last.role, CoachRole.user);
   });
 
   test('consent withdrawn mid-conversation is honoured at once', () async {
@@ -238,7 +223,7 @@ void main() {
     final repository = FakeCoachRepository(
       (_) => CoachReply(
         text: 'Please call 112.',
-        source: CoachSource.mock,
+        source: CoachSource.safety,
         safety: CoachSafety.crisis,
       ),
     );
@@ -256,7 +241,7 @@ void main() {
     final repository = FakeCoachRepository(
       (_) => CoachReply(
         text: 'Let us stay on practice.',
-        source: CoachSource.mock,
+        source: CoachSource.safety,
         safety: CoachSafety.offTopic,
       ),
     );

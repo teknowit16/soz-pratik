@@ -29,7 +29,7 @@ class PicturePlayer extends ConsumerStatefulWidget {
 const _maxScenePrompts = 8;
 const _maxPromptChars = 240;
 
-enum _AskStatus { none, asking, added, addedOffline, failed }
+enum _AskStatus { none, asking, added, failed }
 
 class _Prompt {
   const _Prompt(this.text, {this.fromCoach = false});
@@ -93,8 +93,15 @@ class _PicturePlayerState extends ConsumerState<PicturePlayer> {
         _extra.length >= PicturePlayer.maxExtraPrompts) {
       return;
     }
-    await ensureCoachConsent(context, ref);
+    final allowed = await ensureCoachConsent(context, ref);
     if (!mounted) return;
+    if (!allowed) {
+      setState(() {
+        _status = _AskStatus.failed;
+        _failure = const CoachConsentRequiredException();
+      });
+      return;
+    }
     final locale = coachLocaleCode(context);
     final alt = context.localized(widget.spec.alt);
     final known = _prompts;
@@ -129,9 +136,7 @@ class _PicturePlayerState extends ConsumerState<PicturePlayer> {
           _index = known.length;
           _extra.addAll(fresh);
         }
-        _status = reply.source == CoachSource.offline
-            ? _AskStatus.addedOffline
-            : _AskStatus.added;
+        _status = _AskStatus.added;
       });
     } on CoachException catch (error) {
       if (!mounted) return;
@@ -332,8 +337,6 @@ class _PicturePlayerState extends ConsumerState<PicturePlayer> {
       _AskStatus.failed => l10n.coachFailureMessage(_failure!),
       _ when limitReached => l10n.coachPictureAskLimit,
       _AskStatus.added => l10n.coachPictureAsked,
-      _AskStatus.addedOffline =>
-        '${l10n.coachPictureAskOfflineNote} ${l10n.coachPictureAsked}',
       _AskStatus.none => null,
     };
     if (message == null) return const SizedBox.shrink();

@@ -168,7 +168,9 @@ void main() {
         await tester.tap(find.text(l10n.coachConsentDecline));
         await tester.pumpAndSettle();
         expect(repository.requests, isEmpty);
-        expect(find.text(l10n.coachRoleplayTurnProgress(1, 3)), findsOneWidget);
+        expect(find.text(l10n.coachRoleplayTurnProgress(0, 3)), findsOneWidget);
+        expect(find.text(l10n.coachErrorConsentRequired), findsOneWidget);
+        expect(find.text(l10n.coachConsentAllow), findsOneWidget);
       });
 
       testWidgets('shows the crisis card and does not advance', (tester) async {
@@ -328,7 +330,7 @@ void main() {
         expect(find.text('What is the weather like?'), findsOneWidget);
       });
 
-      testWidgets('without consent the questions are built in', (tester) async {
+      testWidgets('without consent no questions are invented', (tester) async {
         final repository = FakeCoachRepository();
         await pump(
           tester,
@@ -339,11 +341,8 @@ void main() {
         await _tap(tester, find.text(l10n.coachPictureAsk));
         await tester.pumpAndSettle();
         expect(repository.requests, isEmpty);
-        expect(
-          find.textContaining(l10n.coachPictureAskOfflineNote),
-          findsOneWidget,
-        );
-        expect(find.text(l10n.coachPicturePromptCounter(3, 5)), findsOneWidget);
+        expect(find.text(l10n.coachErrorConsentRequired), findsOneWidget);
+        expect(find.text(l10n.coachPicturePromptCounter(3, 5)), findsNothing);
       });
 
       testWidgets('asking is capped and failures are explained', (

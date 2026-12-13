@@ -641,12 +641,6 @@ abstract class AppLocalizations {
   /// **'Bir içecek ve bir atıştırmalık sipariş et'**
   String get coachScenarioCafeGoal;
 
-  /// On-device scripted partner replies for "cafe", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tabii, hemen hazırlıyorum. Sıcak mı olsun, soğuk mu? Boyu küçük, orta ya da büyük olarak seçebilirsiniz; hangisini istersiniz?\nHarika seçim. Bugün taze kurabiyemiz ve havuçlu kekimiz var; yanına bir şey ister misiniz?\nNot aldım. Burada mı içeceksiniz, yoksa paket mi yapalım?\nTamamdır, toplam 145 lira. Kartla mı ödemek istersiniz, nakit mi?\nSiparişiniz birazdan hazır olacak. Bu arada, kahvenizi genelde nasıl içersiniz?'**
-  String get coachOfflineCafe;
-
   /// Name of the "phone" practice scenario.
   ///
   /// In tr, this message translates to:
@@ -676,12 +670,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Randevu al ve gün ile saati netleştir'**
   String get coachScenarioPhoneGoal;
-
-  /// On-device scripted partner replies for "phone", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tabii, yardımcı olayım. Randevuyu hangi bölüm ya da hangi doktor için almak istersiniz?\nBakıyorum hemen. Bu hafta perşembe 10.30 ya da cuma 15.00 boş görünüyor; hangisi size daha uygun?\nRandevunuzu not ettim. Randevudan bir gün önce size kısa mesajla hatırlatma gönderelim mi?\nHer şey hazır. Gelmeden önce sormak istediğiniz başka bir şey var mı?'**
-  String get coachOfflinePhone;
 
   /// Name of the "interview" practice scenario.
   ///
@@ -713,12 +701,6 @@ abstract class AppLocalizations {
   /// **'Deneyimini ve motivasyonunu anlat'**
   String get coachScenarioInterviewGoal;
 
-  /// On-device scripted partner replies for "interview", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Teşekkürler, tanıştığımıza memnun oldum. Biraz kendinizden ve şu anki işinizden bahseder misiniz?\nİlginç. Bu pozisyona başvurmanızın en önemli nedeni nedir?\nAnlıyorum. Zorlandığınız bir iş durumunu ve onu nasıl çözdüğünüzü anlatabilir misiniz?\nGüzel bir örnek. Bir ekipte genelde nasıl bir rol üstlenirsiniz?\nSon olarak, sizin bize sormak istediğiniz bir şey var mı?'**
-  String get coachOfflineInterview;
-
   /// Name of the "introduction" practice scenario.
   ///
   /// In tr, this message translates to:
@@ -748,12 +730,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kendini tanıt ve karşındakini tanı'**
   String get coachScenarioIntroductionGoal;
-
-  /// On-device scripted partner replies for "introduction", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Memnun oldum! Ben Deniz, pazarlama ekibindeyim. Sen hangi ekiptesin?\nNe güzel. Buraya başlamadan önce neler yapıyordun?\nKulağa ilginç geliyor. İş dışında en çok neyle vakit geçirmeyi seversin?\nHarika! Öğle arasında birlikte kahve içmeye ne dersin?'**
-  String get coachOfflineIntroduction;
 
   /// Name of the "directions" practice scenario.
   ///
@@ -785,12 +761,6 @@ abstract class AppLocalizations {
   /// **'Gitmek istediğin yeri sor ve tarifi anla'**
   String get coachScenarioDirectionsGoal;
 
-  /// On-device scripted partner replies for "directions", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tabii, yardımcı olayım. Tam olarak nereye gitmek istiyorsunuz?\nOrası buraya yaklaşık on dakika. Yürüyerek mi gideceksiniz, yoksa otobüse mi bineceksiniz?\nO zaman bu caddeden düz gidin ve ikinci ışıktan sağa dönün. Sonrasını da tarif etmemi ister misiniz?\nKöşede büyük bir eczane göreceksiniz; gideceğiniz yer hemen yanında. Aradığınız başka bir yer var mı?'**
-  String get coachOfflineDirections;
-
   /// Name of the "presentation" practice scenario.
   ///
   /// In tr, this message translates to:
@@ -820,12 +790,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Soruları sakin ve net yanıtla'**
   String get coachScenarioPresentationGoal;
-
-  /// On-device scripted partner replies for "presentation", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Teşekkürler, çok net bir giriş oldu. Bu konuyu seçmenizin nedeni neydi?\nBahsettiğiniz ikinci noktayı biraz daha açabilir misiniz?\nBunun günlük hayatta nasıl işlediğine dair bir örnek verebilir misiniz?\nÇok faydalı oldu. Dinleyicilerin sunumunuzdan tek bir şeyi hatırlamasını isteseydiniz, bu ne olurdu?'**
-  String get coachOfflinePresentation;
 
   /// Name of the "doctor" practice scenario.
   ///
@@ -857,12 +821,6 @@ abstract class AppLocalizations {
   /// **'Şikâyetini anlat ve soruları yanıtla'**
   String get coachScenarioDoctorGoal;
 
-  /// On-device scripted partner replies for "doctor", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geçmiş olsun. Bu şikâyet ne zamandır devam ediyor?\nAnladım. Gün içinde en çok ne zaman hissediyorsunuz, sabah mı akşam mı?\nPeki, bu durum günlük işlerinizi ya da uykunuzu etkiliyor mu?\nNot aldım. Muayeneden önce bana sormak istediğiniz başka bir şey var mı?'**
-  String get coachOfflineDoctor;
-
   /// Name of the "smallTalk" practice scenario.
   ///
   /// In tr, this message translates to:
@@ -892,12 +850,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sohbeti birkaç tur sürdür'**
   String get coachScenarioSmallTalkGoal;
-
-  /// On-device scripted partner replies for "smallTalk", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ne güzel! Bu hafta sonu ne yapmayı planlıyorsun?\nKulağa keyifli geliyor. En son izlediğin ya da okuduğun güzel şey neydi?\nBunu not edeyim! Hiç gitmediğin ama görmeyi çok istediğin bir yer var mı?\nHarika bir seçim. Oraya gitsen ilk ne yapardın?'**
-  String get coachOfflineSmallTalk;
 
   /// Name of the "shopping" practice scenario.
   ///
@@ -929,12 +881,6 @@ abstract class AppLocalizations {
   /// **'Aradığın ürünü sor ve karar ver'**
   String get coachScenarioShoppingGoal;
 
-  /// On-device scripted partner replies for "shopping", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hoş geldiniz! Bugün ne arıyorsunuz, kendiniz için mi yoksa hediye mi?\nAnladım. Hangi renkleri ya da tarzı daha çok seversiniz?\nŞu rafta size uyabilecek birkaç model var. Hangi bedeni denemek istersiniz?\nKabinler hemen şurada. Denedikten sonra nasıl olduğunu bana söyler misiniz?'**
-  String get coachOfflineShopping;
-
   /// Name of the "complaint" practice scenario.
   ///
   /// In tr, this message translates to:
@@ -964,30 +910,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sorunu açıkla ve değişim ya da iade iste'**
   String get coachScenarioComplaintGoal;
-
-  /// On-device scripted partner replies for "complaint", one per line; each ends with a question. Used without AI consent or offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaşadığınız sorun için üzgünüm, hemen bakalım. Ürünü ne zaman aldınız ve sorun tam olarak ne?\nAnlıyorum, bu gerçekten can sıkıcı. Sorun ilk ne zaman ortaya çıktı?\nBilgiler için teşekkürler. Ürünün değiştirilmesini mi yoksa para iadesini mi tercih edersiniz?\nTalebinizi kaydettim, en kısa sürede dönüş yapacağız. Sizin için yapabileceğim başka bir şey var mı?'**
-  String get coachOfflineComplaint;
-
-  /// On-device scripted replies for free chat, one per line.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bunu duymak güzel. Biraz daha anlatır mısın, nasıl başladı?\nİlginç bir bakış açısı. Sence bunun en keyifli yanı ne?\nAnlıyorum. Bugün seni gülümseten küçük bir şey oldu mu?\nGüzel. Bu hafta kendine ayıracağın bir zaman olacak mı, o zaman ne yapmak istersin?'**
-  String get coachOfflineFreeChat;
-
-  /// On-device scripted open questions about a picture, one per line.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu sahnedeki insanlar birbirine ne söylüyor olabilir? Aralarında geçen bir konuşmayı uydurup anlatır mısın?\nBu andan hemen önce neler olmuş olabilir? Hikâyeyi baştan anlat.\nBu sahnenin içinde olsaydın ne yapardın ve neler hissederdin?\nResimdeki birini seç: Kim olabilir ve bugün nasıl bir gün geçiriyor?\nBu sahneden bir saat sonra neler değişmiş olur? Ayrıntılarıyla anlat.\nBu yer sana kendi hayatından hangi anıyı hatırlatıyor? Biraz anlatır mısın?'**
-  String get coachOfflineSceneQuestions;
-
-  /// Partner line shown above freshly generated picture questions.
-  ///
-  /// In tr, this message translates to:
-  /// **'Resim için üç yeni soru hazırladım. Birini seç ve yanıtını sesli anlat.'**
-  String get coachOfflineSceneLead;
 
   /// Title of the Coach tab.
   ///
@@ -1067,18 +989,6 @@ abstract class AppLocalizations {
   /// **'Grok'**
   String get coachSourceGrok;
 
-  /// Badge for a reply from the built-in demo responder on the server.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo'**
-  String get coachSourceDemo;
-
-  /// Badge for a scripted reply generated on the device.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hazır yanıt'**
-  String get coachSourceOffline;
-
   /// Title of the status card when the user allowed AI replies.
   ///
   /// In tr, this message translates to:
@@ -1088,19 +998,19 @@ abstract class AppLocalizations {
   /// Body of the status card when AI is on.
   ///
   /// In tr, this message translates to:
-  /// **'Yazdıkların yanıt üretmek için söz. sunucusuna ve xAI Grok\'a gönderilir.'**
+  /// **'Mesajların ve sesli mesajların yanıt üretmek için söz. sunucusuna ve xAI\'a (Grok) gönderilir.'**
   String get coachAiStatusOnBody;
 
   /// Title of the status card when AI is off.
   ///
   /// In tr, this message translates to:
-  /// **'Hazır yanıtlarla pratik'**
+  /// **'Yapay zekâ kapalı'**
   String get coachAiStatusOffTitle;
 
   /// Body of the status card when AI is off.
   ///
   /// In tr, this message translates to:
-  /// **'Hiçbir şey cihazından çıkmıyor. İstersen yapay zekâ yanıtlarını açabilirsin.'**
+  /// **'Koç yanıt verebilmek için yapay zekâya ihtiyaç duyar. Hiçbir şey cihazından çıkmıyor; istersen izin verebilirsin.'**
   String get coachAiStatusOffBody;
 
   /// Title of the status card before the user decided.
@@ -1304,7 +1214,7 @@ abstract class AppLocalizations {
   /// Friendly message for a network failure.
   ///
   /// In tr, this message translates to:
-  /// **'Koça ulaşılamadı. Bağlantını kontrol edip tekrar dene ya da hazır yanıtlarla devam et.'**
+  /// **'Koça ulaşılamadı. Bağlantını kontrol edip tekrar dene.'**
   String get coachErrorNetwork;
 
   /// Message when the server rate-limited the request.
@@ -1318,12 +1228,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu mesaj gönderilemedi. Daha kısa yazıp tekrar dene.'**
   String get coachErrorInvalid;
-
-  /// Button that answers the last message offline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hazır yanıtla devam et'**
-  String get coachContinueOffline;
 
   /// Fixed supportive reply shown when a message suggests self-harm; no AI is involved.
   ///
@@ -1352,25 +1256,25 @@ abstract class AppLocalizations {
   /// Intro of the AI consent sheet.
   ///
   /// In tr, this message translates to:
-  /// **'Koç, yazdığın yanıtlara göre cevap veren bir yapay zekâ modelidir. Kullanmadan önce bilmen gerekenler:'**
+  /// **'Koç, söylediklerine ve yazdıklarına göre cevap veren gerçek bir yapay zekâ modelidir. Kullanmadan önce bilmen gerekenler:'**
   String get coachConsentIntro;
 
   /// Consent bullet about the data sent.
   ///
   /// In tr, this message translates to:
-  /// **'Neler gönderilir: yazdığın mesajlar ve seçtiğin senaryo. Ses kaydın gönderilmez.'**
+  /// **'Neler gönderilir: yazdığın mesajlar ve seçtiğin senaryo. Sesli mesaj gönderirsen ses kaydın yazıya çevrilmek üzere, koçun yanıtını sesli dinlersen yanıt metni de sese çevrilmek üzere gönderilir.'**
   String get coachConsentSent;
 
   /// Consent bullet about recipients.
   ///
   /// In tr, this message translates to:
-  /// **'Kime gönderilir: söz. sunucusu ve yanıtı yazan xAI Grok.'**
+  /// **'Kime gönderilir: söz. sunucusu ve yanıtı yazan, sesi yazıya ve yazıyı sese çeviren xAI.'**
   String get coachConsentRecipient;
 
   /// Consent bullet about storage.
   ///
   /// In tr, this message translates to:
-  /// **'söz. yazdıklarını saklamaz. Konuşma yalnızca bu ekran açıkken cihazında durur.'**
+  /// **'söz. yazdıklarını ve ses kayıtlarını saklamaz. Konuşma yalnızca bu ekran açıkken cihazında durur.'**
   String get coachConsentStorage;
 
   /// Consent bullet about personal data.
@@ -1400,7 +1304,7 @@ abstract class AppLocalizations {
   /// Secondary button of the consent sheet.
   ///
   /// In tr, this message translates to:
-  /// **'Hazır yanıtlarla devam et'**
+  /// **'Şimdi değil'**
   String get coachConsentDecline;
 
   /// Button that withdraws AI consent.
@@ -1412,7 +1316,7 @@ abstract class AppLocalizations {
   /// Note about the offline alternative.
   ///
   /// In tr, this message translates to:
-  /// **'İzin vermezsen pratik, cihazındaki hazır yanıtlarla yine çalışır.'**
+  /// **'İzin vermezsen koçla sohbet kapalı kalır; Pratik bölümündeki diğer egzersizler çalışmaya devam eder.'**
   String get coachConsentOfflineNote;
 
   /// Note shown when consent is already granted.
@@ -1541,12 +1445,6 @@ abstract class AppLocalizations {
   /// **'Yeni sorular eklendi. Kaydırarak bak.'**
   String get coachPictureAsked;
 
-  /// Note when scripted questions were used.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yapay zekâ kapalı; hazır sorular eklendi.'**
-  String get coachPictureAskOfflineNote;
-
   /// Shown when the extra-question limit is reached.
   ///
   /// In tr, this message translates to:
@@ -1630,6 +1528,114 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Resmi dikkatle incele, sonra yüksek sesle anlat. Kaydetmek istersen aşağıdaki kaydı kullan.'**
   String get coachPictureHint;
+
+  /// Message when the AI service could not produce a reply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ şu an yanıt veremiyor. Biraz sonra tekrar dene.'**
+  String get coachErrorUnavailable;
+
+  /// Message when the user has not allowed AI replies.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koçun yanıt verebilmesi için yapay zekâya izin vermen gerekiyor.'**
+  String get coachErrorConsentRequired;
+
+  /// Tooltip of the microphone button that records a voice message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli mesaj kaydet'**
+  String get coachVoiceStart;
+
+  /// Button that stops recording and sends the voice message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durdur ve gönder'**
+  String get coachVoiceStop;
+
+  /// Status while the browser or device asks for microphone permission.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon izni bekleniyor…'**
+  String get coachVoiceRequesting;
+
+  /// Status while recording, with the elapsed time.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinliyorum… {time}'**
+  String coachVoiceRecording(String time);
+
+  /// Status while the recording is converted to text.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesin yazıya çevriliyor…'**
+  String get coachVoiceTranscribing;
+
+  /// Toggle: read the coach's replies aloud after a voice message.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtları sesli oku'**
+  String get coachVoiceRepliesAloud;
+
+  /// Button under a reply that reads it aloud.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinle'**
+  String get coachVoiceListen;
+
+  /// Button that stops the spoken reply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durdur'**
+  String get coachVoiceStopListening;
+
+  /// Status while the spoken reply is being prepared.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses hazırlanıyor…'**
+  String get coachVoiceSpeechLoading;
+
+  /// Status while the spoken reply plays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç konuşuyor…'**
+  String get coachVoiceSpeaking;
+
+  /// Shown when microphone permission was refused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon izni verilmedi. Sesli mesaj için izin ver ya da yazarak devam et.'**
+  String get coachVoiceMicDenied;
+
+  /// Shown when microphone permission is blocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofon engellenmiş. Tarayıcı ya da cihaz ayarlarından izin verip tekrar dene.'**
+  String get coachVoiceMicBlocked;
+
+  /// Shown when this browser or device cannot record.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tarayıcıda mikrofon kullanılamıyor. Güvenli (https) bir bağlantı ve mikrofon izni gerekir.'**
+  String get coachVoiceMicUnsupported;
+
+  /// Shown when recording failed to start or ended without audio.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt başlatılamadı. Mikrofonunu kontrol edip tekrar dene.'**
+  String get coachVoiceMicFailed;
+
+  /// Shown when the recording was too short to send.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt çok kısaydı. Düğmeye basıp biraz daha konuş.'**
+  String get coachVoiceTooShort;
+
+  /// Shown when no speech could be recognised in the recording.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seni duyamadım. Mikrofona biraz daha yaklaşıp tekrar dene.'**
+  String get coachVoiceNoSpeech;
 
   /// Brand name; keep lowercase with the trailing dot.
   ///
