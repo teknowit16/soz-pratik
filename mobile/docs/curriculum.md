@@ -1,4 +1,4 @@
-# söz. müfredatı: 7 galaksi, 35 seviye
+# söz. müfredatı: 8 galaksi, 40 seviye
 
 Bu belge, uygulamadaki egzersizlerin sırasını ve gerekçesini tanımlar. İçerik
 `assets/journey/` altındaki JSON dosyalarında iki dilli (TR/EN) olarak
@@ -31,8 +31,8 @@ biçimde doğrulanır.
   vaatleri ve elektronik cihaz önerileri de kapsam dışıdır (NIDCD, Stuttering
   Foundation).
 - **Ölçme:** Camperdown 0–8 şiddet ölçeğiyle öz değerlendirme yapılır. Başlangıç
-  kaydı alınır, galaksilerin sonunda tekrar puanlanır. 30. seviyedeki puan bir
-  ara kontroldür; yolculuk orada bitmez. 35. seviyede bir ara puan daha alınır.
+  kaydı alınır, galaksilerin sonunda tekrar puanlanır. 30. ve 35. seviyeler ara
+  kontroldür. Yolculuğun kapanış karşılaştırması 40. seviyededir.
 - **Doz:** Günde 10–15 dakika, kısa ve düzenli çalışma (psikologasimeren.com,
   Çocukla Akademi). Her seviye 3–5 egzersizden oluşur ve yaklaşık 10–15
   dakika sürer.
@@ -137,7 +137,7 @@ söyleyebilmek ve korku merdiveninde ilk adımları atmak.
 
 Amaç: Becerileri gerçek konuşma durumlarına taşımak ve ilk bakım planını
 kurmak. Yolculuğun kapanışı bu galakside değildir; 30. seviyedeki puan bir
-ara kontroldür.
+ara kontroldür, kapanış 40. seviyededir.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ ara kontroldür.
 
 Amaç: Becerileri muayenehaneye, eczane ve mağazaya, akşam sofrasına, net bir
 talebe ve grup içindeki hikâyeye taşımak. 35. seviyedeki puan bir ara
-kontroldür.
+kontroldür; kapanış 40. seviyededir.
 
 | # | Seviye | Egzersizler | K |
 | --- | --- | --- | --- |
@@ -160,6 +160,23 @@ kontroldür.
 | 33 | Akşam sofrası / At the dinner table | `l33-small-talk` learn (küçük sohbet, üç kapı, sözün kesilmesi + soru) · `l33-picture-dinner` picture (dinner-table, yapay zekâ) · `l33-table-turns` technique, kayıt · `l33-roleplay-smalltalk` roleplay smallTalk | camperdown-guide-2024, sfa-self-therapy, stamma-self-help |
 | 34 | Net talep / A clear request | `l34-assertive` learn (üç duruş, dört parça, kötü muamele + soru) · `l34-picture-desk` picture (service-desk, yapay zekâ) · `l34-complaint-script` technique, kayıt · `l34-roleplay-complaint` roleplay complaint | stamma-cafes-shops, stamma-advocacy, menzies-cbt-2008, kekemeler-duyarsizlasma |
 | 35 | Grupta hikâye / A story in the group | `l35-hold-the-floor` learn (söz sırası, üç öbek, ara puan + soru) · `l35-video-turn` video pausing · `l35-story-phrases` phrasing · `l35-checkpoint-rating` selfRating, kayıt | sfa-self-therapy, asha-fluency, stamma-self-help, camperdown-guide |
+
+### Galaksi 8 · Ustalık Yörüngesi / Mastery Orbit (`lime`)
+
+Amaç: Konuşmayı Camperdown 0–8 puanıyla izlemek, dalgalanmayı ve zor günü
+küçültmek, işte kendini açmak, bir tekniği bir başkasına anlatmak ve altı
+aylık bir planla kursu kapatmak. 2018 Camperdown rehberinde bu iş aşama III
+(genelleme) ve aşama IV'tür (kazanımları koruma). 2024 rehberi aynı işi
+6. aşama (gerçek dünyada konuşma) ve 7. aşama (uzun vadeli koruma) olarak
+numaralar. Uygulama bu klinisyen programının yerine geçmez.
+
+| # | Seviye | Egzersizler | K |
+| --- | --- | --- | --- |
+| 36 | Kendi puanın / Your own rating | `l36-rating-learn` learn (0–8 ölçek, 2018 aşama III–IV ve 2024 aşama 6–7, plan-yap-bak + soru) · `l36-cycle` technique, kayıt · `l36-reflect` guided · `l36-one-rating` selfRating, kayıt | camperdown-guide, camperdown-guide-2024, asha-fluency |
+| 37 | Dönüş / Coming back | `l37-relapse-learn` learn (dalgalanma, Andrews ve Craig 1988, erken işaret + soru) · `l37-slip-ladder` ladder · `l37-relapse-thought` thoughtRecord | andrews-craig-1988, camperdown-guide-2024, camperdown-guide, sfa-self-therapy, menzies-cbt-2008, nhs-desensitisation |
+| 38 | Zor gün / A hard day | `l38-bad-day-learn` learn (küçülen hedef, nefes ritüel değildir + soru) · `l38-settle` breathing 4-2-6, "mmm" · `l38-shrink-goal` guided · `l38-bad-day-card` technique | camperdown-guide-2024, camperdown-guide, menzies-cbt-2008, asha-fluency, sfa-self-therapy, stamma-self-help |
+| 39 | İşte ve öğretirken / At work, and teaching it | `l39-work-learn` learn (söylemek bir tercih, Birleşik Krallık örnekleri hukuk tavsiyesi değildir, öğretmek pekiştirir + soru) · `l39-teach-back` technique, kayıt · `l39-work-thought` thoughtRecord · `l39-roleplay-work` roleplay introduction | stamma-work, kekemeler-dernegi, sfa-self-therapy, nsa-adults, asha-fluency, stamma-self-help, menzies-cbt-2008 |
+| 40 | Uzun plan / The long plan | `l40-keep-going` learn (kurs biter, pratik kalır, altı aylık plan, son puan + soru) · `l40-six-month` technique · `l40-letter` reading, kayıt · `l40-final-rating` selfRating, kayıt | camperdown-guide-2024, camperdown-guide, kekemeler-oz-yardim, nsa-adults, andrews-craig-1988, sfa-self-therapy, stamma-self-help |
 
 ## Görseller
 

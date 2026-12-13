@@ -1,0 +1,857 @@
+{
+  "id": "mastery-orbit",
+  "number": 8,
+  "palette": "lime",
+  "title": {"tr": "Ustalık Yörüngesi", "en": "Mastery Orbit"},
+  "subtitle": {
+    "tr": "Kendini izle, zor günü yönet, uzun vadeyi kur",
+    "en": "Monitor yourself, handle a hard day and plan the long run"
+  },
+  "goal": {
+    "tr": "Konuşmanı Camperdown puanıyla izlemeyi, dalgalanmayı ve zor günü küçültmeyi, işte kendini açmayı ve bir tekniği bir başkasına anlatmayı öğren. Yolculuk, altı aylık bir plan ve son puanla kapanır.",
+    "en": "Learn to track your speech with a Camperdown rating, to shrink a hard day, to tell someone at work and to teach a technique to another person. The journey closes with a six-month plan and a final rating."
+  },
+  "levels": [
+    {
+      "id": "l36",
+      "number": 36,
+      "title": {"tr": "Kendi puanın", "en": "Your own rating"},
+      "summary": {
+        "tr": "0–8 puanı ceza değil, bir sonraki küçük adımın pusulasıdır.",
+        "en": "A 0–8 rating is not a punishment. It is the compass for the next small step."
+      },
+      "planet": {"palette": "lime", "style": "rocky"},
+      "exercises": [
+        {
+          "id": "l36-rating-learn",
+          "kind": "learn",
+          "title": {"tr": "Ölçek ve döngü", "en": "The scale and the cycle"},
+          "goal": {
+            "tr": "2018 ve 2024 Camperdown rehberlerinin aşama numaralarını karıştırmadan, puanın ne işe yaradığını bilmek.",
+            "en": "Knowing what the rating is for, without mixing up the stage numbers of the 2018 and 2024 Camperdown guides."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku. Aşama numaralarını karıştırma.", "en": "Read the cards. Do not mix up the stage numbers."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["camperdown-guide", "camperdown-guide-2024", "asha-fluency"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Aynı ölçek, iki rehber", "en": "One scale, two guides"},
+                "body": {
+                  "tr": "0 kekemelik yok, 8 çok şiddetli. Bu, 2018 Camperdown rehberindeki dokuz basamaklı şiddet ölçeğidir. O rehberde gündelik hayata taşıma aşama III, kazanımları koruma aşama IV'tür. 2024 rehberi aynı işi yeniden numaralamıştır: gerçek dünyada konuşma 6. aşama, uzun vadeli koruma 7. aşamadır. İkisi de klinisyenin yürüttüğü bir programdır. Bu uygulama o programın yerine geçmez; ölçeği ve kendi kendini yoklama fikrini ödünç alır.",
+                  "en": "0 is no stuttering, 8 is extremely severe. That is the nine-point severity scale in the 2018 Camperdown guide. In that guide, carrying speech into everyday life is Stage III and keeping the gains is Stage IV. The 2024 guide renumbers the same work: speaking in the real world is Stage 6, and long-term maintenance is Stage 7. Both are clinician-led programs. This app does not replace them. It borrows the scale and the idea of checking yourself."
+                }
+              },
+              {
+                "title": {"tr": "Puan ceza değildir", "en": "The rating is not a penalty"},
+                "body": {
+                  "tr": "2018 rehberi, düşük şiddet puanının bazen fazla teknikle, yani kulağa doğal gelmeyen bir sesle satın alındığını söyler. O zaman sorun kekemeliğin azlığı değil, sesin sana yabancı gelmesidir. Bu uygulamada girdiğin sayı şiddettir. Doğallığı yanına bir cümleyle not et: \"bugün sesim bana benziyordu\" ya da \"çok mekanik kaldı\". Rehber, tekniğin bir şifa değil bir kontrol yolu olduğunu da yazar.",
+                  "en": "The 2018 guide says a low severity score is sometimes bought with too much technique, a voice that does not sound like you. Then the problem is not how little you stuttered. It is that the voice feels foreign. The number you enter in this app is severity. Note naturalness beside it in one sentence: \"my voice sounded like me today\" or \"it stayed too mechanical\". The guide also says the technique is a way to control stuttering, not a cure."
+                }
+              },
+              {
+                "title": {"tr": "Planla, yap, bak", "en": "Plan, do, look"},
+                "body": {
+                  "tr": "2024 rehberindeki konuşma döngüsü üç adımdır. Ne kadar teknik kullanacağını ve nedenini seç. Konuş. Sonra ne olduğunu sor: şiddet kabaca kaçtı, kaçındığın bir sözcük oldu mu, bir dahaki sefere tek bir şeyi ne değiştireceksin. Sonraki denemeyi bu cevap belirler. Terapistin yoksa döngüyü kısaltırsın. Bu, terapinin yerine geçmez.",
+                  "en": "The speaking cycle in the 2024 guide has three steps. Choose how much technique you will use, and why. Speak. Then ask what happened: roughly what the severity was, whether you avoided a word, and the one thing you will change next time. That answer decides the next try. If you have no therapist, you shorten the cycle. That does not replace therapy."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {
+                  "tr": "2024 Camperdown rehberinde uzun vadeli koruma hangi aşamadadır?",
+                  "en": "In the 2024 Camperdown guide, which stage is long-term maintenance?"
+                },
+                "options": [
+                  {"tr": "3. aşama", "en": "Stage 3"},
+                  {"tr": "7. aşama", "en": "Stage 7"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "2024 rehberi eski aşama III ve IV'ü daha sonraki numaralara yaymıştır. Uzun vadeli koruma 7. aşamadır. 2018 rehberinde bu iş aşama IV'tür.",
+                  "en": "The 2024 guide spreads the old Stages III and IV across later numbers. Long-term maintenance is Stage 7. In the 2018 guide that work is Stage IV."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Çok düşük bir şiddet puanı her zaman iyi haber midir?",
+                  "en": "Is a very low severity score always good news?"
+                },
+                "options": [
+                  {"tr": "Hayır. Sesin sana yabancıysa teknik fazla gelmiş olabilir", "en": "No. If the voice feels foreign, there may have been too much technique"},
+                  {"tr": "Evet. Tek hedef sıfır olmaktır", "en": "Yes. The only goal is zero"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "2018 rehberi, doğallığı bozan bir teknik puanını sorun sayar. Bu uygulamanın hedefi sıfır kekemelik değildir.",
+                  "en": "The 2018 guide treats a technique score that spoils naturalness as a problem. Zero stuttering is not this app's goal."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l36-cycle",
+          "kind": "technique",
+          "title": {"tr": "Bir döngü kur", "en": "Run one cycle"},
+          "goal": {
+            "tr": "Konuş, dinle, tek bir değişiklik seç. Puan bu üçlünün içindedir.",
+            "en": "Speak, listen, choose one change. The rating sits inside those three."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Her maddeyi yüksek sesle tamamla. Noktalı yerleri kendi sözünle doldur.", "en": "Complete each line aloud. Fill the gaps in your own words."},
+            {"tr": "Kaydı dinleyip şiddeti ve doğallığı ayır.", "en": "Listen back and separate severity from naturalness."}
+          ],
+          "sources": ["camperdown-guide-2024", "camperdown-guide", "asha-fluency"],
+          "params": {
+            "steps": [
+              {"tr": "Bir konuşma seç: okuma, kısa bir anlatım ya da gerçek bir cümle.", "en": "Choose a speaking task: reading, a short description or one real sentence."},
+              {"tr": "Ne kadar teknik kullanacağını ve nedenini bir cümleyle söyle.", "en": "Say in one sentence how much technique you will use, and why."},
+              {"tr": "Konuş. Bitince kaydı dinle.", "en": "Speak. When you finish, listen back."},
+              {"tr": "Üç soruyu yanıtla: şiddet, kaçınma, bir sonraki tek değişiklik.", "en": "Answer three questions: severity, avoidance, and the one change next time."}
+            ],
+            "items": [
+              {"tr": "Bugün markette kasiyerle iki cümle konuşacağım. İlk sözcükte yumuşak başlangıç kullanacağım, çünkü orada takılıyorum.", "en": "Today I will say two sentences to the cashier. I will use an easy onset on the first word, because that is where I get stuck."},
+              {"tr": "Şiddetim kabaca şu kadardı. Kaçındığım sözcük şuydu. Bir dahaki sefere yalnızca şunu değiştireceğim.", "en": "My severity was roughly this. The word I avoided was this. Next time I will change only this."},
+              {"tr": "Dün telefonda adımda blok oldu. Bir sonraki aramada adımdan önce kısa duraklayacağım.", "en": "Yesterday I blocked on my name on the phone. On the next call I will pause briefly before my name."},
+              {"tr": "Bu kayıtta sesim bana benziyor mu, yoksa fazla yavaş mı kaldı?", "en": "On this recording, does my voice sound like me, or did it stay too slow?"},
+              {"tr": "Kaçındığım bir davet varsa bu hafta onun en küçük adımını seçeceğim.", "en": "If there is an invitation I am avoiding, this week I will choose its smallest step."},
+              {"tr": "Puanım yüksek diye kendime ceza yok. Yarın aynı saatte üç dakika döneceğim.", "en": "A high score is not a penalty. Tomorrow at the same time I will come back for three minutes."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l36-reflect",
+          "kind": "guided",
+          "title": {"tr": "Üç dakikalık yoklama", "en": "A three-minute check"},
+          "goal": {
+            "tr": "Kısa bir yoklama, puanı günlük bir alışkanlığa bağlar.",
+            "en": "A short check ties the rating to a daily habit."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Her adımı süresince yüksek sesle yap.", "en": "Do each step aloud for as long as it lasts."},
+            {"tr": "Doğru cevap yok. Dürüst cevap yeter.", "en": "There is no correct answer. An honest one is enough."}
+          ],
+          "sources": ["camperdown-guide-2024", "camperdown-guide"],
+          "params": {
+            "steps": [
+              {"text": {"tr": "Bir konuşma durumu seç ve adını söyle.", "en": "Choose one speaking situation and name it."}, "seconds": 15},
+              {"text": {"tr": "Ne kadar teknik kullanacağını ve nedenini söyle.", "en": "Say how much technique you will use, and why."}, "seconds": 20},
+              {"text": {"tr": "O durumu zihninde bir kez, seçtiğin teknikle konuş.", "en": "Speak that situation once in your mind, with the technique you chose."}, "seconds": 30},
+              {"text": {"tr": "Şiddetini 0 ile 8 arasında söyle.", "en": "Say the severity, between 0 and 8."}, "seconds": 15},
+              {"text": {"tr": "Kaçındığın bir sözcük oldu mu, söyle.", "en": "Say whether there was a word you avoided."}, "seconds": 20},
+              {"text": {"tr": "Bir sonraki denemede değiştireceğin tek şeyi söyle.", "en": "Say the one thing you will change on the next try."}, "seconds": 20}
+            ]
+          }
+        },
+        {
+          "id": "l36-one-rating",
+          "kind": "selfRating",
+          "title": {"tr": "Bugünün puanı", "en": "Today's rating"},
+          "goal": {
+            "tr": "Son iki günü tek bir 0–8 puanla özetlemek, eğilimi görünür kılar.",
+            "en": "Summing the last two days in one 0–8 rating makes the trend visible."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 kekemelik yok, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 8 means extremely severe."},
+            {"tr": "Kayıtta bir cümle de söyle: sesin sana benziyor muydu?", "en": "On the recording, also say one sentence: did your voice sound like you?"},
+            {"tr": "Puanı ceza gibi okuma.", "en": "Do not read the score as a punishment."}
+          ],
+          "sources": ["camperdown-guide", "camperdown-guide-2024"],
+          "params": {
+            "prompt": {
+              "tr": "Son iki gündeki gündelik konuşmanı 0–8 puanla. Kayıtta bir cümle ekle: sesin sana benziyor muydu, kaçındığın bir yer oldu mu?",
+              "en": "Rate your everyday speech over the last two days from 0 to 8. On the recording, add one sentence: did your voice sound like you, and was there a place you avoided?"
+            },
+            "record": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "l37",
+      "number": 37,
+      "title": {"tr": "Dönüş", "en": "Coming back"},
+      "summary": {
+        "tr": "Dalgalanma bir hüküm değildir. Erken işareti gör, küçük adımla dön.",
+        "en": "A fluctuation is not a verdict. Notice the early sign and come back with a small step."
+      },
+      "planet": {"palette": "lime", "style": "gas"},
+      "exercises": [
+        {
+          "id": "l37-relapse-learn",
+          "kind": "learn",
+          "title": {"tr": "Nüks bir hüküm değil", "en": "Relapse is not a verdict"},
+          "goal": {
+            "tr": "Zor haftayı emek kaybı sanmamak, dönüşü mümkün kılar.",
+            "en": "Not treating a hard week as lost work is what makes coming back possible."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku. Yüzde vaatlerine tutunma.", "en": "Read the cards. Do not hold on to percentage promises."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["andrews-craig-1988", "camperdown-guide-2024", "camperdown-guide", "sfa-self-therapy"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Zor hafta silmez", "en": "A hard week does not erase"},
+                "body": {
+                  "tr": "Kekemelik dalgalanır. 2024 Camperdown rehberi, yeni bir beceride kolay günler ve zor günler olacağını açıkça söyler. 2018 rehberinin aşama IV'ü de şiddetin değişeceğini varsayar ve o değişimi kendin yönetmeni ister. Zor bir hafta, öğrendiklerinin silindiği anlamına gelmez.",
+                  "en": "Stuttering fluctuates. The 2024 Camperdown guide says plainly that a new skill has easy days and hard days. Stage IV of the 2018 guide also assumes severity will vary, and asks you to manage that variation yourself. A hard week does not mean what you learned has been erased."
+                }
+              },
+              {
+                "title": {"tr": "Araştırma ne der", "en": "What the research says"},
+                "body": {
+                  "tr": "Andrews ve Craig (1988), yoğun bir akıcılık programını bitiren iki grupta uzun vadeli sonucu inceledi. Kazancın kalması; beceriyi kullanabilmek, iletişime dair daha az korkulu tutumlar ve kontrolün sende olduğu hissiyle birlikte gitti. O programda beceri, son gün kekemeliğin duyulmaması olarak tanımlandı. Bu uygulama o hedefi koymaz. Çalışmadan aldığımız parça şudur: kontrol dışarıda değil, sendedir. Bu bir garanti değildir.",
+                  "en": "Andrews and Craig (1988) followed two groups who had finished an intensive fluency program. Keeping the gain went together with being able to use the skill, less fearful attitudes to communication, and a sense that control sits with you. In that program, skill was defined as no audible stuttering on the last day. This app does not set that goal. The piece we take is this: control is not outside you. It is with you. That is not a guarantee."
+                }
+              },
+              {
+                "title": {"tr": "Erken işaret ve küçük dönüş", "en": "The early sign and the small return"},
+                "body": {
+                  "tr": "Kaçınma geri gelir: telefonu ertelemek, sözcük değiştirmek, \"sen söyle\" demek, pratik saatini boş bırakmak. İşaret utanç değil bilgidir. 2024 rehberinin üç koruma noktası şunlardır: düzenli kısa pratik, kontrolü zorlaştıran etkeni fark etmek, güçlüğü erken ve küçük karşılamak. Üç dakikalık yumuşak başlangıç ve bir gerçek cümle çoğu zaman yeter. Uzun süre daralıyorsan bir dil ve konuşma terapistiyle yeniden çalışmak güçsüzlük değil bakımdır.",
+                  "en": "Avoidance comes back: putting off the phone, swapping a word, saying \"you say it\", leaving the practice time empty. The sign is information, not shame. The 2024 guide's three points for keeping control are a short regular practice, noticing what makes control harder, and meeting a difficulty early and small. Three minutes of easy onset and one real sentence are often enough. If you stay stuck for a long time, working again with a speech-language therapist is maintenance, not weakness."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Zor bir hafta ne anlama gelir?", "en": "What does a hard week mean?"},
+                "options": [
+                  {"tr": "Emek silindi", "en": "The work is erased"},
+                  {"tr": "Dalgalanma. Plana dönülebilir", "en": "A fluctuation. You can return to the plan"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Hem 2018 hem 2024 rehberi, şiddetin değişeceğini bakımın parçası sayar.",
+                  "en": "Both the 2018 and 2024 guides treat a change in severity as part of maintenance."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Andrews ve Craig'in 1988 çalışmasından bu uygulama hangi hedefi almaz?",
+                  "en": "Which goal from the 1988 Andrews and Craig study does this app not take?"
+                },
+                "options": [
+                  {"tr": "Son gün hiç kekelememek", "en": "No stuttering on the last day"},
+                  {"tr": "Kontrolün sende olduğu hissi", "en": "A sense that control sits with you"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "O programın beceri ölçüsü sıfır kekemelikti. Bu uygulamanın hedefi o değildir. Kontrolün sende olması, aldığımız parçadır.",
+                  "en": "That program measured skill as zero stuttering. That is not this app's goal. A sense that control sits with you is the piece we take."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l37-slip-ladder",
+          "kind": "ladder",
+          "title": {"tr": "Erken işaret merdiveni", "en": "An early-sign ladder"},
+          "goal": {
+            "tr": "Kaçınmanın geri geldiği yerleri puanlamak, onları utanç listesinden çıkarıp plan yapar.",
+            "en": "Rating the places where avoidance returns turns them from a shame list into a plan."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Her basamağı, o durumda kaçınmanın seni ne kadar çektiğine göre 0–100 puanla.", "en": "Rate each step from 0 to 100 by how strongly avoidance pulls you there."},
+            {"tr": "En az dört basamak seç. En küçük olanla bu hafta bir kez dön.", "en": "Choose at least four steps. This week, come back once with the smallest."}
+          ],
+          "sources": ["sfa-self-therapy", "camperdown-guide-2024", "nhs-desensitisation"],
+          "caution": {
+            "tr": "Bu bir utanç listesi değildir. Yoğun bunaltı ya da panik varsa bir psikolog ya da dil ve konuşma terapistiyle çalış.",
+            "en": "This is not a shame list. If you feel intense distress or panic, work with a psychologist or a speech-language therapist."
+          },
+          "params": {
+            "suggestions": [
+              {"tr": "Pratik saatini yarına ertelemek", "en": "Putting the practice time off until tomorrow"},
+              {"tr": "Telefonda adımı bir başkasına söyletmek", "en": "Having someone else say my name on the phone"},
+              {"tr": "Toplantıda sözcüğü değiştirmek", "en": "Swapping a word in a meeting"},
+              {"tr": "Randevuyu yazmak yerine iptal etmek", "en": "Cancelling an appointment instead of booking it"},
+              {"tr": "Mağazada istediğim beden yerine ilkini almak", "en": "Taking the first size in the shop instead of the one I want"},
+              {"tr": "Sofrada hikâyeyi yarıda bırakmak", "en": "Leaving a story unfinished at the table"},
+              {"tr": "İşe \"bugün konuşmuyorum\" diye başlamak", "en": "Starting the day at work by deciding not to speak"}
+            ],
+            "minSteps": 4
+          }
+        },
+        {
+          "id": "l37-relapse-thought",
+          "kind": "thoughtRecord",
+          "title": {"tr": "Başa sardı düşüncesi", "en": "The thought that it is all gone"},
+          "goal": {
+            "tr": "\"Her şey silindi\" cümlesini kanıtla tartmak, dönüşü bir felaket olmaktan çıkarır.",
+            "en": "Weighing \"it is all erased\" against the evidence takes the catastrophe out of coming back."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Örneği oku, sonra kendi zor haftanı yaz.", "en": "Read the example, then write your own hard week."},
+            {"tr": "Tahminleri kanıt sayma.", "en": "Do not count predictions as evidence."},
+            {"tr": "Dengeli düşünceyi bir sonraki küçük adımla bitir.", "en": "End the balanced thought with the next small step."}
+          ],
+          "sources": ["menzies-cbt-2008", "andrews-craig-1988", "camperdown-guide"],
+          "params": {
+            "example": {
+              "situation": {
+                "tr": "İki haftadır daha çok takılıyorum ve pratik yapmadım.",
+                "en": "For two weeks I have been stuttering more, and I have not practised."
+              },
+              "thought": {
+                "tr": "\"Her şey başa sardı. Bu kadar çalışmam boşa gitti. Ben bu işi başaramam.\"",
+                "en": "\"It has all gone back to the start. The work was wasted. I cannot do this.\""
+              },
+              "balanced": {
+                "tr": "\"Daha çok takılmam, emeğin silindiğini göstermez. Kekemelik dalgalanır. Erken işaretim pratiği ertelememdi. Bugün üç dakika ve bir gerçek cümle ile dönebilirim. Kontrol bende. Sonuç her gün sıfır olmak zorunda değil.\"",
+                "en": "\"Stuttering more does not show that the work is erased. Stuttering fluctuates. My early sign was putting off practice. Today I can come back with three minutes and one real sentence. Control sits with me. The result does not have to be zero every day.\""
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l38",
+      "number": 38,
+      "title": {"tr": "Zor gün", "en": "A hard day"},
+      "summary": {
+        "tr": "Hedefi küçült. İptal etme. Nefes, sözcük öncesi bir ritüel değildir.",
+        "en": "Shrink the goal. Do not cancel it. Breath is not a ritual before each word."
+      },
+      "planet": {"palette": "lime", "style": "ice"},
+      "exercises": [
+        {
+          "id": "l38-bad-day-learn",
+          "kind": "learn",
+          "title": {"tr": "Küçülen hedef", "en": "A smaller goal"},
+          "goal": {
+            "tr": "Zor günde hedefi küçültmek, o günü bir başarısızlık saymamaktır.",
+            "en": "Shrinking the goal on a hard day is how you refuse to call that day a failure."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku.", "en": "Read the cards."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["camperdown-guide-2024", "camperdown-guide", "menzies-cbt-2008"],
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Zor gün beklenir", "en": "A hard day is expected"},
+                "body": {
+                  "tr": "Yorgunluk, hastalık, az uyku, yeni bir ortam ya da üst üste gelen iş konuşmayı zorlaştırabilir. 2024 rehberi bunu becerinin doğal parçası sayar: bazı günler kolay, bazı günler değildir. 2018 rehberinin aşama IV'ü de şiddetin değişimini kendin yönetmeni ister. O gün hedefi küçültürsün. Silmezsin.",
+                  "en": "Tiredness, illness, little sleep, a new place or a stack of tasks can make speaking harder. The 2024 guide treats this as part of the skill: some days are easy and some are not. Stage IV of the 2018 guide also asks you to manage the change in severity yourself. That day you shrink the goal. You do not delete it."
+                }
+              },
+              {
+                "title": {"tr": "Bir cümle yeter", "en": "One sentence is enough"},
+                "body": {
+                  "tr": "İyi günde bir sohbet. Zor günde bir cümle, bir sipariş, bir selam. Kaçındığın en küçük adım. O gün de akıcılık hedefi yoktur. \"İstediğim sözcüğü bir kez söyledim\" yeter. Menzies ve arkadaşlarının çalışması, kaçınmayı ve felaket düşüncesini azaltmanın akıcılığı sihirli biçimde değiştirmediğini gösterir. Zor günün cümlesi şudur: \"Bugün küçültüyorum, iptal etmiyorum.\"",
+                  "en": "On a good day, a conversation. On a hard day, one sentence, one order, one hello. The smallest step you are avoiding. Fluency is not the goal that day either. \"I said the word I meant, once\" is enough. The trial by Menzies and colleagues shows that reducing avoidance and catastrophic thoughts does not magically change fluency. The sentence for a hard day is: \"Today I shrink it. I do not cancel it.\""
+                }
+              },
+              {
+                "title": {"tr": "Nefes bir ritüel değildir", "en": "Breath is not a ritual"},
+                "body": {
+                  "tr": "Zor günde beden sıkışabilir. Kısa bir nefes, sesi taşımaya hazırlar. Her sözcükten önce derin nefes almak bir teknik değildir ve öğretilmez. Nefes, konuşmadan önce bir kez bedeni bırakmak içindir. Sonra söz gelir.",
+                  "en": "On a hard day the body can lock. A short breath prepares it to carry the voice. Taking a deep breath before every word is not a technique, and it is not taught. Breath is for letting the body go once, before you speak. Then the words come."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Zor günde hedef ne olur?", "en": "What happens to the goal on a hard day?"},
+                "options": [
+                  {"tr": "Küçülür. İptal edilmez", "en": "It shrinks. It is not cancelled"},
+                  {"tr": "O gün hiç konuşulmaz", "en": "You do not speak at all that day"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Küçük bir gerçek cümle, günü boş bırakmaktan daha çok bakım sayılır.",
+                  "en": "One small real sentence counts as more maintenance than leaving the day empty."
+                }
+              },
+              {
+                "question": {"tr": "Nefes bu seviyede ne işe yarar?", "en": "What is breath for on this level?"},
+                "options": [
+                  {"tr": "Konuşmadan önce bir kez bedeni bırakmak", "en": "Letting the body go once, before you speak"},
+                  {"tr": "Her sözcükten önce tekrarlanan bir ritüel", "en": "A ritual repeated before every word"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Nefes sesin taşıyıcısıdır. Sözcük öncesi bir tören değildir.",
+                  "en": "Breath carries the voice. It is not a ceremony before each word."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l38-settle",
+          "kind": "breathing",
+          "title": {"tr": "Bir kez bırak", "en": "Let go once"},
+          "goal": {
+            "tr": "Kısa bir nefes, zor günde sesi taşımaya hazırlar. Konuşmanın kendisi değildir.",
+            "en": "A short breath prepares the voice on a hard day. It is not the speaking itself."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Üç tur yeter. Her sözcükten önce tekrarlama.", "en": "Three rounds are enough. Do not repeat it before every word."},
+            {"tr": "Verişte yumuşak bir \"mmm\" bırak. Zorluyorsan sesi kıs.", "en": "On the out-breath, let a soft \"mmm\" go. If you are forcing it, quiet the sound."}
+          ],
+          "sources": ["camperdown-guide", "asha-fluency"],
+          "caution": {
+            "tr": "Baş dönmesi, nefes darlığı ya da rahatsızlık olursa hemen normal nefese dön. Kalp ya da akciğer rahatsızlığın varsa önce hekimine sor. Araç kullanırken yapma.",
+            "en": "If you feel dizzy, short of breath or uncomfortable, return to ordinary breathing at once. If you have a heart or lung condition, check with your doctor first. Do not do this while driving."
+          },
+          "params": {
+            "inhale": 4,
+            "hold": 2,
+            "exhale": 6,
+            "rest": 2,
+            "rounds": 3,
+            "voicing": {"tr": "mmm", "en": "mmm"}
+          }
+        },
+        {
+          "id": "l38-shrink-goal",
+          "kind": "guided",
+          "title": {"tr": "Bugünün cümlesi", "en": "Today's sentence"},
+          "goal": {
+            "tr": "Zor günü adlandırmak ve tek bir cümle seçmek, iptalin yerine geçer.",
+            "en": "Naming the hard day and choosing one sentence takes the place of cancelling."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Adımları yüksek sesle yap.", "en": "Do the steps aloud."},
+            {"tr": "Cümle küçük olsun. Yapabileceğin bir cümle.", "en": "Keep the sentence small. A sentence you can actually say."}
+          ],
+          "sources": ["camperdown-guide-2024", "menzies-cbt-2008", "sfa-self-therapy"],
+          "params": {
+            "steps": [
+              {"text": {"tr": "Bugünü adlandır: yorgun, hasta, gergin ya da yalnızca zor.", "en": "Name the day: tired, ill, tense, or simply hard."}, "seconds": 20},
+              {"text": {"tr": "Omuzlarını bırak ve bir nefes ver. Konuşmayı düzeltmeye çalışma.", "en": "Drop your shoulders and breathe out. Do not try to fix your speech."}, "seconds": 20},
+              {"text": {"tr": "Bugünkü en küçük konuşma adımını bir cümleyle söyle.", "en": "Say today's smallest speaking step in one sentence."}, "seconds": 25},
+              {"text": {"tr": "O cümleyi yumuşak bir başlangıçla, acele etmeden söyle.", "en": "Say that sentence with an easy onset, without rushing."}, "seconds": 30},
+              {"text": {"tr": "Kendine söyle: \"Küçülttüm, iptal etmedim.\"", "en": "Tell yourself: \"I shrunk it. I did not cancel it.\""}, "seconds": 15}
+            ]
+          }
+        },
+        {
+          "id": "l38-bad-day-card",
+          "kind": "technique",
+          "title": {"tr": "Zor gün kartı", "en": "A hard-day card"},
+          "goal": {
+            "tr": "Kartı önceden yazmak, zor günün kararını o günün paniğine bırakmaz.",
+            "en": "Writing the card in advance keeps the hard day's decision out of that day's panic."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Her cümleyi kendi sözünle tamamla. Kısa olsun.", "en": "Complete each sentence in your own words. Keep it short."},
+            {"tr": "Kartı telefonuna ya da defterine kaydet.", "en": "Save the card on your phone or in a notebook."}
+          ],
+          "sources": ["camperdown-guide-2024", "camperdown-guide", "stamma-self-help"],
+          "params": {
+            "steps": [
+              {"tr": "Zor gün işaretini yaz.", "en": "Write the sign of a hard day."},
+              {"tr": "O gün hedefi neye küçülteceğini yaz.", "en": "Write what you will shrink the goal to."},
+              {"tr": "Tek tekniği seç.", "en": "Choose the one technique."},
+              {"tr": "Kendine söyleyeceğin cümleyi yaz.", "en": "Write the sentence you will tell yourself."},
+              {"tr": "Hâlâ daralırsan kime yazacağını yaz.", "en": "Write whom you will contact if you are still stuck."}
+            ],
+            "items": [
+              {"tr": "Zor gün işaretim şudur.", "en": "The sign of my hard day is this."},
+              {"tr": "O gün hedefimi şuna küçültürüm.", "en": "That day I shrink my goal to this."},
+              {"tr": "İlk beden hamlem omuzları bırakmak ve bir nefes vermektir.", "en": "My first body move is to drop my shoulders and breathe out once."},
+              {"tr": "Kullanacağım tek teknik şudur.", "en": "The one technique I will use is this."},
+              {"tr": "Kendime şunu söylerim: küçültüyorum, iptal etmiyorum.", "en": "I tell myself this: I shrink it, I do not cancel it."},
+              {"tr": "Hâlâ daralırsam şu kişiye yazarım.", "en": "If I am still stuck, I will write to this person."}
+            ],
+            "record": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "l39",
+      "number": 39,
+      "title": {"tr": "İşte ve öğretirken", "en": "At work, and teaching it"},
+      "summary": {
+        "tr": "İstersen bir iş arkadaşına söyle. Bir tekniği anlatırken terapi yapma.",
+        "en": "If you want, tell a colleague. When you explain a technique, do not treat anyone."
+      },
+      "planet": {"palette": "lime", "style": "ringed"},
+      "exercises": [
+        {
+          "id": "l39-work-learn",
+          "kind": "learn",
+          "title": {"tr": "Söylemek bir tercih", "en": "Telling is a choice"},
+          "goal": {
+            "tr": "İşte açılmayı ve bir tekniği anlatmayı, hak vaadi ve terapist rolü olmadan ayırmak.",
+            "en": "Separating disclosure at work, and teaching a technique, from legal promises and from the role of a therapist."
+          },
+          "minutes": 3,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku. Hukuk cümlelerini ülkeye göre ayır.", "en": "Read the cards. Separate the legal sentences by country."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["stamma-work", "kekemeler-dernegi", "sfa-self-therapy", "nsa-adults"],
+          "caution": {
+            "tr": "Bu kart hukuk danışmanlığı değildir. İş hukuku ülkeye ve işyerine göre değişir.",
+            "en": "This card is not legal advice. Employment law differs by country and by workplace."
+          },
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Zorunda değilsin", "en": "You do not have to"},
+                "body": {
+                  "tr": "İş arkadaşın fark etmiş olabilir ya da olmayabilir. STAMMA, güvendiğin bir kişiden başlayıp neyin zorlandığını ve neyin yardımcı olduğunu söylemenin yükü azalttığını yazar. Zorunda değilsin. Özür de dilemezsin. Bir cümle ve bir istek yeter: \"Kekeliyorum. Cümlemi bitirmeme izin verirsen iyi olur.\"",
+                  "en": "A colleague may have noticed, or may not. STAMMA writes that starting with someone you trust, and saying what is hard and what helps, can lighten the load. You do not have to. You also do not apologise. One sentence and one request are enough: \"I stutter. It helps if you let me finish the sentence.\""
+                }
+              },
+              {
+                "title": {"tr": "Ne isteyebilirsin", "en": "What you can ask for"},
+                "body": {
+                  "tr": "STAMMA'nın örnekleri Birleşik Krallık içindir: sessiz bir odada telefon, yoğun günde yazışmayı öne almak, yeni bir müşteriyle ilk cümleyi bir meslektaşın açması, terapi için izin. Orada bunlar makul uyarlama başlığındadır ve Eşitlik Yasası'na dayanır. Türkiye'de kurallar ve işyeri politikası farklıdır. Emin değilsen Kekemeler Derneği'ne ya da bir hukuk danışmanına sor. İstediğin değişikliği yine de sakin bir cümleyle dile getirebilirsin.",
+                  "en": "STAMMA's examples are for the United Kingdom: a quiet room for the phone, putting writing first on a heavy day, a colleague opening the first sentence with a new client, leave for therapy. There, these sit under reasonable adjustments and rest on the Equality Act. In Turkey the rules and the workplace policy are different. If you are unsure, ask the Turkish Stuttering Association or a legal adviser. You can still say the change you want in a calm sentence."
+                }
+              },
+              {
+                "title": {"tr": "Öğretmek pekiştirir", "en": "Teaching consolidates"},
+                "body": {
+                  "tr": "Bir tekniği kendi sözlerinle anlatmak, onu hatırlamanın sağlam yoludur. Stuttering Foundation'ın öz terapi yaklaşımı, öğrendiklerini kullanmanı ve dürüstçe anlatabilmeni bakımın parçası sayar. Anlattığın kişiye terapi yapmıyorsun. Sınır cümlesi şudur: \"Bana iyi gelen bu. Sen de kekeliyorsan bir dil ve konuşma terapistiyle çalışmanı öneririm.\" NSA buluşmaları ve Kekemeler Derneği grupları, işyerinde yaşananı anlatmak için ayrı bir yerdir. Bu uygulama onların yerine geçmez.",
+                  "en": "Explaining a technique in your own words is a solid way to remember it. The Stuttering Foundation's self-therapy approach counts using what you learned, and being able to describe it honestly, as part of maintenance. You are not treating the person you tell. The boundary sentence is: \"This helps me. If you stutter too, I suggest you work with a speech-language therapist.\" NSA meetings and Turkish Stuttering Association groups are a separate place to talk about work. This app does not replace them."
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {
+                  "tr": "Birleşik Krallık'taki makul uyarlama örnekleri Türkiye'de otomatik hak mıdır?",
+                  "en": "Are the United Kingdom reasonable-adjustment examples an automatic right in Turkey?"
+                },
+                "options": [
+                  {"tr": "Hayır. Ülkeye ve işyerine göre değişir", "en": "No. It depends on the country and the workplace"},
+                  {"tr": "Evet. Aynı yasa her yerde geçerlidir", "en": "Yes. The same law applies everywhere"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Örnekler STAMMA'nın Birleşik Krallık rehberindendir. Bu kart hukuk danışmanlığı değildir.",
+                  "en": "The examples come from STAMMA's United Kingdom guidance. This card is not legal advice."
+                }
+              },
+              {
+                "question": {
+                  "tr": "Bir tekniği arkadaşına anlatırken sınır nedir?",
+                  "en": "What is the boundary when you explain a technique to a friend?"
+                },
+                "options": [
+                  {"tr": "Kendi deneyimini paylaşırsın. Onu tedavi etmezsin", "en": "You share your own experience. You do not treat them"},
+                  {"tr": "Ona bir terapi programı yazarsın", "en": "You write them a therapy program"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Anlatmak pekiştirir. Terapist rolü bu uygulamanın ve senin işin değildir.",
+                  "en": "Explaining consolidates the skill. The role of therapist is not this app's job, or yours."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l39-teach-back",
+          "kind": "technique",
+          "title": {"tr": "Bir tekniği anlat", "en": "Explain a technique"},
+          "goal": {
+            "tr": "Kendi sözlerinle anlatmak, tekniği hatırlatır ve terapi vaadini dışarıda bırakır.",
+            "en": "Explaining in your own words reminds you of the technique and leaves the promise of therapy outside."
+          },
+          "minutes": 4,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Bir teknik seç ve bir arkadaşa anlatıyormuş gibi söyle.", "en": "Choose one technique and say it as if you were telling a friend."},
+            {"tr": "Vaat ekleme: \"bunu yaparsan geçersin\" deme.", "en": "Do not add a promise. Do not say \"do this and it will go away\"."},
+            {"tr": "Kaydı dinle: sınır cümlesi var mı?", "en": "Listen back: is the boundary sentence there?"}
+          ],
+          "sources": ["sfa-self-therapy", "asha-fluency", "stamma-self-help"],
+          "params": {
+            "steps": [
+              {"tr": "Bir teknik seç: yumuşak başlangıç, duraklama ya da bloktan sıyrılma.", "en": "Choose one technique: easy onset, pausing or a pull-out."},
+              {"tr": "Ne işe yaradığını bir cümleyle, abartmadan söyle.", "en": "Say in one sentence what it does for you, without exaggerating."},
+              {"tr": "Küçük bir örnek göster.", "en": "Show a small example."},
+              {"tr": "Sınır cümlesini söyle: bu benim işime yarıyor, terapi değil.", "en": "Say the boundary: this helps me, it is not therapy."},
+              {"tr": "Kaydı dinle. Vaat varsa çıkar.", "en": "Listen back. If there is a promise, take it out."}
+            ],
+            "items": [
+              {"tr": "Yumuşak başlangıç: sesi sert çarpmadan, nefesin üstüne bırakarak başlıyorum. Dinle: anne.", "en": "Easy onset: I start the voice by setting it on the breath, without a hard hit. Listen: apple."},
+              {"tr": "Duraklama: cümleyi öbeklere bölüyorum. Anlam duruyor, acele azalıyor.", "en": "Pausing: I split the sentence into parts. The meaning stays, and the rush drops."},
+              {"tr": "Blok olursa itmek yerine sesi yumuşatıp sözcüğü bitiriyorum. Buna sıyrılma deniyor.", "en": "If I block, I soften the voice and finish the word instead of pushing. That is a pull-out."},
+              {"tr": "Bunlar bana iyi geliyor. Herkese aynı gelmeyebilir.", "en": "These help me. They may not help everyone the same way."},
+              {"tr": "Kekemeliğin varsa bir dil ve konuşma terapisti, benden daha doğru adrestir.", "en": "If you stutter, a speech-language therapist is a better address than I am."},
+              {"tr": "Senden istediğim tek şey: cümlemi bitirmeme izin vermen.", "en": "The only thing I want from you is to let me finish the sentence."}
+            ],
+            "record": true
+          }
+        },
+        {
+          "id": "l39-work-thought",
+          "kind": "thoughtRecord",
+          "title": {"tr": "Söylersem ne olur", "en": "What if I tell them"},
+          "goal": {
+            "tr": "\"Söylersem işi yapamam sanırlar\" düşüncesini, söylememenin de bir seçim olduğuyla dengelemek.",
+            "en": "Balancing \"if I tell them they will think I cannot do the job\" with the fact that not telling is also a choice."
+          },
+          "minutes": 3,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Örneği oku, sonra kendi iş yerini yaz.", "en": "Read the example, then write your own workplace."},
+            {"tr": "Söylemek zorunda olmadığın gerçeğini kanıt hanesine yaz.", "en": "Put the fact that you do not have to tell them on the evidence side."}
+          ],
+          "sources": ["menzies-cbt-2008", "stamma-work", "stamma-self-help"],
+          "params": {
+            "example": {
+              "situation": {
+                "tr": "Yarın ekip toplantısında kekelediğimi söylemek istiyorum.",
+                "en": "Tomorrow I want to say in the team meeting that I stutter."
+              },
+              "thought": {
+                "tr": "\"Söylersem bu işi yapamayacağımı düşünürler. Susarsam daha güvende olurum.\"",
+                "en": "\"If I tell them, they will think I cannot do the job. If I stay quiet, I am safer.\""
+              },
+              "balanced": {
+                "tr": "\"Söylemek zorunda değilim; bir tercih. Söylersem neyin yardımcı olacağını da söylemiş olurum. Konuşmam işin tek ölçüsü değil. Susmak da bir seçenek, ama onu korku seçtiyse buna kaçınma derim. Yarın tek cümle ve tek istek yeter.\"",
+                "en": "\"I do not have to tell them; it is a choice. If I do, I can also say what helps. My speech is not the only measure of the work. Staying quiet is a choice too, but if fear is choosing it, I call that avoidance. Tomorrow, one sentence and one request are enough.\""
+              }
+            }
+          }
+        },
+        {
+          "id": "l39-roleplay-work",
+          "kind": "roleplay",
+          "title": {"tr": "Rol oyunu: iş arkadaşı", "en": "Role-play: a colleague"},
+          "goal": {
+            "tr": "Yeni bir iş arkadaşına bir cümleyle açılmak, gerçek toplantıdan önceki provadır.",
+            "en": "Telling a new colleague in one sentence is the rehearsal before a real meeting."
+          },
+          "minutes": 4,
+          "xp": 25,
+          "instructions": [
+            {"tr": "Yapay zekâ koçu yeni tanıştığın bir iş arkadaşını oynayacak.", "en": "The AI coach will play a colleague you are meeting for the first time."},
+            {"tr": "Kekelediğini söyle, neyin yardımcı olduğunu iste ve bir iş cümlesine dön.", "en": "Say that you stutter, ask for what helps, and return to a work topic."},
+            {"tr": "Özür dileme. Tek cümle yeter.", "en": "Do not apologise. One sentence is enough."}
+          ],
+          "sources": ["stamma-work", "stamma-self-help", "kekemeler-dernegi"],
+          "params": {
+            "scenario": "introduction",
+            "goal": {
+              "tr": "Kekelediğini söyle, neyin yardımcı olduğunu iste ve işin konusuna dön.",
+              "en": "Say that you stutter, ask for what helps, and return to the work topic."
+            },
+            "opening": {
+              "tr": "Selam, ben Ece. Bu katta ürün ekibindeyim. Sen de bu hafta mı başladın?",
+              "en": "Hi, I'm Ece. I'm on the product team on this floor. Did you start this week too?"
+            },
+            "turns": 5,
+            "focus": {
+              "tr": "Özürsüz bir cümle, somut bir istek ve ardından işin konusuna dönmek.",
+              "en": "One sentence without an apology, a concrete request, then back to the work."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l40",
+      "number": 40,
+      "title": {"tr": "Uzun plan", "en": "The long plan"},
+      "summary": {
+        "tr": "Yolculuk burada biter. Pratik bitmez. Son puanı başlangıçla yan yana koy.",
+        "en": "The journey ends here. Practice does not. Set the final rating beside the one you started with."
+      },
+      "planet": {"palette": "lime", "style": "crystal"},
+      "exercises": [
+        {
+          "id": "l40-keep-going",
+          "kind": "learn",
+          "title": {"tr": "Kurs biter, pratik kalır", "en": "The course ends, practice stays"},
+          "goal": {
+            "tr": "Kırk seviyenin bir kursun sonu olduğunu, konuşmanın sonu olmadığını bilmek.",
+            "en": "Knowing that forty levels are the end of a course, not the end of speaking."
+          },
+          "minutes": 4,
+          "xp": 10,
+          "instructions": [
+            {"tr": "Kartları oku. Son puanı bir kupa gibi görme.", "en": "Read the cards. Do not treat the final rating as a trophy."},
+            {"tr": "Sonda iki kısa soruyu yanıtla.", "en": "Answer two short questions at the end."}
+          ],
+          "sources": ["camperdown-guide-2024", "camperdown-guide", "kekemeler-oz-yardim", "nsa-adults", "andrews-craig-1988"],
+          "caution": {
+            "tr": "Bu uygulama tanı koymaz ve dil ve konuşma terapisinin yerine geçmez.",
+            "en": "This app does not diagnose, and it does not replace speech-language therapy."
+          },
+          "params": {
+            "cards": [
+              {
+                "title": {"tr": "Üç şey kalır", "en": "Three things remain"},
+                "body": {
+                  "tr": "Kırk seviye bir kursun son dersidir. Konuşmanın sonu değildir. 2024 Camperdown rehberinin 7. aşaması kontrolleri seyrekleştirir. 2018 rehberinde bu, aşama IV'tür. Üç şey kalır: kısa bir pratik rutini, kontrolü zorlaştıran etkeni fark etmek, güçlüğü erken ve küçük karşılamak. Rehber, bunun bir şifa değil bir kontrol yolu olduğunu baştan söyler.",
+                  "en": "Forty levels are the last lesson of a course. They are not the end of speaking. Stage 7 of the 2024 Camperdown guide spaces the check-ins out. In the 2018 guide that is Stage IV. Three things remain: a short practice routine, noticing what makes control harder, and meeting a difficulty early and small. The guide says from the start that this is a way to control stuttering, not a cure."
+                }
+              },
+              {
+                "title": {"tr": "Altı aylık plan", "en": "A six-month plan"},
+                "body": {
+                  "tr": "Yazılı plan niyeti eyleme çevirir. Günlük 10–15 dakika, haftada bir gerçek cümle, ayda bir 0–8 puan, zor gün kartı ve bir destek kişisi. Bir inceleme tarihi koy. Andrews ve Craig'in çalışması, becerinin yanında kontrolün sende olduğu hissinin de kalıcılıkla birlikte gittiğini gösterir. Plan, o hissin takvimidir. Garanti değildir.",
+                  "en": "A written plan turns intention into action. Ten to fifteen minutes a day, one real sentence a week, a 0–8 rating once a month, a hard-day card and one person to call. Set a review date. The Andrews and Craig study found that a sense of control sitting with you went together with keeping the gain, alongside the skill. The plan is the calendar of that sense. It is not a guarantee."
+                }
+              },
+              {
+                "title": {"tr": "Destek ve son puan", "en": "Support, and the final rating"},
+                "body": {
+                  "tr": "Kekemeler Derneği'nin Özgürce Kekele buluşmaları ve NSA grupları, tek başına sürdürmek zorlaşınca bir yerdir. Uzun süre daralıyor ya da yeni bir hedef koyuyorsan bir dil ve konuşma terapistine dönmek bakımın parçasıdır. Son 0–8 puanı, 1. seviyedeki başlangıçla yan yana koy. Düşmek zorunda değil. Bakacağın şey: kaçınma azaldı mı, istediğin sözcüğü daha sık söylüyor musun, zor günde küçültebiliyor musun.",
+                  "en": "The Turkish Stuttering Association's Özgürce Kekele meetings, and NSA groups, are a place when carrying on alone gets hard. If you stay stuck for a long time, or you set a new goal, going back to a speech-language therapist is part of maintenance. Set the final 0–8 rating beside the one from level 1. It does not have to fall. Look at this: is there less avoidance, do you say the word you mean more often, and can you shrink the goal on a hard day?"
+                }
+              }
+            ],
+            "quiz": [
+              {
+                "question": {"tr": "Kırkıncı seviye neyi bitirir?", "en": "What does level 40 finish?"},
+                "options": [
+                  {"tr": "Bu kursu. Kısa pratik ve gerçek cümle sürer", "en": "This course. Short practice and real sentences continue"},
+                  {"tr": "Konuşma pratiğinin tamamını", "en": "All speaking practice"}
+                ],
+                "answer": 0,
+                "explanation": {
+                  "tr": "Kurs biter. 2018 rehberinin aşama IV'ü ve 2024 rehberinin 7. aşaması, pratik sürdüğü için vardır.",
+                  "en": "The course ends. Stage IV of the 2018 guide, and Stage 7 of the 2024 guide, exist because practice continues."
+                }
+              },
+              {
+                "question": {"tr": "Son puanda asıl bakılacak şey nedir?", "en": "What do you actually look at in the final rating?"},
+                "options": [
+                  {"tr": "Puanın sıfır olması", "en": "Whether the score is zero"},
+                  {"tr": "Kaçınma, kendi sözün ve zor günü küçültmek", "en": "Avoidance, your own words, and shrinking a hard day"}
+                ],
+                "answer": 1,
+                "explanation": {
+                  "tr": "Puan bir kıyas içindir. Sıfır olmak bu yolculuğun hedefi değildir.",
+                  "en": "The rating is for comparison. Being at zero was never this journey's goal."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "l40-six-month",
+          "kind": "technique",
+          "title": {"tr": "Altı ayı yaz", "en": "Write the six months"},
+          "goal": {
+            "tr": "Tarihli bir plan, niyeti zor güne devreder.",
+            "en": "A dated plan hands the intention to the hard day."
+          },
+          "minutes": 5,
+          "xp": 20,
+          "instructions": [
+            {"tr": "Her cümleyi kendi sözünle, tarih koyarak tamamla.", "en": "Complete each sentence in your own words, and put a date on it."},
+            {"tr": "Planı görünür bir yere kaydet.", "en": "Save the plan where you will see it."},
+            {"tr": "İnceleme gününü takvime yaz.", "en": "Put the review day in your calendar."}
+          ],
+          "sources": ["camperdown-guide-2024", "camperdown-guide", "kekemeler-oz-yardim", "nsa-adults"],
+          "params": {
+            "steps": [
+              {"tr": "Günlük dakikayı ve saati seç.", "en": "Choose the daily minutes and the time of day."},
+              {"tr": "Haftalık gerçek cümleyi seç.", "en": "Choose the weekly real sentence."},
+              {"tr": "Aylık puan gününü seç.", "en": "Choose the monthly rating day."},
+              {"tr": "Zor gün küçültmesini yaz.", "en": "Write the hard-day shrink."},
+              {"tr": "Destek kişisini ve terapiye dönme eşiğini yaz.", "en": "Write the person you will contact, and the point at which you return to therapy."},
+              {"tr": "İnceleme tarihini ve küçük kutlamayı yaz.", "en": "Write the review date and a small celebration."}
+            ],
+            "items": [
+              {"tr": "Her gün şu saatte şu kadar dakika çalışacağım.", "en": "Every day at this time I will practise for this many minutes."},
+              {"tr": "Her hafta bir gerçek cümle söyleyeceğim. Bu haftaki cümle şu.", "en": "Each week I will say one real sentence. This week's sentence is this."},
+              {"tr": "Her ayın şu günü 0–8 puan vereceğim ve doğallığı bir cümleyle not edeceğim.", "en": "On this day each month I will give a 0–8 rating and note naturalness in one sentence."},
+              {"tr": "Zor gün işaretim olursa hedefi şuna küçülteceğim.", "en": "If my hard-day sign appears, I will shrink the goal to this."},
+              {"tr": "Destek için şu kişiyle konuşacağım. Terapiye dönme eşiğim şu.", "en": "For support I will talk to this person. The point at which I return to therapy is this."},
+              {"tr": "Planı şu tarihte gözden geçireceğim. Küçük kutlamam şu.", "en": "I will review the plan on this date. My small celebration is this."}
+            ],
+            "record": false
+          }
+        },
+        {
+          "id": "l40-letter",
+          "kind": "reading",
+          "title": {"tr": "Altı ay sonraki halime", "en": "To me, six months on"},
+          "goal": {
+            "tr": "Mektubu sesli okumak, planı kendi kulağına emanet eder.",
+            "en": "Reading the letter aloud leaves the plan with your own ear."
+          },
+          "minutes": 3,
+          "xp": 15,
+          "instructions": [
+            {"tr": "Mektubu olduğu gibi oku. Sonra bir cümleyi kendi sözünle değiştir.", "en": "Read the letter as it is. Then change one sentence into your own words."},
+            {"tr": "Cümleler arasında duraksa. Özür ekleme.", "en": "Pause between sentences. Do not add an apology."},
+            {"tr": "Kaydı dinle. Sana yazılmış gibi mi duruyor?", "en": "Listen back. Does it sound as if it was written to you?"}
+          ],
+          "sources": ["sfa-self-therapy", "stamma-self-help", "camperdown-guide"],
+          "params": {
+            "text": {
+              "tr": "Altı ay sonraki halime, merhaba. Bu yolculukta kekemeliği silmeye değil, konuşmayı bırakmamaya çalıştım. İstediğim sözcüğü daha sık söylüyorum. Zor bir günde hedefi küçültmek vazgeçmek değildir. Puanım her gün düşmek zorunda değil. Bir sonraki küçük adımım hazır. Bunu bir terapistle ya da tek başıma sürdürebilirim. İkisinde de acele etmiyorum.",
+              "en": "Hello to me, six months from now. On this journey I was not trying to erase stuttering. I was trying not to give up speaking. I say the word I mean more often. On a hard day, shrinking the goal is not quitting. My score does not have to fall every day. My next small step is ready. I can keep going with a therapist or on my own. Either way, I am not rushing."
+            },
+            "record": true,
+            "focus": {
+              "tr": "Cümleler arasında duraksa. Mektubu bir konuşma gibi oku, bir yemin gibi değil.",
+              "en": "Pause between sentences. Read the letter like a conversation, not like a vow."
+            }
+          }
+        },
+        {
+          "id": "l40-final-rating",
+          "kind": "selfRating",
+          "title": {"tr": "Son puan", "en": "Final rating"},
+          "goal": {
+            "tr": "Yolculuğun son puanını başlangıçla yan yana koymak, kırk seviyenin kapanışıdır.",
+            "en": "Setting the journey's final rating beside the first one is how the forty levels close."
+          },
+          "minutes": 2,
+          "xp": 10,
+          "instructions": [
+            {"tr": "0 kekemelik yok, 8 çok şiddetli demektir.", "en": "0 means no stuttering, 8 means extremely severe."},
+            {"tr": "İstersen kısa bir kayıt al ve onu puanla.", "en": "If you want, record a short sample and rate that."},
+            {"tr": "1. seviyedeki puanınla yan yana koy. Sıfır olmak hedef değildir.", "en": "Set it beside your rating from level 1. Being at zero is not the goal."}
+          ],
+          "sources": ["camperdown-guide", "camperdown-guide-2024"],
+          "params": {
+            "prompt": {
+              "tr": "Kırk seviyenin sonunda gündelik konuşmanı 0–8 arasında kaç puanlarsın? Başlangıç puanınla yan yana koy. Amaç sıfır değil; daha az kaçınma ve daha çok kendi sözün.",
+              "en": "At the end of the forty levels, how would you rate your everyday speech from 0 to 8? Set it beside your starting score. The aim is not zero. It is less avoidance, and more of your own words."
+            },
+            "record": true
+          }
+        }
+      ]
+    }
+  ]
+}
