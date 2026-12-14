@@ -60,7 +60,12 @@ function transcribeRequest(
   return new Request("https://soz.test/api/coach/transcribe", {
     method: "POST",
     body: form,
-    headers: { origin: "https://soz.test", "x-soz-session": sessionToken, ...headers },
+    headers: {
+      origin: "https://soz.test",
+      "sec-fetch-site": "same-origin",
+      "x-soz-session": sessionToken,
+      ...headers,
+    },
   });
 }
 
@@ -70,6 +75,7 @@ function speakRequest(body: unknown, headers: Record<string, string> = {}, raw?:
     headers: {
       "content-type": "application/json",
       origin: "https://soz.test",
+      "sec-fetch-site": "same-origin",
       "x-soz-session": sessionToken,
       ...headers,
     },
@@ -181,6 +187,7 @@ describe("handleTranscribeRequest", () => {
       headers: {
         "content-type": "application/json",
         origin: "https://soz.test",
+        "sec-fetch-site": "same-origin",
         "x-soz-session": sessionToken,
       },
       body: "{}",

@@ -1,11 +1,9 @@
 /**
- * In-memory quotas for a single server process. A second instance would keep
- * its own counters, so these ceilings hold only while the app runs as one
- * process (this deployment). Replace the books with a shared store before
- * running more than one instance.
- *
- * Windows are rolling, not calendar days: a hit drops out [windowMs] after it
- * was recorded. Nothing here is written to disk or logs.
+ * Rolling quotas. The hot copy lives in this process so a request does not
+ * wait on a round trip to decide. When DATABASE_URL is set, every admitted
+ * hit is also inserted into quota_stamps and reloaded after a restart, so a
+ * deploy does not hand out a fresh budget. Windows are rolling, not calendar
+ * days: a hit drops out [windowMs] after it was recorded. Nothing here is logged.
  */
 
 export const PAID_LIMITS = {
@@ -75,6 +73,7 @@ export type WindowPeek =
  */
 export class SpendWindow {
   private readonly entries = new Map<string, Stamp[]>();
+  private persistBucket: string | null = null;
 
   constructor(
     private readonly limit: number,
@@ -104,6 +103,21 @@ export class SpendWindow {
     this.entries.delete(key);
     this.entries.set(key, next);
     this.evict(key);
+    if (this.persistBucket !== null) noteQuotaWrite(this.persistBucket, key, now, cost);
+  }
+
+  /** Reloads one stamp from the durable store. Does not write it back. */
+  restore(key: string, at: number, cost: number): void {
+    assertCost(cost);
+    if (cost === 0) return;
+    const stored = this.entries.get(key) ?? [];
+    stored.push({ at, cost });
+    this.entries.set(key, stored);
+  }
+
+  /** Turns on the write-through queue for this window. */
+  enablePersistence(bucket: string): void {
+    this.persistBucket = bucket;
   }
 
   used(key: string, now: number): number {
@@ -147,6 +161,25 @@ function waitUntil(stamps: readonly Stamp[], need: number, windowMs: number, now
     if (freed >= need) break;
   }
   return Math.max(1, Math.ceil((at + windowMs - now) / 1000));
+}
+
+export interface QuotaWrite {
+  bucket: string;
+  subject: string;
+  at: number;
+  cost: number;
+}
+
+const pendingWrites: QuotaWrite[] = [];
+
+/** Queued by a window that has persistence on. Flushed by the route. */
+export function noteQuotaWrite(bucket: string, subject: string, at: number, cost: number): void {
+  pendingWrites.push({ bucket, subject, at, cost });
+}
+
+/** Removes and returns every write waiting to be stored. */
+export function takeQuotaWrites(): QuotaWrite[] {
+  return pendingWrites.splice(0, pendingWrites.length);
 }
 
 function assertCost(cost: number): void {

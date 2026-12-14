@@ -50,7 +50,12 @@ function harness(budget?: string) {
 function sessionRequest(headers: Record<string, string> = {}, body?: string): Request {
   return new Request("https://soz.test/api/session", {
     method: "POST",
-    headers: { origin: "https://soz.test", "x-forwarded-for": "203.0.113.10", ...headers },
+    headers: {
+      origin: "https://soz.test",
+      "sec-fetch-site": "same-origin",
+      "x-forwarded-for": "203.0.113.10",
+      ...headers,
+    },
     body,
   });
 }
@@ -65,6 +70,7 @@ function paidRequest(
     headers: {
       "content-type": "application/json",
       origin: "https://soz.test",
+      "sec-fetch-site": "same-origin",
       "x-forwarded-for": "203.0.113.10",
       ...(token === null ? {} : { "X-Soz-Session": token }),
       ...headers,
@@ -275,14 +281,22 @@ describe("paid request order", () => {
       paidRequest(minted.token, "{}", {
         "x-forwarded-for": "1.1.1.1, 198.51.100.9",
         origin: "https://phone.example",
+        "sec-fetch-site": "none",
       }),
       box.deps,
     );
     expect(opened.ok).toBe(true);
     if (opened.ok) expect(opened.value.clientKey).toBe("198.51.100.9");
 
-    expect(openPaidRequest(paidRequest(minted.token, "{}", { origin: "" }), box.deps).ok).toBe(false);
-    expect(openPaidRequest(paidRequest(minted.token, "{}", { origin: "null" }), box.deps).ok).toBe(false);
+    expect(
+      openPaidRequest(paidRequest(minted.token, "{}", { "sec-fetch-site": "" }), box.deps).ok,
+    ).toBe(false);
+    expect(
+      openPaidRequest(
+        paidRequest(minted.token, "{}", { origin: "https://phone.example", "sec-fetch-site": "" }),
+        box.deps,
+      ).ok,
+    ).toBe(false);
     expect(
       openPaidRequest(paidRequest(minted.token, "{}", { "sec-fetch-site": "same-origin" }), box.deps).ok,
     ).toBe(true);

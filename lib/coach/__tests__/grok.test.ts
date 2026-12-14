@@ -69,6 +69,12 @@ describe("callGrok", () => {
     });
   });
 
+  it("turns reasoning off for grok-4.3 so a coach reply stays short", async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => jsonResponse(responsesBody("Merhaba")));
+    await callGrok({ apiKey: "k", model: "grok-4.3" }, { input, maxOutputTokens: 256, fetch: fetchMock });
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body)).reasoning).toEqual({ effort: "none" });
+  });
+
   it("omits the reasoning effort for models that do not document it", async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => jsonResponse(responsesBody("Hi")));
     await callGrok({ ...config, model: "grok-4.20-0309-non-reasoning" }, {

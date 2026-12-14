@@ -15,6 +15,7 @@ function post(body: unknown) {
     headers: {
       "content-type": "application/json",
       origin: "https://soz.test",
+      "sec-fetch-site": "same-origin",
       "x-soz-session": token,
     },
     body: JSON.stringify(body),

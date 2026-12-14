@@ -65,6 +65,7 @@ function post(token: string | null, payload: unknown, headers: Record<string, st
     headers: {
       "content-type": "application/json",
       origin: "https://soz.test",
+      "sec-fetch-site": "same-origin",
       "x-forwarded-for": "203.0.113.10",
       ...(token === null ? {} : { "X-Soz-Session": token }),
       ...headers,

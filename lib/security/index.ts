@@ -14,8 +14,9 @@
  *    limit is 429 `rate_limited`, so one client cannot lock the others out.
  *
  * `guardPaidJson` does all three steps for a JSON body. Omit `books` on
- * `SecurityDeps` so every route in this process shares one counter. The
- * counters are in memory only; they are not shared across server instances.
+ * `SecurityDeps` so every route in this process shares one counter. Admitted
+ * hits are written to quota_stamps when DATABASE_URL is set, and loaded again
+ * after a restart.
  *
  * The HMAC key is `SESSION_SECRET` (16–512 characters). When that is unset,
  * the process generates a random key at first use. There is no built-in key.
@@ -54,6 +55,8 @@ export {
   type SpeechAudio,
   type SpeechAudioProblem,
 } from "./speech";
+
+export { withDurableQuota } from "./durable";
 
 export {
   clientKey,

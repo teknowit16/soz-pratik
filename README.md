@@ -47,7 +47,8 @@ Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Kek
 
 | Uç nokta | Ne yapar |
 | --- | --- |
-| `POST /api/coach` | Anahtarı sunucuda tutan bir proxy olarak xAI Grok'a bağlanır (Responses API, varsayılan model `grok-4.7`). Rol yapma, serbest sohbet ve resim sorusu üretme kipleri vardır. |
+| `GET /api/coach/status` | Anahtarın tanımlı olup olmadığını ve kullanılacak modeli söyler. Anahtarın kendisini göstermez ve xAI'yi çağırmaz. |
+| `POST /api/coach` | Anahtarı sunucuda tutan bir proxy olarak xAI Grok'a bağlanır (Responses API, varsayılan model `grok-4.3`, akıl yürütme kapalı). Rol yapma, serbest sohbet ve resim sorusu üretme kipleri vardır. |
 | `POST /api/coach/transcribe` | Çok parçalı `audio` (WAV, en fazla 8 MB) ve `locale` alır; xAI konuşmadan yazıya servisiyle (`/v1/stt`) `{"text": "..."}` döner. Konuşma bulunamazsa `422 no_speech`. |
 | `POST /api/coach/speak` | `{"text", "locale"}` alır (en fazla 1200 karakter); xAI yazıdan sese servisiyle (`/v1/tts`) MP3 döner. |
 | `POST /api/session` | Boş gövdeyle kısa ömürlü anonim bir oturum verir. Tanıma uçları bu jetonu `X-Soz-Session` başlığıyla geri gönderir. |
@@ -56,16 +57,16 @@ Koç her zaman gerçek bir yapay zekâdır; hazır ya da demo yanıt yoktur. Kek
 
 Tanıma uçları anahtar yoksa `503 {"error":"ai_unavailable"}` döner ve bu yanıt kotadan düşülmez. Kriz ifadesi modele gitmez; yanıt `200 {"crisis":true}` olur. Bozuk model çıktısı uydurulmaz, `503` döner. Anlatının uyarı cümlesi sabittir.
 
-Uygulama önce `POST /api/session` ile yaklaşık iki saatlik imzalı bir oturum jetonu alır ve her ücretli istekte `X-Soz-Session` başlığıyla gönderir. Jeton yoksa, sahteyse ya da süresi dolduysa yanıt `401 {"error":"session_invalid"}` olur; kota harcanmaz. Başka bir siteden gelen istekler (`Sec-Fetch-Site` değeri `same-origin` ya da `none` değilse) `403` ile reddedilir. Başlık hiç yoksa istek yalnızca gerçek bir `Origin` ile kabul edilir (telefon uygulaması bunu gönderir; `null` ya da boş değer reddedilir). İstemci, ara sunucunun eklediği son `X-Forwarded-For` adresiyle tanınır.
+Uygulama önce `POST /api/session` ile yaklaşık iki saatlik imzalı bir oturum jetonu alır ve her ücretli istekte `X-Soz-Session` başlığıyla gönderir. Jeton yoksa, sahteyse ya da süresi dolduysa yanıt `401 {"error":"session_invalid"}` olur; kota harcanmaz. `Sec-Fetch-Site` başlığı `same-origin` ya da `none` değilse, ya da başlık hiç yoksa, istek `403` ile reddedilir. Yalnızca `Origin` göndermek yetmez. Telefon uygulaması `Sec-Fetch-Site: none` gönderir. `Origin` sunucu adresiyle karşılaştırılmaz; ara sunucu onu değiştirir. İstemci, ara sunucunun eklediği son `X-Forwarded-For` adresiyle tanınır.
 
-Kota, gövde doğrulandıktan sonra işler; geçersiz ya da oturumsuz istek ortak kotayı tüketmez. Sıra: oturumda dakikada 12 ve günde 150, istemcide dakikada 30, sonra herkes için dakikada 120 ve günlük bütçe. Kişisel sınır `429 rate_limited`, ortak tavan ya da bütçe `503 coach_busy` döner (`Retry-After` ile). Bir ziyaretçi diğerlerini kilitleyemez. Maliyet: sohbet 1, yazıya çevirme 2, seslendirme başlayan her 400 karakter için 1. Ses kaydı en fazla 60 saniye ve 8 MB (16 bit PCM mono), seslendirilen metin en fazla 1200 karakterdir. Sayaçlar tek sunucu sürecinin belleğindedir; birden fazla kopya ayrı bütçe tutar. `/api/coach/status` yoktur; anahtarın tanımlı olup olmadığı dışarıya söylenmez. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
+Kota, gövde doğrulandıktan sonra işler; geçersiz ya da oturumsuz istek ortak kotayı tüketmez. Sıra: oturumda dakikada 12 ve günde 150, istemcide dakikada 30, sonra herkes için dakikada 120 ve günlük bütçe. Kişisel sınır `429 rate_limited`, ortak tavan ya da bütçe `503 coach_busy` döner (`Retry-After` ile). Bir ziyaretçi diğerlerini kilitleyemez. Maliyet: sohbet 1, yazıya çevirme 2, seslendirme başlayan her 400 karakter için 1. Ses kaydı en fazla 60 saniye ve 8 MB (16 bit PCM mono), seslendirilen metin en fazla 1200 karakterdir. Kabul edilen vuruşlar `quota_stamps` tablosuna yazılır ve süreç yeniden başlayınca geri yüklenir; `DATABASE_URL` yoksa sayaç yalnızca o sürecin belleğinde kalır. Mesaj metinleri ve ses kayıtları loglanmaz, saklanmaz. Modelin yanıtı temizlenip kısaltılır.
 
 | Değişken | Açıklama |
 | --- | --- |
 | `XAI_API_KEY` | Gizli, yalnızca sunucuda. Üç uç nokta da bunu kullanır. Tanımlı değilse `503 {"error":"ai_unavailable"}` döner ve bütçe harcanmaz. |
 | `SESSION_SECRET` | Oturum jetonunun HMAC anahtarı, 16–512 karakter. Tanımlı değilse süreç başında rastgele bir anahtar üretilir; sabit bir yedek yoktur ve süreç yeniden başlayınca eski jetonlar düşer. |
 | `COACH_DAILY_BUDGET` | Günlük maliyet tavanı (yuvarlanan 24 saat). Pozitif bir tamsayı, en fazla 1000000; boş ya da geçersizse 2000. |
-| `XAI_MODEL` | İsteğe bağlı, sohbet modeli; varsayılan `grok-4.7`. |
+| `XAI_MODEL` | İsteğe bağlı, sohbet modeli; varsayılan `grok-4.3` (akıl yürütme kapalı, kısa yanıt). |
 | `XAI_STT_MODEL` | İsteğe bağlı, varsayılan `grok-voice-transcribe-2.0`. |
 | `XAI_TTS_VOICE` | İsteğe bağlı, koçun sesi; varsayılan `ara`. |
 

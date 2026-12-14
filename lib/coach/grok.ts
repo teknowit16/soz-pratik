@@ -3,11 +3,23 @@ import { z } from "zod";
 import type { ModelMessage } from "./prompts";
 
 export const XAI_RESPONSES_URL = "https://api.x.ai/v1/responses";
-export const DEFAULT_XAI_MODEL = "grok-4.7";
+export const DEFAULT_XAI_MODEL = "grok-4.3";
 
 const MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/;
 /** Models that accept `reasoning.effort: "low"` (docs.x.ai, Reasoning guide). */
 const LOW_EFFORT_MODELS = /^grok-4\.(?:3|5|6|7)(?:$|[-.])/;
+const NO_REASONING_MODELS = /^grok-4\.3(?:$|[-.])/;
+
+/**
+ * grok-4.3 can turn reasoning off, which is what a short coach reply needs.
+ * Later Grok models cannot; they get the lowest effort so a chat does not
+ * sit in a long think. Other models are left alone.
+ */
+function reasoningField(model: string): { reasoning: { effort: "none" | "low" } } | Record<string, never> {
+  if (NO_REASONING_MODELS.test(model)) return { reasoning: { effort: "none" } };
+  if (LOW_EFFORT_MODELS.test(model)) return { reasoning: { effort: "low" } };
+  return {};
+}
 
 export interface GrokConfig {
   apiKey: string;
@@ -121,7 +133,7 @@ async function attempt(config: GrokConfig, options: GrokCallOptions): Promise<Gr
     input: options.input,
     store: false,
     max_output_tokens: options.maxOutputTokens,
-    ...(LOW_EFFORT_MODELS.test(config.model) ? { reasoning: { effort: "low" } } : {}),
+    ...reasoningField(config.model),
   };
 
   try {

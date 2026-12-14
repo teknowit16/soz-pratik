@@ -42,16 +42,16 @@ export function refuse<T>(status: number, code: PaidErrorCode, headers?: Record<
 
 /**
  * Browsers send Sec-Fetch-Site on every request. A value other than
- * same-origin/none means another site triggered the request. A request that
- * omits the header (a script, or an old client) is refused unless it also
- * sends an Origin that is not the literal "null". The native app sends that
- * Origin; the value is not compared with the host, because a proxy rewrites it.
+ * same-origin/none means another site triggered the request. A missing or
+ * blank header is refused even when Origin is set: any client can invent an
+ * Origin, and that must not open the paid routes. The phone app sends
+ * Sec-Fetch-Site: none itself. Origin is not compared with the host, because
+ * a proxy rewrites it.
  */
 export function isCrossSite(headers: Headers): boolean {
-  const site = headers.get("sec-fetch-site");
-  if (site !== null) return !ALLOWED_FETCH_SITES.has(site.trim().toLowerCase());
-  const origin = headers.get("origin")?.trim().toLowerCase();
-  return !origin || origin === "null";
+  const site = headers.get("sec-fetch-site")?.trim().toLowerCase() ?? "";
+  if (site.length === 0) return true;
+  return !ALLOWED_FETCH_SITES.has(site);
 }
 
 /**

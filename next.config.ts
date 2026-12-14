@@ -12,6 +12,7 @@ const securityHeaders = [
 const revalidate = [{ key: "Cache-Control", value: "no-cache" }];
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@electric-sql/pglite"],
   devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
