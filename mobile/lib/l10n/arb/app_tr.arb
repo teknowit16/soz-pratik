@@ -3433,6 +3433,38 @@
   "@onboardingLoadErrorBody": {
     "description": "Error body when the profile cannot be loaded."
   },
+  "onboardingPortraitTitle": "Seni tanıyalım",
+  "@onboardingPortraitTitle": {
+    "description": "Optional first-run step for a photo, name and age."
+  },
+  "onboardingPortraitBody": "İstersen bir fotoğraf, adın ve yaşın kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.",
+  "@onboardingPortraitBody": {
+    "description": "Explains that the portrait step is optional and local."
+  },
+  "onboardingPortraitPick": "Fotoğraf ekle",
+  "@onboardingPortraitPick": {
+    "description": "Button that opens the photo picker."
+  },
+  "onboardingPortraitClear": "Fotoğrafı kaldır",
+  "@onboardingPortraitClear": {
+    "description": "Removes the chosen portrait."
+  },
+  "onboardingPortraitSkip": "Atla",
+  "@onboardingPortraitSkip": {
+    "description": "Skips the optional portrait step."
+  },
+  "onboardingPortraitAgeLabel": "Yaşın",
+  "@onboardingPortraitAgeLabel": {
+    "description": "Optional age field label."
+  },
+  "onboardingPortraitAgeHelper": "İsteğe bağlı. 13 ile 120 arası.",
+  "@onboardingPortraitAgeHelper": {
+    "description": "Helper for the optional age field."
+  },
+  "onboardingPortraitError": "Bu fotoğraf kullanılamadı. Başka bir tane dene.",
+  "@onboardingPortraitError": {
+    "description": "Shown when a chosen photo cannot be saved."
+  },
   "practicePause": "Duraklat",
   "@practicePause": {
     "description": "Pause button on timed exercise players."
@@ -4650,6 +4682,39 @@
   "@profileAgeMinor": {
     "description": "Age group label for people under 18."
   },
+  "profileAgeYears": "{age} yaş",
+  "@profileAgeYears": {
+    "description": "Shows the optional age in years.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "profileAgeLabel": "Yaş",
+  "@profileAgeLabel": {
+    "description": "Label for the optional age field in settings."
+  },
+  "profileAgeHelper": "İsteğe bağlı. 13 ile 120 arası. İstediğin zaman değişir.",
+  "@profileAgeHelper": {
+    "description": "Helper for the settings age field."
+  },
+  "profileAgeInvalid": "Yaş 13 ile 120 arasında olmalı.",
+  "@profileAgeInvalid": {
+    "description": "Shown when the typed age is not a usable number."
+  },
+  "profilePortraitPick": "Fotoğraf ekle",
+  "@profilePortraitPick": {
+    "description": "Opens the photo picker from settings."
+  },
+  "profilePortraitClear": "Fotoğrafı kaldır",
+  "@profilePortraitClear": {
+    "description": "Clears the profile photo. Saved with the name."
+  },
+  "profilePortraitError": "Bu fotoğraf kullanılamadı.",
+  "@profilePortraitError": {
+    "description": "Shown when a chosen photo cannot be prepared."
+  },
   "profileGoalPhone": "Telefon görüşmeleri",
   "@profileGoalPhone": {
     "description": "Practice goal: phone calls."
@@ -4682,9 +4747,9 @@
   "@profileNameHelper": {
     "description": "Helper text under the display name field."
   },
-  "profileNameSave": "Adı kaydet",
+  "profileNameSave": "Kaydet",
   "@profileNameSave": {
-    "description": "Button that saves the display name."
+    "description": "Saves the name, optional age and photo together."
   },
   "profileNameEmpty": "Bir ad ya da takma ad yaz.",
   "@profileNameEmpty": {
@@ -4699,13 +4764,13 @@
       }
     }
   },
-  "profileNameSaved": "Adın kaydedildi.",
+  "profileNameSaved": "Bilgilerin kaydedildi.",
   "@profileNameSaved": {
-    "description": "Confirmation after saving the display name."
+    "description": "Confirmation after saving the name, age or photo."
   },
-  "profileNameSaveError": "Adın kaydedilemedi. Yeniden deneyebilirsin.",
+  "profileNameSaveError": "Bilgilerin kaydedilemedi. Yeniden deneyebilirsin.",
   "@profileNameSaveError": {
-    "description": "Error after the display name failed to save."
+    "description": "Error after the name, age or photo failed to save."
   },
   "profilePrivacyTitle": "Gizlilik tercihleri",
   "@profilePrivacyTitle": {

@@ -12,12 +12,13 @@ void main() {
       OnboardingStep.goal,
       OnboardingStep.privacy,
       OnboardingStep.target,
+      OnboardingStep.portrait,
       OnboardingStep.intake,
     ]);
     const draft = OnboardingDraft();
     expect(draft.isFirstStep, isTrue);
     expect(draft.stepNumber, 1);
-    expect(OnboardingDraft.stepCount, 7);
+    expect(OnboardingDraft.stepCount, 8);
   });
 
   test('each step needs its answer before advancing', () {
@@ -38,6 +39,9 @@ void main() {
     draft = draft.withLocalProfileConsent(true).advance();
     expect(draft.step, OnboardingStep.target);
     expect(draft.isLastStep, isFalse);
+    expect(draft.canContinue, isTrue);
+    draft = draft.advance();
+    expect(draft.step, OnboardingStep.portrait);
     expect(draft.canContinue, isTrue);
     draft = draft.advance();
     expect(draft.step, OnboardingStep.intake);

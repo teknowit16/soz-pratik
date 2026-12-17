@@ -3,7 +3,16 @@ import 'package:soz_pratik/features/profile/domain/user_model.dart';
 import 'package:soz_pratik/features/progress/domain/practice_progress.dart';
 
 /// First-run steps in display order.
-enum OnboardingStep { welcome, language, age, goal, privacy, target, intake }
+enum OnboardingStep {
+  welcome,
+  language,
+  age,
+  goal,
+  privacy,
+  target,
+  portrait,
+  intake,
+}
 
 /// Unsaved first-run choices. Every transition returns a new draft, so the
 /// flow can be unit tested without widgets or storage.
@@ -17,6 +26,9 @@ final class OnboardingDraft {
     this.allowLocalAudio = false,
     this.allowSpeechAnalysis = false,
     this.weeklyTarget,
+    this.displayName,
+    this.ageYears,
+    this.portraitPng,
   });
 
   final OnboardingStep step;
@@ -31,6 +43,11 @@ final class OnboardingDraft {
 
   /// Weekly minutes picked in this flow; `null` keeps the stored target.
   final int? weeklyTarget;
+
+  /// Optional name, age and photo. Skipping the portrait step clears them.
+  final String? displayName;
+  final int? ageYears;
+  final Uint8List? portraitPng;
 
   bool get isAdult => ageGroup == AgeGroup.adult;
   bool get effectiveLocalAudio => isAdult && allowLocalAudio;
@@ -50,6 +67,7 @@ final class OnboardingDraft {
     OnboardingStep.goal => goal != null,
     OnboardingStep.privacy => acceptLocalProfile,
     OnboardingStep.target => isComplete,
+    OnboardingStep.portrait => _portraitReady,
     OnboardingStep.intake => isComplete,
   };
 
@@ -60,7 +78,17 @@ final class OnboardingDraft {
       acceptLocalProfile &&
       (weeklyTarget == null || PracticeProgress.targets.contains(weeklyTarget));
 
-  /// Moves forward when the current step is satisfied; unchanged otherwise.
+  bool get _portraitReady {
+    final name = displayName?.trim() ?? '';
+    if (name.runes.length > 50) return false;
+    final age = ageYears;
+    if (age != null && (age < minProfileAge || age > maxProfileAge)) {
+      return false;
+    }
+    return true;
+  }
+
+  /// Moves to the next step when the current one is ready.
   OnboardingDraft advance() => !canContinue || isLastStep
       ? this
       : _copyWith(step: OnboardingStep.values[step.index + 1]);
@@ -92,6 +120,30 @@ final class OnboardingDraft {
       ? _copyWith(weeklyTarget: minutes)
       : this;
 
+  /// Clears the optional answers and leaves the portrait step.
+  OnboardingDraft skipPortrait() => _copyWith(
+    step: isLastStep ? step : OnboardingStep.values[step.index + 1],
+    clearName: true,
+    clearAge: true,
+    clearPortrait: true,
+  );
+
+  OnboardingDraft withPortrait({
+    String? displayName,
+    bool clearName = false,
+    int? ageYears,
+    bool clearAge = false,
+    Uint8List? portraitPng,
+    bool clearPortrait = false,
+  }) => _copyWith(
+    displayName: displayName,
+    clearName: clearName,
+    ageYears: ageYears,
+    clearAge: clearAge,
+    portraitPng: portraitPng,
+    clearPortrait: clearPortrait,
+  );
+
   OnboardingDraft _copyWith({
     OnboardingStep? step,
     AgeGroup? ageGroup,
@@ -100,6 +152,12 @@ final class OnboardingDraft {
     bool? allowLocalAudio,
     bool? allowSpeechAnalysis,
     int? weeklyTarget,
+    String? displayName,
+    bool clearName = false,
+    int? ageYears,
+    bool clearAge = false,
+    Uint8List? portraitPng,
+    bool clearPortrait = false,
   }) => OnboardingDraft(
     step: step ?? this.step,
     ageGroup: ageGroup ?? this.ageGroup,
@@ -108,5 +166,8 @@ final class OnboardingDraft {
     allowLocalAudio: allowLocalAudio ?? this.allowLocalAudio,
     allowSpeechAnalysis: allowSpeechAnalysis ?? this.allowSpeechAnalysis,
     weeklyTarget: weeklyTarget ?? this.weeklyTarget,
+    displayName: clearName ? null : displayName ?? this.displayName,
+    ageYears: clearAge ? null : ageYears ?? this.ageYears,
+    portraitPng: clearPortrait ? null : portraitPng ?? this.portraitPng,
   );
 }

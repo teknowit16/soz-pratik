@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 
@@ -45,6 +47,9 @@ final class ProfileState extends AsyncNotifier<UserModel> {
     required bool acceptLocalProfile,
     bool? allowLocalAudio,
     bool? allowSpeechAnalysis,
+    String? displayName,
+    int? ageYears,
+    Uint8List? portraitPng,
   }) async {
     if (!acceptLocalProfile) {
       throw ArgumentError('Local profile consent is required.');
@@ -71,13 +76,22 @@ final class ProfileState extends AsyncNotifier<UserModel> {
       ];
       if (decisions.isEmpty &&
           current.ageGroup == ageGroup &&
-          current.goal == goal) {
+          current.goal == goal &&
+          current.displayName == displayName &&
+          current.ageYears == ageYears &&
+          _sameBytes(current.portraitPng, portraitPng)) {
         return current;
       }
       return current.copyWith(
         ageGroup: ageGroup,
         goal: goal,
         consent: current.consent.record(decisions),
+        displayName: displayName,
+        clearName: displayName == null,
+        ageYears: ageYears,
+        clearAge: ageYears == null,
+        portraitPng: portraitPng,
+        clearPortrait: portraitPng == null,
       );
     });
   }
@@ -98,6 +112,38 @@ final class ProfileState extends AsyncNotifier<UserModel> {
       ]),
     );
   });
+
+  Future<void> updatePersonal({
+    required String name,
+    int? ageYears,
+    Uint8List? portraitPng,
+    bool clearPortrait = false,
+  }) async {
+    final trimmed = name.trim();
+    if (trimmed.isNotEmpty) {
+      final validation = validateDisplayName(trimmed);
+      if (validation != null) {
+        throw ArgumentError.value(name, 'name', validation.name);
+      }
+    }
+    if (ageYears != null &&
+        (ageYears < minProfileAge || ageYears > maxProfileAge)) {
+      throw ArgumentError.value(ageYears, 'ageYears');
+    }
+    await _update((current) {
+      if (!current.onboardingCompleted) {
+        throw StateError('Onboarding is not complete.');
+      }
+      return current.copyWith(
+        displayName: trimmed.isEmpty ? null : trimmed,
+        clearName: trimmed.isEmpty,
+        ageYears: ageYears,
+        clearAge: ageYears == null,
+        portraitPng: portraitPng,
+        clearPortrait: clearPortrait,
+      );
+    });
+  }
 
   Future<void> updateName(String input) async {
     final validation = validateDisplayName(input);
@@ -154,6 +200,15 @@ final class ProfileState extends AsyncNotifier<UserModel> {
     );
     return operation;
   }
+}
+
+bool _sameBytes(Uint8List? a, Uint8List? b) {
+  if (identical(a, b)) return true;
+  if (a == null || b == null || a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }
 
 const maxDisplayNameLength = 50;

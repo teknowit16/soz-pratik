@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -123,6 +125,47 @@ void main() {
       expect(repository.user.localAudioAllowed, isFalse);
     },
   );
+
+  test('optional age and portrait round-trip and can be cleared', () async {
+    final repository = _MemoryProfileRepository();
+    final container = ProviderContainer.test(
+      overrides: [profileRepositoryProvider.overrideWithValue(repository)],
+    );
+    addTearDown(container.dispose);
+    final state = container.read(profileStateProvider.notifier);
+    final portrait = Uint8List.fromList(const [137, 80, 78, 71]);
+
+    await state.completeOnboarding(
+      ageGroup: AgeGroup.adult,
+      goal: PracticeGoal.daily,
+      acceptLocalProfile: true,
+      displayName: 'Ada',
+      ageYears: 34,
+      portraitPng: portrait,
+    );
+    expect(repository.user.displayName, 'Ada');
+    expect(repository.user.ageYears, 34);
+    expect(repository.user.portraitPng, portrait);
+
+    final stored = UserModel.fromJson(repository.user.toJson());
+    expect(stored.ageYears, 34);
+    expect(stored.portraitPng, portrait);
+
+    await state.updatePersonal(
+      name: 'Ada',
+      portraitPng: null,
+      clearPortrait: true,
+    );
+    expect(repository.user.ageYears, isNull);
+    expect(repository.user.portraitPng, isNull);
+    expect(repository.user.toJson().containsKey('portraitPng'), isFalse);
+
+    await expectLater(
+      state.updatePersonal(name: 'Ada', ageYears: 4),
+      throwsArgumentError,
+    );
+    expect(repository.user.ageYears, isNull);
+  });
 
   test('display names are validated with typed errors', () {
     expect(validateDisplayName('  '), DisplayNameError.empty);
@@ -297,6 +340,8 @@ void main() {
         },
       ],
     });
+    expect(legacy.ageYears, isNull);
+    expect(legacy.portraitPng, isNull);
     expect(legacy.onboardingCompleted, isFalse);
     expect(legacy.speechAnalysisAllowed, isFalse);
     expect(oldNotice.onboardingCompleted, isFalse);

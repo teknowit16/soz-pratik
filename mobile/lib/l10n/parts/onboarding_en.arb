@@ -35,5 +35,13 @@
   "onboardingSaving": "Saving…",
   "onboardingSaveError": "Your preferences couldn't be saved. Nothing was lost; you can try again.",
   "onboardingLoadErrorTitle": "We couldn't open your profile",
-  "onboardingLoadErrorBody": "The profile on this device couldn't be read. You can try again."
+  "onboardingLoadErrorBody": "The profile on this device couldn't be read. You can try again.",
+  "onboardingPortraitTitle": "A little about you",
+  "onboardingPortraitBody": "Add a photo, your name and your age if you want. They stay on this device. You can skip this.",
+  "onboardingPortraitPick": "Add a photo",
+  "onboardingPortraitClear": "Remove photo",
+  "onboardingPortraitSkip": "Skip",
+  "onboardingPortraitAgeLabel": "Your age",
+  "onboardingPortraitAgeHelper": "Optional. From 13 to 120.",
+  "onboardingPortraitError": "That photo couldn't be used. Try another one."
 }

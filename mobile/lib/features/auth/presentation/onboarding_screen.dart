@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/features/intake/application/intake_launch.dart';
+import 'package:soz_pratik/features/profile/presentation/portrait_avatar.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
 
@@ -380,6 +381,12 @@ class _StepPage extends ConsumerWidget {
         PlanetPalette.orange,
         Icons.timer_rounded,
       ),
+      OnboardingStep.portrait => (
+        l10n.onboardingPortraitTitle,
+        l10n.onboardingPortraitBody,
+        PlanetPalette.sun,
+        Icons.face_rounded,
+      ),
       OnboardingStep.intake => (
         l10n.intakeOnboardingTitle,
         l10n.intakeOnboardingBody,
@@ -415,6 +422,10 @@ class _StepPage extends ConsumerWidget {
             draft: draft,
             notifier: notifier,
             saving: saving,
+          ),
+          OnboardingStep.portrait => _PortraitStep(
+            draft: draft,
+            notifier: notifier,
           ),
           OnboardingStep.intake => FilledButton(
             key: const ValueKey('onboarding-intake-start'),
@@ -679,6 +690,153 @@ class _TargetStep extends ConsumerWidget {
     return WeeklyTargetOptions(
       selected: draft.weeklyTarget ?? stored ?? PracticeProgress.defaultTarget,
       onSelected: saving ? null : notifier.selectWeeklyTarget,
+    );
+  }
+}
+
+class _PortraitStep extends ConsumerStatefulWidget {
+  const _PortraitStep({required this.draft, required this.notifier});
+
+  final OnboardingDraft draft;
+  final OnboardingNotifier notifier;
+
+  @override
+  ConsumerState<_PortraitStep> createState() => _PortraitStepState();
+}
+
+class _PortraitStepState extends ConsumerState<_PortraitStep> {
+  late final _name = TextEditingController(
+    text: widget.draft.displayName ?? '',
+  );
+  late final _age = TextEditingController(
+    text: widget.draft.ageYears?.toString() ?? '',
+  );
+  var _picking = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _age.dispose();
+    super.dispose();
+  }
+
+  String? _nameError() {
+    final error = validateDisplayName(_name.text);
+    if (error != DisplayNameError.tooLong || error == null) return null;
+    return error.message(context.l10n);
+  }
+
+  String? _ageError() {
+    final text = _age.text.trim();
+    if (text.isEmpty) return null;
+    final age = int.tryParse(text);
+    if (age == null || age < minProfileAge || age > maxProfileAge) {
+      return context.l10n.profileAgeInvalid;
+    }
+    return null;
+  }
+
+  void _publish() {
+    final ageText = _age.text.trim();
+    final age = int.tryParse(ageText);
+    final name = _name.text.trim();
+    widget.notifier.setPortrait(
+      displayName: name.isEmpty ? null : name,
+      clearName: name.isEmpty,
+      ageYears: age,
+      clearAge: age == null,
+    );
+  }
+
+  Future<void> _pick() async {
+    if (_picking) return;
+    setState(() => _picking = true);
+    final l10n = context.l10n;
+    try {
+      final png = await pickPortrait();
+      if (!mounted || png == null) return;
+      widget.notifier.setPortrait(portraitPng: png);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.onboardingPortraitError)));
+      }
+    } finally {
+      if (mounted) setState(() => _picking = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final draft = widget.draft;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: PortraitAvatar(
+            bytes: draft.portraitPng,
+            name: _name.text,
+            size: 96,
+          ),
+        ),
+        SizedBox(height: tokens.space3),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: tokens.space2,
+          runSpacing: tokens.space2,
+          children: [
+            OutlinedButton.icon(
+              key: const ValueKey('onboarding-portrait-pick'),
+              onPressed: _picking ? null : _pick,
+              icon: const Icon(Icons.add_a_photo_rounded),
+              label: Text(l10n.onboardingPortraitPick),
+            ),
+            if (draft.portraitPng != null)
+              TextButton(
+                key: const ValueKey('onboarding-portrait-clear'),
+                onPressed: () {
+                  widget.notifier.setPortrait(clearPortrait: true);
+                },
+                child: Text(l10n.onboardingPortraitClear),
+              ),
+          ],
+        ),
+        SizedBox(height: tokens.space5),
+        TextField(
+          key: const ValueKey('onboarding-portrait-name'),
+          controller: _name,
+          textCapitalization: TextCapitalization.words,
+          onChanged: (_) => _publish(),
+          decoration: InputDecoration(
+            labelText: l10n.profileNameLabel,
+            errorText: _nameError(),
+            errorMaxLines: 2,
+          ),
+        ),
+        SizedBox(height: tokens.space3),
+        TextField(
+          key: const ValueKey('onboarding-portrait-age'),
+          controller: _age,
+          keyboardType: TextInputType.number,
+          onChanged: (_) => _publish(),
+          decoration: InputDecoration(
+            labelText: l10n.onboardingPortraitAgeLabel,
+            helperText: l10n.onboardingPortraitAgeHelper,
+            helperMaxLines: 2,
+            errorText: _ageError(),
+            errorMaxLines: 2,
+          ),
+        ),
+        SizedBox(height: tokens.space4),
+        TextButton(
+          key: const ValueKey('onboarding-portrait-skip'),
+          onPressed: widget.notifier.skipPortrait,
+          child: Text(l10n.onboardingPortraitSkip),
+        ),
+      ],
     );
   }
 }

@@ -4553,6 +4553,54 @@ abstract class AppLocalizations {
   /// **'Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.'**
   String get onboardingLoadErrorBody;
 
+  /// Optional first-run step for a photo, name and age.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seni tanıyalım'**
+  String get onboardingPortraitTitle;
+
+  /// Explains that the portrait step is optional and local.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstersen bir fotoğraf, adın ve yaşın kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.'**
+  String get onboardingPortraitBody;
+
+  /// Button that opens the photo picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get onboardingPortraitPick;
+
+  /// Removes the chosen portrait.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı kaldır'**
+  String get onboardingPortraitClear;
+
+  /// Skips the optional portrait step.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get onboardingPortraitSkip;
+
+  /// Optional age field label.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşın'**
+  String get onboardingPortraitAgeLabel;
+
+  /// Helper for the optional age field.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsteğe bağlı. 13 ile 120 arası.'**
+  String get onboardingPortraitAgeHelper;
+
+  /// Shown when a chosen photo cannot be saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğraf kullanılamadı. Başka bir tane dene.'**
+  String get onboardingPortraitError;
+
   /// Pause button on timed exercise players.
   ///
   /// In tr, this message translates to:
@@ -5975,6 +6023,48 @@ abstract class AppLocalizations {
   /// **'18 yaş altı'**
   String get profileAgeMinor;
 
+  /// Shows the optional age in years.
+  ///
+  /// In tr, this message translates to:
+  /// **'{age} yaş'**
+  String profileAgeYears(int age);
+
+  /// Label for the optional age field in settings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş'**
+  String get profileAgeLabel;
+
+  /// Helper for the settings age field.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsteğe bağlı. 13 ile 120 arası. İstediğin zaman değişir.'**
+  String get profileAgeHelper;
+
+  /// Shown when the typed age is not a usable number.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş 13 ile 120 arasında olmalı.'**
+  String get profileAgeInvalid;
+
+  /// Opens the photo picker from settings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get profilePortraitPick;
+
+  /// Clears the profile photo. Saved with the name.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı kaldır'**
+  String get profilePortraitClear;
+
+  /// Shown when a chosen photo cannot be prepared.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğraf kullanılamadı.'**
+  String get profilePortraitError;
+
   /// Practice goal: phone calls.
   ///
   /// In tr, this message translates to:
@@ -6023,10 +6113,10 @@ abstract class AppLocalizations {
   /// **'İsteğe bağlı. Yalnızca bu cihazda saklanır.'**
   String get profileNameHelper;
 
-  /// Button that saves the display name.
+  /// Saves the name, optional age and photo together.
   ///
   /// In tr, this message translates to:
-  /// **'Adı kaydet'**
+  /// **'Kaydet'**
   String get profileNameSave;
 
   /// Validation error for an empty display name.
@@ -6041,16 +6131,16 @@ abstract class AppLocalizations {
   /// **'En fazla {max} karakter yazabilirsin.'**
   String profileNameTooLong(int max);
 
-  /// Confirmation after saving the display name.
+  /// Confirmation after saving the name, age or photo.
   ///
   /// In tr, this message translates to:
-  /// **'Adın kaydedildi.'**
+  /// **'Bilgilerin kaydedildi.'**
   String get profileNameSaved;
 
-  /// Error after the display name failed to save.
+  /// Error after the name, age or photo failed to save.
   ///
   /// In tr, this message translates to:
-  /// **'Adın kaydedilemedi. Yeniden deneyebilirsin.'**
+  /// **'Bilgilerin kaydedilemedi. Yeniden deneyebilirsin.'**
   String get profileNameSaveError;
 
   /// Section heading for optional permissions.

@@ -93,6 +93,27 @@ void main() {
         expect(find.text(l10n.progressTargetRecommended), findsOneWidget);
         await _tapKey(tester, 'weekly-target-90');
         await _next(tester);
+        expect(find.text(l10n.onboardingPortraitTitle), findsOneWidget);
+        expect(find.text(l10n.onboardingPortraitSkip), findsOneWidget);
+        if (locale == trLocale) {
+          await _reveal(
+            tester,
+            find.byKey(const ValueKey('onboarding-portrait-name')),
+          );
+          await tester.enterText(
+            find.byKey(const ValueKey('onboarding-portrait-name')),
+            'Ada',
+          );
+          await tester.enterText(
+            find.byKey(const ValueKey('onboarding-portrait-age')),
+            '34',
+          );
+          await tester.pump();
+          expect(_enabled(tester), isTrue);
+          await _next(tester);
+        } else {
+          await _tapKey(tester, 'onboarding-portrait-skip');
+        }
         expect(find.text(l10n.intakeOnboardingTitle), findsOneWidget);
         expect(find.text(l10n.intakeOnboardingLater), findsOneWidget);
         await _next(tester);
@@ -104,6 +125,13 @@ void main() {
         expect(profile.user.localAudioAllowed, isTrue);
         expect(profile.user.speechAnalysisAllowed, isFalse);
         expect(progress.progress.weeklyTarget, 90);
+        if (locale == trLocale) {
+          expect(profile.user.displayName, 'Ada');
+          expect(profile.user.ageYears, 34);
+        } else {
+          expect(profile.user.displayName, isNull);
+          expect(profile.user.ageYears, isNull);
+        }
       });
 
       testWidgets('back keeps answers and the consent gate is enforced', (
@@ -165,6 +193,7 @@ void main() {
         await _next(tester);
         await _next(tester);
         await _next(tester);
+        await _next(tester);
 
         expect(profile.user.onboardingCompleted, isTrue);
         expect(profile.user.ageGroup, AgeGroup.minor);
@@ -191,6 +220,7 @@ void main() {
         await _tapKey(tester, 'onboarding-goal-daily');
         await _next(tester);
         await _tapKey(tester, 'onboarding-local-profile-consent');
+        await _next(tester);
         await _next(tester);
         await _next(tester);
 
@@ -247,6 +277,7 @@ void main() {
     await _next(tester);
     await _tapKey(tester, 'weekly-target-30');
     await _next(tester);
+    await _next(tester);
     expect(find.text('Tercihleri kaydet'), findsOneWidget);
     await _next(tester);
     expect(done, isTrue);
@@ -295,6 +326,7 @@ void main() {
       await _tapKey(tester, 'onboarding-goal-daily');
       await _next(tester);
       await _tapKey(tester, 'onboarding-local-profile-consent');
+      await _next(tester);
       await _next(tester);
       await _next(tester);
       await _next(tester);

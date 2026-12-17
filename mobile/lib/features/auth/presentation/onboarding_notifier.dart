@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
@@ -20,6 +22,9 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
       acceptLocalProfile: user?.onboardingCompleted ?? false,
       allowLocalAudio: user?.localAudioAllowed ?? false,
       allowSpeechAnalysis: user?.speechAnalysisAllowed ?? false,
+      displayName: user?.displayName,
+      ageYears: user?.ageYears,
+      portraitPng: user?.portraitPng,
     );
   }
 
@@ -41,6 +46,24 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
 
   void selectWeeklyTarget(int minutes) =>
       state = state.withWeeklyTarget(minutes);
+
+  void setPortrait({
+    String? displayName,
+    bool clearName = false,
+    int? ageYears,
+    bool clearAge = false,
+    Uint8List? portraitPng,
+    bool clearPortrait = false,
+  }) => state = state.withPortrait(
+    displayName: displayName,
+    clearName: clearName,
+    ageYears: ageYears,
+    clearAge: clearAge,
+    portraitPng: portraitPng,
+    clearPortrait: clearPortrait,
+  );
+
+  void skipPortrait() => state = state.skipPortrait();
 
   void back() => state = state.back();
 
@@ -66,6 +89,9 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
           acceptLocalProfile: draft.acceptLocalProfile,
           allowLocalAudio: draft.effectiveLocalAudio,
           allowSpeechAnalysis: draft.effectiveSpeechAnalysis,
+          displayName: draft.displayName,
+          ageYears: draft.ageYears,
+          portraitPng: draft.portraitPng,
         );
   }
 }

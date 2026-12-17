@@ -162,5 +162,37 @@
   "onboardingLoadErrorBody": "Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.",
   "@onboardingLoadErrorBody": {
     "description": "Error body when the profile cannot be loaded."
+  },
+  "onboardingPortraitTitle": "Seni tanıyalım",
+  "@onboardingPortraitTitle": {
+    "description": "Optional first-run step for a photo, name and age."
+  },
+  "onboardingPortraitBody": "İstersen bir fotoğraf, adın ve yaşın kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.",
+  "@onboardingPortraitBody": {
+    "description": "Explains that the portrait step is optional and local."
+  },
+  "onboardingPortraitPick": "Fotoğraf ekle",
+  "@onboardingPortraitPick": {
+    "description": "Button that opens the photo picker."
+  },
+  "onboardingPortraitClear": "Fotoğrafı kaldır",
+  "@onboardingPortraitClear": {
+    "description": "Removes the chosen portrait."
+  },
+  "onboardingPortraitSkip": "Atla",
+  "@onboardingPortraitSkip": {
+    "description": "Skips the optional portrait step."
+  },
+  "onboardingPortraitAgeLabel": "Yaşın",
+  "@onboardingPortraitAgeLabel": {
+    "description": "Optional age field label."
+  },
+  "onboardingPortraitAgeHelper": "İsteğe bağlı. 13 ile 120 arası.",
+  "@onboardingPortraitAgeHelper": {
+    "description": "Helper for the optional age field."
+  },
+  "onboardingPortraitError": "Bu fotoğraf kullanılamadı. Başka bir tane dene.",
+  "@onboardingPortraitError": {
+    "description": "Shown when a chosen photo cannot be saved."
   }
 }

@@ -2658,6 +2658,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'The profile on this device couldn\'t be read. You can try again.';
 
   @override
+  String get onboardingPortraitTitle => 'A little about you';
+
+  @override
+  String get onboardingPortraitBody =>
+      'Add a photo, your name and your age if you want. They stay on this device. You can skip this.';
+
+  @override
+  String get onboardingPortraitPick => 'Add a photo';
+
+  @override
+  String get onboardingPortraitClear => 'Remove photo';
+
+  @override
+  String get onboardingPortraitSkip => 'Skip';
+
+  @override
+  String get onboardingPortraitAgeLabel => 'Your age';
+
+  @override
+  String get onboardingPortraitAgeHelper => 'Optional. From 13 to 120.';
+
+  @override
+  String get onboardingPortraitError =>
+      'That photo couldn\'t be used. Try another one.';
+
+  @override
   String get practicePause => 'Pause';
 
   @override
@@ -3511,6 +3537,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileAgeMinor => 'Under 18';
 
   @override
+  String profileAgeYears(int age) {
+    return 'Age $age';
+  }
+
+  @override
+  String get profileAgeLabel => 'Age';
+
+  @override
+  String get profileAgeHelper =>
+      'Optional. From 13 to 120. You can change it any time.';
+
+  @override
+  String get profileAgeInvalid => 'Age needs to be between 13 and 120.';
+
+  @override
+  String get profilePortraitPick => 'Add a photo';
+
+  @override
+  String get profilePortraitClear => 'Remove photo';
+
+  @override
+  String get profilePortraitError => 'That photo couldn\'t be used.';
+
+  @override
   String get profileGoalPhone => 'Phone calls';
 
   @override
@@ -3537,7 +3587,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileNameHelper => 'Optional. Only stored on this device.';
 
   @override
-  String get profileNameSave => 'Save name';
+  String get profileNameSave => 'Save';
 
   @override
   String get profileNameEmpty => 'Enter a name or nickname.';
@@ -3548,11 +3598,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get profileNameSaved => 'Your name was saved.';
+  String get profileNameSaved => 'Your details were saved.';
 
   @override
   String get profileNameSaveError =>
-      'Your name couldn\'t be saved. Please try again.';
+      'Your details couldn\'t be saved. Please try again.';
 
   @override
   String get profilePrivacyTitle => 'Privacy preferences';

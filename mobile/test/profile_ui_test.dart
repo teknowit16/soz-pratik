@@ -44,7 +44,7 @@ class _Strings {
 const _tr = _Strings(
   locale: trLocale,
   nameEmpty: 'Bir ad ya da takma ad yaz.',
-  nameSave: 'Adı kaydet',
+  nameSave: 'Kaydet',
   withdraw: 'Profil onayını geri al',
   withdrawBody: 'Pratik geçmişin ve ses kayıtların bu cihazda kalır',
   withdrawConfirm: 'Onayı geri al',
@@ -61,7 +61,7 @@ const _tr = _Strings(
 const _en = _Strings(
   locale: enLocale,
   nameEmpty: 'Enter a name or nickname.',
-  nameSave: 'Save name',
+  nameSave: 'Save',
   withdraw: 'Withdraw profile consent',
   withdrawBody: 'practice history and recordings stay on this device',
   withdrawConfirm: 'Withdraw consent',

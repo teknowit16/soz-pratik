@@ -2608,6 +2608,32 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu cihazdaki profil okunamadı. Tekrar deneyebilirsin.';
 
   @override
+  String get onboardingPortraitTitle => 'Seni tanıyalım';
+
+  @override
+  String get onboardingPortraitBody =>
+      'İstersen bir fotoğraf, adın ve yaşın kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.';
+
+  @override
+  String get onboardingPortraitPick => 'Fotoğraf ekle';
+
+  @override
+  String get onboardingPortraitClear => 'Fotoğrafı kaldır';
+
+  @override
+  String get onboardingPortraitSkip => 'Atla';
+
+  @override
+  String get onboardingPortraitAgeLabel => 'Yaşın';
+
+  @override
+  String get onboardingPortraitAgeHelper => 'İsteğe bağlı. 13 ile 120 arası.';
+
+  @override
+  String get onboardingPortraitError =>
+      'Bu fotoğraf kullanılamadı. Başka bir tane dene.';
+
+  @override
   String get practicePause => 'Duraklat';
 
   @override
@@ -3444,6 +3470,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileAgeMinor => '18 yaş altı';
 
   @override
+  String profileAgeYears(int age) {
+    return '$age yaş';
+  }
+
+  @override
+  String get profileAgeLabel => 'Yaş';
+
+  @override
+  String get profileAgeHelper =>
+      'İsteğe bağlı. 13 ile 120 arası. İstediğin zaman değişir.';
+
+  @override
+  String get profileAgeInvalid => 'Yaş 13 ile 120 arasında olmalı.';
+
+  @override
+  String get profilePortraitPick => 'Fotoğraf ekle';
+
+  @override
+  String get profilePortraitClear => 'Fotoğrafı kaldır';
+
+  @override
+  String get profilePortraitError => 'Bu fotoğraf kullanılamadı.';
+
+  @override
   String get profileGoalPhone => 'Telefon görüşmeleri';
 
   @override
@@ -3469,7 +3519,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileNameHelper => 'İsteğe bağlı. Yalnızca bu cihazda saklanır.';
 
   @override
-  String get profileNameSave => 'Adı kaydet';
+  String get profileNameSave => 'Kaydet';
 
   @override
   String get profileNameEmpty => 'Bir ad ya da takma ad yaz.';
@@ -3480,11 +3530,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get profileNameSaved => 'Adın kaydedildi.';
+  String get profileNameSaved => 'Bilgilerin kaydedildi.';
 
   @override
   String get profileNameSaveError =>
-      'Adın kaydedilemedi. Yeniden deneyebilirsin.';
+      'Bilgilerin kaydedilemedi. Yeniden deneyebilirsin.';
 
   @override
   String get profilePrivacyTitle => 'Gizlilik tercihleri';
