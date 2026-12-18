@@ -137,7 +137,7 @@ describe("intake routes", () => {
     expect(crisis.status).toBe(200);
     expect(await crisis.json()).toEqual({ crisis: true });
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(box.books.budget.used(GLOBAL_BUCKET, box.now)).toBe(0);
+    expect(box.books.budget.used(GLOBAL_BUCKET, box.now)).toBe(1);
 
     const idiom = await handleIntakeFollowups(
       post(box.token(), body("öldürücü bir sunum hazırlıyorum")),
@@ -145,6 +145,27 @@ describe("intake routes", () => {
     );
     expect(idiom.status).toBe(200);
     expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("rate limits a burst of crisis notes and still does not call the model", async () => {
+    const box = harness();
+    const token = box.token();
+    const fetchMock = vi.fn<typeof fetch>();
+    for (let i = 0; i < 12; i += 1) {
+      const allowed = await handleIntakeFollowups(
+        post(token, body("kendime zarar vermek istiyorum")),
+        { ...box.deps, fetch: fetchMock },
+      );
+      expect(allowed.status).toBe(200);
+    }
+    const limited = await handleIntakeFollowups(
+      post(token, body("kendime zarar vermek istiyorum")),
+      { ...box.deps, fetch: fetchMock },
+    );
+    expect(limited.status).toBe(429);
+    expect(await limited.json()).toEqual({ error: "rate_limited" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(box.books.budget.used(GLOBAL_BUCKET, box.now)).toBe(12);
   });
 
   it("answers 503 when the model does not write three questions", async () => {

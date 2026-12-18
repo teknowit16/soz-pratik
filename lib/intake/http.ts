@@ -1,6 +1,7 @@
 import { grokConfigFromEnv, type GrokFailure } from "@/lib/coach/grok";
 import {
   PAID_COSTS,
+  admitPaidRequest,
   errorResponse,
   guardPaidJson,
   json,
@@ -34,10 +35,11 @@ function security(deps: IntakeHttpDeps) {
 }
 
 /**
- * Same order as `guardPaidJson`, with two stops that must not spend quota:
- * a crisis note returns before admission, and a missing API key returns 503
- * `ai_unavailable` before `admitPaidRequest`. The body can be read only once,
- * so the key check uses a clone and `guardPaidJson` then admits at chat weight.
+ * Same order as `guardPaidJson`. A crisis note never calls the model, but it
+ * is admitted first so the route cannot be flooded past the paid limits. A
+ * missing API key still returns 503 `ai_unavailable` before admission, because
+ * that answer spends no model time. The body can be read only once, so the
+ * key check uses a clone and `guardPaidJson` then admits at chat weight.
  */
 async function openIntake(
   request: Request,
@@ -49,7 +51,11 @@ async function openIntake(
     maxBytes: INTAKE_LIMITS.maxBodyBytes,
   });
   if (!parsed.ok) return parsed;
-  if (intakeRequestHasCrisis(parsed.value)) return { ok: false, response: json(200, { crisis: true }) };
+  if (intakeRequestHasCrisis(parsed.value)) {
+    const admitted = admitPaidRequest(opened.value, PAID_COSTS.chat, security(deps));
+    if (!admitted.ok) return admitted;
+    return { ok: false, response: json(200, { crisis: true }) };
+  }
   if (grokConfigFromEnv(deps.env) === null) {
     deps.log?.("[intake] unavailable: not_configured");
     return { ok: false, response: errorResponse(503, "ai_unavailable") };
