@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { journeyContextSchema, learnerProfileSchema } from "./profile";
+import { journeyContextSchema, learnerProfileSchema, personContextSchema } from "./profile";
 import { LOCALES, SCENARIOS } from "./scenarios";
 import { codePointLength } from "./text";
 
@@ -56,6 +56,7 @@ const chatMessages = messages.refine(
 const learner = {
   profile: learnerProfileSchema.optional(),
   journey: journeyContextSchema.optional(),
+  person: personContextSchema.optional(),
 };
 
 const roleplay = z.strictObject({

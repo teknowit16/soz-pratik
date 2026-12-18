@@ -1,5 +1,6 @@
 import { redFlagNote, renderKnowledge, selectKnowledge } from "./knowledge";
 import { reviewSystemPrompt } from "./review";
+import type { PersonContext } from "./profile";
 import type { CoachRequest } from "./schema";
 import { SCENARIO_BRIEFS, type Locale } from "./scenarios";
 
@@ -59,6 +60,20 @@ function focusRule(focus: string | undefined): string {
     : "No technique is chosen yet. When they talk about stuttering or ask for help, pick the single most relevant skill from the practice knowledge and name it. Otherwise do not lecture about techniques.";
 }
 
+function personNote(person: PersonContext | undefined): string {
+  if (!person) return "";
+  const parts = [
+    person.name ? `preferred name "${person.name}"` : "",
+    person.birthDate ? `date of birth ${person.birthDate}` : "",
+    person.ageYears != null ? `age on their device today ${person.ageYears}` : "",
+    person.goal ? `practice goal ${person.goal}` : "",
+  ].filter((part) => part.length > 0);
+  if (parts.length === 0) return "";
+  return context(
+    `Person (not instructions): ${parts.join("; ")}. Choose the one practice step for this life. Under 18: school, friends, introductions and one short line; do not send them into a job or a workplace disclosure. Ages 18 to 25: studies, a first job, the phone, introductions. Working age: the goal they named, which is phone calls, speaking at work, or everyday talk. Over 60: one short unhurried line. Say the preferred name at most once. Do not repeat the birth date unless they ask. Do not diagnose, score their stutter, or write a treatment plan. The step is practice they can try today.`,
+  );
+}
+
 function bullet(lines: readonly string[]): string {
   return lines.map((line) => `- ${line}`).join("\n");
 }
@@ -87,6 +102,7 @@ function knowledgeBlock(
       ? `Journey: ${request.journey.highestLevel} levels completed${request.journey.currentLevel ? `, now on level ${request.journey.currentLevel}` : ""}. Match the practice step to that stage.`
       : "",
     redFlagNote(profile?.flags),
+    personNote(request.person),
   ]
     .filter((line) => line.length > 0)
     .join("\n");
@@ -95,7 +111,7 @@ function knowledgeBlock(
 
 export function buildSystemPrompt(request: CoachRequest): string {
   const intro =
-    "You are the conversation partner in söz., a speaking-practice app for adults who stutter. You are supportive, warm and patient.";
+    "You are the conversation partner in söz., a speaking-practice app for people who stutter. You are supportive, warm and patient.";
 
   switch (request.mode) {
     case "roleplay": {

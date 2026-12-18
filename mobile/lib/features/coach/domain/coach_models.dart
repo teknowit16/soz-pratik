@@ -56,6 +56,7 @@ final class CoachRequest {
     this.sceneAlt,
     this.profile,
     this.journey,
+    this.person,
     List<String> scenePrompts = const [],
     List<CoachTurn> messages = const [],
   }) : scenePrompts = List.unmodifiable(scenePrompts),
@@ -70,6 +71,7 @@ final class CoachRequest {
   final String? sceneAlt;
   final LearnerProfile? profile;
   final JourneyContext? journey;
+  final PersonContext? person;
   final List<String> scenePrompts;
   final List<CoachTurn> messages;
 
@@ -84,6 +86,7 @@ final class CoachRequest {
     messages: messages,
     profile: context.profile,
     journey: context.journey,
+    person: context.person,
   );
 
   int get userTurns => messages.where((m) => m.role == CoachRole.user).length;
@@ -96,6 +99,7 @@ final class CoachRequest {
     final learner = <String, Object?>{
       if (profile != null) 'profile': profile!.toJson(),
       if (journey != null) 'journey': journey!.toJson(),
+      if (person != null && !person!.isEmpty) 'person': person!.toJson(),
     };
     return switch (mode) {
       CoachMode.roleplay => {

@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 import 'package:soz_pratik/features/journey/journey.dart';
+import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/l10n/generated/app_localizations.dart';
 
 import '../data/coach_consent_repository.dart';
@@ -81,7 +82,13 @@ final learnerContextLoaderProvider =
         } on Object {
           journey = null;
         }
-        return LearnerContext(profile: profile, journey: journey);
+        return LearnerContext(
+          profile: profile,
+          journey: journey,
+          person: PersonContext.fromUser(
+            ref.read(profileStateProvider).asData?.value,
+          ),
+        );
       };
     });
 

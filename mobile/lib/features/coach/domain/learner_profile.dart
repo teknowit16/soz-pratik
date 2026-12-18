@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:soz_pratik/features/journey/domain/journey_progress.dart';
+import 'package:soz_pratik/features/profile/domain/user_model.dart';
 
 /// Document key written by intake. The coach only reads it.
 const learnerProfileKey = 'intake.coachProfile.v1';
@@ -206,13 +207,76 @@ final class JourneyContext {
   };
 }
 
-/// What a coach request may attach. Both sides are optional.
+/// Name, birth date and practice goal the person chose to share with the coach.
+/// The photo never leaves the device.
+@immutable
+final class PersonContext {
+  const PersonContext({this.name, this.birthDate, this.ageYears, this.goal});
+
+  final String? name;
+
+  /// `YYYY-MM-DD`.
+  final String? birthDate;
+  final int? ageYears;
+
+  /// `phone`, `work` or `daily`.
+  final String? goal;
+
+  bool get isEmpty =>
+      name == null && birthDate == null && ageYears == null && goal == null;
+
+  Map<String, Object?> toJson() => {
+    if (name != null) 'name': name,
+    if (birthDate != null) 'birthDate': birthDate,
+    if (ageYears != null) 'ageYears': ageYears,
+    if (goal != null) 'goal': goal,
+  };
+
+  /// Drops anything the coach must not see: the photo, an unusable name, or
+  /// an age outside 13–120. Null when there is nothing to send.
+  static PersonContext? fromUser(UserModel? user) {
+    if (user == null) return null;
+    final rawName = user.displayName?.trim() ?? '';
+    final name =
+        rawName.isEmpty || rawName.runes.length > 50 || _control(rawName)
+        ? null
+        : rawName;
+    final born = user.birthDate;
+    final age = user.ageYears;
+    final safeAge = age != null && age >= minProfileAge && age <= maxProfileAge
+        ? age
+        : null;
+    final goal = switch (user.goal) {
+      PracticeGoal.phone => 'phone',
+      PracticeGoal.work => 'work',
+      PracticeGoal.daily => 'daily',
+      null => null,
+    };
+    final person = PersonContext(
+      name: name,
+      birthDate: born == null ? null : formatBirthDateIso(born),
+      ageYears: safeAge,
+      goal: goal,
+    );
+    return person.isEmpty ? null : person;
+  }
+}
+
+bool _control(String value) {
+  for (final unit in value.codeUnits) {
+    if (unit < 32 || unit == 127) return true;
+  }
+  return false;
+}
+
+/// What a coach request may attach. Every side is optional.
 @immutable
 final class LearnerContext {
-  const LearnerContext({this.profile, this.journey});
+  const LearnerContext({this.profile, this.journey, this.person});
 
   final LearnerProfile? profile;
   final JourneyContext? journey;
+  final PersonContext? person;
 }
 
 bool _level(Object? value) =>

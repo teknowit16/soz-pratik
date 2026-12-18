@@ -135,6 +135,14 @@ describe("coachRequestSchema", () => {
     expect(coachRequestSchema.safeParse({ ...roleplay, journey: { highestLevel: 0, currentLevel: 0 } }).success).toBe(false);
   });
 
+  it("accepts the person's name, birth date and goal, and rejects a bad date", () => {
+    const person = { name: "Ada", birthDate: "1992-12-18", ageYears: 34, goal: "work" };
+    expect(coachRequestSchema.safeParse({ ...roleplay, person }).success).toBe(true);
+    expect(coachRequestSchema.safeParse({ ...roleplay, person: { birthDate: "1992-02-31" } }).success).toBe(false);
+    expect(coachRequestSchema.safeParse({ ...roleplay, person: {} }).success).toBe(false);
+    expect(coachRequestSchema.safeParse({ ...roleplay, person: { goal: "therapy" } }).success).toBe(false);
+  });
+
   it("counts Turkish characters and emoji as single characters", () => {
     const text = "ğ".repeat(LIMITS.maxMessageChars);
     expect(

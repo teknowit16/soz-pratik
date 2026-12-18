@@ -3473,14 +3473,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileBirthHelper =>
-      'İsteğe bağlı. Gün, ay ve yıl. Örnek: 18.12.1998. 13 ile 120 yaş arası.';
+      'Takvimden seç veya gün ay yıl yaz. Noktalar kendiliğinden gelir. 13 ile 120 yaş arası.';
 
   @override
   String get profileBirthInvalid =>
       'Doğum tarihini gün.ay.yıl olarak yaz. 13 ile 120 yaş arasında olmalı.';
 
   @override
-  String get profileBirthCalendar => 'Takvimden seç';
+  String get profileBirthCalendar => 'Takvimi aç';
+
+  @override
+  String get profileBirthChangeYear => 'Yılı seç';
 
   @override
   String profileBirthSummary(String date, int age) {

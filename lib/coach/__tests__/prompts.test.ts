@@ -71,6 +71,18 @@ describe("buildSystemPrompt", () => {
     expect(prompt).toContain("<context>");
   });
 
+  it("uses the person's age and goal when choosing the step", () => {
+    const prompt = buildSystemPrompt({
+      ...freeChat,
+      person: { name: "Ada", birthDate: "1992-12-18", ageYears: 34, goal: "work" },
+    });
+    expect(prompt).toContain('preferred name "Ada"');
+    expect(prompt).toContain("date of birth 1992-12-18");
+    expect(prompt).toContain("age on their device today 34");
+    expect(prompt).toContain("practice goal work");
+    expect(prompt).toContain("write a treatment plan");
+  });
+
   it("leaves picture questions as questions", () => {
     const prompt = buildSystemPrompt({
       locale: "tr",

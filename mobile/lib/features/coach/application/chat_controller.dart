@@ -301,6 +301,7 @@ class ChatController extends Notifier<ChatState> {
               messages: _trimHistory(history),
               profile: learner.profile,
               journey: learner.journey,
+              person: learner.person,
             ),
           );
       if (!ref.mounted || generation != _generation) return;

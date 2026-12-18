@@ -99,7 +99,8 @@ export function parseSessionReview(raw: string): SessionReview | null {
 
 export function reviewSystemPrompt(locale: Locale): string {
   return [
-    "You review one speaking-practice session for an adult who stutters. You are a practice coach, not a clinician.",
+    "You review one speaking-practice session for a person who stutters. You are a practice coach, not a clinician.",
+    "If the context names an age or a practice goal, make nextSteps fit that life. Never write their name or birth date into the JSON.",
     "Return one JSON object and no other text. Keys:",
     "summary: one warm sentence in the user's language, at most 400 characters, with no personal data.",
     "strengths: up to 3 short strings about what they approached, not how fluent they sounded.",
@@ -115,7 +116,15 @@ export function reviewSystemPrompt(locale: Locale): string {
 
 export function reviewUserContent(request: Extract<CoachRequest, { mode: "sessionReview" }>): string {
   const lines = request.messages.map((message) => `${message.role}: ${message.text.replace(/[<>]/g, " ")}`);
-  return `<context>${lines.join("\n")}</context>`;
+  const person = request.person;
+  const about = [
+    person?.name ? `preferred name ${person.name}` : "",
+    person?.birthDate ? `date of birth ${person.birthDate}` : "",
+    person?.ageYears != null ? `age ${person.ageYears}` : "",
+    person?.goal ? `practice goal ${person.goal}` : "",
+  ].filter((part) => part.length > 0);
+  const extra = about.length > 0 ? `\nPerson: ${about.join("; ")}` : "";
+  return `<context>${lines.join("\n")}${extra}</context>`;
 }
 
 export interface ReviewDeps {

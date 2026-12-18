@@ -68,6 +68,18 @@ int ageInYears(DateTime birth, DateTime today) {
   return age;
 }
 
+/// Turns `18121998` or `18.12.1998` into `18.12.1998` while the person types.
+String maskBirthDateTyping(String raw) {
+  final digits = raw.replaceAll(RegExp(r'\D'), '');
+  final clipped = digits.length > 8 ? digits.substring(0, 8) : digits;
+  final out = StringBuffer();
+  for (var i = 0; i < clipped.length; i++) {
+    if (i == 2 || i == 4) out.write('.');
+    out.write(clipped[i]);
+  }
+  return out.toString();
+}
+
 /// `18.12.1998`, the form people type and the calendar writes back.
 String formatBirthDateInput(DateTime date) {
   final day = date.day.toString().padLeft(2, '0');

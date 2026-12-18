@@ -4,6 +4,13 @@ import 'package:soz_pratik/features/profile/domain/birth_date.dart';
 void main() {
   final today = DateTime(2026, 12, 18);
 
+  test('typing gains dots without a second field', () {
+    expect(maskBirthDateTyping('1812'), '18.12');
+    expect(maskBirthDateTyping('18121998'), '18.12.1998');
+    expect(maskBirthDateTyping('18.12.1998'), '18.12.1998');
+    expect(maskBirthDateTyping('181219981'), '18.12.1998');
+  });
+
   test('reads a full day, month and year', () {
     final spoken = parseBirthDate('18.12.1992', today: today);
     final slashed = parseBirthDate('18/12/1992', today: today);

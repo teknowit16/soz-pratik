@@ -6026,7 +6026,7 @@ abstract class AppLocalizations {
   /// Helper under the birth-date field.
   ///
   /// In tr, this message translates to:
-  /// **'İsteğe bağlı. Gün, ay ve yıl. Örnek: 18.12.1998. 13 ile 120 yaş arası.'**
+  /// **'Takvimden seç veya gün ay yıl yaz. Noktalar kendiliğinden gelir. 13 ile 120 yaş arası.'**
   String get profileBirthHelper;
 
   /// Shown when the birth date is not a real date in range.
@@ -6035,11 +6035,17 @@ abstract class AppLocalizations {
   /// **'Doğum tarihini gün.ay.yıl olarak yaz. 13 ile 120 yaş arasında olmalı.'**
   String get profileBirthInvalid;
 
-  /// Tooltip for the button that opens the date picker.
+  /// Opens the calendar popup.
   ///
   /// In tr, this message translates to:
-  /// **'Takvimden seç'**
+  /// **'Takvimi aç'**
   String get profileBirthCalendar;
+
+  /// Switches the calendar popup to a year grid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yılı seç'**
+  String get profileBirthChangeYear;
 
   /// Profile pill with the birth date and the age it implies.
   ///

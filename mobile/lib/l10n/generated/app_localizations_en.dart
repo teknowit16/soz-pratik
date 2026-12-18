@@ -3540,14 +3540,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileBirthHelper =>
-      'Optional. Day, month and year, for example 18.12.1998. From age 13 to 120.';
+      'Choose a day on the calendar, or type the day, month and year. Dots are added for you. From age 13 to 120.';
 
   @override
   String get profileBirthInvalid =>
       'Enter the date as day.month.year, from age 13 to 120.';
 
   @override
-  String get profileBirthCalendar => 'Choose from the calendar';
+  String get profileBirthCalendar => 'Open the calendar';
+
+  @override
+  String get profileBirthChangeYear => 'Choose the year';
 
   @override
   String profileBirthSummary(String date, int age) {
