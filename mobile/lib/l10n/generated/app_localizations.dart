@@ -4562,7 +4562,7 @@ abstract class AppLocalizations {
   /// Explains that the portrait step is optional and local.
   ///
   /// In tr, this message translates to:
-  /// **'İstersen bir fotoğraf, adın ve yaşın kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.'**
+  /// **'İstersen bir fotoğraf, adın ve doğum tarihin kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.'**
   String get onboardingPortraitBody;
 
   /// Button that opens the photo picker.
@@ -4583,22 +4583,10 @@ abstract class AppLocalizations {
   /// **'Atla'**
   String get onboardingPortraitSkip;
 
-  /// Optional age field label.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaşın'**
-  String get onboardingPortraitAgeLabel;
-
-  /// Helper for the optional age field.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsteğe bağlı. 13 ile 120 arası.'**
-  String get onboardingPortraitAgeHelper;
-
   /// Shown when a chosen photo cannot be saved.
   ///
   /// In tr, this message translates to:
-  /// **'Bu fotoğraf kullanılamadı. Başka bir tane dene.'**
+  /// **'Bu fotoğraf açılamadı. Başka bir görsel dene.'**
   String get onboardingPortraitError;
 
   /// Pause button on timed exercise players.
@@ -6029,23 +6017,35 @@ abstract class AppLocalizations {
   /// **'{age} yaş'**
   String profileAgeYears(int age);
 
-  /// Label for the optional age field in settings.
+  /// Label for the optional full birth date.
   ///
   /// In tr, this message translates to:
-  /// **'Yaş'**
-  String get profileAgeLabel;
+  /// **'Doğum tarihi'**
+  String get profileBirthLabel;
 
-  /// Helper for the settings age field.
+  /// Helper under the birth-date field.
   ///
   /// In tr, this message translates to:
-  /// **'İsteğe bağlı. 13 ile 120 arası. İstediğin zaman değişir.'**
-  String get profileAgeHelper;
+  /// **'İsteğe bağlı. Gün, ay ve yıl. Örnek: 18.12.1998. 13 ile 120 yaş arası.'**
+  String get profileBirthHelper;
 
-  /// Shown when the typed age is not a usable number.
+  /// Shown when the birth date is not a real date in range.
   ///
   /// In tr, this message translates to:
-  /// **'Yaş 13 ile 120 arasında olmalı.'**
-  String get profileAgeInvalid;
+  /// **'Doğum tarihini gün.ay.yıl olarak yaz. 13 ile 120 yaş arasında olmalı.'**
+  String get profileBirthInvalid;
+
+  /// Tooltip for the button that opens the date picker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvimden seç'**
+  String get profileBirthCalendar;
+
+  /// Profile pill with the birth date and the age it implies.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} · {age} yaş'**
+  String profileBirthSummary(String date, int age);
 
   /// Opens the photo picker from settings.
   ///
@@ -6053,17 +6053,23 @@ abstract class AppLocalizations {
   /// **'Fotoğraf ekle'**
   String get profilePortraitPick;
 
-  /// Clears the profile photo. Saved with the name.
+  /// Clears the profile photo and saves that choice.
   ///
   /// In tr, this message translates to:
   /// **'Fotoğrafı kaldır'**
   String get profilePortraitClear;
 
-  /// Shown when a chosen photo cannot be prepared.
+  /// Stays on screen when a chosen photo cannot be prepared.
   ///
   /// In tr, this message translates to:
-  /// **'Bu fotoğraf kullanılamadı.'**
+  /// **'Bu fotoğraf açılamadı. Başka bir görsel dene.'**
   String get profilePortraitError;
+
+  /// Stays on screen when the prepared photo cannot be stored.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf bu cihaza kaydedilemedi. Yeniden dene.'**
+  String get profilePortraitSaveError;
 
   /// Practice goal: phone calls.
   ///

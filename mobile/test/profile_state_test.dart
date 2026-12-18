@@ -135,36 +135,42 @@ void main() {
     final state = container.read(profileStateProvider.notifier);
     final portrait = Uint8List.fromList(const [137, 80, 78, 71]);
 
+    final born = DateTime(1992, 12, 18);
     await state.completeOnboarding(
       ageGroup: AgeGroup.adult,
       goal: PracticeGoal.daily,
       acceptLocalProfile: true,
       displayName: 'Ada',
-      ageYears: 34,
+      birthDate: born,
       portraitPng: portrait,
     );
     expect(repository.user.displayName, 'Ada');
-    expect(repository.user.ageYears, 34);
+    expect(repository.user.birthDate, born);
+    expect(repository.user.ageYears, ageInYears(born, DateTime.now()));
     expect(repository.user.portraitPng, portrait);
 
     final stored = UserModel.fromJson(repository.user.toJson());
-    expect(stored.ageYears, 34);
+    expect(stored.birthDate, born);
     expect(stored.portraitPng, portrait);
+    expect(stored.toJson().containsKey('ageYears'), isFalse);
 
-    await state.updatePersonal(
-      name: 'Ada',
-      portraitPng: null,
-      clearPortrait: true,
-    );
-    expect(repository.user.ageYears, isNull);
+    await state.updatePortrait(clear: true);
+    expect(repository.user.birthDate, born);
     expect(repository.user.portraitPng, isNull);
     expect(repository.user.toJson().containsKey('portraitPng'), isFalse);
 
+    await state.updatePersonal(name: 'Ada', updateBirthDate: true);
+    expect(repository.user.birthDate, isNull);
+
     await expectLater(
-      state.updatePersonal(name: 'Ada', ageYears: 4),
+      state.updatePersonal(
+        name: 'Ada',
+        birthDate: DateTime(DateTime.now().year - 5, 6, 15),
+        updateBirthDate: true,
+      ),
       throwsArgumentError,
     );
-    expect(repository.user.ageYears, isNull);
+    expect(repository.user.birthDate, isNull);
   });
 
   test('display names are validated with typed errors', () {
@@ -340,7 +346,11 @@ void main() {
         },
       ],
     });
+    expect(legacy.birthDate, isNull);
     expect(legacy.ageYears, isNull);
+    final rememberedAge = UserModel.fromJson({'id': 'guest', 'ageYears': 34});
+    expect(rememberedAge.birthDate, isNull);
+    expect(rememberedAge.ageYears, 34);
     expect(legacy.portraitPng, isNull);
     expect(legacy.onboardingCompleted, isFalse);
     expect(legacy.speechAnalysisAllowed, isFalse);

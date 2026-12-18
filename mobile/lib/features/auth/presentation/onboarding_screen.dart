@@ -1,8 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/l10n/l10n.dart';
 import 'package:soz_pratik/core/theme/soz_theme.dart';
 import 'package:soz_pratik/features/intake/application/intake_launch.dart';
+import 'package:soz_pratik/features/profile/presentation/birth_date_field.dart';
 import 'package:soz_pratik/features/profile/presentation/portrait_avatar.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/progress/progress.dart';
@@ -708,15 +711,15 @@ class _PortraitStepState extends ConsumerState<_PortraitStep> {
   late final _name = TextEditingController(
     text: widget.draft.displayName ?? '',
   );
-  late final _age = TextEditingController(
-    text: widget.draft.ageYears?.toString() ?? '',
-  );
+  late final _birth = TextEditingController(text: widget.draft.birthDateText);
+  late Uint8List? _photo = widget.draft.portraitPng;
+  String? _photoError;
   var _picking = false;
 
   @override
   void dispose() {
     _name.dispose();
-    _age.dispose();
+    _birth.dispose();
     super.dispose();
   }
 
@@ -726,41 +729,35 @@ class _PortraitStepState extends ConsumerState<_PortraitStep> {
     return error.message(context.l10n);
   }
 
-  String? _ageError() {
-    final text = _age.text.trim();
-    if (text.isEmpty) return null;
-    final age = int.tryParse(text);
-    if (age == null || age < minProfileAge || age > maxProfileAge) {
-      return context.l10n.profileAgeInvalid;
-    }
-    return null;
-  }
-
   void _publish() {
-    final ageText = _age.text.trim();
-    final age = int.tryParse(ageText);
     final name = _name.text.trim();
+    final date = _birth.text.trim();
     widget.notifier.setPortrait(
       displayName: name.isEmpty ? null : name,
       clearName: name.isEmpty,
-      ageYears: age,
-      clearAge: age == null,
+      birthDateText: date,
+      clearBirthDate: date.isEmpty,
     );
   }
 
   Future<void> _pick() async {
     if (_picking) return;
-    setState(() => _picking = true);
-    final l10n = context.l10n;
+    setState(() {
+      _picking = true;
+      _photoError = null;
+    });
     try {
-      final png = await pickPortrait();
-      if (!mounted || png == null) return;
-      widget.notifier.setPortrait(portraitPng: png);
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.onboardingPortraitError)));
+      final result = await pickPortrait();
+      if (!mounted) return;
+      switch (result) {
+        case PortraitCancelled():
+          return;
+        case PortraitFailed():
+          setState(() => _photoError = context.l10n.onboardingPortraitError);
+          return;
+        case PortraitReady(:final png):
+          setState(() => _photo = png);
+          widget.notifier.setPortrait(portraitPng: png);
       }
     } finally {
       if (mounted) setState(() => _picking = false);
@@ -771,15 +768,15 @@ class _PortraitStepState extends ConsumerState<_PortraitStep> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tokens = context.tokens;
-    final draft = widget.draft;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Center(
           child: PortraitAvatar(
-            bytes: draft.portraitPng,
+            bytes: _photo,
             name: _name.text,
             size: 96,
+            busy: _picking,
           ),
         ),
         SizedBox(height: tokens.space3),
@@ -794,16 +791,33 @@ class _PortraitStepState extends ConsumerState<_PortraitStep> {
               icon: const Icon(Icons.add_a_photo_rounded),
               label: Text(l10n.onboardingPortraitPick),
             ),
-            if (draft.portraitPng != null)
+            if (_photo != null)
               TextButton(
                 key: const ValueKey('onboarding-portrait-clear'),
                 onPressed: () {
+                  setState(() {
+                    _photo = null;
+                    _photoError = null;
+                  });
                   widget.notifier.setPortrait(clearPortrait: true);
                 },
                 child: Text(l10n.onboardingPortraitClear),
               ),
           ],
         ),
+        if (_photoError case final error?) ...[
+          SizedBox(height: tokens.space3),
+          Semantics(
+            liveRegion: true,
+            child: InfoCallout(
+              key: const ValueKey('onboarding-portrait-error'),
+              icon: Icons.error_rounded,
+              text: error,
+              color: SozPalette.danger,
+              background: SozPalette.dangerSoft,
+            ),
+          ),
+        ],
         SizedBox(height: tokens.space5),
         TextField(
           key: const ValueKey('onboarding-portrait-name'),
@@ -817,18 +831,11 @@ class _PortraitStepState extends ConsumerState<_PortraitStep> {
           ),
         ),
         SizedBox(height: tokens.space3),
-        TextField(
-          key: const ValueKey('onboarding-portrait-age'),
-          controller: _age,
-          keyboardType: TextInputType.number,
-          onChanged: (_) => _publish(),
-          decoration: InputDecoration(
-            labelText: l10n.onboardingPortraitAgeLabel,
-            helperText: l10n.onboardingPortraitAgeHelper,
-            helperMaxLines: 2,
-            errorText: _ageError(),
-            errorMaxLines: 2,
-          ),
+        BirthDateField(
+          controller: _birth,
+          fieldKey: const ValueKey('onboarding-birth-date'),
+          calendarKey: const ValueKey('onboarding-birth-calendar'),
+          onChanged: _publish,
         ),
         SizedBox(height: tokens.space4),
         TextButton(

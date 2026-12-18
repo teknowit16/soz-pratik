@@ -23,7 +23,9 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
       allowLocalAudio: user?.localAudioAllowed ?? false,
       allowSpeechAnalysis: user?.speechAnalysisAllowed ?? false,
       displayName: user?.displayName,
-      ageYears: user?.ageYears,
+      birthDateText: user?.birthDate == null
+          ? ''
+          : formatBirthDateInput(user!.birthDate!),
       portraitPng: user?.portraitPng,
     );
   }
@@ -50,15 +52,15 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
   void setPortrait({
     String? displayName,
     bool clearName = false,
-    int? ageYears,
-    bool clearAge = false,
+    String? birthDateText,
+    bool clearBirthDate = false,
     Uint8List? portraitPng,
     bool clearPortrait = false,
   }) => state = state.withPortrait(
     displayName: displayName,
     clearName: clearName,
-    ageYears: ageYears,
-    clearAge: clearAge,
+    birthDateText: birthDateText,
+    clearBirthDate: clearBirthDate,
     portraitPng: portraitPng,
     clearPortrait: clearPortrait,
   );
@@ -90,7 +92,7 @@ final class OnboardingNotifier extends Notifier<OnboardingDraft> {
           allowLocalAudio: draft.effectiveLocalAudio,
           allowSpeechAnalysis: draft.effectiveSpeechAnalysis,
           displayName: draft.displayName,
-          ageYears: draft.ageYears,
+          birthDate: draft.birthDate,
           portraitPng: draft.portraitPng,
         );
   }

@@ -2662,7 +2662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingPortraitBody =>
-      'Add a photo, your name and your age if you want. They stay on this device. You can skip this.';
+      'Add a photo, your name and your date of birth if you want. They stay on this device. You can skip this.';
 
   @override
   String get onboardingPortraitPick => 'Add a photo';
@@ -2674,14 +2674,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingPortraitSkip => 'Skip';
 
   @override
-  String get onboardingPortraitAgeLabel => 'Your age';
-
-  @override
-  String get onboardingPortraitAgeHelper => 'Optional. From 13 to 120.';
-
-  @override
   String get onboardingPortraitError =>
-      'That photo couldn\'t be used. Try another one.';
+      'That photo couldn\'t be opened. Try another one.';
 
   @override
   String get practicePause => 'Pause';
@@ -3542,14 +3536,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get profileAgeLabel => 'Age';
+  String get profileBirthLabel => 'Date of birth';
 
   @override
-  String get profileAgeHelper =>
-      'Optional. From 13 to 120. You can change it any time.';
+  String get profileBirthHelper =>
+      'Optional. Day, month and year, for example 18.12.1998. From age 13 to 120.';
 
   @override
-  String get profileAgeInvalid => 'Age needs to be between 13 and 120.';
+  String get profileBirthInvalid =>
+      'Enter the date as day.month.year, from age 13 to 120.';
+
+  @override
+  String get profileBirthCalendar => 'Choose from the calendar';
+
+  @override
+  String profileBirthSummary(String date, int age) {
+    return '$date · age $age';
+  }
 
   @override
   String get profilePortraitPick => 'Add a photo';
@@ -3558,7 +3561,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePortraitClear => 'Remove photo';
 
   @override
-  String get profilePortraitError => 'That photo couldn\'t be used.';
+  String get profilePortraitError =>
+      'That photo couldn\'t be opened. Try another one.';
+
+  @override
+  String get profilePortraitSaveError =>
+      'The photo couldn\'t be saved on this device. Try again.';
 
   @override
   String get profileGoalPhone => 'Phone calls';

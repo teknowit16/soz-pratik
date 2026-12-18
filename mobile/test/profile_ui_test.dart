@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
+import 'package:soz_pratik/features/profile/presentation/portrait_avatar.dart';
 import 'package:soz_pratik/features/profile/profile.dart';
 import 'package:soz_pratik/features/settings/settings.dart';
 
@@ -301,4 +304,49 @@ void main() {
       });
     });
   }
+
+  testWidgets(
+    'a rejected photo stays visible and a good one is saved at once',
+    (tester) async {
+      addTearDown(() => portraitChooser = pickPortraitFromGallery);
+      final repository = MemoryProfileRepository(ageGroup: AgeGroup.adult);
+      portraitChooser = () async => const PortraitFailed();
+      await pumpAccountScreen(
+        tester,
+        const Scaffold(body: ProfileSettingsScreen()),
+        locale: trLocale,
+        profile: repository,
+      );
+
+      await _tap(tester, _key('profile-portrait-pick'));
+      expect(
+        find.text('Bu fotoğraf açılamadı. Başka bir görsel dene.'),
+        findsOneWidget,
+      );
+      expect(repository.user.portraitPng, isNull);
+      expect(find.byType(Image), findsNothing);
+
+      final png = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+      );
+      repository.failNextSave = true;
+      portraitChooser = () async => PortraitReady(png);
+      await _tap(tester, _key('profile-portrait-pick'));
+      expect(
+        find.text('Fotoğraf bu cihaza kaydedilemedi. Yeniden dene.'),
+        findsOneWidget,
+      );
+      expect(repository.user.portraitPng, isNull);
+      expect(find.byType(Image), findsNothing);
+
+      repository.failNextSave = false;
+      await _tap(tester, _key('profile-portrait-pick'));
+      expect(
+        find.byKey(const ValueKey('profile-portrait-error')),
+        findsNothing,
+      );
+      expect(repository.user.portraitPng, png);
+      expect(find.byType(Image), findsOneWidget);
+    },
+  );
 }

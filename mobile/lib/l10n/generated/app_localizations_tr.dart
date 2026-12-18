@@ -2612,7 +2612,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboardingPortraitBody =>
-      'İstersen bir fotoğraf, adın ve yaşın kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.';
+      'İstersen bir fotoğraf, adın ve doğum tarihin kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.';
 
   @override
   String get onboardingPortraitPick => 'Fotoğraf ekle';
@@ -2624,14 +2624,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingPortraitSkip => 'Atla';
 
   @override
-  String get onboardingPortraitAgeLabel => 'Yaşın';
-
-  @override
-  String get onboardingPortraitAgeHelper => 'İsteğe bağlı. 13 ile 120 arası.';
-
-  @override
   String get onboardingPortraitError =>
-      'Bu fotoğraf kullanılamadı. Başka bir tane dene.';
+      'Bu fotoğraf açılamadı. Başka bir görsel dene.';
 
   @override
   String get practicePause => 'Duraklat';
@@ -3475,14 +3469,23 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get profileAgeLabel => 'Yaş';
+  String get profileBirthLabel => 'Doğum tarihi';
 
   @override
-  String get profileAgeHelper =>
-      'İsteğe bağlı. 13 ile 120 arası. İstediğin zaman değişir.';
+  String get profileBirthHelper =>
+      'İsteğe bağlı. Gün, ay ve yıl. Örnek: 18.12.1998. 13 ile 120 yaş arası.';
 
   @override
-  String get profileAgeInvalid => 'Yaş 13 ile 120 arasında olmalı.';
+  String get profileBirthInvalid =>
+      'Doğum tarihini gün.ay.yıl olarak yaz. 13 ile 120 yaş arasında olmalı.';
+
+  @override
+  String get profileBirthCalendar => 'Takvimden seç';
+
+  @override
+  String profileBirthSummary(String date, int age) {
+    return '$date · $age yaş';
+  }
 
   @override
   String get profilePortraitPick => 'Fotoğraf ekle';
@@ -3491,7 +3494,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profilePortraitClear => 'Fotoğrafı kaldır';
 
   @override
-  String get profilePortraitError => 'Bu fotoğraf kullanılamadı.';
+  String get profilePortraitError =>
+      'Bu fotoğraf açılamadı. Başka bir görsel dene.';
+
+  @override
+  String get profilePortraitSaveError =>
+      'Fotoğraf bu cihaza kaydedilemedi. Yeniden dene.';
 
   @override
   String get profileGoalPhone => 'Telefon görüşmeleri';

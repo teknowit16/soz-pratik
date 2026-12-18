@@ -3437,7 +3437,7 @@
   "@onboardingPortraitTitle": {
     "description": "Optional first-run step for a photo, name and age."
   },
-  "onboardingPortraitBody": "İstersen bir fotoğraf, adın ve yaşın kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.",
+  "onboardingPortraitBody": "İstersen bir fotoğraf, adın ve doğum tarihin kalsın. Bunlar yalnızca bu cihazda durur. Atlayabilirsin.",
   "@onboardingPortraitBody": {
     "description": "Explains that the portrait step is optional and local."
   },
@@ -3453,15 +3453,7 @@
   "@onboardingPortraitSkip": {
     "description": "Skips the optional portrait step."
   },
-  "onboardingPortraitAgeLabel": "Yaşın",
-  "@onboardingPortraitAgeLabel": {
-    "description": "Optional age field label."
-  },
-  "onboardingPortraitAgeHelper": "İsteğe bağlı. 13 ile 120 arası.",
-  "@onboardingPortraitAgeHelper": {
-    "description": "Helper for the optional age field."
-  },
-  "onboardingPortraitError": "Bu fotoğraf kullanılamadı. Başka bir tane dene.",
+  "onboardingPortraitError": "Bu fotoğraf açılamadı. Başka bir görsel dene.",
   "@onboardingPortraitError": {
     "description": "Shown when a chosen photo cannot be saved."
   },
@@ -4691,17 +4683,33 @@
       }
     }
   },
-  "profileAgeLabel": "Yaş",
-  "@profileAgeLabel": {
-    "description": "Label for the optional age field in settings."
+  "profileBirthLabel": "Doğum tarihi",
+  "@profileBirthLabel": {
+    "description": "Label for the optional full birth date."
   },
-  "profileAgeHelper": "İsteğe bağlı. 13 ile 120 arası. İstediğin zaman değişir.",
-  "@profileAgeHelper": {
-    "description": "Helper for the settings age field."
+  "profileBirthHelper": "İsteğe bağlı. Gün, ay ve yıl. Örnek: 18.12.1998. 13 ile 120 yaş arası.",
+  "@profileBirthHelper": {
+    "description": "Helper under the birth-date field."
   },
-  "profileAgeInvalid": "Yaş 13 ile 120 arasında olmalı.",
-  "@profileAgeInvalid": {
-    "description": "Shown when the typed age is not a usable number."
+  "profileBirthInvalid": "Doğum tarihini gün.ay.yıl olarak yaz. 13 ile 120 yaş arasında olmalı.",
+  "@profileBirthInvalid": {
+    "description": "Shown when the birth date is not a real date in range."
+  },
+  "profileBirthCalendar": "Takvimden seç",
+  "@profileBirthCalendar": {
+    "description": "Tooltip for the button that opens the date picker."
+  },
+  "profileBirthSummary": "{date} · {age} yaş",
+  "@profileBirthSummary": {
+    "description": "Profile pill with the birth date and the age it implies.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      }
+    }
   },
   "profilePortraitPick": "Fotoğraf ekle",
   "@profilePortraitPick": {
@@ -4709,11 +4717,15 @@
   },
   "profilePortraitClear": "Fotoğrafı kaldır",
   "@profilePortraitClear": {
-    "description": "Clears the profile photo. Saved with the name."
+    "description": "Clears the profile photo and saves that choice."
   },
-  "profilePortraitError": "Bu fotoğraf kullanılamadı.",
+  "profilePortraitError": "Bu fotoğraf açılamadı. Başka bir görsel dene.",
   "@profilePortraitError": {
-    "description": "Shown when a chosen photo cannot be prepared."
+    "description": "Stays on screen when a chosen photo cannot be prepared."
+  },
+  "profilePortraitSaveError": "Fotoğraf bu cihaza kaydedilemedi. Yeniden dene.",
+  "@profilePortraitSaveError": {
+    "description": "Stays on screen when the prepared photo cannot be stored."
   },
   "profileGoalPhone": "Telefon görüşmeleri",
   "@profileGoalPhone": {

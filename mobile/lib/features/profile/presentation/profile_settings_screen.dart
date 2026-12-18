@@ -9,6 +9,7 @@ import 'package:soz_pratik/core/ui/ui.dart';
 
 import '../domain/privacy_consent.dart';
 import '../domain/user_model.dart';
+import 'birth_date_field.dart';
 import 'portrait_avatar.dart';
 import 'info_widgets.dart';
 import 'privacy_controls.dart';
@@ -189,44 +190,43 @@ enum _Outcome { success, failure }
 class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
   final _form = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.user.displayName);
-  late final _age = TextEditingController(
-    text: widget.user.ageYears?.toString() ?? '',
+  late final _birth = TextEditingController(
+    text: widget.user.birthDate == null
+        ? ''
+        : formatBirthDateInput(widget.user.birthDate!),
   );
   late Uint8List? _portrait = widget.user.portraitPng;
-  var _clearPortrait = false;
+  var _birthTouched = false;
   bool _saving = false;
   bool _picking = false;
+  String? _portraitError;
   (String, _Outcome)? _message;
 
   @override
   void dispose() {
     _name.dispose();
-    _age.dispose();
+    _birth.dispose();
     super.dispose();
-  }
-
-  String? _validateAge(String? input) {
-    final text = input?.trim() ?? '';
-    if (text.isEmpty) return null;
-    final age = int.tryParse(text);
-    if (age == null || age < minProfileAge || age > maxProfileAge) {
-      return context.l10n.profileAgeInvalid;
-    }
-    return null;
   }
 
   Future<void> _saveName() async {
     if (_saving || !(_form.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
     final l10n = context.l10n;
-    final ageText = _age.text.trim();
-    final age = int.tryParse(ageText);
+    final parsed = parseBirthDate(_birth.text);
+    if (parsed.blocksContinue) {
+      setState(() => _message = (l10n.profileBirthInvalid, _Outcome.failure));
+      return;
+    }
+    final updateBirthDate =
+        _birth.text.trim().isNotEmpty ||
+        widget.user.birthDate != null ||
+        _birthTouched;
     await _save(
       (state) => state.updatePersonal(
         name: _name.text,
-        ageYears: age,
-        portraitPng: _portrait,
-        clearPortrait: _clearPortrait,
+        birthDate: parsed.date,
+        updateBirthDate: updateBirthDate,
       ),
       success: l10n.profileNameSaved,
       failure: l10n.profileNameSaveError,
@@ -235,24 +235,54 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
 
   Future<void> _pickPortrait() async {
     if (_picking) return;
-    setState(() => _picking = true);
+    setState(() {
+      _picking = true;
+      _portraitError = null;
+    });
+    final previous = _portrait;
     try {
-      final png = await pickPortrait();
-      if (!mounted || png == null) return;
-      setState(() {
-        _portrait = png;
-        _clearPortrait = false;
-      });
-      if (_form.currentState?.validate() ?? false) await _saveName();
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () =>
-              _message = (context.l10n.profilePortraitError, _Outcome.failure),
-        );
+      final result = await pickPortrait();
+      if (!mounted) return;
+      switch (result) {
+        case PortraitCancelled():
+          return;
+        case PortraitFailed():
+          setState(() => _portraitError = context.l10n.profilePortraitError);
+          return;
+        case PortraitReady(:final png):
+          setState(() => _portrait = png);
+          try {
+            await ref
+                .read(profileStateProvider.notifier)
+                .updatePortrait(png: png);
+          } catch (_) {
+            if (!mounted) return;
+            setState(() {
+              _portrait = previous;
+              _portraitError = context.l10n.profilePortraitSaveError;
+            });
+          }
       }
     } finally {
       if (mounted) setState(() => _picking = false);
+    }
+  }
+
+  Future<void> _clearPortrait() async {
+    if (_saving || _picking) return;
+    final previous = _portrait;
+    setState(() {
+      _portrait = null;
+      _portraitError = null;
+    });
+    try {
+      await ref.read(profileStateProvider.notifier).updatePortrait(clear: true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _portrait = previous;
+        _portraitError = context.l10n.profilePortraitSaveError;
+      });
     }
   }
 
@@ -320,7 +350,12 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
             children: [
               Row(
                 children: [
-                  PortraitAvatar(bytes: _portrait, name: _name.text, size: 64),
+                  PortraitAvatar(
+                    bytes: _portrait,
+                    name: _name.text,
+                    size: 64,
+                    busy: _picking,
+                  ),
                   SizedBox(width: tokens.space3),
                   Expanded(
                     child: Column(
@@ -340,7 +375,19 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
                               label: user.ageGroup!.label(l10n),
                               color: SozPalette.violetDark,
                             ),
-                            if (user.ageYears != null)
+                            if (user.birthDate case final born?)
+                              SozPill(
+                                icon: Icons.cake_rounded,
+                                label: l10n.profileBirthSummary(
+                                  DateFormat.yMMMMd(
+                                    Localizations.localeOf(context)
+                                        .languageCode,
+                                  ).format(born),
+                                  ageInYears(born, DateTime.now()),
+                                ),
+                                color: SozPalette.sun,
+                              )
+                            else if (user.ageYears != null)
                               SozPill(
                                 icon: Icons.cake_rounded,
                                 label: l10n.profileAgeYears(user.ageYears!),
@@ -372,21 +419,24 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
                   if (_portrait != null)
                     TextButton(
                       key: const ValueKey('profile-portrait-clear'),
-                      onPressed: _saving
-                          ? null
-                          : () async {
-                              setState(() {
-                                _portrait = null;
-                                _clearPortrait = true;
-                              });
-                              if (_form.currentState?.validate() ?? false) {
-                                await _saveName();
-                              }
-                            },
+                      onPressed: _saving || _picking ? null : _clearPortrait,
                       child: Text(l10n.profilePortraitClear),
                     ),
                 ],
               ),
+              if (_portraitError case final error?) ...[
+                SizedBox(height: tokens.space3),
+                Semantics(
+                  liveRegion: true,
+                  child: InfoCallout(
+                    key: const ValueKey('profile-portrait-error'),
+                    icon: Icons.error_rounded,
+                    text: error,
+                    color: SozPalette.danger,
+                    background: SozPalette.dangerSoft,
+                  ),
+                ),
+              ],
               SizedBox(height: tokens.space5),
               Form(
                 key: _form,
@@ -408,19 +458,13 @@ class _ProfileEditorState extends ConsumerState<_ProfileEditor> {
                       ),
                     ),
                     SizedBox(height: tokens.space3),
-                    TextFormField(
-                      key: const ValueKey('profile-age'),
-                      controller: _age,
-                      keyboardType: TextInputType.number,
-                      textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => _saveName(),
-                      validator: _validateAge,
-                      decoration: InputDecoration(
-                        labelText: l10n.profileAgeLabel,
-                        helperText: l10n.profileAgeHelper,
-                        helperMaxLines: 2,
-                        errorMaxLines: 2,
-                      ),
+                    BirthDateField(
+                      controller: _birth,
+                      fieldKey: const ValueKey('profile-birth-date'),
+                      calendarKey: const ValueKey('profile-birth-calendar'),
+                      enabled: !_saving,
+                      onChanged: () => setState(() => _birthTouched = true),
+                      onSubmitted: _saveName,
                     ),
                   ],
                 ),

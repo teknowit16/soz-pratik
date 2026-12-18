@@ -13,11 +13,13 @@ class PortraitAvatar extends StatelessWidget {
     required this.bytes,
     required this.name,
     this.size = 72,
+    this.busy = false,
   });
 
   final Uint8List? bytes;
   final String? name;
   final double size;
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -25,41 +27,104 @@ class PortraitAvatar extends StatelessWidget {
     final photo = bytes;
     return Semantics(
       image: photo != null,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: photo == null ? PlanetPalette.violet.gradient : null,
-          color: photo == null ? null : SozPalette.violetSoft,
-        ),
-        child: SizedBox.square(
-          dimension: size,
-          child: ClipOval(
-            child: photo == null
-                ? Center(
-                    child: initial == null
-                        ? const Icon(Icons.person_rounded, color: Colors.white)
-                        : Text(
-                            initial,
-                            style: Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(color: Colors.white),
+      child: SizedBox.square(
+        dimension: size,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: photo == null ? PlanetPalette.violet.gradient : null,
+                color: photo == null ? null : SozPalette.violetSoft,
+              ),
+              child: SizedBox.square(
+                dimension: size,
+                child: ClipOval(
+                  child: photo == null
+                      ? Center(
+                          child: initial == null
+                              ? const Icon(
+                                  Icons.person_rounded,
+                                  color: Colors.white,
+                                )
+                              : Text(
+                                  initial,
+                                  style: Theme.of(context).textTheme.titleLarge
+                                      ?.copyWith(color: Colors.white),
+                                ),
+                        )
+                      : Image.memory(
+                          photo,
+                          key: ValueKey(_photoKey(photo)),
+                          fit: BoxFit.cover,
+                          gaplessPlayback: false,
+                          errorBuilder: (_, _, _) => const Icon(
+                            Icons.broken_image_rounded,
+                            color: Colors.white,
                           ),
-                  )
-                : Image.memory(photo, fit: BoxFit.cover, gaplessPlayback: true),
-          ),
+                        ),
+                ),
+              ),
+            ),
+            if (busy)
+              SizedBox.square(
+                dimension: size * 0.38,
+                child: const CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: Colors.white,
+                ),
+              ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// Opens the gallery and returns a small PNG, or null when the person cancels
-/// or the file cannot be used.
-Future<Uint8List?> pickPortrait() async {
-  final file = await ImagePicker().pickImage(
-    source: ImageSource.gallery,
-    maxWidth: 512,
-    imageQuality: 80,
-  );
-  if (file == null) return null;
-  return fitPortrait(await file.readAsBytes());
+int _photoKey(Uint8List bytes) =>
+    Object.hash(bytes.length, bytes.first, bytes.last);
+
+/// What happened when the person chose a photo.
+sealed class PortraitPick {
+  const PortraitPick();
+}
+
+final class PortraitCancelled extends PortraitPick {
+  const PortraitCancelled();
+}
+
+final class PortraitFailed extends PortraitPick {
+  const PortraitFailed();
+}
+
+final class PortraitReady extends PortraitPick {
+  const PortraitReady(this.png);
+
+  final Uint8List png;
+}
+
+/// Opens the gallery. Cancel stays [PortraitCancelled]; a file that cannot be
+/// prepared is [PortraitFailed], never a silent null.
+Future<PortraitPick> pickPortrait() => portraitChooser();
+
+/// Tests replace this. The app uses the gallery.
+PortraitChooser portraitChooser = pickPortraitFromGallery;
+
+typedef PortraitChooser = Future<PortraitPick> Function();
+
+Future<PortraitPick> pickPortraitFromGallery() async {
+  try {
+    final file = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+      imageQuality: 85,
+    );
+    if (file == null) return const PortraitCancelled();
+    final png = await fitPortrait(await file.readAsBytes());
+    if (png == null) return const PortraitFailed();
+    return PortraitReady(png);
+  } on Object {
+    return const PortraitFailed();
+  }
 }

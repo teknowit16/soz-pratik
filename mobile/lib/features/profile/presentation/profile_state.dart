@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:soz_pratik/core/data/local_database.dart';
 
 import '../data/local_profile_repository.dart';
+import '../domain/portrait_image.dart';
 import '../domain/privacy_consent.dart';
 import '../domain/profile_repository.dart';
 import '../domain/user_model.dart';
@@ -48,7 +49,7 @@ final class ProfileState extends AsyncNotifier<UserModel> {
     bool? allowLocalAudio,
     bool? allowSpeechAnalysis,
     String? displayName,
-    int? ageYears,
+    DateTime? birthDate,
     Uint8List? portraitPng,
   }) async {
     if (!acceptLocalProfile) {
@@ -78,7 +79,7 @@ final class ProfileState extends AsyncNotifier<UserModel> {
           current.ageGroup == ageGroup &&
           current.goal == goal &&
           current.displayName == displayName &&
-          current.ageYears == ageYears &&
+          current.birthDate == birthDate &&
           _sameBytes(current.portraitPng, portraitPng)) {
         return current;
       }
@@ -88,8 +89,8 @@ final class ProfileState extends AsyncNotifier<UserModel> {
         consent: current.consent.record(decisions),
         displayName: displayName,
         clearName: displayName == null,
-        ageYears: ageYears,
-        clearAge: ageYears == null,
+        birthDate: birthDate,
+        clearBirthDate: birthDate == null,
         portraitPng: portraitPng,
         clearPortrait: portraitPng == null,
       );
@@ -115,9 +116,8 @@ final class ProfileState extends AsyncNotifier<UserModel> {
 
   Future<void> updatePersonal({
     required String name,
-    int? ageYears,
-    Uint8List? portraitPng,
-    bool clearPortrait = false,
+    DateTime? birthDate,
+    bool updateBirthDate = false,
   }) async {
     final trimmed = name.trim();
     if (trimmed.isNotEmpty) {
@@ -126,9 +126,11 @@ final class ProfileState extends AsyncNotifier<UserModel> {
         throw ArgumentError.value(name, 'name', validation.name);
       }
     }
-    if (ageYears != null &&
-        (ageYears < minProfileAge || ageYears > maxProfileAge)) {
-      throw ArgumentError.value(ageYears, 'ageYears');
+    if (updateBirthDate && birthDate != null) {
+      final age = ageInYears(birthDate, DateTime.now());
+      if (age < minProfileAge || age > maxProfileAge) {
+        throw ArgumentError.value(birthDate, 'birthDate');
+      }
     }
     await _update((current) {
       if (!current.onboardingCompleted) {
@@ -137,11 +139,28 @@ final class ProfileState extends AsyncNotifier<UserModel> {
       return current.copyWith(
         displayName: trimmed.isEmpty ? null : trimmed,
         clearName: trimmed.isEmpty,
-        ageYears: ageYears,
-        clearAge: ageYears == null,
-        portraitPng: portraitPng,
-        clearPortrait: clearPortrait,
+        birthDate: updateBirthDate ? birthDate : null,
+        clearBirthDate: updateBirthDate && birthDate == null,
       );
+    });
+  }
+
+  /// Writes the photo on its own, so choosing one does not wait on the name.
+  Future<void> updatePortrait({Uint8List? png, bool clear = false}) async {
+    if (!clear &&
+        (png == null || png.isEmpty || png.length > maxPortraitBytes)) {
+      throw ArgumentError('Portrait cannot be stored.');
+    }
+    await _update((current) {
+      if (!current.onboardingCompleted) {
+        throw StateError('Onboarding is not complete.');
+      }
+      if (clear) {
+        if (current.portraitPng == null) return current;
+        return current.copyWith(clearPortrait: true);
+      }
+      if (_sameBytes(current.portraitPng, png)) return current;
+      return current.copyWith(portraitPng: png);
     });
   }
 

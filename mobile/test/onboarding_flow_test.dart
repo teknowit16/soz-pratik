@@ -105,8 +105,8 @@ void main() {
             'Ada',
           );
           await tester.enterText(
-            find.byKey(const ValueKey('onboarding-portrait-age')),
-            '34',
+            find.byKey(const ValueKey('onboarding-birth-date')),
+            '18.12.1992',
           );
           await tester.pump();
           expect(_enabled(tester), isTrue);
@@ -127,9 +127,14 @@ void main() {
         expect(progress.progress.weeklyTarget, 90);
         if (locale == trLocale) {
           expect(profile.user.displayName, 'Ada');
-          expect(profile.user.ageYears, 34);
+          expect(profile.user.birthDate, DateTime(1992, 12, 18));
+          expect(
+            profile.user.ageYears,
+            ageInYears(DateTime(1992, 12, 18), DateTime.now()),
+          );
         } else {
           expect(profile.user.displayName, isNull);
+          expect(profile.user.birthDate, isNull);
           expect(profile.user.ageYears, isNull);
         }
       });

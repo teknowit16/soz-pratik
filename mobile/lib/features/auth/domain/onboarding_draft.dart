@@ -27,7 +27,7 @@ final class OnboardingDraft {
     this.allowSpeechAnalysis = false,
     this.weeklyTarget,
     this.displayName,
-    this.ageYears,
+    this.birthDateText = '',
     this.portraitPng,
   });
 
@@ -44,10 +44,17 @@ final class OnboardingDraft {
   /// Weekly minutes picked in this flow; `null` keeps the stored target.
   final int? weeklyTarget;
 
-  /// Optional name, age and photo. Skipping the portrait step clears them.
+  /// Optional name, birth date and photo. Skipping clears them.
   final String? displayName;
-  final int? ageYears;
+
+  /// What the person typed, such as `18.12.1998`. Empty means no date.
+  final String birthDateText;
   final Uint8List? portraitPng;
+
+  DateTime? get birthDate {
+    final parsed = parseBirthDate(birthDateText);
+    return parsed.kind == BirthDateKind.ready ? parsed.date : null;
+  }
 
   bool get isAdult => ageGroup == AgeGroup.adult;
   bool get effectiveLocalAudio => isAdult && allowLocalAudio;
@@ -81,11 +88,7 @@ final class OnboardingDraft {
   bool get _portraitReady {
     final name = displayName?.trim() ?? '';
     if (name.runes.length > 50) return false;
-    final age = ageYears;
-    if (age != null && (age < minProfileAge || age > maxProfileAge)) {
-      return false;
-    }
-    return true;
+    return !parseBirthDate(birthDateText).blocksContinue;
   }
 
   /// Moves to the next step when the current one is ready.
@@ -124,22 +127,22 @@ final class OnboardingDraft {
   OnboardingDraft skipPortrait() => _copyWith(
     step: isLastStep ? step : OnboardingStep.values[step.index + 1],
     clearName: true,
-    clearAge: true,
+    clearBirthDate: true,
     clearPortrait: true,
   );
 
   OnboardingDraft withPortrait({
     String? displayName,
     bool clearName = false,
-    int? ageYears,
-    bool clearAge = false,
+    String? birthDateText,
+    bool clearBirthDate = false,
     Uint8List? portraitPng,
     bool clearPortrait = false,
   }) => _copyWith(
     displayName: displayName,
     clearName: clearName,
-    ageYears: ageYears,
-    clearAge: clearAge,
+    birthDateText: birthDateText,
+    clearBirthDate: clearBirthDate,
     portraitPng: portraitPng,
     clearPortrait: clearPortrait,
   );
@@ -154,8 +157,8 @@ final class OnboardingDraft {
     int? weeklyTarget,
     String? displayName,
     bool clearName = false,
-    int? ageYears,
-    bool clearAge = false,
+    String? birthDateText,
+    bool clearBirthDate = false,
     Uint8List? portraitPng,
     bool clearPortrait = false,
   }) => OnboardingDraft(
@@ -167,7 +170,7 @@ final class OnboardingDraft {
     allowSpeechAnalysis: allowSpeechAnalysis ?? this.allowSpeechAnalysis,
     weeklyTarget: weeklyTarget ?? this.weeklyTarget,
     displayName: clearName ? null : displayName ?? this.displayName,
-    ageYears: clearAge ? null : ageYears ?? this.ageYears,
+    birthDateText: clearBirthDate ? '' : birthDateText ?? this.birthDateText,
     portraitPng: clearPortrait ? null : portraitPng ?? this.portraitPng,
   );
 }
