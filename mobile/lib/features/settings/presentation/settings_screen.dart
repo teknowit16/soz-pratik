@@ -18,7 +18,7 @@ import 'settings_widgets.dart';
 import 'sources_screen.dart';
 
 /// App version shown in About; keep in step with `pubspec.yaml`.
-const appVersion = '1.0.0';
+const appVersion = '1.0.1';
 
 /// Settings tab body; opens profile, onboarding, recordings, sources and
 /// safety pages itself.
